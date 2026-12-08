@@ -1,0 +1,82 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { Suspense, useEffect, useState } from "react";
+import { NavLinks } from "./NavLinks";
+import { logoutUser } from "@/lib/actions";
+import { Heart, Menu, Phone, Search, ShieldCheck, ShoppingCart, UserCircle } from "lucide-react";
+import { favorites } from "@/lib/local-list";
+import { useCart } from "@/lib/cart";
+import { WhatsAppIcon } from "@/components/shared/WhatsAppIcon";
+import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
+import type { SiteInfo } from "@/lib/site-settings";
+import { AuthSheet } from "./AuthSheet";
+
+const links = [
+  { href: "/turlar", label: "Turlar" },
+  { href: "/turlar?grup=yurtici", label: "Yurt İçi" },
+  { href: "/turlar?grup=yurtdisi", label: "Yurt Dışı" },
+  { href: "/turlar?grup=kiralama", label: "Otobüs Kiralama" },
+  { href: "/turlar?grup=bilet", label: "Uçak Bileti" },
+  { href: "/kampanyalar", label: "Kampanyalar" },
+];
+
+export function Header({ info }: { info: SiteInfo }) {
+  const [open, setOpen] = useState(false);
+  const [authOpen, setAuthOpen] = useState(false);
+  const favCount = favorites.useList().length;
+  const cartCount = useCart().length;
+  const [user, setUser] = useState<string | null>(null);
+  useEffect(() => {
+    let alive = true;
+    fetch("/api/me").then((r) => r.json()).then((d) => { if (alive) setUser(d.user?.name ?? null); }).catch(() => {});
+    return () => { alive = false; };
+  }, []);
+  async function logout() { await logoutUser(); setUser(null); }
+  const company = info; const tel = company.telefon.replace(/\s/g, "");
+  return (
+    <header className="sticky -top-11 z-40 sm:top-0">
+      <div className="bg-navy text-white">
+        <div className="mx-auto flex h-11 max-w-[1520px] items-center justify-between gap-3 px-4 text-xs sm:h-auto sm:justify-between sm:py-2">
+          <a href={`tel:${tel}`} className="inline-flex shrink-0 items-center gap-2 font-medium"><Phone className="size-4" aria-hidden /> <span className="hidden sm:inline">7/24 Müşteri Destek Hattı:</span> <strong className="whitespace-nowrap text-xs sm:text-sm">{company.telefon}</strong></a>
+          <a href={info.whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp ile yazın" className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-white px-3 text-sm font-extrabold text-navy shadow-sm transition-transform hover:scale-105 sm:px-4"><WhatsAppIcon className="size-5 text-[#25D366] sm:size-6" /> WhatsApp</a>
+          <span className="hidden items-center gap-2 md:inline-flex"><ShieldCheck className="size-4" aria-hidden /> Güvenli Rezervasyon</span>
+          {info.topbarCampaign && <Link href={info.topbarHref || "/kampanyalar"} className="hidden min-w-0 truncate rounded-full bg-action px-2.5 py-1.5 text-[11px] min-[430px]:block font-bold hover:bg-action-dark sm:px-4 sm:text-sm">{info.topbarCampaign}</Link>}
+        </div>
+      </div>
+      <div className="border-b bg-white">
+        <div className="mx-auto flex h-16 max-w-[1520px] sm:h-[72px] items-center justify-between gap-4 px-4">
+          <Link href="/" className="inline-flex shrink-0 items-center" aria-label={`${company.agencyName} ana sayfa`}>
+            <Image src="/img/logo.webp" alt={`${company.agencyName} logosu`} width={900} height={185} priority className="h-10 w-auto sm:h-12" />
+          </Link>
+          <Suspense fallback={<div className="hidden lg:block lg:w-[560px]" />}><NavLinks /></Suspense>
+          <div className="hidden items-center gap-2 lg:flex">
+            <Link href="/turlar" aria-label="Tur ara" className="inline-flex size-11 items-center justify-center rounded-full bg-sky-50 text-navy hover:bg-sky-100"><Search className="size-5" aria-hidden /></Link>
+            <Link href="/favoriler" aria-label={`Favorilerim (${favCount})`} className="relative inline-flex size-11 items-center justify-center rounded-full bg-sky-50 text-navy hover:bg-sky-100"><Heart className="size-5" aria-hidden />{<span className="absolute -right-1 -top-1 rounded-full bg-action px-1.5 text-[10px] font-bold text-white">{favCount}</span>}</Link>
+            <Link href="/sepetim" aria-label={`Sepetim (${cartCount})`} className="relative inline-flex size-11 items-center justify-center rounded-full bg-sky-50 text-navy hover:bg-sky-100"><ShoppingCart className="size-5" aria-hidden />{cartCount > 0 && <span className="absolute -right-1 -top-1 rounded-full bg-action px-1.5 text-[10px] font-bold text-white">{cartCount}</span>}</Link>
+            {user ? (
+              <span className="inline-flex items-center gap-1 rounded-full bg-sky-50 py-1 pl-4 pr-1 text-sm font-medium text-navy"><UserCircle className="size-5 text-sky-500" aria-hidden /><Link href="/hesabim" className="hover:underline">{user.split(" ")[0]}</Link><button type="button" onClick={logout} className="ml-2 rounded-full bg-white px-3 py-1.5 text-xs font-semibold hover:bg-slate-100">Çıkış</button></span>
+            ) : (
+              <button type="button" onClick={() => setAuthOpen(true)} className="inline-flex h-11 items-center gap-2 rounded-full bg-navy px-5 text-sm font-bold text-white hover:bg-navy-light"><UserCircle className="size-5" aria-hidden /> Giriş Yap / Üye Ol</button>
+            )}
+          </div>
+          <Link href="/sepetim" aria-label={`Sepetim (${cartCount})`} className="relative ml-auto inline-flex size-11 items-center justify-center rounded-lg text-navy hover:bg-slate-100 lg:hidden"><ShoppingCart className="size-6" aria-hidden />{cartCount > 0 && <span className="absolute right-0 top-0 rounded-full bg-action px-1.5 text-[10px] font-bold text-white">{cartCount}</span>}</Link>
+          <button type="button" aria-label="Menüyü aç" onClick={() => setOpen(true)} className="inline-flex size-11 items-center justify-center rounded-lg text-navy hover:bg-slate-100 lg:hidden"><Menu className="size-6" /></button>
+          <Sheet open={open} onOpenChange={setOpen}>
+            <SheetContent side="right">
+              <SheetTitle className="px-5 pt-5 text-lg font-bold text-navy">Menü</SheetTitle>
+              <nav className="flex flex-col px-3 pb-6">
+                {[...links, { href: "/favoriler", label: `Favorilerim${favCount ? ` (${favCount})` : ""}` }, { href: "/sepetim", label: `Sepetim${cartCount ? ` (${cartCount})` : ""}` }, { href: "/acentelerimiz", label: "Acentelerimiz" }].map((l) => (
+                  <Link key={l.label} href={l.href} onClick={() => setOpen(false)} className="rounded-lg px-3 py-3 text-base font-medium text-slate-800 hover:bg-slate-100">{l.label}</Link>
+                ))}
+                {user ? (<><Link href="/hesabim" onClick={() => setOpen(false)} className="rounded-lg px-3 py-3 text-base font-medium text-slate-800 hover:bg-slate-100">Hesabım ({user.split(" ")[0]})</Link><button type="button" onClick={() => { setOpen(false); logout(); }} className="rounded-lg px-3 py-3 text-left text-base font-medium text-slate-800 hover:bg-slate-100">Çıkış Yap</button></>) : (<button type="button" onClick={() => { setOpen(false); setAuthOpen(true); }} className="rounded-lg px-3 py-3 text-left text-base font-medium text-slate-800 hover:bg-slate-100">Giriş Yap | Üye Ol</button>)}
+              </nav>
+            </SheetContent>
+          </Sheet>
+          <AuthSheet open={authOpen} onOpenChange={setAuthOpen} onAuth={setUser} />
+        </div>
+      </div>
+    </header>
+  );
+}

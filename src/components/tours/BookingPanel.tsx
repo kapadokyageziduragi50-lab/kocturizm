@@ -1,0 +1,59 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { Check, Minus, Plus, ShoppingCart } from "lucide-react";
+import { addToCart } from "@/lib/cart";
+import type { Tour } from "@/data/tours";
+import { formatDate, formatPrice } from "@/lib/format";
+import { actionButton } from "@/components/shared/styles";
+import { cn } from "@/lib/utils";
+
+const input = "h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-medium outline-none focus:border-action focus:ring-4 focus:ring-action/15";
+
+/** Tur sayfasındaki kısa rezervasyon kutusu: tarih ve kişi seçilir, tam form /rezervasyon/[slug] sayfasındadır. */
+export function BookingPanel({ tour, seats, anchorId = "rezervasyon" }: { tour: Tour; seats: Record<string, number>; anchorId?: string }) {
+  const firstOpen = tour.departures.find((d) => (seats[d] ?? 0) > 0) ?? tour.departures[0];
+  const [date, setDate] = useState(firstOpen);
+  const [wanted, setWanted] = useState(2);
+  const [added, setAdded] = useState(false);
+  const left = seats[date] ?? 0;
+  const max = Math.min(10, left);
+  const people = Math.max(1, Math.min(wanted, max || 1));
+
+  useEffect(() => {
+    const h = (e: Event) => setDate((e as CustomEvent<string>).detail);
+    window.addEventListener("tour-date", h);
+    return () => window.removeEventListener("tour-date", h);
+  }, []);
+
+  return (
+    <div id={anchorId} className="space-y-4 rounded-2xl border bg-white p-5 shadow-lg">
+      <div>
+        {tour.oldPrice && <p className="text-sm text-slate-400 line-through">{formatPrice(tour.oldPrice)}</p>}
+        <p className="text-3xl font-extrabold text-action">{formatPrice(tour.price)} <span className="text-sm font-medium text-slate-500">/ {tour.priceUnit ?? "kişi"}</span></p>
+      </div>
+      <div>
+        <label htmlFor={`${anchorId}-tarih`} className="mb-1 block text-xs font-bold uppercase text-slate-500">Hareket tarihi</label>
+        <select id={`${anchorId}-tarih`} value={date} onChange={(e) => setDate(e.target.value)} className={input}>
+          {tour.departures.map((d) => <option key={d} value={d} disabled={(seats[d] ?? 0) === 0}>{formatDate(d)}{(seats[d] ?? 0) === 0 ? " (dolu)" : ""}</option>)}
+        </select>
+        {left === 0 ? <p className="mt-1 text-xs font-semibold text-slate-600">Bu tarihte kontenjan dolmuştur.</p> : left <= 5 && <p className="mt-1 text-xs font-semibold text-rose-600">Bu tarihte son {left} kişilik yer kaldı!</p>}
+      </div>
+      <div>
+        <span className="mb-1 block text-xs font-bold uppercase text-slate-500">Yetişkin sayısı</span>
+        <div className="flex h-11 items-center justify-between rounded-lg border px-2">
+          <button type="button" aria-label="Azalt" disabled={people <= 1} onClick={() => setWanted(people - 1)} className="inline-flex size-11 touch-manipulation items-center justify-center rounded-full bg-slate-100 active:bg-slate-200 disabled:opacity-40 sm:size-9"><Minus className="size-4" /></button>
+          <span className="font-semibold" aria-live="polite">{people}</span>
+          <button type="button" aria-label="Artır" disabled={people >= max} onClick={() => setWanted(people + 1)} className="inline-flex size-11 touch-manipulation items-center justify-center rounded-full bg-slate-100 active:bg-slate-200 disabled:opacity-40 sm:size-9"><Plus className="size-4" /></button>
+        </div>
+      </div>
+      <div className="flex justify-between border-t pt-3 text-sm"><span className="text-slate-600">Tahmini toplam (KDV dahil)</span><strong className="text-lg text-navy">{formatPrice(tour.price * people)}</strong></div>
+      {left === 0 ? <span className={cn(actionButton, "w-full cursor-not-allowed opacity-50")} aria-disabled>Kontenjan dolu</span>
+        : <div className="space-y-2"><Link href={`/rezervasyon/${tour.slug}?tarih=${date}&kisi=${people}`} className={cn(actionButton, "w-full")}>Rezervasyona Devam Et</Link>
+          <button type="button" onClick={() => { addToCart({ slug: tour.slug, date, people }); setAdded(true); }} className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl border-2 border-navy text-sm font-bold text-navy hover:bg-navy/5"><ShoppingCart className="size-4" aria-hidden /> Sepete Ekle</button>
+          {added && <p role="status" className="flex items-center justify-center gap-1 text-xs font-semibold text-emerald-700"><Check className="size-3.5" aria-hidden /> Sepete eklendi · <Link href="/sepetim" className="underline">Sepetim</Link></p>}</div>}
+      <p className="text-center text-[11px] text-slate-500">Asgari {tour.minPeople} kişi · Çocuk, yolcu bilgileri ve ödeme bir sonraki adımda · Kartla taksit veya havale/EFT</p>
+    </div>
+  );
+}

@@ -1,0 +1,18 @@
+import { Crown, Gift, Landmark, Leaf, Route, Snowflake, Tag, type LucideIcon } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+const known: Record<string, { Icon: LucideIcon; cls: string }> = {
+  "Popüler Tur": { Icon: Crown, cls: "bg-action" },
+  "Doğa Turu": { Icon: Leaf, cls: "bg-action" },
+  "Tarihi Tur": { Icon: Landmark, cls: "bg-action" },
+  "Kış Turu": { Icon: Snowflake, cls: "bg-navy" },
+  "Kültür Turu": { Icon: Landmark, cls: "bg-navy" },
+  "Ekstra Avantaj": { Icon: Gift, cls: "bg-violet-600" },
+  "Özel Rota": { Icon: Route, cls: "bg-navy" },
+};
+
+/** Kart köşesindeki tema rozeti (tur kaydındaki "Etiket" alanı). */
+export function TourBadge({ label, className }: { label: string; className?: string }) {
+  const { Icon, cls } = known[label] ?? { Icon: Tag, cls: "bg-navy" };
+  return <span className={cn("inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold text-white shadow", cls, className)}><Icon className="size-3.5" aria-hidden /> {label}</span>;
+}

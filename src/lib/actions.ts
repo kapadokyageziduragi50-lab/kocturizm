@@ -1,0 +1,92 @@
+"use server";
+
+import crypto from "node:crypto";
+import { one, run } from "./db";
+import { audit } from "./audit";
+import { after } from "next/server";
+import { notifyAdmin } from "./mail";
+import { clearFailures, endUserSession, getUser, hashPassword, isBlocked, newSalt, rateLimit, recordFailure, safeEqual, startUserSession } from "./auth";
+import { looksLikeBot } from "./spam";
+import { createReservationCore, fail, clean, type Fail, type ReservationInput } from "./reservation-core";
+
+const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+export type { ReservationInput };
+
+export async function createReservation(input: ReservationInput): Promise<{ ok: true; code: string; mode: "online" | "havale" } | Fail> {
+  const user = await getUser();
+  return createReservationCore(input, { userId: user?.id ?? null });
+}
+
+export async function sendMessage(input: { name: string; phone: string; email: string; body: string; hp?: string; ms?: number }): Promise<{ ok: true } | Fail> {
+  if (looksLikeBot(input.hp, input.ms)) return { ok: true }; // bota başarılı görünür, kaydedilmez
+  const name = clean(input.name, 80), phone = clean(input.phone, 20), email = clean(input.email, 120), body = clean(input.body, 2000);
+  if (name.length < 3 || body.length < 5 || !emailRe.test(email) || phone.length < 7) return fail("Lütfen tüm alanları doğru doldurun.");
+  if (!rateLimit(`msg:${email}`, 3, 15 * 60_000)) return fail("Çok fazla mesaj gönderdiniz, lütfen daha sonra tekrar deneyin.");
+  run("INSERT INTO messages (name, phone, email, body) VALUES (?,?,?,?)", name, phone, email, body);
+  after(() => notifyAdmin("Yeni iletişim mesajı", `${name} (${phone}, ${email})
+
+${body}`));
+  return { ok: true };
+}
+
+export async function subscribe(emailRaw: string, hp?: string, ms?: number): Promise<{ ok: true } | Fail> {
+  if (looksLikeBot(hp, ms)) return { ok: true };
+  const email = clean(emailRaw, 120).toLowerCase();
+  if (!emailRe.test(email)) return fail("Geçerli bir e-posta girin.");
+  if (!rateLimit(`sub:${email}`, 3, 15 * 60_000)) return fail("Lütfen daha sonra tekrar deneyin.");
+  run("INSERT OR IGNORE INTO subscribers (email, token) VALUES (?, ?)", email, crypto.randomBytes(16).toString("hex"));
+  return { ok: true };
+}
+
+export async function registerUser(input: { name: string; email: string; password: string }): Promise<{ ok: true; name: string } | Fail> {
+  const name = clean(input.name, 80), email = clean(input.email, 120).toLowerCase(), password = String(input.password ?? "");
+  if (name.length < 3) return fail("Lütfen adınızı ve soyadınızı girin.");
+  if (!emailRe.test(email)) return fail("Geçerli bir e-posta girin.");
+  if (password.length < 8 || password.length > 100) return fail("Şifre en az 8 karakter olmalıdır.");
+  if (!rateLimit(`reg:${email}`, 5, 15 * 60_000)) return fail("Çok fazla deneme, lütfen daha sonra tekrar deneyin.");
+  if (one("SELECT id FROM users WHERE email = ?", email)) return fail("Bu e-posta ile kayıtlı bir hesap zaten var.");
+  const salt = newSalt();
+  const res = run("INSERT INTO users (email, name, pass_hash, salt) VALUES (?,?,?,?)", email, name, hashPassword(password, salt), salt);
+  await startUserSession(Number(res.lastInsertRowid));
+  return { ok: true, name };
+}
+
+export async function loginUser(input: { email: string; password: string }): Promise<{ ok: true; name: string } | Fail> {
+  const email = clean(input.email, 120).toLowerCase(), password = String(input.password ?? "");
+  const KEY = `login:${email}`;
+  if (isBlocked(KEY, 8, 15 * 60_000)) return fail("Çok fazla başarısız deneme. Lütfen 15 dakika sonra tekrar deneyin.");
+  const u = one<{ id: number; name: string; pass_hash: string; salt: string }>("SELECT id, name, pass_hash, salt FROM users WHERE email = ?", email);
+  const ok = u ? safeEqual(hashPassword(password, u.salt), u.pass_hash) : (hashPassword(password, "x"), false);
+  if (!u || !ok) { recordFailure(KEY); return fail("E-posta veya şifre hatalı."); }
+  clearFailures(KEY);
+  await startUserSession(u.id);
+  return { ok: true, name: u.name };
+}
+
+export async function logoutUser() {
+  await endUserSession();
+}
+
+/** Müşteri, rezervasyon koduyla iptal talebi bırakır; yönetici onaylayınca iptal/iade işlenir. */
+export async function requestCancellation(code: string, reasonRaw: string): Promise<{ ok: true } | Fail> {
+  const key = clean(code, 20).toUpperCase(), reason = clean(reasonRaw, 500);
+  if (!/^NK[0-9A-F]{14}$/.test(key)) return fail("Rezervasyon bulunamadı.");
+  if (!rateLimit(`cxl:${key}`, 3, 15 * 60_000)) return fail("Çok fazla deneme, lütfen daha sonra tekrar deneyin.");
+  const r = one<{ id: number; status: string; departure: string; cancel_requested_at: string | null }>("SELECT id, status, departure, cancel_requested_at FROM reservations WHERE code = ?", key);
+  if (!r) return fail("Rezervasyon bulunamadı.");
+  if (r.status === "iptal") return fail("Bu rezervasyon zaten iptal edilmiş.");
+  if (r.cancel_requested_at) return fail("İptal talebiniz zaten alındı; ekibimiz en kısa sürede dönüş yapacaktır.");
+  if (r.departure < new Date().toISOString().slice(0, 10)) return fail("Hareket tarihi geçmiş rezervasyon için iptal talebi alınamaz.");
+  run("UPDATE reservations SET cancel_requested_at = CURRENT_TIMESTAMP, cancel_reason = ? WHERE id = ?", reason || null, r.id);
+  audit("müşteri", "iptal-talebi.olustur", key);
+  after(() => notifyAdmin("İptal talebi: " + key, `Rezervasyon ${key} için müşteri iptal talebi gönderdi.
+${reason || ""}`));
+  return { ok: true };
+}
+
+export async function unsubscribe(token: string): Promise<{ ok: true } | Fail> {
+  if (!/^[0-9a-f]{32}$/.test(String(token))) return fail("Geçersiz bağlantı.");
+  run("DELETE FROM subscribers WHERE token = ?", token);
+  return { ok: true };
+}

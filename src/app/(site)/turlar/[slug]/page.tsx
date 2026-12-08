@@ -1,0 +1,156 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Check, Clock, Hotel, MapPin, ShieldCheck, Star, Users, X } from "lucide-react";
+import { categories, cancellationTiers } from "@/data/tours";
+import { getRelatedTours, getTourBySlug, allSlugs } from "@/lib/tour-store";
+import { seatsMap } from "@/lib/seats";
+import { getCompany, waUrlOf } from "@/lib/site-settings";
+import { TrackView } from "@/components/tours/TrackView";
+import { Gallery } from "@/components/tours/Gallery";
+import { SectionNav } from "@/components/tours/SectionNav";
+import { DepartureTable } from "@/components/tours/DepartureTable";
+import { ShareButtons } from "@/components/tours/ShareButtons";
+import { RealReviews } from "@/components/tours/RealReviews";
+import { TourReviews, TourInfoAndFaq } from "@/components/tours/TourExtras";
+import { durationLabel, formatPrice } from "@/lib/format";
+import { TransportBadge } from "@/components/shared/TransportBadge";
+import { TursabBadge } from "@/components/shared/TursabBadge";
+import { BookingPanel } from "@/components/tours/BookingPanel";
+import { RentalQuote } from "@/components/tours/RentalQuote";
+import { isRental } from "@/data/tours";
+import { waLink } from "@/lib/wa";
+import { TourCard } from "@/components/tours/TourCard";
+import { actionButton } from "@/components/shared/styles";
+import { cn } from "@/lib/utils";
+
+export const dynamic = "force-dynamic"; // kalan kontenjan veritabanından okunur
+export function generateStaticParams() {
+  return allSlugs().map((slug) => ({ slug }));
+}
+
+export async function generateMetadata({ params }: PageProps<"/turlar/[slug]">): Promise<Metadata> {
+  const tour = getTourBySlug((await params).slug);
+  return tour ? { title: tour.title, description: tour.summary } : {};
+}
+
+const h2 = "mb-4 text-xl font-extrabold text-navy";
+
+export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">) {
+  const tour = getTourBySlug((await params).slug);
+  if (!tour) notFound();
+  const rental = isRental(tour);
+  const cat = categories.find((c) => c.id === tour.category)!;
+  const related = getRelatedTours(tour);
+  const seats = seatsMap(tour);
+
+  const jsonLd = {
+    "@context": "https://schema.org", "@type": "TouristTrip", name: tour.title, description: tour.summary,
+    touristType: "Paket tur", itinerary: tour.itinerary.map((d) => ({ "@type": "TouristDestination", name: d.title })),
+    offers: { "@type": "Offer", priceCurrency: "TRY", price: tour.price, availability: "https://schema.org/InStock" },
+    ...(!rental && tour.reviewCount > 0 ? { aggregateRating: { "@type": "AggregateRating", ratingValue: tour.rating, reviewCount: tour.reviewCount } } : {}),
+  };
+  return (
+    <div className="mx-auto max-w-7xl px-4 py-6 pb-28 lg:pb-10">
+      <TrackView slug={tour.slug} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      <nav aria-label="Konum" className="mb-4 text-sm text-slate-500">
+        <Link href="/" className="hover:underline">Ana Sayfa</Link> / <Link href={`/turlar?kategori=${cat.id}`} className="hover:underline">{cat.name}</Link> / <span className="text-slate-800">{tour.destination}</span>
+      </nav>
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_380px]">
+        <div className="min-w-0 space-y-10">
+          <div>
+            <Gallery tour={tour} />
+            {!rental && <div className="mt-5 flex flex-wrap items-center gap-2">
+              <TransportBadge transport={tour.transport} />
+              <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700"><Clock className="size-3.5" aria-hidden /> {durationLabel(tour.nights, tour.days)}</span>
+              <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700"><MapPin className="size-3.5" aria-hidden /> {tour.departureCity} çıkışlı</span>
+              {!rental && tour.reviewCount > 0 && <span className="inline-flex items-center gap-1 text-sm"><Star className="size-4 fill-amber-400 text-amber-400" aria-hidden /> <strong>{tour.rating}</strong> <span className="text-slate-500">({tour.reviewCount} değerlendirme)</span></span>}
+            </div>}
+            <h1 className="mt-3 text-2xl font-extrabold leading-tight text-navy sm:text-4xl">{tour.title}</h1>
+            <p className="mt-3 text-slate-600">{tour.summary}</p>
+            <div className="mt-4"><ShareButtons title={tour.title} whatsappUrl={rental ? waLink(getCompany().kiralamaTelefon) : waUrlOf(getCompany())} telefon={rental ? getCompany().kiralamaTelefon : getCompany().telefon} /></div>
+          </div>
+          <SectionNav hide={rental ? ["tarihler", "yorumlar", "sozlesme"] : []} />
+
+          <section id="one-cikanlar" aria-labelledby="one-cikanlar-b" className="scroll-mt-44">
+            <h2 id="one-cikanlar-b" className={h2}>Tur Öne Çıkanlar</h2>
+            <ul className="grid gap-2 sm:grid-cols-2">
+              {tour.highlights.map((h) => <li key={h} className="flex items-center gap-2 rounded-xl bg-slate-50 px-4 py-3 text-sm"><Check className="size-4 shrink-0 text-emerald-600" aria-hidden /> {h}</li>)}
+            </ul>
+          </section>
+
+          <section id="program" aria-labelledby="program-b" className="scroll-mt-44">
+            <h2 id="program-b" className={h2}>Gün Gün Tur Programı</h2>
+            <ol className="space-y-4 border-l-2 border-navy/15 pl-6">
+              {tour.itinerary.map((d) => (
+                <li key={d.day} className="relative rounded-xl border bg-white p-4 shadow-sm">
+                  <span className="absolute -left-[39px] top-4 inline-flex size-7 items-center justify-center rounded-full bg-navy text-xs font-bold text-white">{d.day}</span>
+                  <h3 className="font-bold text-navy">{d.day}. Gün: {d.title}</h3>
+                  <p className="mt-1 text-sm text-slate-600">{d.description}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+
+          <section id="dahil" aria-labelledby="dahil-b" className="grid scroll-mt-44 gap-4 md:grid-cols-2">
+            <div className="rounded-2xl border bg-white p-5">
+              <h2 id="dahil-b" className="mb-3 text-lg font-extrabold text-navy">Fiyata Dahil Olanlar</h2>
+              <ul className="space-y-2 text-sm">{tour.included.map((x) => <li key={x} className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-emerald-600" aria-hidden />{x}</li>)}</ul>
+            </div>
+            <div className="rounded-2xl border bg-white p-5">
+              <h2 className="mb-3 text-lg font-extrabold text-navy">Fiyata Dahil Olmayanlar</h2>
+              <ul className="space-y-2 text-sm">{tour.excluded.map((x) => <li key={x} className="flex gap-2"><X className="mt-0.5 size-4 shrink-0 text-rose-500" aria-hidden />{x}</li>)}</ul>
+            </div>
+          </section>
+
+          {!rental && <section aria-labelledby="konaklama" className="rounded-2xl border bg-white p-5">
+            <h2 id="konaklama" className="mb-2 flex items-center gap-2 text-lg font-extrabold text-navy"><Hotel className="size-5" aria-hidden /> Konaklama</h2>
+            <p className="text-sm text-slate-700">{tour.hotel}</p>
+            <h3 className="mb-2 mt-5 flex items-center gap-2 font-bold text-navy"><Users className="size-4" aria-hidden /> Kontenjan</h3>
+            <p className="text-sm text-slate-700">Asgari {tour.minPeople}, azami {tour.maxPeople} kişi.</p>
+          </section>}
+
+          {!rental && <section id="tarihler" aria-labelledby="tarihler-b" className="scroll-mt-44">
+            <h2 id="tarihler-b" className={h2}>Hareket Tarihleri ve Kontenjan</h2>
+            <DepartureTable tour={tour} seats={seats} />
+          </section>}
+
+          {!rental && <section id="sozlesme" aria-labelledby="sozlesme-b" className="scroll-mt-44 rounded-2xl border-2 border-navy/15 bg-slate-50 p-5">
+            <h2 id="sozlesme-b" className="mb-3 flex items-center gap-2 text-lg font-extrabold text-navy"><ShieldCheck className="size-5" aria-hidden /> Paket Tur Sözleşmesi ve Ön Bilgilendirme</h2>
+            <p className="mb-3 text-sm text-slate-700">Bu tur, 6502 sayılı Tüketicinin Korunması Hakkında Kanun ve Paket Tur Sözleşmeleri Yönetmeliği kapsamında düzenlenir. Rezervasyon öncesinde sözleşme ve ön bilgilendirme formu onayınıza sunulur.</p>
+            <h3 className="font-bold text-navy">İptal ve İade Koşulları</h3>
+            <p className="mb-3 mt-1 text-sm text-slate-700">{tour.cancellationPolicy}</p>
+            <table className="mb-4 w-full max-w-md overflow-hidden rounded-lg border bg-white text-sm"><caption className="sr-only">Kademeli iade tablosu</caption><thead className="bg-slate-100 text-left text-xs uppercase text-slate-500"><tr><th className="p-2">Hareketten önce</th><th className="p-2">İade</th></tr></thead><tbody className="divide-y">{cancellationTiers.map((t) => <tr key={t.range}><td className="p-2">{t.range}</td><td className="p-2 font-semibold text-navy">{t.refund}</td></tr>)}</tbody></table>
+            <ul className="list-disc space-y-1 pl-5 text-sm text-slate-700">
+              <li>Fiyatlar KDV dahil TL cinsindendir; ek ücretler yukarıda ayrıca belirtilmiştir.</li>
+              <li>Zorunlu seyahat sigortası fiyata dahildir.</li>
+              <li>Program; hava, yol ve resmi kurum koşullarına göre sırası değiştirilerek uygulanabilir.</li>
+            </ul>
+            <div className="mt-4"><TursabBadge /></div>
+          </section>}
+
+          {!rental && <RealReviews slug={tour.slug} />}
+          {!rental && <TourReviews tour={tour} />}
+          <TourInfoAndFaq tour={tour} hideInfo={rental} />
+        </div>
+
+        <aside className="lg:sticky lg:top-32 lg:h-fit"><div className="hidden lg:block">{rental ? <RentalQuote tour={tour} telefon={getCompany().kiralamaTelefon} id="teklif-masaustu" /> : <BookingPanel tour={tour} seats={seats} anchorId="rezervasyon-masaustu" />}</div></aside>
+      </div>
+
+      {related.length > 0 && (
+        <section className="mt-14" aria-labelledby="benzer">
+          <h2 id="benzer" className={h2}>Benzer Turlar</h2>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{related.map((t) => <TourCard key={t.slug} tour={t} />)}</div>
+        </section>
+      )}
+
+      {/* Mobil: rezervasyon formu + sabit alt çubuk */}
+      <div className="mt-10 lg:hidden">{rental ? <RentalQuote tour={tour} telefon={getCompany().kiralamaTelefon} /> : <BookingPanel tour={tour} seats={seats} />}</div>
+      <div className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-3 border-t bg-white px-4 py-3 shadow-[0_-4px_16px_rgba(0,0,0,.08)] lg:hidden">
+        <div><p className="text-[11px] text-slate-500">{tour.priceUnit ?? "kişi başı"}</p><p className="text-xl font-extrabold text-action">{formatPrice(tour.price)}</p></div>
+        <a href={rental ? "#teklif" : "#rezervasyon"} className={cn(actionButton, "px-8")}>{rental ? "Teklif Al" : "Rezervasyon Yap"}</a>
+      </div>
+    </div>
+  );
+}

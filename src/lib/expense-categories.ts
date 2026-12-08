@@ -1,0 +1,1 @@
+export const EXPENSE_CATEGORIES = ["Otel / konaklama", "Uçak bileti", "Otobüs / ulaşım", "Rehber", "Transfer", "Sigorta", "Ödeme komisyonu", "Müze / giriş ücreti", "Reklam / pazarlama", "Personel", "Kira / ofis", "Vergi", "Diğer"] as const;

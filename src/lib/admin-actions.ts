@@ -1,0 +1,141 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { MAX_PHOTOS_PER_TOUR, removeUploadedPhoto, saveUploadedPhoto } from "./uploads";
+import { after } from "next/server";
+import { redirect } from "next/navigation";
+import { clearFailures, endAdminSession, envAdminName, getAdmin, hashPassword, isBlocked, recordFailure, requirePerm, safeEqual, startAdminSession } from "./auth";
+import { audit } from "./audit";
+import { one, run } from "./db";
+import { syncReservation } from "./sheets";
+import { getTotpSecret } from "./admin-2fa";
+import { totpVerify } from "./totp";
+import { categories, standardCancellation, type CategoryId, type RawTour, type Transport } from "@/data/tours";
+import { deleteRawTour, getRawTour, saveRawTour, setTourActive } from "./tour-store";
+
+export async function adminLogin(formData: FormData) {
+  const user = String(formData.get("username") ?? "").trim().toLowerCase().slice(0, 60);
+  const pw = String(formData.get("password") ?? "").slice(0, 200);
+  const KEY = "admin-login";
+  if (isBlocked(KEY, 6, 15 * 60_000)) redirect("/yonetim?hata=1");
+  let ok = false;
+  const envPw = process.env.ADMIN_PASSWORD;
+  if (user === envAdminName() && envPw) ok = safeEqual(pw, envPw);
+  else {
+    const u = one<{ pass_hash: string; salt: string; active: number }>("SELECT pass_hash, salt, active FROM admin_users WHERE username = ?", user);
+    ok = u ? !!u.active && safeEqual(hashPassword(pw, u.salt), u.pass_hash) : (hashPassword(pw, "x"), false);
+  }
+  if (!ok) { recordFailure(KEY); audit(user || "?", "giris.hatali"); redirect("/yonetim?hata=1"); }
+  const secret = getTotpSecret(user);
+  if (secret && !totpVerify(secret, String(formData.get("code") ?? ""))) { recordFailure(KEY); audit(user, "giris.2fa-hatali"); redirect("/yonetim?hata=2"); }
+  clearFailures(KEY);
+  await startAdminSession(user);
+  audit(user, "giris");
+  redirect("/yonetim");
+}
+
+export async function adminLogout() {
+  const a = await getAdmin();
+  if (a) audit(a.username, "cikis");
+  await endAdminSession();
+  redirect("/yonetim");
+}
+
+export async function setReservationStatus(formData: FormData) {
+  const a = await requirePerm("rezervasyon.yaz");
+  const status = String(formData.get("status"));
+  const payment = String(formData.get("payment"));
+  const id = Number(formData.get("id"));
+  if (!["beklemede", "onaylandi", "iptal"].includes(status) || !["bekliyor", "odendi", "iade"].includes(payment) || !Number.isInteger(id)) return;
+  run("UPDATE reservations SET status = ?, payment_status = ?, paid_at = CASE WHEN ? = 'odendi' AND paid_at IS NULL THEN CURRENT_TIMESTAMP ELSE paid_at END WHERE id = ?", status, payment, payment, id);
+  const row = one<{ code: string }>("SELECT code FROM reservations WHERE id = ?", id);
+  if (row) { audit(a.username, "rezervasyon.durum", row.code, `${status} / ${payment}`); after(() => syncReservation(row.code)); }
+  revalidatePath("/yonetim", "layout");
+  revalidatePath("/admin/yolcular");
+}
+
+export async function resyncReservation(formData: FormData) {
+  await requirePerm("rezervasyon.yaz");
+  const code = String(formData.get("code") ?? "");
+  if (/^NK[0-9A-F]{14}$/.test(code)) await syncReservation(code);
+  revalidatePath("/yonetim");
+  revalidatePath("/admin/yolcular");
+}
+
+// ---- Tur yönetimi ----
+const lines = (v: FormDataEntryValue | null, max = 40) => String(v ?? "").split("\n").map((s) => s.trim()).filter(Boolean).slice(0, max);
+const text = (v: FormDataEntryValue | null, max: number) => String(v ?? "").trim().slice(0, max);
+const int = (v: FormDataEntryValue | null) => Math.floor(Number(String(v ?? "").replace(/\D/g, "")));
+const validDay = (s: string) => { const m = /^(\d{2})-(\d{2})$/.exec(s); if (!m) return false; const d = new Date(2024, Number(m[1]) - 1, Number(m[2])); return d.getMonth() === Number(m[1]) - 1 && d.getDate() === Number(m[2]); };
+
+export async function saveTour(formData: FormData) {
+  const adm = await requirePerm("tur.yaz");
+  const mode = formData.get("mode") === "new" ? "new" : "edit";
+  const back = (err: string) => redirect(`${mode === "new" ? "/yonetim/turlar/yeni" : `/yonetim/turlar/${encodeURIComponent(text(formData.get("slug"), 120))}`}?hata=${encodeURIComponent(err)}`);
+  const slug = text(formData.get("slug"), 120).toLowerCase();
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) return back("Adres (slug) yalnızca küçük harf, rakam ve tire içermelidir.");
+  const prev = getRawTour(slug);
+  if (mode === "new" && prev) return back("Bu adresle bir tur zaten var.");
+  if (mode === "edit" && !prev) return back("Tur bulunamadı.");
+  const title = text(formData.get("title"), 160), summary = text(formData.get("summary"), 400);
+  if (title.length < 5 || summary.length < 10) return back("Başlık ve özet doldurulmalıdır.");
+  const category = String(formData.get("category"));
+  if (!categories.some((c) => c.id === category)) return back("Kategori seçin.");
+  const transport = String(formData.get("transport"));
+  if (!["ucak", "otobus", "karma"].includes(transport)) return back("Ulaşım tipi seçin.");
+  const nights = int(formData.get("nights")), price = int(formData.get("price")), oldPrice = int(formData.get("oldPrice"));
+  const childPercent = int(formData.get("childPercent")), minPeople = int(formData.get("minPeople")), maxPeople = int(formData.get("maxPeople")), capacity = int(formData.get("capacity"));
+  if (childPercent && (childPercent < 1 || childPercent > 100)) return back("Çocuk fiyatı yüzdesi 1-100 arasında olmalıdır.");
+  if (!(nights >= 0 && nights <= 30)) return back("Gece sayısı 0-30 olmalıdır.");
+  if (!(price >= 100 && price <= 5_000_000)) return back("Fiyat geçerli değil.");
+  if (oldPrice && oldPrice <= price) return back("Eski fiyat, güncel fiyattan yüksek olmalıdır (indirim yoksa boş bırakın).");
+  if (!(minPeople >= 1 && maxPeople >= minPeople && maxPeople <= 200)) return back("Kişi sayıları tutarsız.");
+  const departureDays = String(formData.get("departureDays") ?? "").split(/[\s,;]+/).filter(Boolean);
+  if (departureDays.length === 0 || !departureDays.every(validDay)) return back("Hareket günleri AA-GG biçiminde olmalıdır (örn. 05-14, 06-11).");
+  const itinerary = lines(formData.get("itinerary"), 30).map((l, i) => { const [t, ...d] = l.split("|"); return { day: i + 1, title: t.trim().slice(0, 120), description: d.join("|").trim().slice(0, 500) }; });
+  // Fotoğraflar: kaldırılanları çıkar, yenileri dönüştürüp ekle
+  const removed = new Set(formData.getAll("removePhoto").map(String));
+  const photos = (prev?.raw.photos ?? []).filter((n) => !removed.has(n));
+  const files = formData.getAll("newPhotos").filter((f): f is File => f instanceof File && f.size > 0);
+  if (photos.length + files.length > MAX_PHOTOS_PER_TOUR) return back(`Bir tura en fazla ${MAX_PHOTOS_PER_TOUR} fotoğraf eklenebilir.`);
+  const added: string[] = [];
+  try { for (const f of files) added.push(await saveUploadedPhoto(f)); }
+  catch (e) { added.forEach(removeUploadedPhoto); return back(e instanceof Error ? e.message : "Fotoğraf yüklenemedi."); }
+  const raw: RawTour = {
+    slug, title, summary, category: category as CategoryId, transport: transport as Transport,
+    destination: text(formData.get("destination"), 120), region: text(formData.get("region"), 80), ...(text(formData.get("badge"), 30) ? { badge: text(formData.get("badge"), 30) } : {}), ...(text(formData.get("country"), 60) ? { country: text(formData.get("country"), 60) } : {}), departureCity: text(formData.get("departureCity"), 60),
+    nights, days: nights + 1, price, ...(oldPrice ? { oldPrice } : {}), departureDays, minPeople, maxPeople, ...(capacity ? { capacity } : {}), ...(childPercent ? { childPercent } : {}), ...(String(formData.get("priceUnit") ?? "").trim() ? { priceUnit: String(formData.get("priceUnit")).trim().slice(0, 40) } : {}),
+    rating: prev?.raw.rating ?? 0, reviewCount: prev?.raw.reviewCount ?? 0,
+    highlights: lines(formData.get("highlights"), 12), itinerary, included: lines(formData.get("included")), excluded: lines(formData.get("excluded")),
+    hotel: text(formData.get("hotel"), 200), cancellationPolicy: text(formData.get("cancellationPolicy"), 1200) || standardCancellation,
+    ...(photos.length + added.length ? { photos: [...photos, ...added] } : {}),
+    ...(text(formData.get("documents"), 500) ? { documents: text(formData.get("documents"), 500) } : {}),
+  };
+  if (!raw.destination || !raw.departureCity || !raw.hotel) return back("Destinasyon, kalkış şehri ve konaklama doldurulmalıdır.");
+  if (raw.itinerary.length === 0 || raw.included.length === 0) return back("Program ve fiyata dahil hizmetler boş olamaz.");
+  saveRawTour(raw, formData.get("active") === "on");
+  removed.forEach((n) => { if (prev?.raw.photos?.includes(n)) removeUploadedPhoto(n); });
+  audit(adm.username, mode === "new" ? "tur.ekle" : "tur.duzenle", slug);
+  revalidatePath("/", "layout");
+  redirect("/yonetim/turlar?kaydedildi=1");
+}
+
+export async function toggleTour(formData: FormData) {
+  const adm = await requirePerm("tur.yaz");
+  const slug = text(formData.get("slug"), 120);
+  audit(adm.username, "tur.yayin", slug, formData.get("active") === "1" ? "yayında" : "pasif");
+  setTourActive(slug, formData.get("active") === "1");
+  revalidatePath("/", "layout");
+}
+
+export async function removeTour(formData: FormData) {
+  const adm = await requirePerm("tur.yaz");
+  const slug = text(formData.get("slug"), 120);
+  audit(adm.username, "tur.sil", slug);
+  const n = one<{ n: number }>("SELECT COUNT(*) AS n FROM reservations WHERE tour_slug = ?", slug)?.n ?? 0;
+  if (n > 0) { setTourActive(slug, false); redirect("/yonetim/turlar?hata=" + encodeURIComponent("Rezervasyonu olan tur silinemez; sitede gizlendi (pasif).")); }
+  getRawTour(slug)?.raw.photos?.forEach(removeUploadedPhoto);
+  deleteRawTour(slug);
+  revalidatePath("/", "layout");
+  redirect("/yonetim/turlar?kaydedildi=1");
+}
