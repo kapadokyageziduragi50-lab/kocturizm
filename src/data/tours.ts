@@ -267,7 +267,7 @@ const extraTours: RawTour[] = [
     slug: "kiralama-29-kisilik-midibus", title: "29 Kişilik Midibüs Kiralama (Şoförlü)",
     category: "kiralama", destination: "Türkiye geneli", region: "Türkiye geneli",
     summary: "Orta ölçekli gruplar için konforlu midibüs; şehir içi transfer, tur ve organizasyonlar için uygundur.",
-    transport: "otobus", departureCity: "Niğde", nights: 0, days: 1, price: 9800, priceUnit: "araç / gün",
+    transport: "otobus", departureCity: "Niğde", nights: 0, days: 1, price: 15000, priceUnit: "araç / gün",
     departureDays: ["01-12","01-19","01-26","02-02","02-09","02-16","02-23","03-02","03-09","03-16","04-06","04-20","05-04","05-18"], minPeople: 1, maxPeople: 4, capacity: 4, rating: 0, reviewCount: 0,
     highlights: ["29 yolcu kapasitesi","Rahat bagaj alanı","Klima ve müzik sistemi","Şehir içi ve şehirlerarası"],
     itinerary: [

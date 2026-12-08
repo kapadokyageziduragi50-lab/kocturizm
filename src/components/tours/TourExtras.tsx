@@ -1,5 +1,5 @@
 import { Backpack, ChevronDown, Star } from "lucide-react";
-import type { Tour } from "@/data/tours";
+import { isRental, type Tour } from "@/data/tours";
 
 // ÖRNEK İÇERİK — yayından önce gerçek müşteri yorumlarıyla değiştirilmelidir.
 const sample = [
@@ -28,11 +28,12 @@ export function TourReviews({ tour }: { tour: Tour }) {
 }
 
 export function TourInfoAndFaq({ tour, hideInfo = false }: { tour: Tour; hideInfo?: boolean }) {
+  const rental = isRental(tour);
   const faqs = [
-    { q: "Tura kimler katılabilir?", a: "Her yaştan misafir katılabilir. Sağlık durumunuzla ilgili kısıtlamalar için rezervasyon sırasında temsilcimize bilgi verin." },
+    ...(rental ? [] : [{ q: "Tura kimler katılabilir?", a: "Her yaştan misafir katılabilir. Sağlık durumunuzla ilgili kısıtlamalar için rezervasyon sırasında temsilcimize bilgi verin." }]),
     { q: "Ödemeyi nasıl yapabilirim?", a: "Rezervasyon talebinden sonra temsilcimiz sözleşmeyi ve ödeme seçeneklerini sizinle paylaşır." },
     { q: "Program değişebilir mi?", a: "Hava, yol ve resmi kurum koşulları nedeniyle durakların sırası değişebilir; içerik ve kalite korunur." },
-    { q: "Minimum kişi sayısına ulaşılmazsa?", a: `Asgari katılımcı sayısı ${tour.minPeople} kişidir. Ulaşılamazsa tur en geç 20 gün önce bildirilerek iptal edilir, ücretin tamamı iade edilir.` },
+    { q: "Minimum kişi sayısına ulaşılmazsa?", a: rental ? "Kişi sayısına uygun olarak otobüs ayarlanmaktadır." : `Asgari katılımcı sayısı ${tour.minPeople} kişidir. Ulaşılamazsa tur en geç 20 gün önce bildirilerek iptal edilir, ücretin tamamı iade edilir.` },
   ];
   return (
     <>

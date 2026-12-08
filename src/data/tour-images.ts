@@ -24,6 +24,10 @@ const bySlug: Record<string, Photo[]> = {
   "bodrum-datca-mavi-yolculuk": [photos.bodrum],
   "antalya-kaleici-aspendos-ucakli": [photos.antalya],
   "istanbul-bogaz-tarihi-yarimada": [photos.istanbul],
+  "kiralama-29-kisilik-midibus": [
+    p("k29-yan", "Isuzu Novolux 29 kişilik midibüs, önden ve yandan görünüm"),
+    p("k29-on", "Isuzu Novolux midibüs, önden görünüm ve mavi koltuklu yolcu salonu"),
+  ],
   "kiralama-46-kisilik-luks-otobus": [
     p("k46-yan", "Mercedes-Benz Travego 46+1 lüks otobüs, önden ve yandan görünüm"),
     p("k46-on", "Mercedes-Benz Travego otobüs, önden görünüm"),
