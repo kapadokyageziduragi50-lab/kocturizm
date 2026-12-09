@@ -650,7 +650,13 @@
       "1618 Nolu Turizm Kanununa Göre Yurt içi Zorunlu Seyahat ve Koltuk Sigortası",
       "Profesyonel Tur Rehberi"
     ],
-    "excluded": [],
+    "excluded": [
+      "İlk Gün Sabah Kahvaltısı ve Boğazda Tekne Turu",
+      "Öğle ve Akşam Yemekleri",
+      "Müze ve Örenyeri Girişleri",
+      "Adalar Vapur Ücreti",
+      "Pierre Loti Teleferik Ücreti"
+    ],
     "hotel": "İstanbul’da otel konaklaması",
     "cancellationPolicy": "Hareketten 30 gün ve öncesinde iptalde ücretin %90'ı, 29-15 gün arası %60'ı, 14-7 gün arası %30'u iade edilir; son 7 günde iade yapılmaz. Asgari katılımcı sayısına ulaşılamazsa tur, en geç 20 gün önce bildirilerek iptal edilir ve ücretin tamamı iade edilir.",
     "boardingPoints": [
