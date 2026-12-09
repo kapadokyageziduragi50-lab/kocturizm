@@ -27,6 +27,7 @@ const bySlug: Record<string, Photo[]> = {
   "bursa-canakkale-turu": [
     p("bursa-canakkale-kapak", "Gün batımında Çanakkale Şehitler Anıtı"),
     p("canakkale-57-alay", "57. Alay Şehitliği anıtı, gül bahçesi ve Türk bayrağı"),
+    p("canakkale-seyit-onbasi", "Seyit Onbaşı Anıtı ve Çanakkale Boğazı", true),
     p("canakkale-abide-hava", "Çanakkale Şehitler Abidesi ve Boğaz kıyısı (havadan görünüm)"),
     p("canakkale-abide-bayrak", "Şehitler Abidesi, dalgalanan Türk bayrağı ve Çanakkale Boğazı"),
     p("canakkale-truva-ati", "Çanakkale sahilinde akşam ışıklarıyla Truva Atı"),
