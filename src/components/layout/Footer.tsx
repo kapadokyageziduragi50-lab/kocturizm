@@ -53,7 +53,7 @@ export function Footer() {
           <div><Image src="/img/logo.webp" alt={`${company.agencyName} logosu`} width={900} height={185} className="mb-2 h-12 w-auto rounded-lg bg-white px-3 py-1.5" /><p className="sr-only">{company.agencyName}</p><p className="text-xs text-white/65">© {new Date().getFullYear()} {company.legalName}. Tüm hakları saklıdır.</p></div>
           <TursabBadge dark />
         </div>
-        <p className="px-4 pb-4 text-center text-xs text-white/50">TÜRSAB Belge No: {company.tursabBelgeNo} (örnek) · Fiyatlar, görseller ve içerikler örnektir.</p>
+        <p className="px-4 pb-4 text-center text-xs text-white/50">TÜRSAB Belge No: {company.tursabBelgeNo} · Fiyatlar, görseller ve içerikler örnektir.</p>
       </div>
     </footer>
   );

@@ -20,6 +20,7 @@ export function TourForm({ tour, active = true, error }: { tour?: RawTour; activ
       {error && <p role="alert" className="rounded-xl bg-rose-50 p-4 text-sm font-semibold text-rose-700">{error}</p>}
       <section className="grid gap-4 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-black/5 md:grid-cols-2 xl:grid-cols-3">
         <h2 className="font-bold text-navy md:col-span-2 xl:col-span-3">Temel bilgiler</h2>
+        <F label="Tur kodu" hint="Örn: Niğkoç-101. Boşsa otomatik verilir."><input name="tourCode" maxLength={30} defaultValue={v?.tourCode} className={inp} /></F>
         <F label="Adres (slug)" hint={isNew ? "Örn: kapadokya-balon-3-gece (sonradan değiştirilemez)" : "Değiştirilemez"}><input name="slug" required defaultValue={v?.slug} readOnly={!isNew} className={`${inp} ${isNew ? "" : "bg-slate-100"}`} /></F>
         <F label="Tur başlığı" wide={false}><input name="title" required defaultValue={v?.title} className={inp} /></F>
         <F label="Kategori"><select name="category" defaultValue={v?.category ?? "kapadokya"} className={inp}>{categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select></F>
@@ -37,7 +38,8 @@ export function TourForm({ tour, active = true, error }: { tour?: RawTour; activ
         <h2 className="font-bold text-navy md:col-span-2 xl:col-span-3">Fiyat, tarih ve kontenjan</h2>
         <F label="Fiyat (₺)"><input name="price" type="number" min={100} required defaultValue={v?.price} className={inp} /></F>
         <F label="Eski fiyat (indirim varsa)"><input name="oldPrice" type="number" defaultValue={v?.oldPrice} className={inp} /></F>
-        <F label="Hareket günleri (AA-GG)" hint="Virgülle: 05-14, 06-11. Sistem her yıl bugünden sonraki ilk tarihi seçer."><input name="departureDays" required defaultValue={v?.departureDays.join(", ")} className={inp} /></F>
+        <F label="Haftalık sefer günü" hint="Seçilirse her hafta bu günde hareket vardır (önümüzdeki 26 hafta). Aşağıdaki tarihlere ek olarak çalışır."><select name="weeklyDay" defaultValue={v?.weeklyDay ?? ""} className={inp}><option value="">Yok (yalnızca aşağıdaki tarihler)</option>{["Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"].map((g, i) => <option key={g} value={i}>Her {g.toLowerCase()}</option>)}</select></F>
+        <F label="Hareket günleri (AA-GG)" hint="Virgülle: 05-14, 06-11. Sistem her yıl bugünden sonraki ilk tarihi seçer."><input name="departureDays" defaultValue={v?.departureDays.join(", ")} className={inp} /></F>
         <F label="Asgari kişi"><input name="minPeople" type="number" min={1} required defaultValue={v?.minPeople ?? 10} className={inp} /></F>
         <F label="Azami kişi (tek rezervasyon)"><input name="maxPeople" type="number" min={1} required defaultValue={v?.maxPeople ?? 30} className={inp} /></F>
         <F label="Fiyat birimi" hint="Boşsa kişi başı; örn. araç / gün"><input name="priceUnit" maxLength={40} defaultValue={v?.priceUnit} className={inp} /></F>

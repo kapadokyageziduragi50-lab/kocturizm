@@ -42,6 +42,18 @@ export interface Tour {
   childPercent?: number;
   /** Fiyat birimi açıklaması (yoksa "kişi başı"): örn. "araç / gün", "kişi / gidiş-dönüş" */
   priceUnit?: string;
+  /** Program bölümü başlığı (yoksa "Gün Gün Tur Programı") */
+  programTitle?: string;
+  /** Asgari kişi sayısı sağlanamazsa iptalin en geç kaç gün önce bildirileceği (yoksa 20) */
+  cancelNoticeDays?: number;
+  /** Bu tura özel biniş / buluşma noktaları (yoksa kalkış şehrine göre varsayılan liste) */
+  boardingPoints?: string[];
+  /** Çocuk fiyatı uygulanan yaş aralığı (yoksa "2-12") */
+  childAges?: string;
+  /** Tur kodu: "Niğkoç-101" (yoksa kayıtta otomatik verilir) */
+  tourCode?: string;
+  /** Haftalık sefer günü (0=Pazar … 6=Cumartesi): her hafta bu günde hareket vardır; önümüzdeki 26 hafta otomatik üretilir */
+  weeklyDay?: number;
 }
 
 export const categories: { id: CategoryId; group: GroupId; name: string; tagline: string }[] = [
@@ -281,7 +293,7 @@ const extraTours: RawTour[] = [
     slug: "kiralama-16-kisilik-vip-minibus", title: "16 Kişilik VIP Minibüs Kiralama / Transfer",
     category: "kiralama", destination: "Türkiye geneli", region: "Türkiye geneli",
     summary: "Havalimanı transferi, küçük gruplar ve VIP karşılama için deri koltuklu minibüs.",
-    transport: "otobus", departureCity: "Niğde", nights: 0, days: 1, price: 6200, priceUnit: "araç / gün",
+    transport: "otobus", departureCity: "Niğde", nights: 0, days: 1, price: 10000, priceUnit: "araç / gün",
     departureDays: ["01-12","01-19","01-26","02-02","02-09","02-16","02-23","03-02","03-09","03-16","04-06","04-20","05-04","05-18"], minPeople: 1, maxPeople: 6, capacity: 6, rating: 0, reviewCount: 0,
     highlights: ["16 yolcu kapasitesi","VIP deri koltuk","Havalimanı karşılama","Saatlik veya günlük kiralama"],
     itinerary: [
@@ -377,7 +389,36 @@ export function upcomingDepartures(days: string[], now = new Date()): string[] {
     .sort();
 }
 
-export const hydrate = ({ departureDays, ...t }: RawTour): Tour => ({ ...t, departures: upcomingDepartures(departureDays) });
+/** Her hafta aynı günde (0=Pazar … 6=Cumartesi) sefer: bugün + 3 gün sonrasından itibaren `weeks` hafta. */
+export function weeklyDepartures(weekday: number, weeks = 26, now = new Date()): string[] {
+  const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const t = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 3);
+  while (t.getDay() !== weekday) t.setDate(t.getDate() + 1);
+  return Array.from({ length: weeks }, (_, i) => iso(new Date(t.getFullYear(), t.getMonth(), t.getDate() + i * 7)));
+}
+
+/** Günübirlik tur: konaklamasız, kiralama ve bilet dışı. Bunlarda ortak iptal/iade koşulları uygulanır. */
+export const isDayTrip = (t: { category: CategoryId; nights: number }) => t.nights === 0 && t.category !== "kiralama" && t.category !== "bilet";
+
+export const dayTripCancellation = [
+  "Tur rezervasyonu kesinleştirildikten sonra katılımcının kendi isteğiyle rezervasyonunu iptal etmesi durumunda, iptal talebinin tur başlangıcına kalan süre ve ilgili mevzuat çerçevesinde değerlendirilmesi esastır.",
+  "Tur başlangıcından 72 saat öncesine kadar yapılan iptal taleplerinde, hukuken uygulanabilir olması ve müşteriye önceden bildirilmiş bulunması şartıyla, %20 iptal bedeli kesilerek kalan tutar iade edilir.",
+  "Tur başlangıcına son 72 saat kala yapılan iptallerde, önceden bildirilen ve hukuken geçerli iptal koşulları ile oluşan belgelenebilir zararlar dikkate alınır. İade yapılamayacak durumlar ilgili mevzuat çerçevesinde değerlendirilir.",
+  "Katılımcı, rezervasyon işlemini tamamlayarak kendisine sunulan iptal ve iade koşullarını okuduğunu ve kabul ettiğini beyan eder.",
+  "Turun acenta tarafından iptal edilmesi durumunda tüketicinin yasal hakları saklıdır.",
+].join("\n\n");
+export const dayTripTiers = [
+  { range: "Tur başlangıcından 72 saat öncesine kadar", refund: "%20 iptal bedeli kesilir, kalan tutar iade edilir" },
+  { range: "Son 72 saat", refund: "Belgelenebilir zararlar dikkate alınır" },
+];
+
+export const hydrate = ({ departureDays, ...t }: RawTour): Tour => ({
+  ...t,
+  cancellationPolicy: isDayTrip(t) ? dayTripCancellation : t.cancellationPolicy,
+  // Günübirlik turlarda çocuk fiyatı yetişkinle aynıdır
+  ...(isDayTrip(t) ? { childPercent: 100 } : {}),
+  departures: [...new Set([...upcomingDepartures(departureDays), ...(t.weeklyDay != null ? weeklyDepartures(t.weeklyDay) : [])])].sort(),
+});
 
 export const getTours = (): Tour[] => allTours.map(hydrate);
 export const getTourBySlug = (slug: string) => getTours().find((t) => t.slug === slug);
@@ -386,6 +427,8 @@ export const getRelatedTours = (t: Tour) =>
   getTours().filter((x) => x.slug !== t.slug && x.category === t.category).slice(0, 3);
 /** Otobüs kiralama: tarih/kontenjan/kişi sayısı yok; fiyat teklifle (WhatsApp/telefon) netleşir. */
 export const isRental = (t: { category: CategoryId }) => t.category === "kiralama";
+/** Konaklamalı turlarda rezervasyonda otel oda tipi seçilir (günübirlik, kiralama ve bilet hariç). */
+export const hasRooms = (t: { category: CategoryId; nights: number }) => t.nights > 0 && !isRental(t);
 export const getGroupOfCategory = (c: CategoryId) => categories.find((x) => x.id === c)!.group;
 /** Biniş / buluşma noktaları (örnek operasyon verisi; gerçek noktalar acenta tarafından teyit edilmelidir). */
 const boarding: Record<string, { ucak: string[]; otobus: string[] }> = {
@@ -394,7 +437,8 @@ const boarding: Record<string, { ucak: string[]; otobus: string[] }> = {
   "Ankara": { ucak: ["Ankara Esenboğa Havalimanı (ESB)"], otobus: ["AŞTİ Otogarı", "Kızılay Meydanı"] },
   "İzmir": { ucak: ["İzmir Adnan Menderes Havalimanı (ADB)"], otobus: ["İzmir Otogarı", "Alsancak Garı"] },
 };
-export function getBoardingPoints(t: Pick<Tour, "departureCity" | "transport">): string[] {
+export function getBoardingPoints(t: Pick<Tour, "departureCity" | "transport" | "boardingPoints">): string[] {
+  if (t.boardingPoints?.length) return t.boardingPoints;
   const b = boarding[t.departureCity];
   if (!b) return [`${t.departureCity} (buluşma noktası rezervasyonda bildirilir)`];
   return t.transport === "ucak" ? b.ucak : t.transport === "otobus" ? b.otobus : [...b.ucak, ...b.otobus];

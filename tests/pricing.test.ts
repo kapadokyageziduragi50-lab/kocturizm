@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DEFAULT_RATES, formatMoney, installmentTable, quote, ratesFromEnv, round2 } from "@/lib/pricing";
+import { DEFAULT_RATES, formatMoney, installmentTable, quote, ratesFromEnv, roomFits, roomSupplementTry, round2 } from "@/lib/pricing";
 
 describe("fiyat ve para birimi", () => {
   it("TL: yetişkin + çocuk (%75)", () => {
@@ -7,6 +7,19 @@ describe("fiyat ve para birimi", () => {
     expect(q.total).toBe(27500);
     expect(q.adultUnit).toBe(10000);
     expect(q.childUnit).toBe(7500);
+  });
+  it("single oda farkı toplama eklenir, diğer odalarda fark yoktur", () => {
+    expect(roomSupplementTry("single", 2)).toBe(2000);
+    expect(roomSupplementTry("double", 2)).toBe(0);
+    const q = quote({ unitTry: 6500, adults: 1, children: 0, supplementTry: roomSupplementTry("single", 1), currency: "TRY", rates: DEFAULT_RATES });
+    expect(q.total).toBe(7500);
+    expect(q.supplement).toBe(1000);
+  });
+  it("oda tipi kişi sayısına uygunluğu", () => {
+    expect(roomFits("single", 1)).toBe(true);
+    expect(roomFits("double", 1)).toBe(false);
+    expect(roomFits("triple", 2)).toBe(false);
+    expect(roomFits("triple", 3)).toBe(true);
   });
   it("tura özel çocuk yüzdesi", () => {
     expect(quote({ unitTry: 10000, adults: 1, children: 2, childPercent: 50, currency: "TRY", rates: DEFAULT_RATES }).total).toBe(20000);

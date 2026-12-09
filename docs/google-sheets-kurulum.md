@@ -26,7 +26,7 @@ Her rezervasyonda site, `GOOGLE_SHEETS_WEBHOOK_URL` adresine aşağıdaki JSON'u
 
 ```js
 const SECRET = ""; // GOOGLE_SHEETS_WEBHOOK_SECRET ile aynı
-const HEADERS = ["Rezervasyon Kodu", "Kayıt Tarihi", "Tur Adı", "Tur Tarihi", "Yolcu Adı Soyadı", "TC/Pasaport No", "Telefon", "Kişi Sayısı", "Biniş Noktası", "Toplam Tutar", "Ödeme Durumu", "Para Birimi", "Diğer Yolcular"];
+const HEADERS = ["Rezervasyon Kodu", "Kayıt Tarihi", "Tur Adı", "Tur Tarihi", "Yolcu Adı Soyadı", "Doğum Tarihi", "TC/Pasaport No", "Telefon", "Kişi Sayısı", "Biniş Noktası", "Oda Tipi", "Toplam Tutar", "Ödeme Durumu", "Para Birimi", "Diğer Yolcular"];
 
 function doPost(e) {
   const d = JSON.parse(e.postData.contents);

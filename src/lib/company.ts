@@ -1,8 +1,7 @@
 export const company = {
   agencyName: "Nigkoc Turizm",
   legalName: "Nigkoc Turizm Seyahat Acentası Ltd. Şti.",
-  // ÖRNEK DEĞER — yayına almadan önce gerçek TÜRSAB belge numarası ile değiştirin.
-  tursabBelgeNo: "ÖRNEK-0000",
+  tursabBelgeNo: "9956 NİĞTUR TRAVEL",
   tursabGrup: "A",
   telefon: "0535 844 48 51", // 7/24 müşteri destek hattı
   whatsapp: "0535 844 48 51",

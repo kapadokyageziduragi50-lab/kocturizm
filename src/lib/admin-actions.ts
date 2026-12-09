@@ -91,8 +91,10 @@ export async function saveTour(formData: FormData) {
   if (oldPrice && oldPrice <= price) return back("Eski fiyat, güncel fiyattan yüksek olmalıdır (indirim yoksa boş bırakın).");
   if (!(minPeople >= 1 && maxPeople >= minPeople && maxPeople <= 200)) return back("Kişi sayıları tutarsız.");
   const departureDays = String(formData.get("departureDays") ?? "").split(/[\s,;]+/).filter(Boolean);
-  if (departureDays.length === 0 || !departureDays.every(validDay)) return back("Hareket günleri AA-GG biçiminde olmalıdır (örn. 05-14, 06-11).");
-  const itinerary = lines(formData.get("itinerary"), 30).map((l, i) => { const [t, ...d] = l.split("|"); return { day: i + 1, title: t.trim().slice(0, 120), description: d.join("|").trim().slice(0, 500) }; });
+  const weeklyRaw = String(formData.get("weeklyDay") ?? "");
+  const weeklyDay = weeklyRaw !== "" && Number.isInteger(Number(weeklyRaw)) && Number(weeklyRaw) >= 0 && Number(weeklyRaw) <= 6 ? Number(weeklyRaw) : undefined;
+  if ((departureDays.length === 0 && weeklyDay === undefined) || !departureDays.every(validDay)) return back("Hareket günleri AA-GG biçiminde olmalıdır (örn. 05-14, 06-11) veya haftalık sefer günü seçilmelidir.");
+  const itinerary = lines(formData.get("itinerary"), 30).map((l, i) => { const [t, ...d] = l.split("|"); return { day: i + 1, title: t.trim().slice(0, 120), description: d.join("|").trim().slice(0, 5000) }; });
   // Fotoğraflar: kaldırılanları çıkar, yenileri dönüştürüp ekle
   const removed = new Set(formData.getAll("removePhoto").map(String));
   const photos = (prev?.raw.photos ?? []).filter((n) => !removed.has(n));
@@ -108,6 +110,12 @@ export async function saveTour(formData: FormData) {
     rating: prev?.raw.rating ?? 0, reviewCount: prev?.raw.reviewCount ?? 0,
     highlights: lines(formData.get("highlights"), 12), itinerary, included: lines(formData.get("included")), excluded: lines(formData.get("excluded")),
     hotel: text(formData.get("hotel"), 200), cancellationPolicy: text(formData.get("cancellationPolicy"), 1200) || standardCancellation,
+    ...((text(formData.get("tourCode"), 30) || prev?.raw.tourCode) ? { tourCode: text(formData.get("tourCode"), 30) || prev?.raw.tourCode } : {}),
+    ...(weeklyDay !== undefined ? { weeklyDay } : {}),
+    ...(prev?.raw.programTitle ? { programTitle: prev.raw.programTitle } : {}),
+    ...(prev?.raw.cancelNoticeDays ? { cancelNoticeDays: prev.raw.cancelNoticeDays } : {}),
+    ...(prev?.raw.boardingPoints?.length ? { boardingPoints: prev.raw.boardingPoints } : {}),
+    ...(prev?.raw.childAges ? { childAges: prev.raw.childAges } : {}),
     ...(photos.length + added.length ? { photos: [...photos, ...added] } : {}),
     ...(text(formData.get("documents"), 500) ? { documents: text(formData.get("documents"), 500) } : {}),
   };

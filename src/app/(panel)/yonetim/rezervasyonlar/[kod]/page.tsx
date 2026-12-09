@@ -2,15 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Card, PageTitle, StatusPill } from "@/components/admin/ui";
-import { getBoardingPoints } from "@/data/tours";
+import { getBoardingPoints, isDayTrip } from "@/data/tours";
 import { audit } from "@/lib/audit";
 import { requirePerm } from "@/lib/auth";
 import { decryptField } from "@/lib/crypto";
 import { fmtPhone, waLink } from "@/lib/customers";
 import { one, type ReservationRow } from "@/lib/db";
 import { formatDate } from "@/lib/format";
-import { extraPassengers, formatRecordDate } from "@/lib/passenger-export";
-import { formatMoney } from "@/lib/pricing";
+import { extraPassengers, formatBirth, formatRecordDate } from "@/lib/passenger-export";
+import { formatMoney, roomLabel } from "@/lib/pricing";
 import { can } from "@/lib/roles";
 import { maskId } from "@/lib/validate";
 import { handleCancelRequest, moveReservation, updatePassengers, updateReservation } from "@/lib/admin-ops";
@@ -34,11 +34,12 @@ export default async function ReservationAdminPage({ params, searchParams }: Pag
   const reveal = sp.goster === "1" && can(adm.role, "kimlik");
   if (reveal) audit(adm.username, "kimlik.goruntule", kod);
   const idText = (enc: string | null) => { if (!enc) return "-"; const v = decryptField(enc); return reveal ? v : maskId(v); };
-  const pax = [{ name: r.name, type: r.id_type, id: idText(r.id_no_enc) }, ...extraPassengers(r).map((p) => ({ name: p.name, type: p.idType, id: idText(p.idNoEnc) }))];
+  const pax = [{ name: r.name, type: r.id_type, id: idText(r.id_no_enc), dob: formatBirth(r.birth_date) }, ...extraPassengers(r).map((p) => ({ name: p.name, type: p.idType, id: idText(p.idNoEnc), dob: formatBirth(p.dob) }))];
   const tour = getTourBySlug(r.tour_slug);
   const boarding = tour ? getBoardingPoints(tour) : [];
   if (r.boarding && !boarding.includes(r.boarding)) boarding.push(r.boarding);
   const days = daysUntil(r.departure);
+  const dayTrip = tour ? isDayTrip(tour) : false;
   const paidAmount = r.payment_status === "odendi" ? r.total : 0;
   const others = (tour?.departures ?? []).filter((d) => d !== r.departure);
   return (
@@ -50,12 +51,12 @@ export default async function ReservationAdminPage({ params, searchParams }: Pag
         <section role="alert" className="mb-6 rounded-2xl bg-amber-50 p-5 ring-1 ring-amber-300">
           <h2 className="font-bold text-amber-900">Müşteri iptal talebi ({formatRecordDate(r.cancel_requested_at)})</h2>
           {r.cancel_reason && <p className="mt-1 text-sm text-amber-900">Neden: {r.cancel_reason}</p>}
-          <p className="mt-1 text-sm text-amber-900">Harekete {days} gün var; standart politikaya göre iade oranı %{refundPercent(days)}{paidAmount > 0 ? ` → önerilen iade ${formatMoney(suggestedRefund(paidAmount, days), r.currency)}` : " (ödeme alınmadığı için iade yok)"}.</p>
+          <p className="mt-1 text-sm text-amber-900">Harekete {days} gün var; {dayTrip ? "günübirlik tur politikasına göre" : "standart politikaya göre"} iade oranı %{refundPercent(days, dayTrip)}{paidAmount > 0 ? ` → önerilen iade ${formatMoney(suggestedRefund(paidAmount, days, dayTrip), r.currency)}` : " (ödeme alınmadığı için iade yok)"}.</p>
           {canWrite && (
             <div className="mt-3 flex flex-wrap items-end gap-3">
               <form action={handleCancelRequest} className="flex flex-wrap items-end gap-3">
                 <input type="hidden" name="code" value={r.code} /><input type="hidden" name="decision" value="onayla" />
-                {paidAmount > 0 && <div><label className={lab} htmlFor="crefund">İade tutarı ({r.currency})</label><input id="crefund" name="refund" defaultValue={suggestedRefund(paidAmount, days)} inputMode="decimal" className={inp + " w-40"} /></div>}
+                {paidAmount > 0 && <div><label className={lab} htmlFor="crefund">İade tutarı ({r.currency})</label><input id="crefund" name="refund" defaultValue={suggestedRefund(paidAmount, days, dayTrip)} inputMode="decimal" className={inp + " w-40"} /></div>}
                 <button className="h-11 rounded-xl bg-rose-600 px-5 text-sm font-bold text-white">İptal et{paidAmount > 0 ? " ve iadeyi kaydet" : ""}</button>
               </form>
               <form action={handleCancelRequest}><input type="hidden" name="code" value={r.code} /><input type="hidden" name="decision" value="reddet" /><button className="h-11 rounded-xl bg-white px-5 text-sm font-semibold text-navy ring-1 ring-black/10">Talebi reddet</button></form>
@@ -105,7 +106,7 @@ export default async function ReservationAdminPage({ params, searchParams }: Pag
             </Card>
           )}
           <Card title={`Yolcular (${pax.length})`}>
-            <ul className="divide-y">{pax.map((p, i) => <li key={i} className="flex flex-wrap items-center justify-between gap-2 p-4 text-sm"><span className="font-semibold text-navy">{p.name}{i === 0 && <span className="ml-2 text-xs font-normal text-slate-500">(iletişim kişisi)</span>}</span><span className="font-mono">{p.type === "pasaport" ? "Pasaport" : "T.C."}: {p.id}</span></li>)}</ul>
+            <ul className="divide-y">{pax.map((p, i) => <li key={i} className="flex flex-wrap items-center justify-between gap-2 p-4 text-sm"><span className="font-semibold text-navy">{p.name}{i === 0 && <span className="ml-2 text-xs font-normal text-slate-500">(iletişim kişisi)</span>}</span><span className="text-right"><span className="font-mono">{p.type === "pasaport" ? "Pasaport" : "T.C."}: {p.id}</span>{p.dob && <span className="block text-xs text-slate-500">Doğum: {p.dob}</span>}</span></li>)}</ul>
             {can(adm.role, "kimlik") && <div className="border-t p-3 text-right">{reveal ? <Link href={`/yonetim/rezervasyonlar/${r.code}`} className="text-sm font-semibold text-navy underline">Maskele</Link> : <Link href={`/yonetim/rezervasyonlar/${r.code}?goster=1`} className="text-sm font-semibold text-navy underline">Kimlik numaralarını göster (kayda alınır)</Link>}</div>}
           </Card>
         </div>
@@ -114,6 +115,7 @@ export default async function ReservationAdminPage({ params, searchParams }: Pag
             <dl className="space-y-2 p-5 text-sm">
               <div className="flex justify-between"><dt className="text-slate-500">Toplam</dt><dd className="font-extrabold text-navy">{formatMoney(r.total, r.currency)}</dd></div>
               <div className="flex justify-between"><dt className="text-slate-500">Yetişkin fiyatı</dt><dd>{formatMoney(r.unit_price, r.currency)}</dd></div>
+              {r.room_type && <div className="flex justify-between"><dt className="text-slate-500">Oda tipi</dt><dd>{roomLabel(r.room_type)}</dd></div>}
               <div className="flex justify-between"><dt className="text-slate-500">Kişi</dt><dd>{r.people}{r.children > 0 && ` (${r.children} çocuk)`}</dd></div>
               <div className="flex justify-between"><dt className="text-slate-500">Satış anı kuru</dt><dd>{r.currency === "TRY" ? "—" : `1 ${r.currency} = ₺${r.fx_rate}`}</dd></div>
               <div className="flex justify-between"><dt className="text-slate-500">Yöntem</dt><dd>{r.online ? "Kart (iyzico)" : "Havale / EFT"}</dd></div>

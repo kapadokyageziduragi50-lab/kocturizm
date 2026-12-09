@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Check, Clock, Hotel, MapPin, ShieldCheck, Star, Users, X } from "lucide-react";
-import { categories, cancellationTiers } from "@/data/tours";
+import { categories, cancellationTiers, dayTripTiers, isDayTrip } from "@/data/tours";
 import { getRelatedTours, getTourBySlug, allSlugs } from "@/lib/tour-store";
 import { seatsMap } from "@/lib/seats";
 import { getCompany, waUrlOf } from "@/lib/site-settings";
@@ -63,11 +63,12 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
             <Gallery tour={tour} />
             {!rental && <div className="mt-5 flex flex-wrap items-center gap-2">
               <TransportBadge transport={tour.transport} />
-              <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700"><Clock className="size-3.5" aria-hidden /> {durationLabel(tour.nights, tour.days)}</span>
+              <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700"><Clock className="size-3.5" aria-hidden /> {durationLabel(tour.nights, tour.days, tour.category)}</span>
               <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700"><MapPin className="size-3.5" aria-hidden /> {tour.departureCity} çıkışlı</span>
               {!rental && tour.reviewCount > 0 && <span className="inline-flex items-center gap-1 text-sm"><Star className="size-4 fill-amber-400 text-amber-400" aria-hidden /> <strong>{tour.rating}</strong> <span className="text-slate-500">({tour.reviewCount} değerlendirme)</span></span>}
             </div>}
             <h1 className="mt-3 text-2xl font-extrabold leading-tight text-navy sm:text-4xl">{tour.title}</h1>
+            {tour.tourCode && <p className="mt-1 text-sm font-semibold text-slate-500">Tur Kodu: <span className="font-mono text-navy">{tour.tourCode}</span></p>}
             <p className="mt-3 text-slate-600">{tour.summary}</p>
             <div className="mt-4"><ShareButtons title={tour.title} whatsappUrl={rental ? waLink(getCompany().kiralamaTelefon) : waUrlOf(getCompany())} telefon={rental ? getCompany().kiralamaTelefon : getCompany().telefon} /></div>
           </div>
@@ -81,13 +82,13 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
           </section>
 
           <section id="program" aria-labelledby="program-b" className="scroll-mt-44">
-            <h2 id="program-b" className={h2}>Gün Gün Tur Programı</h2>
+            <h2 id="program-b" className={h2}>{tour.programTitle ?? "Gün Gün Tur Programı"}</h2>
             <ol className="space-y-4 border-l-2 border-navy/15 pl-6">
               {tour.itinerary.map((d) => (
                 <li key={d.day} className="relative rounded-xl border bg-white p-4 shadow-sm">
                   <span className="absolute -left-[39px] top-4 inline-flex size-7 items-center justify-center rounded-full bg-navy text-xs font-bold text-white">{d.day}</span>
                   <h3 className="font-bold text-navy">{d.day}. Gün: {d.title}</h3>
-                  <p className="mt-1 text-sm text-slate-600">{d.description}</p>
+                  <p className="mt-1 whitespace-pre-line text-sm text-slate-600">{d.description}</p>
                 </li>
               ))}
             </ol>
@@ -120,12 +121,13 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
             <h2 id="sozlesme-b" className="mb-3 flex items-center gap-2 text-lg font-extrabold text-navy"><ShieldCheck className="size-5" aria-hidden /> Paket Tur Sözleşmesi ve Ön Bilgilendirme</h2>
             <p className="mb-3 text-sm text-slate-700">Bu tur, 6502 sayılı Tüketicinin Korunması Hakkında Kanun ve Paket Tur Sözleşmeleri Yönetmeliği kapsamında düzenlenir. Rezervasyon öncesinde sözleşme ve ön bilgilendirme formu onayınıza sunulur.</p>
             <h3 className="font-bold text-navy">İptal ve İade Koşulları</h3>
-            <p className="mb-3 mt-1 text-sm text-slate-700">{tour.cancellationPolicy}</p>
-            <table className="mb-4 w-full max-w-md overflow-hidden rounded-lg border bg-white text-sm"><caption className="sr-only">Kademeli iade tablosu</caption><thead className="bg-slate-100 text-left text-xs uppercase text-slate-500"><tr><th className="p-2">Hareketten önce</th><th className="p-2">İade</th></tr></thead><tbody className="divide-y">{cancellationTiers.map((t) => <tr key={t.range}><td className="p-2">{t.range}</td><td className="p-2 font-semibold text-navy">{t.refund}</td></tr>)}</tbody></table>
+            <div className="mb-3 mt-1 space-y-2 text-sm text-slate-700">{tour.cancellationPolicy.split("\n\n").map((para, i) => <p key={i}>{para}</p>)}</div>
+            <table className="mb-4 w-full max-w-md overflow-hidden rounded-lg border bg-white text-sm"><caption className="sr-only">Kademeli iade tablosu</caption><thead className="bg-slate-100 text-left text-xs uppercase text-slate-500"><tr><th className="p-2">Hareketten önce</th><th className="p-2">İade</th></tr></thead><tbody className="divide-y">{(isDayTrip(tour) ? dayTripTiers : cancellationTiers).map((t) => <tr key={t.range}><td className="p-2">{t.range}</td><td className="p-2 font-semibold text-navy">{t.refund}</td></tr>)}</tbody></table>
             <ul className="list-disc space-y-1 pl-5 text-sm text-slate-700">
               <li>Fiyatlar KDV dahil TL cinsindendir; ek ücretler yukarıda ayrıca belirtilmiştir.</li>
               <li>Zorunlu seyahat sigortası fiyata dahildir.</li>
               <li>Program; hava, yol ve resmi kurum koşullarına göre sırası değiştirilerek uygulanabilir.</li>
+              <li><strong>Araç Bilgilendirmesi:</strong> Tur programlarımızda kişi sayısına göre araç planlaması yapılmaktadır. Katılımcı sayısına bağlı olarak 19 kişilik veya 46 kişilik araçlar kullanılmaktadır.</li>
             </ul>
             <div className="mt-4"><TursabBadge /></div>
           </section>}

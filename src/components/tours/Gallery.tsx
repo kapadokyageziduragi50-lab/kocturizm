@@ -7,14 +7,14 @@ import type { Tour } from "@/data/tours";
 import { getTourPhotos } from "@/data/tour-images";
 import { cn } from "@/lib/utils";
 
-interface Slide { src: string; pos: string; caption: string; alt: string }
+interface Slide { src: string; pos: string; caption: string; alt: string; contain?: boolean }
 
 /** Tura ait fotoğraf varsa onları, yoksa kategori çizimini farklı kadrajlarla (örnek görsel) gösterir. */
 export function Gallery({ tour }: { tour: Tour }) {
   const photos = getTourPhotos(tour.slug, tour.category, tour.photos, tour.title);
   const real = photos.length > 0;
   const slides: Slide[] = real
-    ? photos.map((ph) => ({ src: ph.src, pos: "center", caption: "", alt: ph.alt }))
+    ? photos.map((ph) => ({ src: ph.src, pos: "center", caption: "", alt: ph.alt, contain: ph.contain }))
     : [
         { src: `/img/${tour.category}.svg`, pos: "center", caption: tour.highlights[0] },
         { src: "/img/hero.svg", pos: "30% center", caption: tour.highlights[1] ?? tour.destination },
@@ -36,11 +36,12 @@ export function Gallery({ tour }: { tour: Tour }) {
   }, [real, many, paused, slides.length]);
   return (
     <div>
-      <div className="relative aspect-[16/9] overflow-hidden rounded-3xl bg-slate-200" role="group" aria-roledescription="galeri" aria-label={`${tour.destination} galerisi`}
+      <div className={cn("relative aspect-[16/9] overflow-hidden rounded-3xl", "bg-slate-200")} role="group" aria-roledescription="galeri" aria-label={`${tour.destination} galerisi`}
         onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}
         onTouchStart={(e) => { touchX.current = e.touches[0].clientX; }}
         onTouchEnd={(e) => { if (touchX.current == null) return; const dx = e.changedTouches[0].clientX - touchX.current; touchX.current = null; if (Math.abs(dx) > 40) go(i + (dx < 0 ? 1 : -1)); }}>
-        <Image src={cur.src} alt={cur.alt} fill priority unoptimized={!real} sizes="(min-width:1024px) 60vw, 100vw" className="object-cover" style={{ objectPosition: cur.pos }} />
+        {cur.contain && <Image src={cur.src} alt="" aria-hidden fill sizes="30vw" className="scale-110 object-cover blur-2xl" />}
+        <Image src={cur.src} alt={cur.alt} fill priority unoptimized={!real} sizes="(min-width:1024px) 60vw, 100vw" className={cur.contain ? "object-contain p-6 sm:p-12" : "object-cover"} style={{ objectPosition: cur.pos }} />
         {!real && <p className="absolute bottom-3 left-3 rounded-full bg-black/55 px-3 py-1 text-xs font-medium text-white">{cur.caption} · örnek görsel</p>}
         {many && (
           <>

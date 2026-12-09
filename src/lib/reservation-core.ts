@@ -1,8 +1,8 @@
 import crypto from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { after } from "next/server";
-import { getBoardingPoints, getGroupOfCategory } from "@/data/tours";
-import { isCurrency, quote } from "./pricing";
+import { getBoardingPoints, getGroupOfCategory, hasRooms } from "@/data/tours";
+import { isCurrency, isRoomType, quote, roomFits, roomSupplementTry, type RoomType } from "./pricing";
 import { getRates } from "./fx";
 import { getTourBySlug } from "./tour-store";
 import { encryptField } from "./crypto";
@@ -18,10 +18,21 @@ export const fail = (error: string): Fail => ({ ok: false, error });
 const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export const clean = (s: unknown, max: number) => String(s ?? "").trim().slice(0, max);
 
+/** "GG-AA-YYYY" (ayırıcı - . /) → ISO "yyyy-mm-dd"; geçersiz, gelecek veya 1900 öncesi tarih için null. */
+export function parseBirthDate(raw: unknown): string | null {
+  const m = /^(\d{1,2})[-./](\d{1,2})[-./](\d{4})$/.exec(String(raw ?? "").trim());
+  if (!m) return null;
+  const d = Number(m[1]), mo = Number(m[2]), y = Number(m[3]);
+  const dt = new Date(Date.UTC(y, mo - 1, d));
+  if (y < 1900 || dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return null;
+  const iso = `${y}-${String(mo).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+  return iso > new Date().toISOString().slice(0, 10) ? null : iso;
+}
+
 export interface ReservationInput {
   slug: string; date: string; adults: number; children: number; currency: string; mode: string;
-  passengers: { name: string; idType: string; idNo: string }[];
-  phone: string; email: string; boarding: string; acceptedContract: boolean; acceptedKvkk: boolean;
+  passengers: { name: string; idType: string; idNo: string; /** Doğum tarihi "GG-AA-YYYY" */ dob?: string }[];
+  phone: string; email: string; boarding: string; /** Otel oda tipi (konaklamalı turlarda zorunlu) */ room?: string; acceptedContract: boolean; acceptedKvkk: boolean;
 }
 
 export interface CoreOptions { /** Yönetici adına açılıyorsa kullanıcı adı: onay kutuları ve hız sınırı aranmaz. */ admin?: string; userId?: number | null }
@@ -41,7 +52,7 @@ export async function createReservationCore(input: ReservationInput, opts: CoreO
   if (!emailRe.test(email)) return fail("Geçerli bir e-posta girin.");
   const list = Array.isArray(input.passengers) ? input.passengers : [];
   if (list.length !== people) return fail("Lütfen tüm yolcuların bilgilerini girin.");
-  const parsed: { name: string; idType: "tc" | "pasaport"; idNo: string }[] = [];
+  const parsed: { name: string; idType: "tc" | "pasaport"; idNo: string; dob: string | null }[] = [];
   const seen = new Set<string>();
   for (const [i, p] of list.entries()) {
     const label = i === 0 ? "Ana yolcunun" : `${i + 1}. yolcunun`;
@@ -52,7 +63,10 @@ export async function createReservationCore(input: ReservationInput, opts: CoreO
     if (idType === "tc" ? !isValidTc(idNo) : !isValidPassport(idNo)) return fail(`${label} ${idType === "tc" ? "T.C. Kimlik No (11 hane)" : "pasaport numarası (6-9 harf/rakam)"} geçersiz.`);
     if (seen.has(idNo)) return fail(`${label} kimlik/pasaport numarası başka bir yolcuyla aynı.`);
     seen.add(idNo);
-    parsed.push({ name, idType, idNo });
+    const dobRaw = clean(p?.dob, 12);
+    const dob = parseBirthDate(dobRaw);
+    if (dobRaw ? !dob : !opts.admin) return fail(`${label} doğum tarihini GG-AA-YYYY biçiminde girin (örn. 15-04-1985).`);
+    parsed.push({ name, idType, idNo, dob });
   }
   const boarding = clean(input.boarding, 120);
   if (!getBoardingPoints(tour).includes(boarding)) return fail("Lütfen listeden bir biniş noktası seçin.");
@@ -61,18 +75,24 @@ export async function createReservationCore(input: ReservationInput, opts: CoreO
   const mode = opts.admin || input.mode === "havale" ? "havale" : "online";
   if (!opts.admin && !rateLimit(`res:${email}`, 5, 15 * 60_000)) return fail("Çok fazla deneme yaptınız, lütfen biraz sonra tekrar deneyin.");
 
+  let room: RoomType | null = null;
+  if (hasRooms(tour)) {
+    room = isRoomType(input.room) ? input.room : opts.admin ? (people === 1 ? "single" : "double") : null;
+    if (!room) return fail("Lütfen oda tipini seçin.");
+    if (!roomFits(room, people)) return fail("Seçtiğiniz oda tipi kişi sayısına uygun değil.");
+  }
   const rates = await getRates();
-  const q = quote({ unitTry: tour.price, adults, children, childPercent: tour.childPercent, currency, rates });
+  const q = quote({ unitTry: tour.price, adults, children, childPercent: tour.childPercent, supplementTry: roomSupplementTry(room, people), currency, rates });
   const [lead, ...others] = parsed;
-  const extra = others.map((p) => ({ name: p.name, idType: p.idType, idNoEnc: encryptField(p.idNo) }));
+  const extra = others.map((p) => ({ name: p.name, idType: p.idType, idNoEnc: encryptField(p.idNo), ...(p.dob ? { dob: p.dob } : {}) }));
     const code = "NK" + crypto.randomBytes(7).toString("hex").toUpperCase();
   const d = db();
   d.exec("BEGIN IMMEDIATE");
   try {
     const left = seatsLeft(tour, input.date);
     if (people > left) { d.exec("ROLLBACK"); return fail(left === 0 ? "Bu tarihte kontenjan dolmuştur." : `Bu tarihte yalnızca ${left} kişilik yer kaldı.`); }
-    run(`INSERT INTO reservations (code, tour_slug, tour_title, departure, people, unit_price, total, name, phone, email, user_id, id_type, id_no_enc, boarding, passengers, currency, children, online, fx_rate)
-         VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`, code, tour.slug, tour.title, input.date, people, q.adultUnit, q.total, lead.name, phone, email, opts.userId ?? null, lead.idType, encryptField(lead.idNo), boarding, extra.length ? JSON.stringify(extra) : null, currency, children, mode === "online" ? 1 : 0, rates[currency]);
+    run(`INSERT INTO reservations (code, tour_slug, tour_title, departure, people, unit_price, total, name, phone, email, user_id, id_type, id_no_enc, boarding, passengers, currency, children, online, fx_rate, birth_date, room_type)
+         VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`, code, tour.slug, tour.title, input.date, people, q.adultUnit, q.total, lead.name, phone, email, opts.userId ?? null, lead.idType, encryptField(lead.idNo), boarding, extra.length ? JSON.stringify(extra) : null, currency, children, mode === "online" ? 1 : 0, rates[currency], lead.dob, room);
     d.exec("COMMIT");
   } catch (e) {
     d.exec("ROLLBACK");

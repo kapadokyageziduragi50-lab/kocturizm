@@ -1,8 +1,8 @@
 import type { CategoryId } from "./tours";
 
-export interface Photo { src: string; alt: string }
+export interface Photo { src: string; alt: string; /** Kesilmeden, kenar boşluğuyla küçük gösterilir (kesik/beyaz zeminli araç görselleri). */ contain?: boolean }
 
-const p = (name: string, alt: string): Photo => ({ src: `/img/photos/${name}.webp`, alt });
+const p = (name: string, alt: string, contain = false): Photo => ({ src: `/img/photos/${name}.webp`, alt, ...(contain ? { contain } : {}) });
 
 export const photos = {
   mardin: p("mardin", "Gün batimında Mardin'in taş evleri, kubbeler ve minareler"),
@@ -24,14 +24,35 @@ const bySlug: Record<string, Photo[]> = {
   "bodrum-datca-mavi-yolculuk": [photos.bodrum],
   "antalya-kaleici-aspendos-ucakli": [photos.antalya],
   "istanbul-bogaz-tarihi-yarimada": [photos.istanbul],
+  "safranbolu-amasra-turu": [
+    p("safranbolu-amasra-kapak", "Alacakaranlıkta ışıklandırılmış Amasra, tarihî köprü ve Karadeniz manzarası"),
+  ],
+  "mardin-midyat-turu": [
+    p("mm-mardin-gece", "Geceleri ışıklandırılan Mardin Kalesi ve taş evlerle Eski Mardin manzarası"),
+    p("gap-mardin-minare", "Mardin'de akşam ışıklarıyla aydınlanan minare ve Mezopotamya Ovası manzarası"),
+    p("mm-suryani-kilise", "Süryani manastırının taş çan kulesi ve çatısı, gün batımı ışığı"),
+    p("mm-gece-teras", "Akşam ışıklarıyla aydınlanmış taş konak ve teraslar", true),
+  ],
+  "butik-gap-turu-1-gece-2-gun": [
+    p("gap-diyarbakir-ulu-cami", "Diyarbakır Ulu Camii avlusu, bazalt taş cepheler ve şadırvan"),
+    p("gap-mardin-minare", "Mardin'de akşam ışıklarıyla aydınlanan minare ve Mezopotamya Ovası manzarası"),
+    p("gap-gobeklitepe", "Göbeklitepe arkeolojik alanı ve ziyaretçi yürüyüş yolu"),
+    p("gap-balikligol", "Şanlıurfa Balıklıgöl, revaklar ve Halil-ür Rahman Camii"),
+  ],
+  "kiralama-16-kisilik-vip-minibus": [
+    p("k16-yan", "Mercedes-Benz Sprinter 16 kişilik VIP minibüs, yandan açık kapılı görünüm"),
+    p("k16-ic", "VIP minibüs içi: turuncu deri koltuklar, ahşap masa ve LED aydınlatma"),
+    p("k16-kapi", "VIP minibüs: krem deri koltuklar, ahşap masa ve ekran"),
+    p("k16-kokpit", "Mercedes-Benz Sprinter şoför kabini: direksiyon ve gösterge paneli"),
+  ],
   "kiralama-29-kisilik-midibus": [
-    p("k29-yan", "Isuzu Novolux 29 kişilik midibüs, önden ve yandan görünüm"),
-    p("k29-on", "Isuzu Novolux midibüs, önden görünüm ve mavi koltuklu yolcu salonu"),
+    p("k29b-yan", "Isuzu Novolux 29 kişilik midibüs, önden ve yandan görünüm"),
+    p("k29b-on", "Isuzu Novolux midibüs, önden görünüm"),
   ],
   "kiralama-46-kisilik-luks-otobus": [
-    p("k46-yan", "Mercedes-Benz Travego 46+1 lüks otobüs, önden ve yandan görünüm"),
-    p("k46-on", "Mercedes-Benz Travego otobüs, önden görünüm"),
-    p("k46-ic", "Travego otobüs, ön cephe ve geniş ön cam"),
+    p("k46-yan", "Mercedes-Benz Travego 46+1 lüks otobüs, önden ve yandan görünüm", true),
+    p("k46-on", "Mercedes-Benz Travego otobüs, önden görünüm", true),
+    p("k46-ic", "Travego otobüs, ön cephe ve geniş ön cam", true),
     p("k46-koltuk", "Otobüs içi: kırmızı-siyah deri koltuklar, perdeler ve kol dayama"),
     p("k46-kokpit2", "Otobüs şoför kabini: direksiyon, ekran ve geri görüş kamerası"),
   ],

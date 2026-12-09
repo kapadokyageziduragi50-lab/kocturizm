@@ -39,8 +39,10 @@ export function Header({ info }: { info: SiteInfo }) {
     <header className="sticky -top-11 z-40 sm:top-0">
       <div className="bg-navy text-white">
         <div className="mx-auto flex h-11 max-w-[1520px] items-center justify-between gap-3 px-4 text-xs sm:h-auto sm:justify-between sm:py-2">
+          <div className="flex shrink-0 items-center gap-3">
           <a href={`tel:${tel}`} className="inline-flex shrink-0 items-center gap-2 font-medium"><Phone className="size-4" aria-hidden /> <span className="hidden sm:inline">7/24 Müşteri Destek Hattı:</span> <strong className="whitespace-nowrap text-xs sm:text-sm">{company.telefon}</strong></a>
           <a href={info.whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp ile yazın" className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-white px-3 text-sm font-extrabold text-navy shadow-sm transition-transform hover:scale-105 sm:px-4"><WhatsAppIcon className="size-5 text-[#25D366] sm:size-6" /> WhatsApp</a>
+          </div>
           <span className="hidden items-center gap-2 md:inline-flex"><ShieldCheck className="size-4" aria-hidden /> Güvenli Rezervasyon</span>
           {info.topbarCampaign && <Link href={info.topbarHref || "/kampanyalar"} className="hidden min-w-0 truncate rounded-full bg-action px-2.5 py-1.5 text-[11px] min-[430px]:block font-bold hover:bg-action-dark sm:px-4 sm:text-sm">{info.topbarCampaign}</Link>}
         </div>

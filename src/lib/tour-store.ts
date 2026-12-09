@@ -14,6 +14,7 @@ function ensureSeeded() {
     catch (e) { d.exec("ROLLBACK"); throw e; }
   }
   migrateRentalTicket();
+  assignCodes();
   seeded = true;
 }
 
@@ -54,8 +55,32 @@ export function listAdminTours(): AdminTour[] {
 }
 export const getRawTour = (slug: string) => { ensureSeeded(); const r = one<Row>("SELECT * FROM tours WHERE slug = ?", slug); return r ? { raw: JSON.parse(r.data) as RawTour, active: !!r.active } : undefined; };
 
+const CODE_PREFIX = "Niğkoç-";
+const codeNum = (c?: string) => { const m = /(\d+)\s*$/.exec(c ?? ""); return m ? Number(m[1]) : 0; };
+/** Sıradaki boş tur kodu: mevcut en büyük sayının bir fazlası (en az 101). */
+function nextTourCode(): string {
+  let max = 100;
+  for (const r of all<Row>("SELECT data FROM tours")) max = Math.max(max, codeNum((JSON.parse(r.data) as RawTour).tourCode));
+  return CODE_PREFIX + (max + 1);
+}
+/** Kodu olmayan (veya başka bir turla çakışan) turlara kod verir. */
+function assignCodes() {
+  const seen = new Set<string>();
+  for (const r of all<Row & { rowid: number }>("SELECT rowid, * FROM tours ORDER BY sort, rowid")) {
+    const raw = JSON.parse(r.data) as RawTour;
+    const key = raw.tourCode?.toLowerCase();
+    if (raw.tourCode && !seen.has(key!)) { seen.add(key!); continue; }
+    raw.tourCode = nextTourCode();
+    seen.add(raw.tourCode.toLowerCase());
+    run("UPDATE tours SET data = ? WHERE slug = ?", JSON.stringify(raw), r.slug);
+  }
+}
+
 export function saveRawTour(raw: RawTour, active: boolean) {
   ensureSeeded();
+  // Kod boşsa veya başka bir turda varsa (örn. kopyalama) yenisi verilir
+  const clash = raw.tourCode ? all<Row>("SELECT data FROM tours WHERE slug != ?", raw.slug).some((r) => (JSON.parse(r.data) as RawTour).tourCode?.toLowerCase() === raw.tourCode!.toLowerCase()) : false;
+  if (!raw.tourCode || clash) raw = { ...raw, tourCode: nextTourCode() };
   const exists = one("SELECT slug FROM tours WHERE slug = ?", raw.slug);
   if (exists) run("UPDATE tours SET data = ?, active = ? WHERE slug = ?", JSON.stringify(raw), active ? 1 : 0, raw.slug);
   else run("INSERT INTO tours (slug, data, active, sort) VALUES (?,?,?,?)", raw.slug, JSON.stringify(raw), active ? 1 : 0, (one<{ m: number | null }>("SELECT MAX(sort) AS m FROM tours")?.m ?? 0) + 1);

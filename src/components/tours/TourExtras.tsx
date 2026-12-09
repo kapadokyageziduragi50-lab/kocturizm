@@ -33,7 +33,7 @@ export function TourInfoAndFaq({ tour, hideInfo = false }: { tour: Tour; hideInf
     ...(rental ? [] : [{ q: "Tura kimler katılabilir?", a: "Her yaştan misafir katılabilir. Sağlık durumunuzla ilgili kısıtlamalar için rezervasyon sırasında temsilcimize bilgi verin." }]),
     { q: "Ödemeyi nasıl yapabilirim?", a: "Rezervasyon talebinden sonra temsilcimiz sözleşmeyi ve ödeme seçeneklerini sizinle paylaşır." },
     { q: "Program değişebilir mi?", a: "Hava, yol ve resmi kurum koşulları nedeniyle durakların sırası değişebilir; içerik ve kalite korunur." },
-    { q: "Minimum kişi sayısına ulaşılmazsa?", a: rental ? "Kişi sayısına uygun olarak otobüs ayarlanmaktadır." : `Asgari katılımcı sayısı ${tour.minPeople} kişidir. Ulaşılamazsa tur en geç 20 gün önce bildirilerek iptal edilir, ücretin tamamı iade edilir.` },
+    { q: "Minimum kişi sayısına ulaşılmazsa?", a: rental ? "Kişi sayısına uygun olarak otobüs ayarlanmaktadır." : `Asgari katılımcı sayısı ${tour.minPeople} kişidir. Ulaşılamazsa tur en geç ${tour.cancelNoticeDays ?? 20} gün önce bildirilerek iptal edilir, Acenta tarafından yapılan iptallerde ücretin tamamı iade edilir.` },
   ];
   return (
     <>
@@ -42,7 +42,8 @@ export function TourInfoAndFaq({ tour, hideInfo = false }: { tour: Tour; hideInf
         <ul className="list-disc space-y-1.5 pl-5 text-sm text-slate-700">
           <li>{tour.documents ?? "Kimlik (T.C. kimlik kartı veya pasaport) yanınızda bulunmalıdır."}</li>
           <li>Rahat yürüyüş ayakkabısı ve mevsime uygun giysi önerilir.</li>
-          <li>Buluşma noktası ve saati, hareketten önce SMS ve e-posta ile iletilir.</li>
+          <li>Buluşma noktası ve saati, hareketten önce SMS veya WhatsApp grubu üzerinden iletilir.</li>
+          <li>Rehber tarafından yol, hava durumu ve önemli bilgilendirmeler WhatsApp üzerinden duyurulacaktır.</li>
           <li>{tour.transport === "otobus" ? "Otobüste kişi başı bir valiz ve bir el çantası hakkı vardır." : "Uçuş bagaj hakkı havayolu kurallarına tabidir."}</li>
         </ul>
       </section>}

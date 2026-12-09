@@ -4,9 +4,9 @@ import Link from "next/link";
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { CreditCard, Landmark, Minus, Plus, ShieldCheck } from "lucide-react";
-import { getBoardingPoints, getGroupOfCategory, type Tour } from "@/data/tours";
+import { getBoardingPoints, getGroupOfCategory, hasRooms, type Tour } from "@/data/tours";
 import { createReservation } from "@/lib/actions";
-import { CURRENCIES, CURRENCY_NAMES, formatMoney, installmentTable, quote, type Currency, type Rates } from "@/lib/pricing";
+import { CURRENCIES, CURRENCY_NAMES, ROOM_LABELS, ROOM_TYPES, SINGLE_SUPPLEMENT_TRY, formatMoney, installmentTable, quote, roomFits, roomSupplementTry, type Currency, type RoomType, type Rates } from "@/lib/pricing";
 import { formatDate } from "@/lib/format";
 import { actionButton } from "@/components/shared/styles";
 import { CheckoutForm } from "@/components/payment/CheckoutForm";
@@ -16,7 +16,13 @@ import { cn } from "@/lib/utils";
 
 const input = "h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm outline-none focus:border-action focus:ring-4 focus:ring-action/15";
 const lab = "mb-1 block text-xs font-bold uppercase tracking-wide text-slate-500";
-type P = { ad: string; idType: "tc" | "pasaport"; idNo: string };
+type P = { ad: string; idType: "tc" | "pasaport"; idNo: string; dob: string };
+
+/** Rakamları yazdıkça GG-AA-YYYY biçimine çevirir. */
+const maskDob = (v: string) => {
+  const d = v.replace(/\D/g, "").slice(0, 8);
+  return d.length > 4 ? `${d.slice(0, 2)}-${d.slice(2, 4)}-${d.slice(4)}` : d.length > 2 ? `${d.slice(0, 2)}-${d.slice(2)}` : d;
+};
 
 function Stepper({ label, value, min, max, onChange }: { label: string; value: number; min: number; max: number; onChange: (n: number) => void }) {
   return (
@@ -44,6 +50,10 @@ export function BookingForm({ tour, seats, rates, online, initial }: { tour: Tou
   const adults = Math.max(1, Math.min(adultsW, Math.max(1, maxTotal - 0)));
   const children = Math.max(0, Math.min(childrenW, Math.max(0, maxTotal - adults)));
   const people = adults + children;
+  const rooms = hasRooms(tour);
+  const [roomW, setRoom] = useState<RoomType>("double");
+  // Tek kişi yalnızca single oda alabilir; kişi sayısı azalınca uygunsuz seçim double'a döner
+  const room: RoomType = people < 2 ? "single" : roomFits(roomW, people) ? roomW : "double";
   const [currency, setCurrency] = useState<Currency>("TRY");
   const [mode, setMode] = useState<"online" | "havale">(online ? "online" : "havale");
   const [pax, setPax] = useState<P[]>([]);
@@ -56,11 +66,11 @@ export function BookingForm({ tour, seats, rates, online, initial }: { tour: Tou
   const [created, setCreated] = useState("");
   const boardingPoints = getBoardingPoints(tour);
   const defIdType: P["idType"] = foreign ? "pasaport" : "tc";
-  const blank: P = { ad: "", idType: defIdType, idNo: "" };
+  const blank: P = { ad: "", idType: defIdType, idNo: "", dob: "" };
   const getP = (i: number): P => ({ ...blank, ...pax[i] });
   const setP = (i: number, patch: Partial<P>) => setPax((prev) => { const n = [...prev]; n[i] = { ...blank, ...n[i], ...patch }; return n; });
 
-  const q = quote({ unitTry: tour.price, adults, children, childPercent: tour.childPercent, currency, rates });
+  const q = quote({ unitTry: tour.price, adults, children, childPercent: tour.childPercent, supplementTry: rooms ? roomSupplementTry(room, people) : 0, currency, rates });
   const table = installmentTable(q.total, currency);
   const locked = !!created;
 
@@ -71,8 +81,8 @@ export function BookingForm({ tour, seats, rates, online, initial }: { tour: Tou
     start(async () => {
       const r = await createReservation({
         slug: tour.slug, date, adults, children, currency, mode,
-        passengers: Array.from({ length: people }, (_, i) => { const p = getP(i); return { name: p.ad, idType: p.idType, idNo: p.idNo }; }),
-        phone: contact.tel, email: contact.eposta, boarding: contact.boarding || boardingPoints[0], acceptedContract: okContract, acceptedKvkk: okKvkk,
+        passengers: Array.from({ length: people }, (_, i) => { const p = getP(i); return { name: p.ad, idType: p.idType, idNo: p.idNo, dob: p.dob }; }),
+        phone: contact.tel, email: contact.eposta, boarding: contact.boarding || boardingPoints[0], ...(rooms ? { room } : {}), acceptedContract: okContract, acceptedKvkk: okKvkk,
       });
       if (!r.ok) { setError(r.error); return; }
       setCreated(r.code);
@@ -97,11 +107,20 @@ export function BookingForm({ tour, seats, rates, online, initial }: { tour: Tou
                 {left > 0 && left <= 5 && <p className="mt-1 text-xs font-semibold text-rose-600">Bu tarihte son {left} kişilik yer kaldı!</p>}
               </div>
               <Stepper label="Yetişkin" value={adults} min={1} max={Math.max(1, maxTotal - children)} onChange={setAdults} />
-              <Stepper label="Çocuk (2-12 yaş)" value={children} min={0} max={Math.max(0, maxTotal - adults)} onChange={setChildren} />
+              <Stepper label={`Çocuk (${tour.childAges ?? "2-12"} yaş)`} value={children} min={0} max={Math.max(0, maxTotal - adults)} onChange={setChildren} />
               <div>
                 <label htmlFor="binis" className={lab}>Biniş noktası</label>
                 <select id="binis" value={contact.boarding || boardingPoints[0]} onChange={(e) => setContact({ ...contact, boarding: e.target.value })} className={input}>{boardingPoints.map((b) => <option key={b}>{b}</option>)}</select>
               </div>
+              {rooms && (
+                <div>
+                  <label htmlFor="oda" className={lab}>Oda tipi</label>
+                  <select id="oda" value={room} onChange={(e) => setRoom(e.target.value as RoomType)} className={input}>
+                    {ROOM_TYPES.map((r) => <option key={r} value={r} disabled={!roomFits(r, people)}>{ROOM_LABELS[r]}{r === "single" ? ` · +${formatMoney(SINGLE_SUPPLEMENT_TRY)} / kişi` : ""}</option>)}
+                  </select>
+                  <p className="mt-1 text-xs text-slate-500">Single odada kişi başı {formatMoney(SINGLE_SUPPLEMENT_TRY)} fark alınır; diğer oda tiplerinde fark yoktur.</p>
+                </div>
+              )}
               {foreign && (
                 <div>
                   <label htmlFor="para" className={lab}>Para birimi</label>
@@ -129,6 +148,10 @@ export function BookingForm({ tour, seats, rates, online, initial }: { tour: Tou
                         ))}
                       </div>
                     )}
+                    <div className="sm:col-span-2">
+                      <label htmlFor={`dob-${i}`} className={lab}>Doğum tarihi (GG-AA-YYYY)</label>
+                      <input id={`dob-${i}`} required inputMode="numeric" autoComplete={i === 0 ? "bday" : "off"} placeholder="GG-AA-YYYY" maxLength={10} pattern="\d{2}-\d{2}-\d{4}" title="GG-AA-YYYY biçiminde, örn. 15-04-1985" className={input} value={p.dob} onChange={(e) => setP(i, { dob: maskDob(e.target.value) })} />
+                    </div>
                     <input aria-label={`${kind} ${p.idType === "tc" ? "T.C. Kimlik No" : "Pasaport No"}`} placeholder={p.idType === "tc" ? "T.C. Kimlik No (11 hane)" : "Pasaport No"} required autoComplete="off" inputMode={p.idType === "tc" ? "numeric" : "text"} maxLength={p.idType === "tc" ? 11 : 9}
                       pattern={p.idType === "tc" ? "[1-9][0-9]{10}" : "[A-Za-z0-9]{6,9}"} className={cn(input, "sm:col-span-2")} value={p.idNo} onChange={(e) => setP(i, { idNo: e.target.value.replace(/\s/g, "") })} />
                   </div>
@@ -182,6 +205,7 @@ export function BookingForm({ tour, seats, rates, online, initial }: { tour: Tou
           <dl className="space-y-1 border-t pt-3 text-sm">
             <div className="flex justify-between text-slate-600"><dt>{adults} yetişkin × {formatMoney(q.adultUnit, currency)}</dt><dd>{formatMoney(q.adultUnit * adults, currency)}</dd></div>
             {children > 0 && <div className="flex justify-between text-slate-600"><dt>{children} çocuk × {formatMoney(q.childUnit, currency)}</dt><dd>{formatMoney(q.childUnit * children, currency)}</dd></div>}
+            {q.supplement > 0 && <div className="flex justify-between text-slate-600"><dt>Single oda farkı ({people} kişi)</dt><dd>{formatMoney(q.supplement, currency)}</dd></div>}
             <div className="flex items-end justify-between border-t pt-2"><dt className="text-slate-700">Toplam (KDV dahil)</dt><dd data-testid="toplam" className="text-2xl font-extrabold text-action">{formatMoney(q.total, currency)}</dd></div>
           </dl>
           {currency !== "TRY" && <p className="text-xs text-slate-500">Tutar, güncel kurla (1 {currency} ≈ {formatMoney(rates[currency], "TRY")}) hesaplanır. Kur örnektir; kesin tutar ödeme anında gösterilir.</p>}

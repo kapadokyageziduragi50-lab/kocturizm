@@ -8,7 +8,7 @@ import { getLegalDoc } from "@/data/legal";
 import { one, type ReservationRow } from "@/lib/db";
 import { getTourBySlug } from "@/lib/tour-store";
 import { seatsMap } from "@/lib/seats";
-import { formatMoney } from "@/lib/pricing";
+import { formatMoney, roomLabel } from "@/lib/pricing";
 import { getRates } from "@/lib/fx";
 import { CancelRequest } from "@/components/booking/CancelRequest";
 import { iyzicoConfigured } from "@/lib/iyzico";
@@ -57,7 +57,7 @@ async function ReservationView({ code, sp }: { code: string; sp: SP }) {
   const rows: [string, string][] = [
     ["Rezervasyon kodu", r.code], ["Tur", r.tour_title], ["Hareket tarihi", formatDate(r.departure)], ["Kişi sayısı", r.children > 0 ? `${r.people - r.children} yetişkin, ${r.children} çocuk` : String(r.people)],
     ["Yetişkin fiyatı", formatMoney(r.unit_price, r.currency)], ["Toplam (KDV dahil)", formatMoney(r.total, r.currency)], ["Ad soyad", r.name], ["Telefon", r.phone], ["E-posta", r.email],
-    [r.id_type === "pasaport" ? "Pasaport No" : "T.C. Kimlik No", r.id_no_enc ? maskId(decryptField(r.id_no_enc)) : "-"], ["Biniş noktası", r.boarding ?? "-"], ...extraPassengers(r).map((p, i): [string, string] => [`${i + 2}. yolcu`, `${p.name} · ${maskId(decryptField(p.idNoEnc))}`]), ["Durum", statusLabel[r.status]], ["Ödeme durumu", paymentLabel(r)],
+    [r.id_type === "pasaport" ? "Pasaport No" : "T.C. Kimlik No", r.id_no_enc ? maskId(decryptField(r.id_no_enc)) : "-"], ["Biniş noktası", r.boarding ?? "-"], ...(r.room_type ? [["Oda tipi", roomLabel(r.room_type)] as [string, string]] : []), ...extraPassengers(r).map((p, i): [string, string] => [`${i + 2}. yolcu`, `${p.name} · ${maskId(decryptField(p.idNoEnc))}`]), ["Durum", statusLabel[r.status]], ["Ödeme durumu", paymentLabel(r)],
   ];
   return (
     <>

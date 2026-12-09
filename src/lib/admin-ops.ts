@@ -14,7 +14,7 @@ import { syncReservation } from "./sheets";
 import { isValidPassport, isValidTc, normalizePhoneTR } from "./validate";
 import { getGroupOfCategory } from "@/data/tours";
 import { decryptField, encryptField } from "./crypto";
-import { extraPassengers } from "./passenger-export";
+import { extraPassengers, type ExtraPassenger } from "./passenger-export";
 import { seatsLeft } from "./seats";
 import { listAdminTours } from "./tour-store";
 import { createReservationCore, type ReservationInput } from "./reservation-core";
@@ -163,8 +163,8 @@ export async function updatePassengers(formData: FormData) {
   if (!r) redirect("/yonetim/rezervasyonlar");
   const tour = listAdminTours().find((t) => t.raw.slug === r.tour_slug)?.tour;
   const foreign = !!tour && ["yurtdisi"].includes(getGroupOfCategory(tour.category));
-  const existing = [{ name: r.name, idType: r.id_type ?? "tc", idNoEnc: r.id_no_enc ?? "" }, ...extraPassengers(r as never)];
-  const out: { name: string; idType: "tc" | "pasaport"; idNoEnc: string }[] = [];
+  const existing: ExtraPassenger[] = [{ name: r.name, idType: (r.id_type ?? "tc") as "tc" | "pasaport", idNoEnc: r.id_no_enc ?? "" }, ...extraPassengers(r as never)];
+  const out: ExtraPassenger[] = [];
   const seen = new Set<string>();
   for (let i = 0; i < existing.length; i++) {
     const name = text(formData.get(`name_${i}`), 80);
@@ -181,7 +181,8 @@ export async function updatePassengers(formData: FormData) {
     const plain = decryptField(idNoEnc);
     if (seen.has(plain)) return err("Aynı kimlik numarası iki yolcuda var.");
     seen.add(plain);
-    out.push({ name, idType: idType as "tc" | "pasaport", idNoEnc });
+    // Doğum tarihi (müşterinin girdiği) düzenlemede korunur
+    out.push({ name, idType: idType as "tc" | "pasaport", idNoEnc, ...(existing[i].dob ? { dob: existing[i].dob } : {}) });
   }
   const [lead, ...rest] = out;
   run("UPDATE reservations SET name = ?, id_type = ?, id_no_enc = ?, passengers = ? WHERE id = ?", lead.name, lead.idType, lead.idNoEnc, rest.length ? JSON.stringify(rest) : null, r.id);
