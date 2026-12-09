@@ -538,5 +538,67 @@
       "03.00 – Konya"
     ],
     "hideLodging": true
+  },
+  {
+    "slug": "kuzey-ege-turu",
+    "title": "Kuzey Ege Turu",
+    "category": "ege",
+    "destination": "Kuzey Ege",
+    "region": "Ege",
+    "summary": "Kuzey Ege'yi gezdiren 2 gece 3 günlük tur.",
+    "transport": "otobus",
+    "departureCity": "Niğde",
+    "nights": 2,
+    "days": 3,
+    "price": 9500,
+    "departureDays": [],
+    "minPeople": 18,
+    "maxPeople": 46,
+    "capacity": 46,
+    "rating": 0,
+    "reviewCount": 0,
+    "highlights": [
+      "Kuzey Ege"
+    ],
+    "itinerary": [
+      {
+        "day": 1,
+        "title": "Niğde’den Hareket",
+        "description": "Niğde’den 17.00 Hareket."
+      },
+      {
+        "day": 2,
+        "title": "Şeytan Sofrası – Ayvalık Tekne Turu – Cunda Adası",
+        "description": "Belirtilen noktalarda ve saatlerde siz değerli misafirlerimizi karşıladıktan sonra Niğde Çıkışlı Kuzey Ege Turu programımız başlıyor.\n\nSabah saatlerinde  Şeytan Sofrasına ulaşıyoruz.45 dk lık Fotoğraf Molası ve serbest zaman sonrasında; Ayvalık Limanından Eski adı CUNDA şimdiki adı ALİBEY adasın da yapacağımız nostaljik gezi ile sizleri eskiye götürüyoruz. Limanda bizi bekleyen teknemize binip  Ayvalık Tekne Turumuza çıkıyoruz. (Hava şartları ve iklim şartlarına bağlı olarak tekne turumuz hareket edecektir ve teknelerde verilen yüzme molaları hava ve deniz durumuna göre tekne kaptanları tarafından değiştirilebilir.) Ortunç Koyu, Akvaryum Koyu, Cennet Koyu görüp uygun olan koylarda yüzme molaları vereceğiz.\n\nÖğle yemeğini teknede alıyoruz.  Tekne bizleri Ege Denizi’nde bulunan Gökçeada, Bozcaada ve Uzunada’dan sonra gelen dördüncü büyük adası ve yerli turizmin gözdesi Cunda Adası ile programımıza başlıyoruz. Taksiyarhis Kilisesinin yanında geçerek,  Arnavut kaldırımlı taş sokaklarda yapacağımız yürüyüşün sonrasında rehberimizin vereceği serbest zaman bitimin de adadan ayrılıp dinlemek üzere otelimize doğru yol alıyoruz."
+      },
+      {
+        "day": 3,
+        "title": "Sığacık Köyü – Çeşme Marina – Çeşme Kalesi – Alaçatı",
+        "description": "Sabah otelde alınan kahvaltı sonrası turizmin yeni gözdesi Sığacık Köyüne doğru yola çıkıyoruz. Bu şirin ege kasabasında rehberimizin vereceği serbest zaman ile kahvelerimizi içip sokaklarında fotoğraflarımızı çekildikten sonra Çeşme'ye doğru geçiyoruz. Çeşme kasabasında vereceğimiz öğle yemeği ve serbest zaman molası sırasında Çeşme Marina ve Çeşme Kalesini gezebilirsiniz. Saatimizi tamamladıktan sonra  Alaçatı’ya doğru yola çıkıyoruz. Rengarenk taş evleri  ve hayat dolu sokaklarını rehberimizin anlatımı eşliğinde gezdikten sonra dinlenmek üzere otelimize geçiyoruz.Otelimiz sahile yürüme mesafesinde Akşam Kordon Sahile çıkabilir barlar sokağında gezebilirsiniz."
+      },
+      {
+        "day": 4,
+        "title": "Efes Antik Kenti – Şirince – Hierapolis – Pamukkale",
+        "description": "Sabah otelde alınan kahvaltıdan sonra Efes Antik Kenti ile günün programına başlıyoruz. Efes Antik Kenti gezimizi tamamladıktan sonra evleri ve meyve şaraplarıyla ünlü eski bir Rum köyü olan Şirince ile programımıza devam ediyoruz. Rehberimizin  eşliğinde yörenin meşhur meyve şarapları hakkında bilgi almak ve tatmak için şarap mahzeni ziyareti ardından rehberimizin belirlediği saatte buluşarak Pamukkale Travertenleri’ne doğru yola çıkıyoruz. Termal suların hava ile etkileşimi sonucunda oluşan beyaz travertenleri donmuş bir şelale benzeri kademeli şekiller oluşturduğu ve kısım kısım teras şeklinde havuzlar meydana getirdiği Pamukkale’nin çekiciliğini beraber keşfediyoruz. Pamukkale gezimizi tamamladıktan sonra eve dönüş yolculuğumuz başlıyor. Siz değerli misafirlerimizi karşıladığımız noktalarda başka bir NİĞKOÇ TURİZM organizasyonunda görüşmek üzere vedalaşıyoruz."
+      }
+    ],
+    "included": [
+      "Ulaşım",
+      "İzmir’de 2 gece konaklama",
+      "2 sabah kahvaltısı (otelde)",
+      "2 akşam yemeği (otelde)",
+      "Profesyonel rehberlik hizmeti",
+      "Seyahat sigortası"
+    ],
+    "excluded": [
+      "Öğle yemekleri",
+      "Müze ve ören yeri girişleri (Müze Kart ile giriş)",
+      "Ayvalık Tekne Turu (yemekli)"
+    ],
+    "hotel": "İzmir’de otel konaklaması",
+    "cancellationPolicy": "Hareketten 30 gün ve öncesinde iptalde ücretin %90'ı, 29-15 gün arası %60'ı, 14-7 gün arası %30'u iade edilir; son 7 günde iade yapılmaz. Asgari katılımcı sayısına ulaşılamazsa tur, en geç 20 gün önce bildirilerek iptal edilir ve ücretin tamamı iade edilir.",
+    "boardingPoints": [
+      "Niğde Merkez Ofis önü"
+    ]
   }
 ]
