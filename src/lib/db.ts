@@ -65,6 +65,15 @@ CREATE TABLE IF NOT EXISTS reviews (
 CREATE TABLE IF NOT EXISTS password_resets (token_hash TEXT PRIMARY KEY, user_id INTEGER NOT NULL, expires_at INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS subscribers (
   id INTEGER PRIMARY KEY AUTOINCREMENT, email TEXT NOT NULL UNIQUE, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS message_log (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, channel TEXT NOT NULL, kind TEXT NOT NULL, reservation_code TEXT,
+  phone TEXT NOT NULL, status TEXT NOT NULL, provider_id TEXT, error TEXT, preview TEXT, actor TEXT, batch TEXT);
+CREATE INDEX IF NOT EXISTS message_log_res ON message_log (reservation_code, kind, channel);
+CREATE TABLE IF NOT EXISTS cancel_log (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT NOT NULL, requested_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, reason TEXT,
+  status TEXT NOT NULL DEFAULT 'bekliyor', decided_at TEXT, decided_by TEXT, refund REAL, response TEXT);
+CREATE INDEX IF NOT EXISTS cancel_log_code ON cancel_log (code, status);
+CREATE TABLE IF NOT EXISTS message_optout (phone TEXT PRIMARY KEY, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, note TEXT);
 `;
 
 export function db(): DatabaseSync {
@@ -82,6 +91,8 @@ export function db(): DatabaseSync {
     const sh = new Set((d.prepare("PRAGMA table_info(subscribers)").all() as unknown as { name: string }[]).map((c) => c.name));
     const ah = new Set((d.prepare("PRAGMA table_info(admin_users)").all() as unknown as { name: string }[]).map((c) => c.name));
     if (!ah.has("totp_secret")) d.exec("ALTER TABLE admin_users ADD COLUMN totp_secret TEXT");
+    const oh = new Set((d.prepare("PRAGMA table_info(message_optout)").all() as unknown as { name: string }[]).map((c) => c.name));
+    if (!oh.has("source")) d.exec("ALTER TABLE message_optout ADD COLUMN source TEXT");
     if (!sh.has("token")) d.exec("ALTER TABLE subscribers ADD COLUMN token TEXT");
     globalThis.__nigkocDb = d;
   }

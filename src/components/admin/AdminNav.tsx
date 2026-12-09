@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Banknote, CalendarCheck, ClipboardList, Contact, Database, KeyRound, LayoutDashboard, Mail, MapPinned, Newspaper, ScrollText, ShieldCheck, Users, CalendarDays, Settings, Megaphone, BookOpen, Star, Image as ImageIcon } from "lucide-react";
+import { Banknote, Ban, Send, CalendarCheck, ClipboardList, Contact, Database, KeyRound, LayoutDashboard, Mail, MapPinned, Newspaper, ScrollText, ShieldCheck, Users, CalendarDays, Settings, Megaphone, BookOpen, Star, Image as ImageIcon } from "lucide-react";
 import type { Perm } from "@/lib/roles";
 import { cn } from "@/lib/utils";
 
@@ -10,12 +10,14 @@ const items: { href: string; label: string; icon: typeof Users; perm?: Perm; exa
   { href: "/yonetim", label: "Özet", icon: LayoutDashboard, exact: true },
   { href: "/yonetim/finans", label: "Kazanç / Zarar", icon: Banknote, perm: "finans" },
   { href: "/yonetim/rezervasyonlar", label: "Rezervasyonlar", icon: CalendarCheck, perm: "rezervasyon" },
+  { href: "/yonetim/iptal-talepleri", label: "İptal Talepleri", icon: Ban, perm: "rezervasyon" },
   { href: "/yonetim/musteriler", label: "Müşteriler", icon: Contact, perm: "musteri" },
   { href: "/admin/yolcular", label: "Yolcu Listesi", icon: Users, perm: "kimlik" },
   { href: "/yonetim/operasyon", label: "Operasyon", icon: ClipboardList, perm: "operasyon" },
   { href: "/yonetim/turlar", label: "Turlar", icon: MapPinned, perm: "tur" },
   { href: "/yonetim/kontenjan", label: "Kontenjan / Tarihler", icon: CalendarDays, perm: "tur" },
   { href: "/yonetim/mesajlar", label: "Mesajlar", icon: Mail, perm: "mesaj" },
+  { href: "/yonetim/bildirimler", label: "Müşteri Bildirimleri", icon: Send, perm: "mesaj" },
   { href: "/yonetim/aboneler", label: "Bülten Aboneleri", icon: Newspaper, perm: "mesaj" },
   { href: "/yonetim/kampanyalar", label: "Kampanya / SSS", icon: Megaphone, perm: "icerik" },
   { href: "/yonetim/icerik", label: "Blog / Rehber", icon: BookOpen, perm: "icerik" },

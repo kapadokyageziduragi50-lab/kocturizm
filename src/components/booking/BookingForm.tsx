@@ -7,7 +7,7 @@ import { CreditCard, Landmark, Minus, Plus, ShieldCheck } from "lucide-react";
 import { getBoardingPoints, getGroupOfCategory, hasRooms, type Tour } from "@/data/tours";
 import { createReservation } from "@/lib/actions";
 import { CURRENCIES, CURRENCY_NAMES, ROOM_LABELS, ROOM_TYPES, SINGLE_SUPPLEMENT_TRY, formatMoney, installmentTable, quote, roomFits, roomSupplementTry, type Currency, type RoomType, type Rates } from "@/lib/pricing";
-import { formatDate } from "@/lib/format";
+import { durationLabel, formatDate } from "@/lib/format";
 import { actionButton } from "@/components/shared/styles";
 import { CheckoutForm } from "@/components/payment/CheckoutForm";
 import { startPayment } from "@/components/payment/startPayment";
@@ -201,7 +201,7 @@ export function BookingForm({ tour, seats, rates, online, initial }: { tour: Tou
 
       <aside className="lg:sticky lg:top-24 lg:self-start">
         <div className="space-y-4 rounded-2xl bg-white p-5 shadow-lg ring-1 ring-black/5">
-          <div><p className="font-extrabold text-navy">{tour.title}</p><div className="mt-1 flex items-center gap-2 text-xs text-slate-600"><TransportBadge transport={tour.transport} /> {tour.nights} Gece / {tour.days} Gün</div><p className="mt-1 text-sm text-slate-600">{formatDate(date)} · {tour.departureCity} çıkışlı</p></div>
+          <div><p className="font-extrabold text-navy">{tour.title}</p><div className="mt-1 flex items-center gap-2 text-xs text-slate-600"><TransportBadge transport={tour.transport} /> {durationLabel(tour.nights, tour.days)}</div><p className="mt-1 text-sm text-slate-600">{formatDate(date)} · {tour.departureCity} çıkışlı</p></div>
           <dl className="space-y-1 border-t pt-3 text-sm">
             <div className="flex justify-between text-slate-600"><dt>{adults} yetişkin × {formatMoney(q.adultUnit, currency)}</dt><dd>{formatMoney(q.adultUnit * adults, currency)}</dd></div>
             {children > 0 && <div className="flex justify-between text-slate-600"><dt>{children} çocuk × {formatMoney(q.childUnit, currency)}</dt><dd>{formatMoney(q.childUnit * children, currency)}</dd></div>}

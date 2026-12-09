@@ -1,5 +1,6 @@
+import { WhatsAppIcon } from "@/components/shared/WhatsAppIcon";
 import Link from "next/link";
-import { ChevronDown, HelpCircle, MapPin, MessageCircle, Phone } from "lucide-react";
+import { ChevronDown, HelpCircle, MapPin, Phone } from "lucide-react";
 import { getCompany, waUrlOf } from "@/lib/site-settings";
 
 const pill = "inline-flex min-h-11 items-center gap-2 rounded-full border border-white/50 px-5 text-sm font-semibold text-white hover:bg-white/10";
@@ -24,7 +25,7 @@ export function MoreForYou() {
       <ul className="mx-auto mt-8 flex max-w-4xl flex-wrap justify-center gap-3 px-4">
         <li><Link href="/acentelerimiz" className={pill}><MapPin className="size-4" aria-hidden /> Acentelerimiz</Link></li>
         <li><a href={`tel:${company.telefon.replace(/[^\d+]/g, "")}`} className={pill}><Phone className="size-4" aria-hidden /> Sizi Arayalım</a></li>
-        <li><a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className={pill}><MessageCircle className="size-4" aria-hidden /> WhatsApp</a></li>
+        <li><a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className={pill}><WhatsAppIcon className="size-4" aria-hidden /> WhatsApp</a></li>
         <li><Link href="/sss" className={pill}><HelpCircle className="size-4" aria-hidden /> Sık Sorulan Sorular</Link></li>
       </ul>
     </section>

@@ -1,8 +1,9 @@
 "use client";
 
+import { WhatsAppIcon } from "@/components/shared/WhatsAppIcon";
 import { useEffect, useMemo, useState } from "react";
-import { Bus, ChevronDown, ChevronLeft, ChevronRight, LayoutGrid, List, MessageCircle, Plane, Route, SlidersHorizontal, X, type LucideIcon } from "lucide-react";
-import { getGroupOfCategory, groups, transportLabels, type GroupId, type Tour, type Transport } from "@/data/tours";
+import { Bus, ChevronDown, ChevronLeft, ChevronRight, LayoutGrid, List, Plane, Route, SlidersHorizontal, X, type LucideIcon } from "lucide-react";
+import { getGroupOfCategory, isRegularTour, groups, transportLabels, type GroupId, type Tour, type Transport } from "@/data/tours";
 import { continentOf, geoRegionOf } from "@/lib/geo";
 import { TourCard } from "./TourCard";
 import { CompactTourCard } from "./CompactTourCard";
@@ -102,7 +103,7 @@ export function ToursExplorer({ tours, initial, eurRate, heading, headingIcon, w
   }, [group, regions, countries, q, tarih, month, people, city, durs, deal, transports, lo, hi, sort, MAX_PRICE]);
 
   const regionOf = (t: Tour) => (foreign ? continentOf(countryOf(t)) : geoRegionOf(t));
-  const inGroup = useMemo(() => tours.filter((t) => { const cats = [t.category, ...(t.extraCategories ?? [])]; return (!group || cats.some((c) => getGroupOfCategory(c) === group)) && (!initial.kategori || cats.some((c) => initial.kategori!.split(",").includes(c))); }), [tours, group, initial.kategori]);
+  const inGroup = useMemo(() => tours.filter((t) => { const cats = [t.category, ...(t.extraCategories ?? [])]; return (group ? true : isRegularTour(t)) && (!group || cats.some((c) => getGroupOfCategory(c) === group)) && (!initial.kategori || cats.some((c) => initial.kategori!.split(",").includes(c))); }), [tours, group, initial.kategori]);
   const list = useMemo(() => {
     const r = inGroup.filter((t) =>
       (!q || norm(`${t.title} ${t.destination} ${t.region} ${t.departureCity}`).includes(norm(q))) &&
@@ -235,7 +236,7 @@ export function ToursExplorer({ tours, initial, eurRate, heading, headingIcon, w
         )}
         <div className="mt-10 flex flex-col items-start justify-between gap-4 rounded-2xl bg-sky-50 p-6 sm:flex-row sm:items-center">
           <div><p className="font-bold text-navy">Aradığınız turu bulamadınız mı?</p><p className="text-sm text-slate-600">Size özel program ve fiyat için temsilcimize yazın.</p></div>
-          <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center gap-2 rounded-xl bg-emerald-600 px-5 text-sm font-bold text-white hover:bg-emerald-700"><MessageCircle className="size-4" aria-hidden /> WhatsApp ile Yazın</a>
+          <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center gap-2 rounded-xl bg-emerald-600 px-5 text-sm font-bold text-white hover:bg-emerald-700"><WhatsAppIcon className="size-4" variant="mono" /> WhatsApp ile Yazın</a>
         </div>
       </div>
       <Sheet open={open} onOpenChange={setOpen}>

@@ -16,14 +16,14 @@ import { PopularDestinations } from "@/components/home/PopularDestinations";
 import { MoreForYou } from "@/components/home/MoreForYou";
 import { TursabTrust } from "@/components/home/TursabTrust";
 import { TourCard } from "@/components/tours/TourCard";
-import { categories } from "@/data/tours";
+import { categories, isRegularTour } from "@/data/tours";
 import { getToursByCategory, getTours } from "@/lib/tour-store";
 
 
 export default function Home() {
   return (
     <>
-      <Hero destinations={getTours().map((t) => t.destination)} />
+      <Hero destinations={getTours().filter(isRegularTour).map((t) => t.destination)} />
       <TrustFeatures />
       <CategoryCards />
       <FeaturedTours />
@@ -32,7 +32,7 @@ export default function Home() {
         <PopularDestinations />
         <DealTours />
         <RecentlyViewed tours={getTours()} />
-        {categories.filter((c) => getToursByCategory(c.id).length > 0).map((c) => (
+        {categories.filter((c) => isRegularTour({ category: c.id }) && getToursByCategory(c.id).length > 0).map((c) => (
           <section key={c.id} aria-labelledby={`k-${c.id}`}>
             <div className="mb-5 flex items-end justify-between gap-4">
               <div>

@@ -13,6 +13,26 @@ import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import type { SiteInfo } from "@/lib/site-settings";
 import { AuthSheet } from "./AuthSheet";
 
+function InstagramIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden>
+      <defs><linearGradient id="ig-g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stopColor="#FEDA75" /><stop offset=".35" stopColor="#FA7E1E" /><stop offset=".6" stopColor="#D62976" /><stop offset=".85" stopColor="#962FBF" /><stop offset="1" stopColor="#4F5BD5" /></linearGradient></defs>
+      <rect x="1" y="1" width="22" height="22" rx="6.5" fill="url(#ig-g)" />
+      <rect x="5.2" y="5.2" width="13.6" height="13.6" rx="4.2" fill="none" stroke="#fff" strokeWidth="1.8" />
+      <circle cx="12" cy="12" r="3.3" fill="none" stroke="#fff" strokeWidth="1.8" />
+      <circle cx="16.4" cy="7.6" r="1.1" fill="#fff" />
+    </svg>
+  );
+}
+function FacebookIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden>
+      <circle cx="12" cy="12" r="11" fill="#1877F2" />
+      <path fill="#fff" d="M13.4 22v-7.6h2.6l.4-3h-3V9.5c0-.9.3-1.5 1.5-1.5h1.6V5.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.8v3h2.6V22z" />
+    </svg>
+  );
+}
+
 const links = [
   { href: "/turlar", label: "Turlar" },
   { href: "/turlar?grup=yurtici", label: "Yurt İçi" },
@@ -44,6 +64,10 @@ export function Header({ info }: { info: SiteInfo }) {
           <a href={info.whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp ile yazın" className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-white px-3 text-sm font-extrabold text-navy shadow-sm transition-transform hover:scale-105 sm:px-4"><WhatsAppIcon className="size-5 text-[#25D366] sm:size-6" /> WhatsApp</a>
           </div>
           <span className="hidden items-center gap-2 md:inline-flex"><ShieldCheck className="size-4" aria-hidden /> Güvenli Rezervasyon</span>
+          <div className="hidden shrink-0 items-center gap-2 sm:flex">
+            <a href={info.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram sayfamız" className="inline-flex size-9 items-center justify-center rounded-full bg-white shadow-sm transition-transform hover:scale-110"><InstagramIcon className="size-6" /></a>
+            <a href={info.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook sayfamız" className="inline-flex size-9 items-center justify-center rounded-full bg-white shadow-sm transition-transform hover:scale-110"><FacebookIcon className="size-6" /></a>
+          </div>
           {info.topbarCampaign && <Link href={info.topbarHref || "/kampanyalar"} className="hidden min-w-0 truncate rounded-full bg-action px-2.5 py-1.5 text-[11px] min-[430px]:block font-bold hover:bg-action-dark sm:px-4 sm:text-sm">{info.topbarCampaign}</Link>}
         </div>
       </div>
@@ -72,6 +96,10 @@ export function Header({ info }: { info: SiteInfo }) {
                 {[...links, { href: "/favoriler", label: `Favorilerim${favCount ? ` (${favCount})` : ""}` }, { href: "/sepetim", label: `Sepetim${cartCount ? ` (${cartCount})` : ""}` }, { href: "/acentelerimiz", label: "Acentelerimiz" }].map((l) => (
                   <Link key={l.label} href={l.href} onClick={() => setOpen(false)} className="rounded-lg px-3 py-3 text-base font-medium text-slate-800 hover:bg-slate-100">{l.label}</Link>
                 ))}
+                <div className="mt-2 flex items-center gap-3 border-t px-3 pt-4">
+                  <a href={info.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram sayfamız" className="inline-flex size-11 items-center justify-center rounded-full bg-slate-50 ring-1 ring-slate-200"><InstagramIcon className="size-7" /></a>
+                  <a href={info.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook sayfamız" className="inline-flex size-11 items-center justify-center rounded-full bg-slate-50 ring-1 ring-slate-200"><FacebookIcon className="size-7" /></a>
+                </div>
                 {user ? (<><Link href="/hesabim" onClick={() => setOpen(false)} className="rounded-lg px-3 py-3 text-base font-medium text-slate-800 hover:bg-slate-100">Hesabım ({user.split(" ")[0]})</Link><button type="button" onClick={() => { setOpen(false); logout(); }} className="rounded-lg px-3 py-3 text-left text-base font-medium text-slate-800 hover:bg-slate-100">Çıkış Yap</button></>) : (<button type="button" onClick={() => { setOpen(false); setAuthOpen(true); }} className="rounded-lg px-3 py-3 text-left text-base font-medium text-slate-800 hover:bg-slate-100">Giriş Yap | Üye Ol</button>)}
               </nav>
             </SheetContent>

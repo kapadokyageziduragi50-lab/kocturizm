@@ -1,5 +1,6 @@
+import { WhatsAppIcon } from "@/components/shared/WhatsAppIcon";
 import type { Metadata } from "next";
-import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 import { PageHero } from "@/components/shared/PageHero";
 import { ContactForm } from "@/components/shared/ContactForm";
 import { getCompany, waUrlOf } from "@/lib/site-settings";
@@ -10,7 +11,7 @@ export default function ContactPage() {
   const company = getCompany(); const whatsappUrl = waUrlOf(getCompany());
   const rows = [
     { Icon: Phone, label: "Çağrı Merkezi", value: company.telefon, href: `tel:${company.telefon.replace(/\s/g, "")}` },
-    { Icon: MessageCircle, label: "WhatsApp", value: company.whatsapp, href: whatsappUrl },
+    { Icon: WhatsAppIcon, label: "WhatsApp", value: company.whatsapp, href: whatsappUrl },
     { Icon: Mail, label: "E-posta", value: company.eposta, href: `mailto:${company.eposta}` },
     { Icon: MapPin, label: "Adres", value: company.adres },
   ];

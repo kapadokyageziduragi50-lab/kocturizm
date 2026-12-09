@@ -8,6 +8,7 @@ import { seatsMap } from "@/lib/seats";
 import { getCompany, waUrlOf } from "@/lib/site-settings";
 import { TrackView } from "@/components/tours/TrackView";
 import { Gallery } from "@/components/tours/Gallery";
+import { TourActions } from "@/components/tours/TourActions";
 import { SectionNav } from "@/components/tours/SectionNav";
 import { DepartureTable } from "@/components/tours/DepartureTable";
 import { ShareButtons } from "@/components/tours/ShareButtons";
@@ -62,10 +63,13 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
       <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_380px]">
         <div className="min-w-0 space-y-10">
           <div>
-            <Gallery tour={tour} />
+            <div className="relative">
+              <Gallery tour={tour} />
+              <TourActions slug={tour.slug} title={tour.title} className="right-3 top-3" hideCompare={rental} />
+            </div>
             {!rental && <div className="mt-5 flex flex-wrap items-center gap-2">
               <TransportBadge transport={tour.transport} />
-              <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700"><Clock className="size-3.5" aria-hidden /> {durationLabel(tour.nights, tour.days, tour.category, tour.durationText)}</span>
+              <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700"><Clock className="size-3.5" aria-hidden /> {durationLabel(tour.nights, tour.days, tour.durationText)}</span>
               <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700"><MapPin className="size-3.5" aria-hidden /> {tour.departureCity} çıkışlı</span>
               {!rental && tour.reviewCount > 0 && <span className="inline-flex items-center gap-1 text-sm"><Star className="size-4 fill-amber-400 text-amber-400" aria-hidden /> <strong>{tour.rating}</strong> <span className="text-slate-500">({tour.reviewCount} değerlendirme)</span></span>}
             </div>}

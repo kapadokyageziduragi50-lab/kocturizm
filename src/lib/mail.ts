@@ -72,6 +72,14 @@ export async function sendDepartureCancelMail(r: { code: string; name: string; e
   catch (e) { console.error("[e-posta] hareket iptali gönderilemedi", (e as Error).message); return false; }
 }
 
+/** İptal talebine verilen yanıt (onay/ret) müşteriye e-postayla gider; SMTP yoksa konsola yazar. */
+export async function sendCancelDecisionMail(to: string, code: string, text: string) {
+  const t = transport();
+  if (!t) { console.log(`[e-posta] iptal talebi yanıtı → ${code} (SMTP yok)`); return false; }
+  try { await t.sendMail({ from: process.env.MAIL_FROM ?? `${getCompany().agencyName} <${getCompany().eposta}>`, to, subject: clean(`İptal talebiniz hakkında (${code})`), text: `${text}\n\nRezervasyon: ${base()}/rezervasyon/${code}\n\n${getCompany().agencyName} · TÜRSAB Belge No: ${getCompany().tursabBelgeNo}` }); return true; }
+  catch (e) { console.error("[e-posta] iptal yanıtı gönderilemedi", (e as Error).message); return false; }
+}
+
 /** Şifre sıfırlama bağlantısı (SMTP yoksa yalnızca geliştirme için bağlantıyı konsola yazar). */
 export async function sendPasswordResetMail(email: string, name: string, token: string) {
   const link = `${base()}/sifre-sifirla?t=${token}`, t = transport();

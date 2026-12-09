@@ -1,3 +1,4 @@
+import { WhatsAppIcon } from "@/components/shared/WhatsAppIcon";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Lock } from "lucide-react";
@@ -6,7 +7,7 @@ import { adminLogin } from "@/lib/admin-actions";
 import { getAdmin } from "@/lib/auth";
 import { can } from "@/lib/roles";
 import { fmtPhone, waLink } from "@/lib/customers";
-import { Phone, MessageCircle } from "lucide-react";
+import { Phone } from "lucide-react";
 import { all, one, type ReservationRow } from "@/lib/db";
 import { formatDate, formatPrice } from "@/lib/format";
 import { formatMoney, CURRENCIES } from "@/lib/pricing";
@@ -106,7 +107,7 @@ export default async function AdminHome({ searchParams }: PageProps<"/yonetim">)
               <span><Link href={`/yonetim/rezervasyonlar/${r.code}`} className="font-semibold text-navy underline">{r.name}</Link> · {r.tour_title} · {formatDate(r.departure)} · <b>{formatMoney(r.total, r.currency)}</b></span>
               <span className="flex items-center gap-2"><span className="font-mono">{fmtPhone(r.phone)}</span>
                 <a href={`tel:+${r.phone}`} aria-label={`${r.name} ara`} className="inline-flex size-9 items-center justify-center rounded-full bg-slate-100 text-navy"><Phone className="size-4" /></a>
-                <a href={waLink(r.phone)} target="_blank" rel="noopener noreferrer" aria-label={`${r.name} WhatsApp`} className="inline-flex size-9 items-center justify-center rounded-full bg-emerald-100 text-emerald-700"><MessageCircle className="size-4" /></a></span>
+                <a href={waLink(r.phone)} target="_blank" rel="noopener noreferrer" aria-label={`${r.name} WhatsApp`} className="inline-flex size-9 items-center justify-center rounded-full bg-emerald-100 text-emerald-700"><WhatsAppIcon className="size-4" /></a></span>
             </li>))}</ul>
         </Card>
       )}
