@@ -600,5 +600,52 @@
       "18.30 – Aksaray",
       "20.30 – Konya"
     ]
+  },
+  {
+    "slug": "istanbul-turu",
+    "title": "İstanbul Turu",
+    "category": "istanbul",
+    "destination": "İstanbul",
+    "region": "Marmara",
+    "summary": "Boğaz’ın güzelliğine tanıklık edin; saraylar, camiler ve tarihî yarımada ile İstanbul’un büyüleyici atmosferini keşfedin.",
+    "transport": "otobus",
+    "departureCity": "Niğde",
+    "nights": 2,
+    "days": 3,
+    "price": 8999,
+    "departureDays": [],
+    "minPeople": 18,
+    "maxPeople": 46,
+    "capacity": 46,
+    "rating": 0,
+    "reviewCount": 0,
+    "highlights": [],
+    "itinerary": [
+      {
+        "day": 1,
+        "title": "Niğde – Nevşehir – Aksaray – İstanbul",
+        "description": "Belirlenen noktalardan misafirlerimizi aldıktan sonra Aksaray – Nevşehir güzergâhı üzerinden İstanbul’a doğru yolculuğumuza başlıyoruz. Gece boyunca sürecek keyifli yolculuğumuzun ardından; Roma, Bizans ve Osmanlı gibi üç büyük imparatorluğa başkentlik yapmış, tarihi dokusu, eşsiz mimarisi ve büyüleyici manzaralarıyla yüzyıllardır insanlara ilham veren yedi tepeli şehir İstanbul’a ulaşıyoruz."
+      },
+      {
+        "day": 2,
+        "title": "Eyüp Sultan Camii – Pierre Loti – Mısır Çarşısı – Boğaz Turu",
+        "description": "İstanbul’a varışımızın ardından kahvaltımızı yapıyor ve tarihî yolculuğumuza başlıyoruz. İlk durağımız, İstanbul’un en önemli manevi ziyaret noktalarından biri olan Eyüp Sultan Camii oluyor. Osmanlı padişahlarının kılıç kuşanma törenlerine ev sahipliği yapmış bu kutsal mekânda, Hz. Muhammed’in sahabelerinden Eyüp El Ensari’nin (Ebu Eyyub El-Ensari) türbesini ziyaret ediyor, caminin tarihî ve manevi atmosferini yakından hissediyoruz.\n\nArdından Haliç’in eşsiz manzarasına hâkim konumuyla İstanbul’un en özel noktalarından biri olan Pierre Loti Tepesi’ne geçiyoruz. Dileyen misafirlerimizle teleferik deneyimi yaşayarak Haliç’in panoramik manzarasını seyrediyoruz.\n\nSonraki durağımız, baharat kokuları, rengârenk dükkânları ve tarihî atmosferiyle İstanbul’un simgelerinden biri olan Mısır Çarşısı oluyor. Burada alışveriş ve serbest zaman molası veriyoruz.\n\nAlışveriş molamızın ardından İstanbul’un güzelliklerini bir de denizden keşfetmek üzere Boğaz Tekne Turu gerçekleştiriyoruz. Avrupa ve Asya kıtalarını birbirinden ayıran İstanbul Boğazı’nın eşsiz manzarası eşliğinde köprüleri, yalıları, tarihî yapıları ve sarayları denizden görme fırsatı buluyoruz.\n\nTekne turumuzun ardından akşam yemeğimizi almak üzere restoranımıza geçiyoruz. Yemek sonrasında konaklama için otelimize hareket ediyoruz."
+      },
+      {
+        "day": 3,
+        "title": "Topkapı Sarayı – Ayasofya Camii – Yerebatan Sarnıcı – Sultanahmet Camii – Hipodrom – Taksim – İstiklal Caddesi – Galata Kulesi",
+        "description": "Otelimizde alacağımız kahvaltının ardından İstanbul’un tarihî kalbine doğru yolculuğumuza başlıyoruz. İlk durağımız, Osmanlı İmparatorluğu’na yaklaşık 400 yıl boyunca yönetim merkezi ve padişahların ikametgâhı olmuş Topkapı Sarayı oluyor. Tarihî avluları, ihtişamlı yapıları ve paha biçilemez koleksiyonlarıyla Osmanlı’nın görkemli geçmişine tanıklık ediyor, rehberimizin anlatımları eşliğinde sarayın tarihini keşfediyoruz.\n\nSaray ziyaretimizin ardından öğle yemeği molamızı veriyoruz. Yemek sonrasında İstanbul’un en önemli tarihî ve mimari eserlerinden biri olan Ayasofya Camii’ne geçiyoruz. Yüzyıllar boyunca farklı medeniyetlere ev sahipliği yapmış, Bizans döneminde kilise olarak inşa edilmiş ve 1453 yılında Fatih Sultan Mehmet’in İstanbul’u fethetmesiyle camiye dönüştürülmüş bu eşsiz yapının büyüleyici mimarisini yakından görüyoruz.\n\nBir sonraki durağımız, yerin altında saklı tarihî güzellikleriyle ziyaretçilerini kendine hayran bırakan Yerebatan Sarnıcı oluyor. Bizans İmparatoru I. Justinianus döneminde inşa edilen bu görkemli yeraltı yapısında, suyun içerisinden yükselen mermer sütunlar ve gizemli atmosfer eşliğinde geçmişe doğru yolculuğa çıkıyoruz. Özellikle Medusa başlarıyla dikkat çeken bu eşsiz yapıyı keşfediyoruz.\n\nArdından mavi çinileri, görkemli kubbeleri ve zarif mimarisiyle İstanbul’un simgelerinden biri olan Sultanahmet Camii’ni ziyaret ediyoruz. Osmanlı mimarisinin en değerli eserlerinden biri olan bu muhteşem yapının tarihini ve mimari özelliklerini yakından tanıyoruz.\n\nTarihî yarımada gezimizin devamında, Osmanlı döneminde at yarışlarına ve çeşitli etkinliklere ev sahipliği yapmış Sultanahmet Hipodromu’nu görüyoruz.\n\nGünün devamında İstanbul’un modern ve hareketli yüzünü keşfetmek üzere Taksim Meydanı ve İstiklal Caddesi’ne geçiyoruz. Tarihî binaları, nostaljik tramvayı, mağazaları ve sokak sanatçılarıyla İstanbul’un en canlı noktalarından birinde serbest zaman geçiriyoruz. Dileyen misafirlerimizle İstanbul’un simgelerinden Galata Kulesi’ni de yakından görerek bol bol fotoğraf çekiyoruz.\n\nGünümüzün ardından akşam yemeğimizi almak üzere restoranımıza geçiyoruz. Yemek sonrasında otelimize dönerek konaklamamızı gerçekleştiriyoruz."
+      },
+      {
+        "day": 4,
+        "title": "Dolmabahçe Sarayı – Ortaköy – Yıldız Sarayı – Büyük Çamlıca Camii – Büyükada",
+        "description": "Otelimizde alacağımız kahvaltının ardından İstanbul’un tarihî ve mimari güzelliklerini keşfetmeye devam ediyoruz. İlk durağımız, Boğaz’ın kıyısında ihtişamıyla göz kamaştıran Dolmabahçe Sarayı oluyor. Osmanlı’nın son dönemlerinde inşa edilen bu görkemli saray, Avrupa mimarisinin zarafetiyle Osmanlı sanat anlayışını bir araya getiriyor. Cumhuriyetimizin kurucusu Gazi Mustafa Kemal Atatürk’ün hayata gözlerini yumduğu oda başta olmak üzere sarayın tarihî atmosferini yakından tanıyoruz.\n\nDolmabahçe Sarayı ziyaretimizin ardından İstanbul’un en güzel sahil semtlerinden biri olan Ortaköy’e geçiyoruz. Boğaz manzarası, tarihî Ortaköy Camii ve kendine özgü sokaklarıyla ünlü bu bölgede fotoğraf çekimi ve serbest zaman molası veriyoruz.\n\nSonraki durağımız, Osmanlı’nın son dönem tarihine ışık tutan Yıldız Sarayı oluyor. Sultan II. Abdülhamid döneminde devletin yönetim merkezi olarak kullanılan saray; köşkleri, bahçeleri, tarihî yapıları ve zarif mimarisiyle dikkat çekiyor. Osmanlı tarihinin önemli olaylarına tanıklık etmiş bu özel mekânı keşfediyoruz.\n\nArdından İstanbul’un Anadolu yakasına geçerek Cumhuriyet tarihinin en büyük camilerinden biri olan Büyük Çamlıca Camii’ni ziyaret ediyoruz. Muhteşem mimarisi, geniş avlusu ve İstanbul manzarasıyla dikkat çeken camide hem manevi atmosferi hissediyor hem de eşsiz manzaraların tadını çıkarıyoruz.\n\nGezimizin son duraklarından biri olan Büyükada için vapurumuza biniyoruz. Yaklaşık 1,5 saatlik keyifli deniz yolculuğumuzun ardından Adalar’ın en büyüğü olan Büyükada’ya ulaşıyoruz. Adanın kendine özgü sokakları, tarihî köşkleri ve doğal güzellikleri arasında keyifli vakit geçiriyoruz.\n\nÖğle yemeğimizi almak üzere restoranımıza geçiyor, yemek sonrasında misafirlerimize Büyükada’yı dilediklerince keşfedebilecekleri serbest zaman veriyoruz. Serbest zamanımızın tamamlanmasının ardından Niğde’ye dönüş yolculuğumuza başlıyoruz.\n\nBirbirinden güzel anılar, unutulmaz fotoğraflar ve İstanbul’un büyüleyici atmosferiyle tamamladığımız gezimizin ardından bir sonraki Niğkoç Travel organizasyonunda yeniden buluşmak dileğiyle misafirlerimize veda ediyoruz.\n\nİstanbul’un tarihini keşfedin, Boğaz’ın güzelliğine tanıklık edin, unutulmaz anılar biriktirin!"
+      }
+    ],
+    "included": [],
+    "excluded": [],
+    "hotel": "İstanbul’da otel konaklaması",
+    "cancellationPolicy": "Hareketten 30 gün ve öncesinde iptalde ücretin %90'ı, 29-15 gün arası %60'ı, 14-7 gün arası %30'u iade edilir; son 7 günde iade yapılmaz. Asgari katılımcı sayısına ulaşılamazsa tur, en geç 20 gün önce bildirilerek iptal edilir ve ücretin tamamı iade edilir.",
+    "boardingPoints": []
   }
 ]

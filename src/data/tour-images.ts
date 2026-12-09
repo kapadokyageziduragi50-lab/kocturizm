@@ -24,6 +24,9 @@ const bySlug: Record<string, Photo[]> = {
   "bodrum-datca-mavi-yolculuk": [photos.bodrum],
   "antalya-kaleici-aspendos-ucakli": [photos.antalya],
   "istanbul-bogaz-tarihi-yarimada": [photos.istanbul],
+  "istanbul-turu": [
+    p("istanbul-turu-kapak", "Gün doğumunda Ortaköy Camii ve Boğaz Köprüsü, İstanbul"),
+  ],
   "kuzey-ege-turu": [
     p("kuzey-ege-kapak", "Sahil, kaya mezarları ve teknesiyle Ege kıyısı; cip safari eğlencesi", true),
   ],
