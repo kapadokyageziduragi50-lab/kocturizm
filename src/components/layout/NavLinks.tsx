@@ -12,8 +12,8 @@ const menus: Item[] = [
   { href: "/turlar", label: "Turlar", match: "all", items: [{ href: "/turlar", label: "Tüm Turlar" }, { href: "/turlar?grup=yurtici", label: "Yurt İçi Turları" }, { href: "/turlar?grup=yurtdisi", label: "Yurt Dışı Turları" }, { href: "/turlar?grup=kiralama", label: "Otobüs Kiralama" }, { href: "/turlar?grup=bilet", label: "Uçak Bileti" }, { href: "/turlar?sehir=Nev%C5%9Fehir", label: "Nevşehir Çıkışlı Turlar" }, { href: "/turlar?sehir=Kayseri", label: "Kayseri Çıkışlı Turlar" }] },
   { href: "/turlar?grup=yurtici", label: "Yurt İçi", match: "yurtici", items: sub("yurtici") },
   { href: "/turlar?grup=yurtdisi", label: "Yurt Dışı", match: "yurtdisi", items: sub("yurtdisi") },
-  { href: "/turlar?sehir=Nev%C5%9Fehir", label: "Nevşehir Çıkışlı Turlar", match: "sehir:Nevşehir", wide: true },
-  { href: "/turlar?sehir=Kayseri", label: "Kayseri Çıkışlı Turlar", match: "sehir:Kayseri", wide: true },
+  { href: "/turlar?sehir=Nev%C5%9Fehir", label: "Nevşehir Çıkışlı", match: "sehir:Nevşehir", wide: true },
+  { href: "/turlar?sehir=Kayseri", label: "Kayseri Çıkışlı", match: "sehir:Kayseri", wide: true },
   { href: "/turlar?grup=kiralama", label: "Otobüs Kiralama", match: "kiralama" },
   { href: "/turlar?grup=bilet", label: "Uçak Bileti", match: "bilet" },
   { href: "/kampanyalar", label: "Kampanyalar", match: "kampanya" },
@@ -38,7 +38,7 @@ export function NavLinks() {
               {m.items.map((i) => <Link key={i.href} href={i.href} className="block rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-navy">{i.label}</Link>)}
             </div>
           </div>
-        ) : <Link key={m.label} href={m.href} aria-current={on ? "page" : undefined} className={cn(link, m.wide && "hidden min-[1500px]:inline-flex")}>{m.label}</Link>;
+        ) : <Link key={m.label} href={m.href} aria-current={on ? "page" : undefined} className={cn(link, m.wide && "hidden whitespace-nowrap min-[1500px]:inline-flex")}>{m.label}</Link>;
       })}
     </nav>
   );
