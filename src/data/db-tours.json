@@ -459,5 +459,84 @@
     "hideBaggage": true,
     "weeklyDay": 0,
     "programNote": "Misafirlerimiz ile vedalaşıyoruz. Turun sonuna geliyoruz."
+  },
+  {
+    "slug": "olimpos-adrasan-tatili",
+    "title": "Olimpos Adrasan Tatili",
+    "category": "antalya",
+    "destination": "Olimpos – Adrasan",
+    "region": "Akdeniz",
+    "summary": "Olimpos ve Adrasan'ı kapsayan 3 gece 4 günlük tatil turu.",
+    "transport": "otobus",
+    "departureCity": "Niğde",
+    "nights": 3,
+    "days": 4,
+    "price": 9500,
+    "departureDays": [],
+    "minPeople": 18,
+    "maxPeople": 46,
+    "capacity": 46,
+    "rating": 0,
+    "reviewCount": 0,
+    "highlights": [
+      "Olimpos",
+      "Adrasan"
+    ],
+    "itinerary": [
+      {
+        "day": 1,
+        "title": "Niğde’den Hareket",
+        "description": "Niğde’den 23.00 Hareket Ediyoruz."
+      },
+      {
+        "day": 2,
+        "title": "Olimpos Sahili",
+        "description": "Sabah saat 08:00 - 09:00 arasında Yazır Kumluca mevkiinde bulunan Köfteci Yusuf'a varış. Kahvaltı molamızın ardından otelimize hareket ediyoruz.\n\nSaat 10:30 - 11:00 sularında otelimize varış ve odalara yerleşme.\n\nSaat 13:00 - 13:30 arasında otelimizden hareket ederek otobüsümüzle Olimpos Sahili'ne gidiyoruz.\n\nOlimpos Sahili'ne varışın ardından yüzme molası ve serbest zaman.\n\nSaat 17:30'da otobüsümüzde buluşarak otelimize dönüş yapıyoruz.\n\nOtelde akşam yemeği ve konaklama.\n\nAkşam yemeğinin ardından dileyen misafirlerimiz ekstra ücretli olarak Çıralı Yanartaş turuna katılabilirler."
+      },
+      {
+        "day": 3,
+        "title": "Adrasan – Suluada Tekne Turu",
+        "description": "Otelde alacağımız sabah kahvaltısının ardından saat 08:00'de hareket ediyoruz.\n\nAdrasan Sahili'ne ulaşıyoruz. Otobüsümüz otoparka park ettikten sonra kısa bir yürüyüş yaparak sahilde bizi bekleyen teknemize biniyoruz.\n\nGün boyu sürecek olan, öğle yemekli Suluada Tekne Turu'na katılıyoruz. Tur boyunca Suluada'nın eşsiz koylarında yüzme molaları ve serbest zaman imkânı buluyoruz.\n\nSaat 16:00 - 17:00 arasında tekne turumuz sona eriyor ve Adrasan Sahili'ne geri dönüyoruz. Ardından otobüsümüzle otelimize hareket ediyoruz.\n\nOtelde akşam yemeği. ( Fiyata dahil )\n\nSaat 21:00'de otel önünde buluşarak otobüsümüzle Shadow Bar'a gidiyoruz.\n\nSaat 00:00'da Shadow Bar'dan ayrılarak otelimize dönüş yapıyoruz."
+      },
+      {
+        "day": 4,
+        "title": "Adrasan Sahili",
+        "description": "Otelde alacağımız sabah kahvaltısının ardından saat 10:00'da hareket ediyoruz.\n\nAdrasan Sahili'ne ulaşıyoruz. Burada, yeme-içme hizmeti aldığımız ve sahile oldukça yakın konumda bulunan işletmede serbest zaman veriyoruz. İşletmenin denize uzaklığı yaklaşık 50 metre olup, misafirlerimiz gün boyunca denizin ve güneşin tadını çıkarabilirler.\n\nAdrasan'ın eşsiz atmosferinde doyasıya yüzme molası ve serbest zamanın ardından saat 15:30'da sahilden ayrılarak otelimize hareket ediyoruz.\n\nOtele varışımızın ardından, dileyen misafirlerimiz için ekstra ücretli ATV turu düzenlenmektedir. ATV turuna katılmak isteyen misafirlerimizle belirlenen saatte buluşarak keyifli bir maceraya çıkıyoruz.\n\nAkşam saatlerinde otelimizde akşam yemeğimizi alıyoruz."
+      },
+      {
+        "day": 5,
+        "title": "Köprülü Kanyon – Dönüş",
+        "description": "Otelde alacağımız sabah kahvaltısının ardından saat 08:00'de hareket ediyoruz.\n\nDoğanın eşsiz güzellikleriyle ünlü Köprülü Kanyon'a ulaşıyoruz. Burada, rafting yapmak isteyen misafirlerimizle birlikte profesyonel rehberler eşliğinde heyecan dolu rafting aktivitemizi gerçekleştiriyoruz.\n\nRafting etkinliğimizin ardından öğle yemeğimizi alıyor ve kısa bir dinlenme molası veriyoruz.\n\nKeyifli geçen etkinliğimizin ardından dönüş yolculuğumuza başlıyoruz. Yol boyunca vereceğimiz molaların ardından bir başka organizasyonda buluşmak üzere siz değerli misafirlerimizle vedalaşıyoruz.\n\nTurumuzun Sonu bir sonraki Niğkoç Turizm turlarında görüşmek üzere vedalaşıyoruz."
+      }
+    ],
+    "included": [
+      "Turizm otobüsleri ile ulaşım",
+      "3 gece otel konaklaması",
+      "Otelde 3 akşam yemeği",
+      "Otelde 3 sabah kahvaltısı",
+      "Olimpos Sahili transfer",
+      "Adrasan Sahili transfer",
+      "Shadow Bar transfer",
+      "Seyahat sigortası",
+      "Araç içi ikramlar",
+      "Niğtur Travel refakatı"
+    ],
+    "excluded": [
+      "İlk gün sabah kahvaltısı",
+      "Suluada Tekne Turu (öğlen yemekli)",
+      "Rafting (öğlen yemekli)",
+      "Çıralı Yanartaş",
+      "ATV turu",
+      "Tüplü dalış",
+      "Zipline",
+      "Yamaç paraşütü",
+      "Kişisel harcamalar",
+      "(Ekstra ücretli aktivitelere katılmak isteğe bağlıdır)"
+    ],
+    "hotel": "Otel bilgisi eklenecektir",
+    "cancellationPolicy": "Hareketten 30 gün ve öncesinde iptalde ücretin %90'ı, 29-15 gün arası %60'ı, 14-7 gün arası %30'u iade edilir; son 7 günde iade yapılmaz. Asgari katılımcı sayısına ulaşılamazsa tur, en geç 20 gün önce bildirilerek iptal edilir ve ücretin tamamı iade edilir.",
+    "boardingPoints": [
+      "Niğde Merkez Ofis önü"
+    ]
   }
 ]
