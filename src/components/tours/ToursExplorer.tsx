@@ -59,7 +59,7 @@ export function ToursExplorer({ tours, initial, eurRate, heading, headingIcon, w
   const MAX_PRICE = foreign ? 150000 : 20000;
   const STEP = foreign ? 1000 : 500;
   const money = (v: number) => (foreign && eurRate ? `€${new Intl.NumberFormat("tr-TR").format(Math.round(v / eurRate))}` : `₺${new Intl.NumberFormat("tr-TR").format(v)}`);
-  const cities = useMemo(() => [...new Set(tours.map((t) => t.departureCity))].sort((a, b) => a.localeCompare(b, "tr")), [tours]);
+  const cities = useMemo(() => [...new Set([...tours.map((t) => t.departureCity), "Nevşehir", "Kayseri"])].sort((a, b) => a.localeCompare(b, "tr")), [tours]);
   const [group] = useState<GroupId | "">(groups.some((g) => g.id === initial.grup) ? (initial.grup as GroupId) : "");
   const [regions, setRegions] = useState<string[]>(csv(initial.bolge));
   const [countries, setCountries] = useState<string[]>(csv(initial.ulke));
@@ -230,7 +230,7 @@ export function ToursExplorer({ tours, initial, eurRate, heading, headingIcon, w
           </>
         ) : (
           <div className="rounded-2xl border border-dashed p-10 text-center">
-            <p className="mb-4 text-slate-600">Kriterlere uygun tur bulunamadı.</p>
+            <p className="mb-4 text-slate-600">{city && !tours.some((t) => t.departureCity === city) ? `Şu anda ${city} çıkışlı planlanmış tur bulunmuyor. Size özel program için bize yazabilir veya diğer çıkış şehirlerindeki turlara bakabilirsiniz.` : "Kriterlere uygun tur bulunamadı."}</p>
             <button type="button" onClick={reset} className="h-11 rounded-xl bg-navy px-6 text-sm font-bold text-white">Filtreleri Temizle</button>
           </div>
         )}
