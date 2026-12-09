@@ -62,6 +62,8 @@ export interface Tour {
   highlightsTitle?: string;
   /** Turun ayrıca listelendiği ek kategoriler (örn. yurt dışı turun Karadeniz/yurt içi listesinde de görünmesi) */
   extraCategories?: CategoryId[];
+  /** Tur programının sonunda mavi kutuda gösterilen kısa not (örn. dönüş saati) */
+  programNote?: string;
   /** "Önemli Bilgiler" bölümünün altında gösterilen tura özel uyarı bloğu */
   extraInfo?: { title: string; items: string[]; note?: string; navLabel?: string };
   /** Tura özel iade tablosu (sözleşme bölümünde standart/günübirlik tablo yerine gösterilir) */

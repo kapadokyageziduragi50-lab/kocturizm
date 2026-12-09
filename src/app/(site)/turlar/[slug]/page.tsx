@@ -129,6 +129,9 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
                 </li>
               ))}
             </ol>
+            {tour.programNote && (
+              <p className="mt-4 flex items-center gap-3 rounded-xl border border-sky-200 bg-sky-50 p-4 text-sm font-semibold text-sky-900"><Bus className="size-5 shrink-0 text-sky-600" aria-hidden />{tour.programNote}</p>
+            )}
           </section>
 
           <section id="dahil" aria-labelledby="dahil-b" className="grid scroll-mt-44 gap-4 md:grid-cols-2">
