@@ -20,7 +20,7 @@ export function CityBanners() {
             <span className="block text-base font-extrabold uppercase leading-tight tracking-tight sm:text-xl">{b.title}</span>
             <span className="mt-1 flex items-center gap-1.5 text-[11px] font-medium sm:text-xs">
               <span className="flex" aria-hidden>{Array.from({ length: 5 }).map((_, i) => <Star key={i} className="size-3 fill-amber-300 text-amber-300" />)}</span>
-              Her Hafta Kesin Kalkışlı Turlar
+              Her Hafta Hareketli Turlar
             </span>
           </span>
           <span className="relative shrink-0 rounded-xl bg-white px-3 py-2 text-center leading-tight text-navy shadow-lg transition-transform group-hover:scale-105">
