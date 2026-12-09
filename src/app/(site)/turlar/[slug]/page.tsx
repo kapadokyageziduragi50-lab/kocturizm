@@ -74,14 +74,14 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
             <p className="mt-3 text-slate-600">{tour.summary}</p>
             <div className="mt-4"><ShareButtons title={tour.title} whatsappUrl={rental ? waLink(getCompany().kiralamaTelefon) : waUrlOf(getCompany())} telefon={rental ? getCompany().kiralamaTelefon : getCompany().telefon} /></div>
           </div>
-          <SectionNav hide={rental ? ["tarihler", "yorumlar", "sozlesme"] : []} extra={tour.extraInfo ? { id: "ozel-kurallar", label: tour.extraInfo.navLabel ?? "Önemli Kurallar" } : undefined} />
+          <SectionNav hide={[...(rental ? ["tarihler", "yorumlar", "sozlesme"] : []), ...(tour.highlights.length ? [] : ["one-cikanlar"])]} extra={tour.extraInfo ? { id: "ozel-kurallar", label: tour.extraInfo.navLabel ?? "Önemli Kurallar" } : undefined} />
 
-          <section id="one-cikanlar" aria-labelledby="one-cikanlar-b" className="scroll-mt-44">
+          {tour.highlights.length > 0 && <section id="one-cikanlar" aria-labelledby="one-cikanlar-b" className="scroll-mt-44">
             <h2 id="one-cikanlar-b" className={h2}>{tour.highlightsTitle ?? "Tur Öne Çıkanlar"}</h2>
             <ul className="grid gap-2 sm:grid-cols-2">
               {tour.highlights.map((h) => <li key={h} className="flex items-center gap-2 rounded-xl bg-slate-50 px-4 py-3 text-sm">{tour.highlightIcon === "pin" ? <MapPin className="size-4 shrink-0 text-navy" aria-hidden /> : <Check className="size-4 shrink-0 text-emerald-600" aria-hidden />} {h}</li>)}
             </ul>
-          </section>
+          </section>}
 
           {tour.importantNotice && tour.importantNotice.length > 0 && (
             <section id="onemli-bilgilendirme" aria-labelledby="onemli-b" className="scroll-mt-44">

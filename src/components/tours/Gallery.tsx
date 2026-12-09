@@ -16,7 +16,7 @@ export function Gallery({ tour }: { tour: Tour }) {
   const slides: Slide[] = real
     ? photos.map((ph) => ({ src: ph.src, pos: "center", caption: "", alt: ph.alt, contain: ph.contain }))
     : [
-        { src: `/img/${tour.category}.svg`, pos: "center", caption: tour.highlights[0] },
+        { src: `/img/${tour.category}.svg`, pos: "center", caption: tour.highlights[0] ?? tour.destination },
         { src: "/img/hero.svg", pos: "30% center", caption: tour.highlights[1] ?? tour.destination },
         { src: `/img/${tour.category}.svg`, pos: "left bottom", caption: tour.highlights[2] ?? tour.destination },
         { src: `/img/${tour.category}.svg`, pos: "right top", caption: tour.highlights[3] ?? tour.destination },
