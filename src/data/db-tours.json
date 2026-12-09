@@ -286,6 +286,9 @@
       ],
       "note": "Önemli: Bu şartları taşımayan misafirlerimizin sınır geçişine izin verilmeyecektir. Lütfen tur öncesinde kimliklerinizi kontrol ediniz.",
       "navLabel": "Batum Kuralları"
-    }
+    },
+    "extraCategories": [
+      "karadeniz"
+    ]
   }
 ]
