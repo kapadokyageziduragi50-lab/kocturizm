@@ -76,9 +76,9 @@ export function Header({ info }: { info: SiteInfo }) {
         </div>
       </div>
       <div className="border-b bg-white">
-        <div className="mx-auto flex h-[80px] max-w-[1520px] sm:h-[96px] items-center justify-between gap-4 px-4">
+        <div className="mx-auto flex h-[92px] max-w-[1520px] sm:h-[112px] items-center justify-between gap-4 px-4">
           <Link href="/" className="inline-flex shrink-0 items-center" aria-label={`${company.agencyName} ana sayfa`}>
-            <Image src="/img/logo-kis.webp" alt={`${company.agencyName} logosu`} width={900} height={300} priority className="h-[72px] w-auto sm:h-[88px]" />
+            <Image src="/img/logo-kis.webp" alt={`${company.agencyName} logosu`} width={900} height={300} priority className="h-[84px] w-auto sm:h-[104px]" />
           </Link>
           <Suspense fallback={<div className="hidden lg:block lg:w-[560px]" />}><NavLinks /></Suspense>
           <div className="hidden items-center gap-2 lg:flex">
