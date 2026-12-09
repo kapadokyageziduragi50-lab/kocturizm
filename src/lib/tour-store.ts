@@ -29,7 +29,13 @@ function ensureSeeded() {
  * İlk çalışmada mevcut kayıtlar yalnızca işaretlenir (üzerine yazılmaz).
  */
 function syncSeedTours() {
+  // Bir kereye mahsus: kaldırılıp sonradan koda geri eklenen turların eşitleme işareti temizlenir ki yeniden eklensin.
+  if (!one("SELECT 1 FROM settings WHERE key = 'seedfix_geri_ekleme'")) {
+    for (const t of seedTours) if (!one("SELECT 1 FROM tours WHERE slug = ?", t.slug)) run("DELETE FROM settings WHERE key = ?", "seedhash:" + t.slug);
+    run("INSERT OR REPLACE INTO settings (key, value) VALUES ('seedfix_geri_ekleme', '1')");
+  }
   for (const slug of removedTourSlugs) {
+    run("DELETE FROM settings WHERE key = ?", "seedhash:" + slug);
     if (!one("SELECT 1 FROM tours WHERE slug = ?", slug)) continue;
     if (one("SELECT 1 FROM reservations WHERE tour_slug = ?", slug)) run("UPDATE tours SET active = 0 WHERE slug = ?", slug);
     else run("DELETE FROM tours WHERE slug = ?", slug);

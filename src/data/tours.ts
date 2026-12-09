@@ -99,7 +99,28 @@ const standardCancel =
 
 export type RawTour = Omit<Tour, "departures"> & { departureDays: string[] };
 
-const baseTours: RawTour[] = [];
+const baseTours: RawTour[] = [
+  {
+    slug: "dogu-karadeniz-yaylalar-ucakli", badge: "Doğa Turu",
+    title: "Uçaklı Batum Dahil Doğu Karadeniz & Yaylalar Turu",
+    category: "karadeniz", destination: "Trabzon – Rize – Ayder", region: "Doğu Karadeniz",
+    summary: "Sümela Manastırı, Uzungöl, Ayder Yaylası ve Zil Kale… Trabzon girişli, Rize çıkışlı tam kapsamlı Karadeniz rotası.",
+    transport: "ucak", departureCity: "İstanbul", nights: 4, days: 5, price: 18750, oldPrice: 21200,
+    departureDays: ["05-21", "06-18", "07-09", "08-06"],
+    minPeople: 12, maxPeople: 35, rating: 4.9, reviewCount: 538,
+    highlights: ["Sümela Manastırı", "Uzungöl", "Ayder Yaylası ve kaplıcaları", "Zil Kale ve Fırtına Vadisi", "Ayasofya Müzesi (Trabzon)"],
+    itinerary: [
+      { day: 1, title: "İstanbul – Trabzon", description: "Uçuş, Trabzon şehir turu: Ayasofya, Atatürk Köşkü, Boztepe çay bahçesi." },
+      { day: 2, title: "Sümela – Uzungöl", description: "Altındere Vadisi'nde Sümela Manastırı ziyareti, Uzungöl'de serbest zaman ve konaklama." },
+      { day: 3, title: "Rize – Ayder Yaylası", description: "Çay bahçeleri, Zil Kale ve Fırtına Vadisi, Ayder'de kaplıca ve yayla yemeği." },
+      { day: 4, title: "Çamlıhemşin – Pokut", description: "Çamlıhemşin köprüleri, Pokut Yaylası manzarası (hava koşullarına bağlı), Rize'de çay tadımı." },
+      { day: 5, title: "Rize – Artvin Havalimanı – İstanbul", description: "Transfer ve İstanbul'a dönüş uçuşu." },
+    ],
+    included: ["Gidiş-dönüş uçak bileti", "4 gece otel (kahvaltı + 2 akşam yemeği)", "Tüm transferler", "Rehberlik", "Zorunlu seyahat sigortası"],
+    excluded: ["Müze girişleri", "Öğle yemekleri", "Kişisel harcamalar"],
+    hotel: "Uzungöl ve Ayder'de 3-4* dağ otelleri", cancellationPolicy: standardCancel,
+  },
+];
 
 
 const extraTours: RawTour[] = [
@@ -198,7 +219,6 @@ import dbTours from "./db-tours.json";
 /** Sitedan kaldırılan turlar: sunucu açılırken veritabanından silinir (rezervasyonu olan pasife alınır). Böylece kaldırma pull ile herkese ulaşır. */
 export const removedTourSlugs: string[] = [
   "kapadokya-balon-ucakli-3-gece",
-  "dogu-karadeniz-yaylalar-ucakli",
   "bati-karadeniz-amasra-safranbolu",
   "gap-mardin-sanliurfa-nemrut-ucakli",
   "gaziantep-lezzet-turu-otobus",
