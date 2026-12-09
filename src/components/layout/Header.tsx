@@ -106,7 +106,7 @@ export function Header({ info }: { info: SiteInfo }) {
               </nav>
             </SheetContent>
           </Sheet>
-          <AuthSheet open={authOpen} onOpenChange={setAuthOpen} onAuth={setUser} />
+          <AuthSheet open={authOpen} onOpenChange={setAuthOpen} onAuth={setUser} agencyName={company.agencyName} />
         </div>
       </div>
     </header>

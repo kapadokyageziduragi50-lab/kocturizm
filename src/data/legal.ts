@@ -42,6 +42,17 @@ export const buildLegalDocs = (c: Company): LegalDoc[] => [
     ],
   },
   {
+    slug: "uyelik-sozlesmesi", title: "Üyelik Sözleşmesi",
+    sections: [
+      { h: "1. Taraflar", p: [`Bu sözleşme, ${c.legalName} (${c.adres}) ile internet sitesine üye olan kullanıcı arasında kurulur.`] },
+      { h: "2. Üyelik", p: ["Üyelik ücretsizdir. Üye, kayıt sırasında verdiği ad, soyad, telefon ve e-posta bilgilerinin doğru ve güncel olmasından, şifresinin gizliliğinden sorumludur."] },
+      { h: "3. Hizmetin Kapsamı", p: ["Üyelik; rezervasyonlarınızı görüntülemenizi, favori turlarınızı ve iletişim bilgilerinizi hızlıca kullanmanızı sağlar. Rezervasyonlar ayrıca Paket Tur Sözleşmesi hükümlerine tabidir."] },
+      { h: "4. Ticari İletiler", p: ["Kampanya ve tanıtım mesajları yalnızca üyenin kayıt sırasında verdiği açık onay ile gönderilir. Onay dilediğiniz zaman geri alınabilir; bunun için bize e-posta ile ya da telefonla ulaşmanız yeterlidir."] },
+      { h: "5. Kişisel Veriler", p: ["Kişisel verileriniz KVKK Aydınlatma Metni kapsamında işlenir."] },
+      { h: "6. Fesih", p: [`Üye dilediği zaman üyeliğinin silinmesini ${c.eposta} adresinden talep edebilir. Acenta, kötüye kullanım halinde üyeliği sonlandırabilir.`] },
+    ],
+  },
+  {
     slug: "gizlilik-ve-cerez-politikasi", title: "Gizlilik ve Çerez Politikası",
     sections: [
       { h: "Çerezler", p: ["Sitemiz, çalışması için zorunlu çerezleri ve tercihinize bağlı olarak analiz çerezlerini kullanabilir. Tercihinizi çerez bandından belirleyebilirsiniz."] },

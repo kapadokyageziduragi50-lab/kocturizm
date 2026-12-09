@@ -48,10 +48,12 @@ await page.evaluate(() => localStorage.setItem("nigkoc-cerez", "zorunlu"));
 await page.reload({ waitUntil: "networkidle" });
 await page.getByRole("button", { name: "Giriş Yap / Üye Ol" }).first().click();
 await page.getByRole("button", { name: "Üye Ol" }).first().click();
-await page.fill("#ad", "Test Kullanıcı");
+await page.fill("#ad", "Test");
+await page.fill("#soyad", "Kullanıcı");
+await page.fill("#tel", "0532 111 22 33");
 await page.fill("#eposta", email);
 await page.fill("#sifre", "sifre12345");
-await page.getByRole("button", { name: "Üye Ol" }).last().click();
+await page.getByRole("button", { name: "HEMEN ÜYE OL" }).click();
 await page.getByText("Test", { exact: false }).first().waitFor({ timeout: 8000 }).catch(() => {});
 ok("üyelik: başlıkta ad görünüyor", await page.getByRole("link", { name: "Test" }).first().isVisible().catch(() => false));
 
