@@ -40,7 +40,6 @@ const links = [
   { href: "/turlar?sehir=Nev%C5%9Fehir", label: "Nevşehir Çıkışlı Turlar" },
   { href: "/turlar?sehir=Kayseri", label: "Kayseri Çıkışlı Turlar" },
   { href: "/turlar?grup=kiralama", label: "Otobüs Kiralama" },
-  { href: "/turlar?grup=bilet", label: "Uçak Bileti" },
   { href: "/kampanyalar", label: "Kampanyalar" },
 ];
 
@@ -80,8 +79,8 @@ export function Header({ info }: { info: SiteInfo }) {
           <Link href="/" className="inline-flex shrink-0 items-center" aria-label={`${company.agencyName} ana sayfa`}>
             <Image src="/img/logo.webp" alt={`${company.agencyName} logosu`} width={900} height={185} priority className="h-10 w-auto sm:h-12" />
           </Link>
-          <Suspense fallback={<div className="hidden lg:block lg:w-[560px]" />}><NavLinks /></Suspense>
-          <div className="hidden items-center gap-2 lg:flex">
+          <Suspense fallback={<div className="hidden min-[1440px]:block min-[1440px]:w-[560px]" />}><NavLinks /></Suspense>
+          <div className="hidden items-center gap-2 min-[1440px]:flex">
             <Link href="/turlar" aria-label="Tur ara" className="inline-flex size-11 items-center justify-center rounded-full bg-sky-50 text-navy hover:bg-sky-100"><Search className="size-5" aria-hidden /></Link>
             <Link href="/favoriler" aria-label={favCount > 0 ? `Favorilerim (${favCount})` : "Favorilerim"} className="relative inline-flex size-11 items-center justify-center rounded-full bg-sky-50 text-navy hover:bg-sky-100"><Heart className="size-5" aria-hidden />{favCount > 0 && <span className="absolute -right-1 -top-1 rounded-full bg-action px-1.5 text-[10px] font-bold text-white">{favCount}</span>}</Link>
             <Link href="/sepetim" aria-label={`Sepetim (${cartCount})`} className="relative inline-flex size-11 items-center justify-center rounded-full bg-sky-50 text-navy hover:bg-sky-100"><ShoppingCart className="size-5" aria-hidden />{cartCount > 0 && <span className="absolute -right-1 -top-1 rounded-full bg-action px-1.5 text-[10px] font-bold text-white">{cartCount}</span>}</Link>
@@ -91,8 +90,8 @@ export function Header({ info }: { info: SiteInfo }) {
               <button type="button" onClick={() => setAuthOpen(true)} className="inline-flex h-11 items-center gap-2 rounded-full bg-navy px-5 text-sm font-bold text-white hover:bg-navy-light"><UserCircle className="size-5" aria-hidden /> Giriş Yap / Üye Ol</button>
             )}
           </div>
-          <Link href="/sepetim" aria-label={`Sepetim (${cartCount})`} className="relative ml-auto inline-flex size-11 items-center justify-center rounded-lg text-navy hover:bg-slate-100 lg:hidden"><ShoppingCart className="size-6" aria-hidden />{cartCount > 0 && <span className="absolute right-0 top-0 rounded-full bg-action px-1.5 text-[10px] font-bold text-white">{cartCount}</span>}</Link>
-          <button type="button" aria-label="Menüyü aç" onClick={() => setOpen(true)} className="inline-flex size-11 items-center justify-center rounded-lg text-navy hover:bg-slate-100 lg:hidden"><Menu className="size-6" /></button>
+          <Link href="/sepetim" aria-label={`Sepetim (${cartCount})`} className="relative ml-auto inline-flex size-11 items-center justify-center rounded-lg text-navy hover:bg-slate-100 min-[1440px]:hidden"><ShoppingCart className="size-6" aria-hidden />{cartCount > 0 && <span className="absolute right-0 top-0 rounded-full bg-action px-1.5 text-[10px] font-bold text-white">{cartCount}</span>}</Link>
+          <button type="button" aria-label="Menüyü aç" onClick={() => setOpen(true)} className="inline-flex size-11 items-center justify-center rounded-lg text-navy hover:bg-slate-100 min-[1440px]:hidden"><Menu className="size-6" /></button>
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetContent side="right">
               <SheetTitle className="px-5 pt-5 text-lg font-bold text-navy">Menü</SheetTitle>
