@@ -59,7 +59,7 @@ export async function registerUser(input: { firstName: string; lastName: string;
   return { ok: true, name };
 }
 
-export async function loginUser(input: { email: string; password: string }): Promise<{ ok: true; name: string } | Fail> {
+export async function loginUser(input: { email: string; password: string; remember?: boolean }): Promise<{ ok: true; name: string } | Fail> {
   const email = clean(input.email, 120).toLowerCase(), password = String(input.password ?? "");
   const KEY = `login:${email}`;
   if (isBlocked(KEY, 8, 15 * 60_000)) return fail("Çok fazla başarısız deneme. Lütfen 15 dakika sonra tekrar deneyin.");
@@ -67,7 +67,7 @@ export async function loginUser(input: { email: string; password: string }): Pro
   const ok = u ? safeEqual(hashPassword(password, u.salt), u.pass_hash) : (hashPassword(password, "x"), false);
   if (!u || !ok) { recordFailure(KEY); return fail("E-posta veya şifre hatalı."); }
   clearFailures(KEY);
-  await startUserSession(u.id);
+  await startUserSession(u.id, input.remember === true);
   return { ok: true, name: u.name };
 }
 

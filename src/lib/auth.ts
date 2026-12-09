@@ -41,8 +41,11 @@ export function safeEqual(a: string, b: string) {
   return crypto.timingSafeEqual(x, y);
 }
 
-export async function startUserSession(userId: number) {
-  (await cookies()).set(SESSION, makeToken(String(userId), 30 * DAY), cookieOpts(30 * 24 * 3600));
+/** remember=true: 30 gün kalıcı çerez; false: tarayıcı kapanınca biten oturum çerezi (belirteç en çok 1 gün geçerli). */
+export async function startUserSession(userId: number, remember = true) {
+  const jar = await cookies();
+  if (remember) jar.set(SESSION, makeToken(String(userId), 30 * DAY), cookieOpts(30 * 24 * 3600));
+  else { const { maxAge: _m, ...o } = cookieOpts(0); void _m; jar.set(SESSION, makeToken(String(userId), DAY), o); }
 }
 export async function endUserSession() { (await cookies()).delete(SESSION); }
 export async function getUser(): Promise<UserRow | null> {
