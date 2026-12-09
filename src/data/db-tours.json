@@ -350,5 +350,42 @@
       "19.30 – Nevşehir İtfaiye önü"
     ],
     "highlightsTitle": "Gezilecek Şehirler"
+  },
+  {
+    "slug": "eskisehir-turu",
+    "badge": "Günübirlik Tur",
+    "title": "Eskişehir Turu",
+    "category": "ege",
+    "destination": "Eskişehir",
+    "region": "İç Anadolu",
+    "summary": "Niğde kalkışlı günübirlik Eskişehir turu.",
+    "transport": "otobus",
+    "departureCity": "Niğde",
+    "nights": 0,
+    "days": 1,
+    "price": 1999,
+    "departureDays": [],
+    "minPeople": 18,
+    "maxPeople": 46,
+    "capacity": 46,
+    "rating": 0,
+    "reviewCount": 0,
+    "highlights": [
+      "Eskişehir"
+    ],
+    "itinerary": [
+      {
+        "day": 1,
+        "title": "Tur programı eklenecektir",
+        "description": "Tur programı eklenecektir."
+      }
+    ],
+    "included": [],
+    "excluded": [],
+    "hotel": "Günübirlik (konaklama yok)",
+    "cancellationPolicy": "Hareketten 30 gün ve öncesinde iptalde ücretin %90'ı, 29-15 gün arası %60'ı, 14-7 gün arası %30'u iade edilir; son 7 günde iade yapılmaz. Asgari katılımcı sayısına ulaşılamazsa tur, en geç 20 gün önce bildirilerek iptal edilir ve ücretin tamamı iade edilir.",
+    "boardingPoints": [
+      "Niğde Merkez Ofis önü"
+    ]
   }
 ]
