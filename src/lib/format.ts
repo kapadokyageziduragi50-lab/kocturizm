@@ -8,7 +8,8 @@ export const formatShortDate = (iso: string) =>
   new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "short" }).format(new Date(iso));
 
 /** Süre etiketi. Kiralama/bilet gibi konaklamasız hizmetlerde "Günübirlik"; konaklamasız turlarda "0 Gece / 1 Gün". */
-export const durationLabel = (nights: number, days: number, category?: string) =>
+export const durationLabel = (nights: number, days: number, category?: string, text?: string) =>
+  text ? text :
   nights === 0 && (!category || category === "kiralama" || category === "bilet") ? (days <= 1 ? "Günübirlik" : `${days} Gün`) : `${nights} Gece / ${days} Gün`;
 
 /** Bugünden verilen ISO tarihe kalan gün (geçmişse negatif). */
