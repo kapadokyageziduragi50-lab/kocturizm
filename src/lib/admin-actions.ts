@@ -112,6 +112,7 @@ export async function saveTour(formData: FormData) {
     hotel: text(formData.get("hotel"), 200), cancellationPolicy: text(formData.get("cancellationPolicy"), 1200) || standardCancellation,
     ...((text(formData.get("tourCode"), 30) || prev?.raw.tourCode) ? { tourCode: text(formData.get("tourCode"), 30) || prev?.raw.tourCode } : {}),
     ...(weeklyDay !== undefined ? { weeklyDay } : {}),
+    ...(prev?.raw.boardingNote ? { boardingNote: prev.raw.boardingNote } : {}),
     ...(prev?.raw.boardingLinks ? { boardingLinks: prev.raw.boardingLinks } : {}),
     ...(prev?.raw.durationText ? { durationText: prev.raw.durationText } : {}),
     ...(prev?.raw.programNote ? { programNote: prev.raw.programNote } : {}),

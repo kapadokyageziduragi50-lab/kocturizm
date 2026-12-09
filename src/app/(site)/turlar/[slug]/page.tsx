@@ -115,6 +115,7 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
                     </li>
                   ))}
                 </ol>
+                {tour.boardingNote && <p className="mt-4 flex items-start gap-2 rounded-xl bg-amber-400 px-4 py-3 text-sm font-bold text-amber-950"><AlertTriangle className="mt-0.5 size-4 shrink-0" aria-hidden />{tour.boardingNote}</p>}
               </div>
             </section>
           )}
