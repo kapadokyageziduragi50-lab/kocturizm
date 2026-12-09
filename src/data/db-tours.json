@@ -436,8 +436,11 @@
     "hotel": "Günübirlik (konaklama yok)",
     "cancellationPolicy": "Hareketten 30 gün ve öncesinde iptalde ücretin %90'ı, 29-15 gün arası %60'ı, 14-7 gün arası %30'u iade edilir; son 7 günde iade yapılmaz. Asgari katılımcı sayısına ulaşılamazsa tur, en geç 20 gün önce bildirilerek iptal edilir ve ücretin tamamı iade edilir.",
     "boardingPoints": [
-      "Niğde Merkez Ofis önü"
+      "05.00 – Ömer Halisdemir Üniversitesi"
     ],
-    "durationText": "Günübirlik"
+    "durationText": "Günübirlik",
+    "boardingLinks": {
+      "Ömer Halisdemir Üniversitesi": "https://www.google.com/maps/search/?api=1&query=%C3%96mer%20Halisdemir%20%C3%9Cniversitesi%2C%20Sar%C4%B1k%C3%B6pr%C3%BC%2C%2051000%20Ni%C4%9Fde%20Merkez%2FNi%C4%9Fde"
+    }
   }
 ]
