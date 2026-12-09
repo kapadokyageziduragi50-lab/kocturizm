@@ -4,6 +4,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Phone } from "lucide-react";
 import { Card, PageTitle, StatusPill, th } from "@/components/admin/ui";
+import { removeOptout } from "@/lib/admin-notify";
+import { isOptedOut } from "@/lib/optout";
 import { requirePerm } from "@/lib/auth";
 import { all, type ReservationRow } from "@/lib/db";
 import { formatDate } from "@/lib/format";
@@ -33,6 +35,7 @@ export default async function CustomerPage({ params, searchParams }: PageProps<"
       <Card className="mb-6 p-5">
         <div className="flex flex-wrap items-center gap-4">
           <span className="font-mono text-lg font-bold text-navy">{fmtPhone(id)}</span>
+          {isOptedOut(id) && <span className="inline-flex items-center gap-2"><span title="Bu numara mesaj almak istemiyor" className="rounded-full bg-rose-100 px-3 py-1 text-xs font-bold text-rose-700">RED</span><form action={removeOptout}><input type="hidden" name="phone" value={id} /><input type="hidden" name="next" value={`/yonetim/musteriler/${id}`} /><button className="text-sm font-semibold text-slate-700 underline">Engeli kaldır</button></form></span>}
           <a href={`tel:+${id}`} className="inline-flex h-10 items-center gap-2 rounded-full bg-slate-100 px-4 text-sm font-semibold text-navy"><Phone className="size-4" aria-hidden /> Ara</a>
           <a href={waLink(id)} target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center gap-2 rounded-full bg-emerald-100 px-4 text-sm font-semibold text-emerald-800"><WhatsAppIcon className="size-4" aria-hidden /> WhatsApp</a>
           {emails.map((e) => <a key={e} href={`mailto:${e}`} className="text-sm underline">{e}</a>)}

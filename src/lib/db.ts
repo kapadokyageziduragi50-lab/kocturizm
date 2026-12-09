@@ -87,6 +87,8 @@ export function db(): DatabaseSync {
     const sh = new Set((d.prepare("PRAGMA table_info(subscribers)").all() as unknown as { name: string }[]).map((c) => c.name));
     const ah = new Set((d.prepare("PRAGMA table_info(admin_users)").all() as unknown as { name: string }[]).map((c) => c.name));
     if (!ah.has("totp_secret")) d.exec("ALTER TABLE admin_users ADD COLUMN totp_secret TEXT");
+    const oh = new Set((d.prepare("PRAGMA table_info(message_optout)").all() as unknown as { name: string }[]).map((c) => c.name));
+    if (!oh.has("source")) d.exec("ALTER TABLE message_optout ADD COLUMN source TEXT");
     if (!sh.has("token")) d.exec("ALTER TABLE subscribers ADD COLUMN token TEXT");
     globalThis.__nigkocDb = d;
   }

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Card, PageTitle, th } from "@/components/admin/ui";
 import { addOptout, removeOptout, sendBulkMessage } from "@/lib/admin-notify";
 import { requirePerm } from "@/lib/auth";
-import { all } from "@/lib/db";
+import { listOptouts } from "@/lib/optout";
 import { CHANNELS, CHANNEL_NAMES, MAX_BULK, channelStatus, filterOf, listRecipients, logSummary, recentLog } from "@/lib/notifications";
 import { renderTemplate, smsSegments } from "@/lib/notify-text";
 import { getTours } from "@/lib/tour-store";
@@ -22,7 +22,7 @@ export default async function NotifyPage({ searchParams }: PageProps<"/yonetim/b
   const { recipients, excluded } = listRecipients(f);
   const st = channelStatus(), log = recentLog(60), sum = logSummary();
   const tours = getTours().filter((t) => t.category !== "kiralama" && t.category !== "bilet");
-  const optouts = all<{ phone: string; created_at: string; note: string | null }>("SELECT * FROM message_optout ORDER BY created_at DESC LIMIT 200");
+  const optouts = listOptouts();
   const sample = recipients[0];
   const example = "Merhaba {ad}, {tur} ({tarih}) turunuz için hatırlatma: biniş noktasında 15 dk önce hazır olunuz. İyi yolculuklar!";
   const preview = sample ? renderTemplate(example, sample.vars) : "";
@@ -70,7 +70,7 @@ export default async function NotifyPage({ searchParams }: PageProps<"/yonetim/b
           <button className="h-11 rounded-xl border-2 border-navy px-6 text-sm font-bold text-navy">Listeye ekle</button>
         </form>
         <ul className="divide-y text-sm">{optouts.length === 0 && <li className="p-5 text-slate-500">Liste boş.</li>}
-          {optouts.map((o) => <li key={o.phone} className="flex flex-wrap items-center justify-between gap-2 p-3"><span>{fmtPhone(o.phone)}{o.note ? ` · ${o.note}` : ""}</span><form action={removeOptout}><input type="hidden" name="phone" value={o.phone} /><button className="text-xs font-semibold text-rose-700 underline">Kaldır</button></form></li>)}</ul>
+          {optouts.map((o) => <li key={o.phone} className="flex flex-wrap items-center justify-between gap-2 p-3"><span>{fmtPhone(o.phone)}<span className="ml-2 rounded-full bg-rose-100 px-2 py-0.5 text-[10px] font-bold text-rose-700">RED</span>{o.source === "whatsapp" ? " · WhatsApp\u0027tan yazdı" : o.source === "yonetim" ? " · elle eklendi" : ""}{o.note ? ` · ${o.note}` : ""}</span><form action={removeOptout}><input type="hidden" name="phone" value={o.phone} /><button className="text-xs font-semibold text-rose-700 underline">Engeli kaldır</button></form></li>)}</ul>
       </Card>
 
       <Card title={`Gönderim kayıtları (son ${log.length}${sum.length ? " · " + sum.map((s) => `${STATUS[s.status] ?? s.status}: ${s.n}`).join(", ") : ""})`}>

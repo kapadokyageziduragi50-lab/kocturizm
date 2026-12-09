@@ -19,9 +19,12 @@ export function paymentSms(v: MessageVars, agency: string): string {
   return `${agency}: Sayın ${cut(one(v.ad), 30)}, ödemeniz alındı. Rezervasyon kodunuz: ${v.kod}. ${cut(one(v.tur), 60)}, ${v.tarih}, ${v.kisi} kişi${v.binis ? `, biniş: ${cut(one(v.binis), 40)}` : ""}. Detay: ${v.link}`;
 }
 
-/** WhatsApp şablonu (Meta onaylı) gövde değişkenleri — şablonda {{1}}…{{6}} sırasıyla. */
+/** Her WhatsApp mesajının sonuna eklenen çıkış ibaresi. */
+export const OPTOUT_NOTE = "Mesaj almak istemiyorsanız RED yazınız.";
+
+/** WhatsApp ödeme şablonu (Meta onaylı) gövde değişkenleri — şablonda {{1}}…{{7}} sırasıyla ({{7}} = çıkış ibaresi). */
 export function paymentWhatsAppParams(v: MessageVars): string[] {
-  return [cut(one(v.ad), 30), v.kod, cut(one(v.tur), 60), v.tarih, String(v.kisi), v.link];
+  return [cut(one(v.ad), 30), v.kod, cut(one(v.tur), 60), v.tarih, String(v.kisi), v.link, OPTOUT_NOTE];
 }
 
 /** Toplu mesajdaki {ad} {tur} {tarih} {kod} yer tutucularını doldurur; bilinmeyenler olduğu gibi kalır. */

@@ -23,8 +23,8 @@ describe("bildirim metinleri", () => {
     expect(t).not.toMatch(/[\r\n]/);
     expect(t.length).toBeLessThan(400);
   });
-  it("WhatsApp şablon değişkenleri sırayla 6 adet", () => {
-    expect(paymentWhatsAppParams(v)).toEqual(["Ayşe", v.kod, "Safranbolu-Amasra Turu", "25.12.2026", "2", v.link]);
+  it("WhatsApp şablon değişkenleri sırayla 7 adet (son: RED ibaresi)", () => {
+    expect(paymentWhatsAppParams(v)).toEqual(["Ayşe", v.kod, "Safranbolu-Amasra Turu", "25.12.2026", "2", v.link, "Mesaj almak istemiyorsanız RED yazınız."]);
   });
   it("yer tutucular doldurulur, bilinmeyen süslü parantezler olduğu gibi kalır", () => {
     expect(renderTemplate("Merhaba {ad}, {tur} {tarih} {kod} {bilinmeyen}", v)).toBe("Merhaba Ayşe, Safranbolu-Amasra Turu 25.12.2026 NK0123456789ABCD {bilinmeyen}");

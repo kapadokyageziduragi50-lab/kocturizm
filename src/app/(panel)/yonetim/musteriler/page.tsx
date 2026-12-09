@@ -4,6 +4,8 @@ import Link from "next/link";
 import { Download, Phone } from "lucide-react";
 import { Card, PageTitle, Stat, th } from "@/components/admin/ui";
 import { requirePerm } from "@/lib/auth";
+import { removeOptout } from "@/lib/admin-notify";
+import { optoutSet } from "@/lib/optout";
 import { fmtPhone, listCustomers, memberOnlyUsers, waLink } from "@/lib/customers";
 import { formatRecordDate } from "@/lib/passenger-export";
 import { formatMoney } from "@/lib/pricing";
@@ -16,6 +18,7 @@ export default async function CustomersPage({ searchParams }: PageProps<"/yoneti
   const sp = await searchParams;
   const q = typeof sp.q === "string" ? sp.q.slice(0, 60) : "";
   const list = listCustomers(q);
+  const blocked = optoutSet();
   const members = q ? [] : memberOnlyUsers();
   const total = list.reduce((a, c) => a + c.paidTry, 0);
   return (
@@ -36,7 +39,7 @@ export default async function CustomersPage({ searchParams }: PageProps<"/yoneti
         <tbody className="divide-y">{list.length === 0 && <tr><td colSpan={7} className="p-8 text-center text-slate-500">Müşteri bulunamadı.</td></tr>}
           {list.map((c) => (
             <tr key={c.phone}>
-              <td className="p-3"><Link href={`/yonetim/musteriler/${c.phone}`} className="font-semibold text-navy underline">{c.name}</Link>{c.member && <span className="ml-2 rounded-full bg-sky-100 px-2 py-0.5 text-[10px] font-bold text-sky-800">ÜYE</span>}</td>
+              <td className="p-3"><Link href={`/yonetim/musteriler/${c.phone}`} className="font-semibold text-navy underline">{c.name}</Link>{c.member && <span className="ml-2 rounded-full bg-sky-100 px-2 py-0.5 text-[10px] font-bold text-sky-800">ÜYE</span>}{blocked.has(c.phone) && <span className="ml-2 inline-flex items-center gap-1"><span title="Bu numara mesaj almak istemiyor" className="rounded-full bg-rose-100 px-2 py-0.5 text-[10px] font-bold text-rose-700">RED</span><form action={removeOptout} className="inline"><input type="hidden" name="phone" value={c.phone} /><input type="hidden" name="next" value="/yonetim/musteriler" /><button className="text-[11px] font-semibold text-slate-600 underline">Engeli kaldır</button></form></span>}</td>
               <td className="p-3"><div className="flex items-center gap-2"><span className="font-mono">{fmtPhone(c.phone)}</span><a href={`tel:+${c.phone}`} aria-label={`${c.name} ara`} className="inline-flex size-8 items-center justify-center rounded-full bg-slate-100 text-navy hover:bg-slate-200"><Phone className="size-4" /></a><a href={waLink(c.phone)} target="_blank" rel="noopener noreferrer" aria-label={`${c.name} WhatsApp`} className="inline-flex size-8 items-center justify-center rounded-full bg-emerald-100 text-emerald-700 hover:bg-emerald-200"><WhatsAppIcon className="size-4" /></a></div></td>
               <td className="p-3 text-xs">{c.emails.map((e) => <a key={e} href={`mailto:${e}`} className="block underline">{e}</a>)}</td>
               <td className="p-3">{c.reservations}{c.active !== c.reservations && <span className="text-xs text-slate-500"> ({c.active} aktif)</span>}</td>

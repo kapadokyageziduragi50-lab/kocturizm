@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { audit } from "./audit";
 import { requirePerm } from "./auth";
-import { run } from "./db";
+import { addOptout as addOptoutPhone, removeOptout as removeOptoutPhone } from "./optout";
 import { CHANNELS, MAX_BULK, activeChannels, filterOf, listRecipients, newBatchId, sendBulk, type AudienceFilter, type Channel } from "./notifications";
 import { normalizePhone } from "./notify-text";
 
@@ -33,22 +33,23 @@ export async function sendBulkMessage(formData: FormData) {
   back(`kuyruk=${recipients.length}`);
 }
 
-/** Mesaj almak istemeyen numarayı listeye ekler (toplu gönderimlerden hariç tutulur). */
+/** Mesaj almak istemeyen numarayı listeye ekler (toplu ve otomatik gönderimlerden hariç tutulur). */
 export async function addOptout(formData: FormData) {
   const a = await requirePerm("mesaj");
   const p = normalizePhone(String(formData.get("phone") ?? ""));
   if (!p) redirect("/yonetim/bildirimler?hata=" + encodeURIComponent("Geçerli bir cep telefonu girin (05XX XXX XX XX)."));
-  run("INSERT OR IGNORE INTO message_optout (phone, note) VALUES (?, ?)", p, String(formData.get("note") ?? "").slice(0, 100));
+  addOptoutPhone(p, "yonetim", String(formData.get("note") ?? ""));
   audit(a.username, "mesaj.optout.ekle", p);
   revalidatePath("/yonetim/bildirimler");
   redirect("/yonetim/bildirimler?optout=ok");
 }
 
+/** Engeli kaldırır (RED rozeti kalkar). next: dönülecek yönetim sayfası. */
 export async function removeOptout(formData: FormData) {
   const a = await requirePerm("mesaj");
-  const p = String(formData.get("phone") ?? "");
-  run("DELETE FROM message_optout WHERE phone = ?", p);
-  audit(a.username, "mesaj.optout.sil", p);
-  revalidatePath("/yonetim/bildirimler");
-  redirect("/yonetim/bildirimler");
+  const p = normalizePhone(String(formData.get("phone") ?? ""));
+  const next = String(formData.get("next") ?? "");
+  if (p && removeOptoutPhone(p)) audit(a.username, "mesaj.optout.sil", p);
+  revalidatePath("/yonetim/bildirimler"); revalidatePath("/yonetim/musteriler");
+  redirect(/^\/yonetim\/[a-z0-9\/?=&-]*$/i.test(next) ? next : "/yonetim/bildirimler");
 }

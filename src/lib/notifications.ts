@@ -3,7 +3,9 @@ import { all, one, run, type ReservationRow } from "./db";
 import { getCompany } from "./site-settings";
 import { siteBase } from "./mail";
 import { formatTourDate } from "./passenger-export";
-import { firstName, normalizePhone, paymentSms, paymentWhatsAppParams, renderTemplate, type MessageVars } from "./notify-text";
+import { isOptedOut, optoutSet } from "./optout";
+import { sendWhatsApp, waConfig } from "./whatsapp";
+import { OPTOUT_NOTE, firstName, normalizePhone, paymentSms, paymentWhatsAppParams, renderTemplate, type MessageVars } from "./notify-text";
 
 /**
  * Müşteri bildirimleri: ödeme sonrası rezervasyon kodu + tur bilgisi (SMS / WhatsApp) ve yönetimden toplu bilgilendirme.
@@ -16,7 +18,7 @@ export const CHANNEL_NAMES: Record<Channel, string> = { sms: "SMS", whatsapp: "W
 const testMode = () => process.env.NOTIFY_MODE === "test";
 
 const netgsm = () => (process.env.NETGSM_USERCODE && process.env.NETGSM_PASSWORD ? { user: process.env.NETGSM_USERCODE, pass: process.env.NETGSM_PASSWORD, header: process.env.NETGSM_HEADER ?? "" } : null);
-const wa = () => (process.env.WHATSAPP_TOKEN && process.env.WHATSAPP_PHONE_NUMBER_ID ? { token: process.env.WHATSAPP_TOKEN, phoneId: process.env.WHATSAPP_PHONE_NUMBER_ID, lang: process.env.WHATSAPP_TEMPLATE_LANG ?? "tr", tplPayment: process.env.WHATSAPP_TEMPLATE_PAYMENT ?? "", tplBulk: process.env.WHATSAPP_TEMPLATE_BULK ?? "" } : null);
+const wa = waConfig;
 
 export function channelStatus(): Record<Channel, { ready: boolean; note: string }> {
   const t = testMode();
@@ -31,9 +33,10 @@ export const activeChannels = (): Channel[] => {
   return CHANNELS.filter((c) => want.includes(c) && st[c].ready);
 };
 
-interface Sent { ok: boolean; id?: string; error?: string }
+interface Sent { ok: boolean; id?: string; error?: string; blocked?: boolean }
 
 async function sendSms(phone: string, text: string): Promise<Sent> {
+  if (isOptedOut(phone)) return { ok: false, blocked: true, error: "Kara listede (RED)" };
   if (testMode()) return { ok: true, id: "test" };
   const c = netgsm();
   if (!c) return { ok: false, error: "SMS sağlayıcısı tanımlı değil" };
@@ -47,31 +50,13 @@ async function sendSms(phone: string, text: string): Promise<Sent> {
   } catch (e) { return { ok: false, error: e instanceof Error ? e.message.slice(0, 120) : "bağlantı hatası" }; }
 }
 
-async function sendWhatsApp(phone: string, template: string, params: string[]): Promise<Sent> {
-  if (testMode()) return { ok: true, id: "test" };
-  const c = wa();
-  if (!c) return { ok: false, error: "WhatsApp tanımlı değil" };
-  if (!template) return { ok: false, error: "WhatsApp şablon adı tanımlı değil" };
-  try {
-    const res = await fetch(`https://graph.facebook.com/v21.0/${encodeURIComponent(c.phoneId)}/messages`, {
-      method: "POST", signal: AbortSignal.timeout(15000), headers: { Authorization: `Bearer ${c.token}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ messaging_product: "whatsapp", to: phone, type: "template", template: { name: template, language: { code: c.lang }, components: [{ type: "body", parameters: params.map((text) => ({ type: "text", text })) }] } }),
-    });
-    const j = (await res.json().catch(() => ({}))) as { messages?: { id: string }[]; error?: { message?: string } };
-    if (res.ok && j.messages?.[0]?.id) return { ok: true, id: j.messages[0].id };
-    return { ok: false, error: `WhatsApp: ${j.error?.message ?? res.status}`.slice(0, 140) };
-  } catch (e) { return { ok: false, error: e instanceof Error ? e.message.slice(0, 120) : "bağlantı hatası" }; }
-}
-
 function logMsg(channel: Channel, kind: string, phone: string, r: Sent | { ok: false; skipped: string }, extra: { code?: string; preview?: string; actor?: string; batch?: string }) {
-  const skipped = "skipped" in r;
+  const skipped = "skipped" in r || ("blocked" in r && !!r.blocked);
   const status = skipped ? "atlandi" : r.ok ? (testMode() ? "simulasyon" : "gonderildi") : "hata";
   run("INSERT INTO message_log (channel, kind, reservation_code, phone, status, provider_id, error, preview, actor, batch) VALUES (?,?,?,?,?,?,?,?,?,?)",
-    channel, kind, extra.code ?? null, phone, status, !skipped && r.ok ? (r.id ?? null) : null, skipped ? r.skipped : r.ok ? null : (r.error ?? null), (extra.preview ?? "").slice(0, 300), extra.actor ?? null, extra.batch ?? null);
+    channel, kind, extra.code ?? null, phone, status, !skipped && r.ok ? (r.id ?? null) : null, "skipped" in r ? r.skipped : skipped ? ("error" in r ? (r.error ?? "Kara listede (RED)") : null) : r.ok ? null : (r.error ?? null), (extra.preview ?? "").slice(0, 300), extra.actor ?? null, extra.batch ?? null);
   return status;
 }
-
-const optedOut = (phone: string) => !!one("SELECT 1 FROM message_optout WHERE phone = ?", phone);
 
 export function varsOf(r: ReservationRow): MessageVars {
   return { ad: firstName(r.name), tur: r.tour_title, tarih: formatTourDate(r.departure), kod: r.code, kisi: r.people, binis: r.boarding ?? "", link: `${siteBase()}/rezervasyon/${r.code}` };
@@ -91,7 +76,7 @@ export async function notifyPaymentSuccess(code: string) {
       console.log(`[bildirim] ${code}: ${!phone ? "geçersiz telefon" : "SMS/WhatsApp tanımlı değil"}; mesaj gönderilmedi.`);
       return;
     }
-    if (optedOut(phone)) return;
+    if (isOptedOut(phone)) return;
     const v = varsOf(r), agency = getCompany().agencyName;
     for (const ch of channels) {
       if (one("SELECT 1 FROM message_log WHERE reservation_code = ? AND kind = 'odeme' AND channel = ? AND status IN ('gonderildi','simulasyon')", code, ch)) continue;
@@ -128,7 +113,7 @@ export function listRecipients(f: AudienceFilter): { recipients: Recipient[]; ex
     if (!p) { invalid++; continue; }
     last.set(p, r);
   }
-  const optout = new Set(all<{ phone: string }>("SELECT phone FROM message_optout").map((o) => o.phone));
+  const optout = optoutSet();
   let nOpt = 0;
   const recipients: Recipient[] = [];
   for (const [phone, r] of last) { if (optout.has(phone)) { nOpt++; continue; } recipients.push({ phone, name: r.name, vars: varsOf(r) }); }
@@ -142,7 +127,7 @@ export async function sendBulk(opts: { text: string; channels: Channel[]; recipi
   for (const rc of opts.recipients) {
     const body = renderTemplate(opts.text, rc.vars);
     for (const ch of opts.channels) {
-      const res = ch === "sms" ? await sendSms(rc.phone, `${company.agencyName}: ${body}${footer}`) : await sendWhatsApp(rc.phone, wa()?.tplBulk ?? "", [body.slice(0, 900)]);
+      const res = ch === "sms" ? await sendSms(rc.phone, `${company.agencyName}: ${body}${footer}`) : await sendWhatsApp(rc.phone, wa()?.tplBulk ?? "", [`${body.slice(0, 800)} ${OPTOUT_NOTE}`]);
       logMsg(ch, "toplu", rc.phone, res, { code: rc.vars.kod, preview: body, actor: opts.actor, batch: opts.batch });
     }
     await new Promise((r) => setTimeout(r, 120));
