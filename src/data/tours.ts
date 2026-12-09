@@ -75,7 +75,7 @@ export interface Tour {
   /** true ise "Önemli Bilgiler" içindeki bagaj maddesi gösterilmez */
   hideBaggage?: boolean;
   /** "Önemli Bilgiler" bölümünün altında gösterilen tura özel uyarı bloğu */
-  extraInfo?: { title: string; items: string[]; note?: string; navLabel?: string; top?: boolean };
+  extraInfo?: { title: string; items: string[]; note?: string; navLabel?: string; priceBox?: boolean };
   /** Tura özel iade tablosu (sözleşme bölümünde standart/günübirlik tablo yerine gösterilir) */
   cancellationTiers?: { range: string; refund: string }[];
   /** Yönetici iade önerisi: hareketten en az minDays gün önce iptalde %refundPercent iade */

@@ -33,6 +33,13 @@ export function BookingPanel({ tour, seats, anchorId = "rezervasyon", instagram 
         {tour.oldPrice && <p className="text-sm text-slate-400 line-through">{formatPrice(tour.oldPrice)}</p>}
         <p className="text-3xl font-extrabold text-action">{formatPrice(tour.price)} <span className="text-sm font-medium text-slate-500">/ {tour.priceUnit ?? "kişi"}</span></p>
       </div>
+      {tour.extraInfo?.priceBox && (
+        <div className="rounded-xl border-2 border-rose-300 bg-rose-50 p-3">
+          <p className="text-xs font-extrabold uppercase tracking-wide text-rose-800">{tour.extraInfo.title}</p>
+          <ul className="mt-1.5 list-disc space-y-0.5 pl-4 text-xs font-medium text-slate-800">{tour.extraInfo.items.map((x) => <li key={x}>{x}</li>)}</ul>
+          {tour.extraInfo.note && <p className="mt-2 text-sm font-extrabold text-rose-800">{tour.extraInfo.note}</p>}
+        </div>
+      )}
       <div>
         <label htmlFor={`${anchorId}-tarih`} className="mb-1 block text-xs font-bold uppercase text-slate-500">Hareket tarihi</label>
         <select id={`${anchorId}-tarih`} value={date} onChange={(e) => setDate(e.target.value)} className={input}>

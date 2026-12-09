@@ -78,7 +78,7 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
             <p className="mt-3 text-slate-600">{tour.summary}</p>
             <div className="mt-4"><ShareButtons title={tour.title} whatsappUrl={rental ? waLink(getCompany().kiralamaTelefon) : waUrlOf(getCompany())} telefon={rental ? getCompany().kiralamaTelefon : getCompany().telefon} /></div>
           </div>
-          <SectionNav hide={[...(rental ? ["tarihler", "yorumlar", "sozlesme"] : []), ...(tour.highlights.length ? [] : ["one-cikanlar"])]} extra={tour.extraInfo ? { id: "ozel-kurallar", label: tour.extraInfo.navLabel ?? "Önemli Kurallar" } : undefined} />
+          <SectionNav hide={[...(rental ? ["tarihler", "yorumlar", "sozlesme"] : []), ...(tour.highlights.length ? [] : ["one-cikanlar"])]} extra={tour.extraInfo && !tour.extraInfo.priceBox ? { id: "ozel-kurallar", label: tour.extraInfo.navLabel ?? "Önemli Kurallar" } : undefined} />
 
           {tour.highlights.length > 0 && <section id="one-cikanlar" aria-labelledby="one-cikanlar-b" className="scroll-mt-44">
             <h2 id="one-cikanlar-b" className={h2}>{tour.highlightsTitle ?? "Tur Öne Çıkanlar"}</h2>
@@ -87,15 +87,6 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
             </ul>
           </section>}
 
-          {tour.extraInfo?.top && (
-            <section id="ozel-kurallar" aria-labelledby="ozel-b" className="scroll-mt-44">
-              <div className="rounded-2xl border-2 border-rose-300 bg-rose-50 p-5 shadow-md">
-                <h2 id="ozel-b" className="mb-2 flex items-center gap-2 text-lg font-extrabold uppercase tracking-wide text-rose-800"><AlertTriangle className="size-5 shrink-0" aria-hidden /> {tour.extraInfo.title}</h2>
-                <ul className="list-disc space-y-1 pl-5 text-sm font-medium text-slate-800">{tour.extraInfo.items.map((x) => <li key={x}>{x}</li>)}</ul>
-                {tour.extraInfo.note && <p className="mt-3 text-base font-extrabold text-rose-800">{tour.extraInfo.note}</p>}
-              </div>
-            </section>
-          )}
           {tour.importantNotice && tour.importantNotice.length > 0 && (
             <section id="onemli-bilgilendirme" aria-labelledby="onemli-b" className="scroll-mt-44">
               <div className="overflow-hidden rounded-2xl border-2 border-amber-400 bg-amber-50 shadow-md">
