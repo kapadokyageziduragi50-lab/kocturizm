@@ -17,6 +17,9 @@ import { decryptField, encryptField } from "./crypto";
 import { extraPassengers, type ExtraPassenger } from "./passenger-export";
 import { seatsLeft } from "./seats";
 import { listAdminTours } from "./tour-store";
+import { decideCancellation } from "./cancel-requests";
+import { sendCancelDecisionMail } from "./mail";
+import { notifyCustomerSms } from "./notifications";
 import { createReservationCore, type ReservationInput } from "./reservation-core";
 
 const text = (v: FormDataEntryValue | null, max: number) => String(v ?? "").trim().slice(0, max);
@@ -215,24 +218,17 @@ export async function moveReservation(formData: FormData) {
   back("kaydedildi=1");
 }
 
-// ---- Müşteri iptal talebi (yönetici tarafı) ----
+// ---- Müşteri iptal talebi (yönetici tarafı): ayrıntılı ekran /yonetim/iptal-talepleri; buradaki hızlı işlem aynı çekirdeği kullanır ----
 export async function handleCancelRequest(formData: FormData) {
   const a = await requirePerm("rezervasyon.yaz");
-  const code = text(formData.get("code"), 20), decision = String(formData.get("decision"));
+  const code = text(formData.get("code"), 20), decision = formData.get("decision") === "reddet" ? "reddet" : "onayla";
   const back = (q: string) => redirect(`/yonetim/rezervasyonlar/${code}?${q}`);
-  const r = CODE.test(code) ? one<{ id: number; total: number; payment_status: string }>("SELECT id, total, payment_status FROM reservations WHERE code = ? AND cancel_requested_at IS NOT NULL", code) : undefined;
-  if (!r) return back("hata=" + encodeURIComponent("İptal talebi bulunamadı."));
-  if (decision === "reddet") {
-    run("UPDATE reservations SET cancel_requested_at = NULL, cancel_reason = NULL WHERE id = ?", r.id);
-    audit(a.username, "iptal-talebi.reddet", code);
-  } else {
-    const refund = Number(String(formData.get("refund") ?? "0").replace(",", ".")) || 0;
-    if (refund < 0 || refund > r.total) return back("hata=" + encodeURIComponent("İade tutarı 0 ile toplam tutar arasında olmalıdır."));
-    const paid = r.payment_status === "odendi";
-    run("UPDATE reservations SET status = 'iptal', cancel_requested_at = NULL, refund_amount = ?, payment_status = ? WHERE id = ?", paid ? refund : 0, paid && refund > 0 ? "iade" : r.payment_status, r.id);
-    audit(a.username, "iptal-talebi.onayla", code, `iade ${paid ? refund : 0}`);
-  }
-  after(() => syncReservation(code));
+  if (!CODE.test(code)) return back("hata=" + encodeURIComponent("İptal talebi bulunamadı."));
+  const refund = Number(String(formData.get("refund") ?? "0").replace(",", ".")) || 0;
+  const res = decideCancellation(code, decision, { refund, message: String(formData.get("message") ?? ""), actor: a.username });
+  if (!res.ok) return back("hata=" + encodeURIComponent(res.error));
+  audit(a.username, decision === "reddet" ? "iptal-talebi.reddet" : "iptal-talebi.onayla", code, decision === "onayla" ? `iade ${res.refund}` : undefined);
+  after(async () => { await syncReservation(code); await sendCancelDecisionMail(res.email, code, res.text); await notifyCustomerSms(res.phone, res.text, "iptal", code); });
   revalidatePath("/yonetim", "layout");
   back("kaydedildi=1");
 }

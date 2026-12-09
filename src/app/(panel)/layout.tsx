@@ -20,7 +20,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
   const cnt = (q: string) => one<{ n: number }>(q)?.n ?? 0;
   const badges: Record<string, number> = {
     "/yonetim/mesajlar": cnt("SELECT COUNT(*) AS n FROM messages WHERE status = 'yeni'"),
-    "/yonetim/rezervasyonlar": cnt("SELECT COUNT(*) AS n FROM reservations WHERE cancel_requested_at IS NOT NULL AND status != 'iptal'"),
+    "/yonetim/iptal-talepleri": cnt("SELECT COUNT(*) AS n FROM reservations WHERE cancel_requested_at IS NOT NULL AND status != 'iptal'"),
     "/yonetim/yorumlar": cnt("SELECT COUNT(*) AS n FROM reviews WHERE status = 'bekliyor'"),
   };
   return (

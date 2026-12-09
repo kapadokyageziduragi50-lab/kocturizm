@@ -88,6 +88,15 @@ export async function notifyPaymentSuccess(code: string) {
   } catch (e) { console.error("[bildirim] beklenmeyen hata:", e instanceof Error ? e.message : e); }
 }
 
+/** Rezervasyonla ilgili tek seferlik serbest metin (ör. iptal talebi yanıtı): SMS tanımlıysa SMS ile gider (WhatsApp onaylı şablon gerektirdiği için kullanılmaz). Hata fırlatmaz. */
+export async function notifyCustomerSms(phoneRaw: string, text: string, kind: string, code: string) {
+  try {
+    const phone = normalizePhone(phoneRaw);
+    if (!phone || !activeChannels().includes("sms")) return;
+    logMsg("sms", kind, phone, await sendSms(phone, text), { code, preview: text });
+  } catch (e) { console.error("[bildirim] SMS hatası:", e instanceof Error ? e.message : e); }
+}
+
 // ---- Toplu bilgilendirme (yönetim) ----
 export interface AudienceFilter { tur?: string; from?: string; to?: string; paidOnly?: boolean }
 export interface Recipient { phone: string; name: string; vars: MessageVars }

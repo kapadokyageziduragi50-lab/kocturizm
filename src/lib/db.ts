@@ -69,6 +69,10 @@ CREATE TABLE IF NOT EXISTS message_log (
   id INTEGER PRIMARY KEY AUTOINCREMENT, at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, channel TEXT NOT NULL, kind TEXT NOT NULL, reservation_code TEXT,
   phone TEXT NOT NULL, status TEXT NOT NULL, provider_id TEXT, error TEXT, preview TEXT, actor TEXT, batch TEXT);
 CREATE INDEX IF NOT EXISTS message_log_res ON message_log (reservation_code, kind, channel);
+CREATE TABLE IF NOT EXISTS cancel_log (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT NOT NULL, requested_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, reason TEXT,
+  status TEXT NOT NULL DEFAULT 'bekliyor', decided_at TEXT, decided_by TEXT, refund REAL, response TEXT);
+CREATE INDEX IF NOT EXISTS cancel_log_code ON cancel_log (code, status);
 CREATE TABLE IF NOT EXISTS message_optout (phone TEXT PRIMARY KEY, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, note TEXT);
 `;
 

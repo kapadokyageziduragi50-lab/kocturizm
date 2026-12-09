@@ -1,6 +1,7 @@
 "use server";
 
 import crypto from "node:crypto";
+import { logCancelRequest } from "./cancel-requests";
 import { one, run } from "./db";
 import { audit } from "./audit";
 import { after } from "next/server";
@@ -79,6 +80,7 @@ export async function requestCancellation(code: string, reasonRaw: string): Prom
   if (r.cancel_requested_at) return fail("İptal talebiniz zaten alındı; ekibimiz en kısa sürede dönüş yapacaktır.");
   if (r.departure < new Date().toISOString().slice(0, 10)) return fail("Hareket tarihi geçmiş rezervasyon için iptal talebi alınamaz.");
   run("UPDATE reservations SET cancel_requested_at = CURRENT_TIMESTAMP, cancel_reason = ? WHERE id = ?", reason || null, r.id);
+  logCancelRequest(key, reason || null);
   audit("müşteri", "iptal-talebi.olustur", key);
   after(() => notifyAdmin("İptal talebi: " + key, `Rezervasyon ${key} için müşteri iptal talebi gönderdi.
 ${reason || ""}`));

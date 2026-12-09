@@ -10,6 +10,7 @@ import { getTourBySlug } from "@/lib/tour-store";
 import { seatsMap } from "@/lib/seats";
 import { formatMoney, roomLabel } from "@/lib/pricing";
 import { getRates } from "@/lib/fx";
+import { latestCancelDecision } from "@/lib/cancel-requests";
 import { CancelRequest } from "@/components/booking/CancelRequest";
 import { iyzicoConfigured } from "@/lib/iyzico";
 import { BookingForm } from "@/components/booking/BookingForm";
@@ -53,6 +54,7 @@ async function ReservationView({ code, sp }: { code: string; sp: SP }) {
   const company = getCompany();
   const r = one<ReservationRow>("SELECT * FROM reservations WHERE code = ?", code);
   if (!r) notFound();
+  const cancelAnswer = latestCancelDecision(r.code);
   const contract = getLegalDoc("paket-tur-sozlesmesi")!;
   const rows: [string, string][] = [
     ["Rezervasyon kodu", r.code], ["Tur", r.tour_title], ["Hareket tarihi", formatDate(r.departure)], ["Kişi sayısı", r.children > 0 ? `${r.people - r.children} yetişkin, ${r.children} çocuk` : String(r.people)],
@@ -111,6 +113,7 @@ async function ReservationView({ code, sp }: { code: string; sp: SP }) {
         )}
         <div className="mt-4 flex flex-wrap gap-3 print:hidden"><PrintButton /><Link href={`/turlar/${r.tour_slug}`} className="inline-flex h-11 items-center rounded-xl bg-navy px-5 text-sm font-bold text-white">Tura Dön</Link></div>
         {r.status !== "iptal" && r.departure >= new Date().toISOString().slice(0, 10) && <CancelRequest code={r.code} requested={!!r.cancel_requested_at} />}
+        {r.status !== "iptal" && !r.cancel_requested_at && cancelAnswer?.status === "reddedildi" && <p role="status" className="mt-4 rounded-xl bg-amber-50 p-4 text-sm text-amber-900"><b>İptal talebiniz onaylanamadı; rezervasyonunuz devam ediyor.</b>{cancelAnswer.response ? ` ${cancelAnswer.response}` : ""}</p>}
         {r.status === "iptal" && <p className="mt-4 rounded-xl bg-rose-50 p-4 text-sm font-medium text-rose-800">Bu rezervasyon iptal edilmiştir.{r.refund_amount > 0 ? ` İade edilen tutar: ${formatMoney(r.refund_amount, r.currency)}.` : ""}</p>}
         {r.status !== "iptal" && !r.anonymized && r.departure < new Date().toISOString().slice(0, 10) && (!reviewFor(r.code) || sp.yorum === "ok" ? <ReviewForm code={r.code} state={typeof sp.yorum === "string" ? sp.yorum : undefined} message={typeof sp.m === "string" ? sp.m.slice(0, 160) : undefined} /> : <p id="yorum" className="mt-6 rounded-xl bg-slate-50 p-4 text-sm text-slate-600">Yorumunuz için teşekkürler.</p>)}
         <section className="mt-10">
