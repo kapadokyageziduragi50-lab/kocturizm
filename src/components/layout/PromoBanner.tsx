@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, X } from "lucide-react";
+import { ArrowRight, ChevronDown, ChevronUp } from "lucide-react";
 import { useEffect, useState } from "react";
 
 export interface Promo { title: string; text: string; end: string; href: string; button: string }
@@ -19,25 +19,28 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
 export function PromoBanner({ promo }: { promo: Promo }) {
   const key = `promo:${promo.title}|${promo.end}`;
-  const [hidden, setHidden] = useState(true);
+  const [collapsed, setCollapsed] = useState(false);
   const [left, setLeft] = useState<number | null>(null);
   const endMs = new Date(promo.end).getTime();
 
   useEffect(() => {
-    const t0 = setTimeout(() => { try { setHidden(localStorage.getItem(key) === "1"); } catch { setHidden(false); } }, 0);
+    const t0 = setTimeout(() => { try { setCollapsed(localStorage.getItem(key) === "1"); } catch { /* açık kalır */ } }, 0);
     const tick = () => setLeft(Math.max(0, endMs - Date.now()));
     const t1 = setTimeout(tick, 0);
     const id = setInterval(tick, 1000);
     return () => { clearTimeout(t0); clearTimeout(t1); clearInterval(id); };
   }, [key, endMs]);
 
-  if (hidden || left === null || left <= 0) return null;
+  if (left === null || left <= 0) return null;
+  const toggle = () => { const n = !collapsed; setCollapsed(n); try { localStorage.setItem(key, n ? "1" : "0"); } catch { /* yoksay */ } };
   const d = Math.floor(left / 86400000), h = Math.floor(left / 3600000) % 24, m = Math.floor(left / 60000) % 60, s = Math.floor(left / 1000) % 60;
   const endLabel = new Date(endMs).toLocaleDateString("tr-TR", { day: "numeric", month: "long" });
   const units: [string, string][] = [[pad(d), "GÜN"], [pad(h), "SAAT"], [pad(m), "DK"], [pad(s), "SN"]];
 
   return (
-    <section aria-label="Kampanya duyurusu" className="relative overflow-hidden bg-gradient-to-r from-red-700 via-red-600 to-red-700 text-white">
+    <section aria-label="Kampanya duyurusu" className="bg-gradient-to-r from-red-700 via-red-600 to-red-700 text-white">
+      <div className={`grid transition-[grid-template-rows] duration-500 ease-in-out ${collapsed ? "grid-rows-[0fr]" : "grid-rows-[1fr]"}`}>
+        <div className="relative overflow-hidden" inert={collapsed}>
       <div aria-hidden className="pointer-events-none absolute inset-0">
         {flakes.map((f, i) => (
           <span key={i} className="promo-flake" style={{ left: `${f.left}%`, width: f.size, height: f.size, animationDuration: `${f.dur}s`, animationDelay: `${f.delay}s`, ["--drift" as string]: `${f.drift}px` }} />
@@ -66,9 +69,16 @@ export function PromoBanner({ promo }: { promo: Promo }) {
           {promo.button} <ArrowRight className="size-4" aria-hidden />
         </Link>
       </div>
-      <button type="button" aria-label="Duyuruyu kapat" onClick={() => { try { localStorage.setItem(key, "1"); } catch { /* yoksay */ } setHidden(true); }} className="absolute right-2 top-2 inline-flex size-11 items-center justify-center rounded-full bg-white/15 hover:bg-white/25 md:right-4 md:top-1/2 md:-translate-y-1/2">
-        <X className="size-5" aria-hidden />
+      <button type="button" aria-label="Duyuruyu gizle" aria-expanded={!collapsed} onClick={toggle} className="absolute right-2 top-2 inline-flex size-11 items-center justify-center rounded-full bg-white/15 hover:bg-white/25 md:right-4 md:top-1/2 md:-translate-y-1/2">
+        <ChevronUp className="size-6" aria-hidden />
       </button>
+        </div>
+      </div>
+      {collapsed && (
+        <button type="button" aria-label="Kampanya duyurusunu göster" aria-expanded={false} onClick={toggle} className="flex h-11 w-full items-center justify-center gap-2 text-xs font-bold hover:bg-white/10 sm:text-sm">
+          <span className="truncate">{promo.title}</span> <ChevronDown className="size-5 shrink-0" aria-hidden />
+        </button>
+      )}
     </section>
   );
 }
