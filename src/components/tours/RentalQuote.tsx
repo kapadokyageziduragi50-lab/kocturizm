@@ -1,5 +1,6 @@
+import { WhatsAppIcon } from "@/components/shared/WhatsAppIcon";
 import Link from "next/link";
-import { MessageCircle, Phone } from "lucide-react";
+import { Phone } from "lucide-react";
 import type { Tour } from "@/data/tours";
 import { formatPrice } from "@/lib/format";
 import { waLink } from "@/lib/wa";
@@ -16,7 +17,7 @@ export function RentalQuote({ tour, telefon, id = "teklif" }: { tour: Tour; tele
         <p className="text-3xl font-extrabold text-action">{formatPrice(tour.price)} <span className="text-sm font-medium text-slate-500">/ {tour.priceUnit ?? "araç / gün"}</span></p>
         <p className="mt-1 text-xs text-slate-500">Kesin fiyat güzergâh, gün sayısı ve kilometreye göre belirlenir. Detaylı fiyat bilgisi için iletişime geçiniz.</p>
       </div>
-      <a href={`${waLink(telefon)}?text=${msg}`} target="_blank" rel="noopener noreferrer" className={cn(actionButton, "w-full gap-2")}><MessageCircle className="size-4" aria-hidden /> WhatsApp&apos;tan Teklif Al</a>
+      <a href={`${waLink(telefon)}?text=${msg}`} target="_blank" rel="noopener noreferrer" className={cn(actionButton, "w-full gap-2")}><WhatsAppIcon className="size-4" variant="mono" /> WhatsApp&apos;tan Teklif Al</a>
       <a href={`tel:${telefon.replace(/[^\d+]/g, "")}`} className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl border-2 border-navy text-sm font-bold text-navy hover:bg-navy/5"><Phone className="size-4" aria-hidden /> {telefon}</a>
       <Link href="/iletisim" className="block text-center text-sm font-semibold text-slate-600 underline">İletişim formundan yazın</Link>
     </div>

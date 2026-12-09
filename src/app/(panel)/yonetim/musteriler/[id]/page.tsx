@@ -1,7 +1,8 @@
+import { WhatsAppIcon } from "@/components/shared/WhatsAppIcon";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { MessageCircle, Phone } from "lucide-react";
+import { Phone } from "lucide-react";
 import { Card, PageTitle, StatusPill, th } from "@/components/admin/ui";
 import { requirePerm } from "@/lib/auth";
 import { all, type ReservationRow } from "@/lib/db";
@@ -33,7 +34,7 @@ export default async function CustomerPage({ params, searchParams }: PageProps<"
         <div className="flex flex-wrap items-center gap-4">
           <span className="font-mono text-lg font-bold text-navy">{fmtPhone(id)}</span>
           <a href={`tel:+${id}`} className="inline-flex h-10 items-center gap-2 rounded-full bg-slate-100 px-4 text-sm font-semibold text-navy"><Phone className="size-4" aria-hidden /> Ara</a>
-          <a href={waLink(id)} target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center gap-2 rounded-full bg-emerald-100 px-4 text-sm font-semibold text-emerald-800"><MessageCircle className="size-4" aria-hidden /> WhatsApp</a>
+          <a href={waLink(id)} target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center gap-2 rounded-full bg-emerald-100 px-4 text-sm font-semibold text-emerald-800"><WhatsAppIcon className="size-4" aria-hidden /> WhatsApp</a>
           {emails.map((e) => <a key={e} href={`mailto:${e}`} className="text-sm underline">{e}</a>)}
         </div>
       </Card>

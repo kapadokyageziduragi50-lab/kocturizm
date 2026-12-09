@@ -1,6 +1,7 @@
+import { WhatsAppIcon } from "@/components/shared/WhatsAppIcon";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Download, MessageCircle, Phone } from "lucide-react";
+import { Download, Phone } from "lucide-react";
 import { Card, PageTitle, Stat, th } from "@/components/admin/ui";
 import { requirePerm } from "@/lib/auth";
 import { fmtPhone, listCustomers, memberOnlyUsers, waLink } from "@/lib/customers";
@@ -36,7 +37,7 @@ export default async function CustomersPage({ searchParams }: PageProps<"/yoneti
           {list.map((c) => (
             <tr key={c.phone}>
               <td className="p-3"><Link href={`/yonetim/musteriler/${c.phone}`} className="font-semibold text-navy underline">{c.name}</Link>{c.member && <span className="ml-2 rounded-full bg-sky-100 px-2 py-0.5 text-[10px] font-bold text-sky-800">ÜYE</span>}</td>
-              <td className="p-3"><div className="flex items-center gap-2"><span className="font-mono">{fmtPhone(c.phone)}</span><a href={`tel:+${c.phone}`} aria-label={`${c.name} ara`} className="inline-flex size-8 items-center justify-center rounded-full bg-slate-100 text-navy hover:bg-slate-200"><Phone className="size-4" /></a><a href={waLink(c.phone)} target="_blank" rel="noopener noreferrer" aria-label={`${c.name} WhatsApp`} className="inline-flex size-8 items-center justify-center rounded-full bg-emerald-100 text-emerald-700 hover:bg-emerald-200"><MessageCircle className="size-4" /></a></div></td>
+              <td className="p-3"><div className="flex items-center gap-2"><span className="font-mono">{fmtPhone(c.phone)}</span><a href={`tel:+${c.phone}`} aria-label={`${c.name} ara`} className="inline-flex size-8 items-center justify-center rounded-full bg-slate-100 text-navy hover:bg-slate-200"><Phone className="size-4" /></a><a href={waLink(c.phone)} target="_blank" rel="noopener noreferrer" aria-label={`${c.name} WhatsApp`} className="inline-flex size-8 items-center justify-center rounded-full bg-emerald-100 text-emerald-700 hover:bg-emerald-200"><WhatsAppIcon className="size-4" /></a></div></td>
               <td className="p-3 text-xs">{c.emails.map((e) => <a key={e} href={`mailto:${e}`} className="block underline">{e}</a>)}</td>
               <td className="p-3">{c.reservations}{c.active !== c.reservations && <span className="text-xs text-slate-500"> ({c.active} aktif)</span>}</td>
               <td className="p-3">{c.passengers}</td><td className="p-3 font-semibold">{formatMoney(c.paidTry, "TRY")}</td><td className="p-3 text-xs text-slate-500">{formatRecordDate(c.last)}</td>
