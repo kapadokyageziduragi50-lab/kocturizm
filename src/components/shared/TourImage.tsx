@@ -14,6 +14,7 @@ const art: Record<CategoryId, { grad: string; Icon: LucideIcon }> = {
   kiralama: { grad: "from-blue-500 via-indigo-500 to-blue-900", Icon: Bus },
   bilet: { grad: "from-cyan-400 via-sky-400 to-blue-600", Icon: Plane },
   balkanlar: { grad: "from-indigo-400 via-violet-400 to-purple-600", Icon: Landmark },
+  gurcistan: { grad: "from-emerald-400 via-teal-500 to-sky-600", Icon: Waves },
 };
 
 /** Tura ait fotoğraf varsa onu, yoksa kategori temalı çizimi gösterir. */

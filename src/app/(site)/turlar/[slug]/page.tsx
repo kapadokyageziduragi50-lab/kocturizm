@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Check, Clock, Hotel, MapPin, ShieldCheck, Star, Users, X } from "lucide-react";
+import { AlertTriangle, Bus, Check, Clock, Hotel, MapPin, ShieldCheck, Star, Users, X } from "lucide-react";
 import { categories, cancellationTiers, dayTripTiers, isDayTrip } from "@/data/tours";
 import { getRelatedTours, getTourBySlug, allSlugs } from "@/lib/tour-store";
 import { seatsMap } from "@/lib/seats";
@@ -40,6 +40,8 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
   const tour = getTourBySlug((await params).slug);
   if (!tour) notFound();
   const rental = isRental(tour);
+  // "23.30 – Yer" biçiminde saatli biniş noktaları varsa ayrı bölüm gösterilir
+  const timedPoints = (tour.boardingPoints ?? []).flatMap((b) => { const m = /^(\d{1,2}[.:]\d{2})\s*[–-]\s*(.+)$/.exec(b); return m ? [{ time: m[1], place: m[2] }] : []; });
   const cat = categories.find((c) => c.id === tour.category)!;
   const related = getRelatedTours(tour);
   const seats = seatsMap(tour);
@@ -80,6 +82,41 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
               {tour.highlights.map((h) => <li key={h} className="flex items-center gap-2 rounded-xl bg-slate-50 px-4 py-3 text-sm"><Check className="size-4 shrink-0 text-emerald-600" aria-hidden /> {h}</li>)}
             </ul>
           </section>
+
+          {tour.importantNotice && tour.importantNotice.length > 0 && (
+            <section id="onemli-bilgilendirme" aria-labelledby="onemli-b" className="scroll-mt-44">
+              <div className="overflow-hidden rounded-2xl border-2 border-amber-400 bg-amber-50 shadow-md">
+                <div className="flex items-center gap-3 bg-amber-400 px-5 py-3 text-amber-950">
+                  <AlertTriangle className="size-6 shrink-0" aria-hidden />
+                  <h2 id="onemli-b" className="text-lg font-extrabold uppercase tracking-wide">Tur Hakkında Önemli Bilgilendirme</h2>
+                </div>
+                <ul className="space-y-3 p-5 text-sm leading-relaxed text-amber-950">
+                  {tour.importantNotice.map((t) => (
+                    <li key={t} className="flex gap-3"><span className="mt-1.5 size-2 shrink-0 rounded-full bg-amber-500" aria-hidden /><span className="font-semibold">{t}</span></li>
+                  ))}
+                </ul>
+              </div>
+            </section>
+          )}
+          {timedPoints.length > 0 && (
+            <section id="hareket-noktalari" aria-labelledby="hareket-b" className="scroll-mt-44">
+              <h2 id="hareket-b" className={h2}>Tur Hareket Noktaları</h2>
+              <div className="overflow-hidden rounded-2xl border border-navy/15 bg-gradient-to-br from-navy to-navy/90 p-5 text-white shadow-md sm:p-6">
+                <p className="mb-4 flex items-center gap-2 text-sm text-white/80"><Bus className="size-4" aria-hidden /> Aracımız aşağıdaki nokta ve saatlerde sizleri bekleyecektir.</p>
+                <ol className="grid gap-3 sm:grid-cols-2">
+                  {timedPoints.map((p, i) => (
+                    <li key={p.place} className="flex items-center gap-4 rounded-xl bg-white/10 p-4 ring-1 ring-white/15">
+                      <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white text-sm font-extrabold text-navy">{i + 1}</span>
+                      <div className="min-w-0">
+                        <p className="flex items-center gap-1.5 text-2xl font-extrabold leading-none tabular-nums"><Clock className="size-5 text-white/70" aria-hidden />{p.time}</p>
+                        <p className="mt-1.5 flex items-center gap-1.5 text-sm font-semibold text-white/90"><MapPin className="size-4 shrink-0" aria-hidden />{p.place}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </section>
+          )}
 
           <section id="program" aria-labelledby="program-b" className="scroll-mt-44">
             <h2 id="program-b" className={h2}>{tour.programTitle ?? "Gün Gün Tur Programı"}</h2>
@@ -122,12 +159,11 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
             <p className="mb-3 text-sm text-slate-700">Bu tur, 6502 sayılı Tüketicinin Korunması Hakkında Kanun ve Paket Tur Sözleşmeleri Yönetmeliği kapsamında düzenlenir. Rezervasyon öncesinde sözleşme ve ön bilgilendirme formu onayınıza sunulur.</p>
             <h3 className="font-bold text-navy">İptal ve İade Koşulları</h3>
             <div className="mb-3 mt-1 space-y-2 text-sm text-slate-700">{tour.cancellationPolicy.split("\n\n").map((para, i) => <p key={i}>{para}</p>)}</div>
-            <table className="mb-4 w-full max-w-md overflow-hidden rounded-lg border bg-white text-sm"><caption className="sr-only">Kademeli iade tablosu</caption><thead className="bg-slate-100 text-left text-xs uppercase text-slate-500"><tr><th className="p-2">Hareketten önce</th><th className="p-2">İade</th></tr></thead><tbody className="divide-y">{(isDayTrip(tour) ? dayTripTiers : cancellationTiers).map((t) => <tr key={t.range}><td className="p-2">{t.range}</td><td className="p-2 font-semibold text-navy">{t.refund}</td></tr>)}</tbody></table>
+            <table className="mb-4 w-full max-w-md overflow-hidden rounded-lg border bg-white text-sm"><caption className="sr-only">Kademeli iade tablosu</caption><thead className="bg-slate-100 text-left text-xs uppercase text-slate-500"><tr><th className="p-2">Hareketten önce</th><th className="p-2">İade</th></tr></thead><tbody className="divide-y">{(tour.cancellationTiers ?? (isDayTrip(tour) ? dayTripTiers : cancellationTiers)).map((t) => <tr key={t.range}><td className="p-2">{t.range}</td><td className="p-2 font-semibold text-navy">{t.refund}</td></tr>)}</tbody></table>
             <ul className="list-disc space-y-1 pl-5 text-sm text-slate-700">
               <li>Fiyatlar KDV dahil TL cinsindendir; ek ücretler yukarıda ayrıca belirtilmiştir.</li>
               <li>Zorunlu seyahat sigortası fiyata dahildir.</li>
               <li>Program; hava, yol ve resmi kurum koşullarına göre sırası değiştirilerek uygulanabilir.</li>
-              <li><strong>Araç Bilgilendirmesi:</strong> Tur programlarımızda kişi sayısına göre araç planlaması yapılmaktadır. Katılımcı sayısına bağlı olarak 19 kişilik veya 46 kişilik araçlar kullanılmaktadır.</li>
             </ul>
             <div className="mt-4"><TursabBadge /></div>
           </section>}

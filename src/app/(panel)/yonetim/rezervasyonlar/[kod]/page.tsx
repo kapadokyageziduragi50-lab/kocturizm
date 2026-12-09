@@ -40,6 +40,7 @@ export default async function ReservationAdminPage({ params, searchParams }: Pag
   if (r.boarding && !boarding.includes(r.boarding)) boarding.push(r.boarding);
   const days = daysUntil(r.departure);
   const dayTrip = tour ? isDayTrip(tour) : false;
+  const refundRule = tour?.cancelRule ?? dayTrip;
   const paidAmount = r.payment_status === "odendi" ? r.total : 0;
   const others = (tour?.departures ?? []).filter((d) => d !== r.departure);
   return (
@@ -51,12 +52,12 @@ export default async function ReservationAdminPage({ params, searchParams }: Pag
         <section role="alert" className="mb-6 rounded-2xl bg-amber-50 p-5 ring-1 ring-amber-300">
           <h2 className="font-bold text-amber-900">Müşteri iptal talebi ({formatRecordDate(r.cancel_requested_at)})</h2>
           {r.cancel_reason && <p className="mt-1 text-sm text-amber-900">Neden: {r.cancel_reason}</p>}
-          <p className="mt-1 text-sm text-amber-900">Harekete {days} gün var; {dayTrip ? "günübirlik tur politikasına göre" : "standart politikaya göre"} iade oranı %{refundPercent(days, dayTrip)}{paidAmount > 0 ? ` → önerilen iade ${formatMoney(suggestedRefund(paidAmount, days, dayTrip), r.currency)}` : " (ödeme alınmadığı için iade yok)"}.</p>
+          <p className="mt-1 text-sm text-amber-900">Harekete {days} gün var; {tour?.cancelRule ? "tura özel politikaya göre" : dayTrip ? "günübirlik tur politikasına göre" : "standart politikaya göre"} iade oranı %{refundPercent(days, refundRule)}{paidAmount > 0 ? ` → önerilen iade ${formatMoney(suggestedRefund(paidAmount, days, refundRule), r.currency)}` : " (ödeme alınmadığı için iade yok)"}.</p>
           {canWrite && (
             <div className="mt-3 flex flex-wrap items-end gap-3">
               <form action={handleCancelRequest} className="flex flex-wrap items-end gap-3">
                 <input type="hidden" name="code" value={r.code} /><input type="hidden" name="decision" value="onayla" />
-                {paidAmount > 0 && <div><label className={lab} htmlFor="crefund">İade tutarı ({r.currency})</label><input id="crefund" name="refund" defaultValue={suggestedRefund(paidAmount, days, dayTrip)} inputMode="decimal" className={inp + " w-40"} /></div>}
+                {paidAmount > 0 && <div><label className={lab} htmlFor="crefund">İade tutarı ({r.currency})</label><input id="crefund" name="refund" defaultValue={suggestedRefund(paidAmount, days, refundRule)} inputMode="decimal" className={inp + " w-40"} /></div>}
                 <button className="h-11 rounded-xl bg-rose-600 px-5 text-sm font-bold text-white">İptal et{paidAmount > 0 ? " ve iadeyi kaydet" : ""}</button>
               </form>
               <form action={handleCancelRequest}><input type="hidden" name="code" value={r.code} /><input type="hidden" name="decision" value="reddet" /><button className="h-11 rounded-xl bg-white px-5 text-sm font-semibold text-navy ring-1 ring-black/10">Talebi reddet</button></form>

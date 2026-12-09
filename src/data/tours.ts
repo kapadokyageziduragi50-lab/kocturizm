@@ -1,4 +1,4 @@
-export type CategoryId = "kapadokya" | "karadeniz" | "gap" | "ege" | "antalya" | "istanbul" | "kiralama" | "bilet" | "balkanlar";
+export type CategoryId = "kapadokya" | "karadeniz" | "gap" | "ege" | "antalya" | "istanbul" | "kiralama" | "bilet" | "balkanlar" | "gurcistan";
 export type GroupId = "yurtici" | "yurtdisi" | "kiralama" | "bilet";
 export type Transport = "ucak" | "otobus" | "karma";
 
@@ -54,6 +54,12 @@ export interface Tour {
   tourCode?: string;
   /** Haftalık sefer günü (0=Pazar … 6=Cumartesi): her hafta bu günde hareket vardır; önümüzdeki 26 hafta otomatik üretilir */
   weeklyDay?: number;
+  /** "Tur Hakkında Önemli Bilgilendirme" kutusu (her öğe bir paragraf) */
+  importantNotice?: string[];
+  /** Tura özel iade tablosu (sözleşme bölümünde standart/günübirlik tablo yerine gösterilir) */
+  cancellationTiers?: { range: string; refund: string }[];
+  /** Yönetici iade önerisi: hareketten en az minDays gün önce iptalde %refundPercent iade */
+  cancelRule?: { minDays: number; refundPercent: number };
 }
 
 export const categories: { id: CategoryId; group: GroupId; name: string; tagline: string }[] = [
@@ -66,6 +72,7 @@ export const categories: { id: CategoryId; group: GroupId; name: string; tagline
   { id: "kiralama", group: "kiralama", name: "Otobüs Kiralama", tagline: "Grup, okul, düğün ve kurumsal seyahatler için şoförlü araçlar" },
   { id: "bilet", group: "bilet", name: "Uçak Bileti", tagline: "Yurt içi uçuşlarda uygun fiyatlı gidiş-dönüş biletler" },
   { id: "balkanlar", group: "yurtdisi", name: "Balkan Turları", tagline: "Saraybosna, Mostar ve Balkan masalı şehirleri" },
+  { id: "gurcistan", group: "yurtdisi", name: "Gürcistan Turları", tagline: "Batum, Tiflis ve Kafkasya'nın yeşil vadileri" },
 ];
 
 export const groups: { id: GroupId; name: string; tagline: string }[] = [

@@ -24,8 +24,17 @@ const bySlug: Record<string, Photo[]> = {
   "bodrum-datca-mavi-yolculuk": [photos.bodrum],
   "antalya-kaleici-aspendos-ucakli": [photos.antalya],
   "istanbul-bogaz-tarihi-yarimada": [photos.istanbul],
+  "batum-dogu-karadeniz-turu": [
+    p("batum-cay-terasi", "Doğu Karadeniz'de çay terasları ve geleneksel evler"),
+    p("batum-ali-nino", "Batum'un simgesi Ali ve Nino Heykeli", true),
+    p("batum-uzungol", "Uzungöl'de göl kenarı, cami ve ahşap evlerin sudaki yansıması"),
+    p("batum-sumela", "Altındere Vadisi'nde kayalıklara kurulu Sümela Manastırı"),
+  ],
   "safranbolu-amasra-turu": [
     p("safranbolu-amasra-kapak", "Alacakaranlıkta ışıklandırılmış Amasra, tarihî köprü ve Karadeniz manzarası"),
+    p("safranbolu-evleri", "Safranbolu'nun kırmızı kiremitli tarihî Osmanlı konakları"),
+    p("safranbolu-konak-sokak", "Safranbolu'da taş duvarlı, arnavut kaldırımlı tarihî sokak ve konaklar"),
+    p("amasra-kopru-hava", "Amasra'da tarihî taş köprü, minare ve Karadeniz kıyısı (havadan görünüm)"),
   ],
   "mardin-midyat-turu": [
     p("mm-mardin-gece", "Geceleri ışıklandırılan Mardin Kalesi ve taş evlerle Eski Mardin manzarası"),
