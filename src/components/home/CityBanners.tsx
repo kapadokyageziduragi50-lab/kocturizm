@@ -25,8 +25,8 @@ export function CityBanners() {
           </span>
           <span className="relative shrink-0 rounded-xl bg-white px-3 py-2 text-center leading-tight text-navy shadow-lg transition-transform group-hover:scale-105">
             <span className="block text-lg font-extrabold">Tıkla</span>
-            <span className="block text-[10px] font-semibold text-slate-500">rezervasyon</span>
-            <span className="block text-lg font-extrabold text-action">yap!</span>
+            <span className="block text-[10px] font-semibold text-slate-500">Turlara</span>
+            <span className="block text-lg font-extrabold text-action">Ulaş!</span>
           </span>
         </Link>
       ))}
