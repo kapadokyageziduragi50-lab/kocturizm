@@ -46,7 +46,7 @@ export function TourInfoAndFaq({ tour, hideInfo = false }: { tour: Tour; hideInf
           <li>Rehber tarafından yol, hava durumu ve önemli bilgilendirmeler WhatsApp üzerinden duyurulacaktır.</li>
           {!tour.hideBaggage && <li>{tour.transport === "otobus" ? "Otobüste kişi başı bir valiz ve bir el çantası hakkı vardır." : "Uçuş bagaj hakkı havayolu kurallarına tabidir."}</li>}
         </ul>
-        {tour.extraInfo && (
+        {tour.extraInfo && !tour.extraInfo.top && (
           <div id="ozel-kurallar" className="mt-4 scroll-mt-44 rounded-xl border border-rose-200 bg-rose-50 p-4">
             <h3 className="mb-2 font-extrabold uppercase tracking-wide text-rose-800">{tour.extraInfo.title}</h3>
             <ul className="list-disc space-y-1 pl-5 text-sm font-medium text-slate-800">{tour.extraInfo.items.map((x) => <li key={x}>{x}</li>)}</ul>

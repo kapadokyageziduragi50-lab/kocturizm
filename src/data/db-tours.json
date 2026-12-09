@@ -672,7 +672,8 @@
         "Boğaz Manzaralı Tekne Turu"
       ],
       "note": "Zorunlu ekstra ücreti: +₺3.500",
-      "navLabel": "Zorunlu Ekstra"
+      "navLabel": "Zorunlu Ekstra",
+      "top": true
     }
   }
 ]
