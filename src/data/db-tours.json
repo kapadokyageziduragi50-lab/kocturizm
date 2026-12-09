@@ -709,7 +709,10 @@
       "Araç İçi İkramlar: Simit, Poğaça İkramı",
       "Profesyonel Kokartlı Tur Rehberi"
     ],
-    "excluded": [],
+    "excluded": [
+      "Öğle Yemeği (Etli Ekmek)",
+      "Müze Ören Yeri Giriş Ücretleri (Panorama Müzesi, Kelebekler Bahçesi)"
+    ],
     "hotel": "",
     "cancellationPolicy": "Hareketten 30 gün ve öncesinde iptalde ücretin %90'ı, 29-15 gün arası %60'ı, 14-7 gün arası %30'u iade edilir; son 7 günde iade yapılmaz. Asgari katılımcı sayısına ulaşılamazsa tur, en geç 20 gün önce bildirilerek iptal edilir ve ücretin tamamı iade edilir.",
     "boardingPoints": [],
