@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Hero } from "@/components/home/Hero";
 import { CategoryCards } from "@/components/home/CategoryCards";
+import { CityBanners } from "@/components/home/CityBanners";
 import { TrustFeatures } from "@/components/home/TrustFeatures";
 import { FeaturedTours } from "@/components/home/FeaturedTours";
 import { CampaignSlider } from "@/components/home/CampaignSlider";
@@ -26,6 +27,7 @@ export default function Home() {
       <Hero destinations={getTours().filter(isRegularTour).map((t) => t.destination)} />
       <TrustFeatures />
       <CategoryCards />
+      <CityBanners />
       <FeaturedTours />
       <div className="mx-auto max-w-7xl space-y-14 px-4 py-12">
         {getCampaigns().length > 0 && <CampaignSlider campaigns={getCampaigns()} />}
