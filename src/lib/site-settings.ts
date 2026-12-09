@@ -12,7 +12,7 @@ export interface Branch { city: string; name: string; address: string; phone: st
 
 export const DEFAULT_COMPANY: Company = {
   agencyName: base.agencyName, legalName: base.legalName, tursabBelgeNo: base.tursabBelgeNo, tursabGrup: base.tursabGrup, telefon: base.telefon, whatsapp: base.whatsapp, kiralamaTelefon: base.kiralamaTelefon, eposta: base.eposta, adres: base.adres,
-  instagram: "", facebook: "", youtube: "",
+  instagram: "https://www.instagram.com/nigdegeziduragi/", facebook: "https://www.facebook.com/nigkocturizm51", youtube: "",
   topbarCampaign: "Erken Rezervasyonda Sürpriz İndirimler!", topbarHref: "/kampanyalar",
 };
 
@@ -22,7 +22,7 @@ export const deleteSetting = (key: string) => run("DELETE FROM settings WHERE ke
 
 /** Yönetim panelinden girilen değerler varsayılanların üstüne yazılır (yalnızca sunucuda). */
 export function getCompany(): Company {
-  try { return { ...DEFAULT_COMPANY, ...(JSON.parse(getSetting("company") ?? "{}") as Partial<Company>) }; } catch { return DEFAULT_COMPANY; }
+  try { const c = { ...DEFAULT_COMPANY, ...(JSON.parse(getSetting("company") ?? "{}") as Partial<Company>) }; return { ...c, instagram: c.instagram || DEFAULT_COMPANY.instagram, facebook: c.facebook || DEFAULT_COMPANY.facebook }; } catch { return DEFAULT_COMPANY; }
 }
 export function getBranches(): Branch[] {
   try { const v = JSON.parse(getSetting("branches") ?? "null") as Branch[] | null; if (Array.isArray(v)) return v; } catch { /* varsayılan */ }
@@ -33,7 +33,7 @@ export const waUrlOf = (c: Pick<Company, "whatsapp">) => `https://wa.me/90${c.wh
 /** Tüm site kabuğunun ihtiyaç duyduğu, istemciye güvenle geçirilebilen özet. */
 export function getSiteInfo() {
   const c = getCompany();
-  return { agencyName: c.agencyName, telefon: c.telefon, whatsappUrl: waUrlOf(c), topbarCampaign: c.topbarCampaign, topbarHref: c.topbarHref };
+  return { agencyName: c.agencyName, telefon: c.telefon, whatsappUrl: waUrlOf(c), topbarCampaign: c.topbarCampaign, topbarHref: c.topbarHref, instagram: c.instagram, facebook: c.facebook };
 }
 export type SiteInfo = ReturnType<typeof getSiteInfo>;
 
