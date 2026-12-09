@@ -7,6 +7,8 @@ export interface Company {
   instagram: string; facebook: string; youtube: string;
   /** Üst şerit: turuncu kampanya butonu ve "ücretsiz iptal" metni (boşsa gösterilmez) */
   topbarCampaign: string; topbarHref: string;
+  /** Üst kırmızı kampanya bandı (başlık boşsa veya bitiş geçmişse gösterilmez). promoEnd: "YYYY-MM-DDTHH:mm" (Türkiye saati) */
+  promoTitle: string; promoText: string; promoEnd: string; promoHref: string; promoButton: string;
 }
 export interface Branch { city: string; name: string; address: string; phone: string }
 
@@ -14,6 +16,7 @@ export const DEFAULT_COMPANY: Company = {
   agencyName: base.agencyName, legalName: base.legalName, tursabBelgeNo: base.tursabBelgeNo, tursabGrup: base.tursabGrup, telefon: base.telefon, whatsapp: base.whatsapp, kiralamaTelefon: base.kiralamaTelefon, eposta: base.eposta, adres: base.adres,
   instagram: "https://www.instagram.com/nigdegeziduragi/", facebook: "https://www.facebook.com/nigkocturizm51", youtube: "",
   topbarCampaign: "Erken Rezervasyonda Sürpriz İndirimler!", topbarHref: "/kampanyalar",
+  promoTitle: "2027 Erken Rezervasyon Fırsatları", promoText: "Seçili turlarda erken rezervasyon avantajı için kampanyalarımıza göz atın.", promoEnd: "2026-12-31T23:59", promoHref: "/kampanyalar", promoButton: "Fırsatları Keşfet",
 };
 
 export const getSetting = (key: string) => one<{ value: string }>("SELECT value FROM settings WHERE key = ?", key)?.value;
@@ -34,6 +37,13 @@ export const waUrlOf = (c: Pick<Company, "whatsapp">) => `https://wa.me/90${c.wh
 export function getSiteInfo() {
   const c = getCompany();
   return { agencyName: c.agencyName, telefon: c.telefon, whatsappUrl: waUrlOf(c), topbarCampaign: c.topbarCampaign, topbarHref: c.topbarHref, instagram: c.instagram, facebook: c.facebook };
+}
+/** Üst kampanya bandı: başlık yoksa veya süre dolmuşsa null. */
+export function getPromo() {
+  const c = getCompany();
+  const end = c.promoEnd ? new Date(c.promoEnd + "+03:00") : null;
+  if (!c.promoTitle || !end || Number.isNaN(end.getTime()) || end.getTime() <= Date.now()) return null;
+  return { title: c.promoTitle, text: c.promoText, end: end.toISOString(), href: c.promoHref || "/kampanyalar", button: c.promoButton || "Fırsatları Keşfet" };
 }
 export type SiteInfo = ReturnType<typeof getSiteInfo>;
 
