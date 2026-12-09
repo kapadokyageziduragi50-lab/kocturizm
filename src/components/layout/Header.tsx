@@ -37,6 +37,8 @@ const links = [
   { href: "/turlar", label: "Turlar" },
   { href: "/turlar?grup=yurtici", label: "Yurt İçi" },
   { href: "/turlar?grup=yurtdisi", label: "Yurt Dışı" },
+  { href: "/turlar?sehir=Nev%C5%9Fehir", label: "Nevşehir Çıkışlı Turlar" },
+  { href: "/turlar?sehir=Kayseri", label: "Kayseri Çıkışlı Turlar" },
   { href: "/turlar?grup=kiralama", label: "Otobüs Kiralama" },
   { href: "/turlar?grup=bilet", label: "Uçak Bileti" },
   { href: "/kampanyalar", label: "Kampanyalar" },
