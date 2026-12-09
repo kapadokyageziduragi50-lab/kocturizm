@@ -24,6 +24,9 @@ const bySlug: Record<string, Photo[]> = {
   "bodrum-datca-mavi-yolculuk": [photos.bodrum],
   "antalya-kaleici-aspendos-ucakli": [photos.antalya],
   "istanbul-bogaz-tarihi-yarimada": [photos.istanbul],
+  "bursa-canakkale-turu": [
+    p("bursa-canakkale-kapak", "Gün batımında Çanakkale Şehitler Anıtı"),
+  ],
   "batum-dogu-karadeniz-turu": [
     p("batum-cay-terasi", "Doğu Karadeniz'de çay terasları ve geleneksel evler"),
     p("batum-ali-nino", "Batum'un simgesi Ali ve Nino Heykeli", true),
