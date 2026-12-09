@@ -12,7 +12,7 @@ export function CompareTable({ tours }: { tours: Tour[] }) {
   if (list.length < 1) return <p className="rounded-2xl border border-dashed p-10 text-center text-slate-600">Karşılaştırmak için tur kartlarındaki karşılaştırma simgesiyle en fazla 3 tur seçin. <Link href="/turlar" className="font-semibold text-navy underline">Turlara göz atın.</Link></p>;
   const rows: [string, (t: Tour) => string][] = [
     ["Fiyat", (t) => `${formatPrice(t.price)} / ${t.priceUnit ?? "kişi"}`], ["Süre", (t) => durationLabel(t.nights, t.days, t.category)], ["Ulaşım", (t) => transportLabels[t.transport]],
-    ["Çıkış şehri", (t) => t.departureCity], ["Konaklama", (t) => t.hotel], ["Yakın tarih", (t) => formatDate(t.departures[0])],
+    ["Çıkış şehri", (t) => t.departureCity], ["Konaklama", (t) => t.hotel], ["Yakın tarih", (t) => (t.departures[0] ? formatDate(t.departures[0]) : "Tarih için arayın")],
     ["Puan", (t) => t.reviewCount > 0 ? `${t.rating} (${t.reviewCount} değerlendirme)` : "Henüz değerlendirme yok"], ["Fiyata dahil", (t) => t.included.join(", ")], ["Fiyata dahil değil", (t) => t.excluded.join(", ")],
   ];
   return (

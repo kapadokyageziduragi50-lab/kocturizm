@@ -26,7 +26,7 @@ export function TourCard({ tour, layout = "grid" }: { tour: Tour; layout?: "grid
             <span className="inline-flex items-center gap-1 font-semibold"><Clock className="size-3.5" aria-hidden /> {durationLabel(tour.nights, tour.days, tour.category)}</span>
             {tour.reviewCount > 0 && <span className="inline-flex items-center gap-1"><Star className="size-3.5 fill-amber-400 text-amber-400" aria-hidden /> {tour.rating} ({tour.reviewCount})</span>}
           </div>}
-          {tour.category !== "kiralama" && <p className="text-xs text-slate-500">Yakın tarih: <strong className="text-slate-700">{formatShortDate(tour.departures[0])}</strong></p>}
+          {tour.category !== "kiralama" && <p className="text-xs text-slate-500">Yakın tarih: <strong className="text-slate-700">{tour.departures[0] ? formatShortDate(tour.departures[0]) : "Tarih için arayın"}</strong></p>}
           <div className="mt-auto flex items-end justify-between border-t pt-3">
             <div>
               {tour.oldPrice && <p className="text-xs text-slate-400 line-through">{formatPrice(tour.oldPrice)}</p>}
