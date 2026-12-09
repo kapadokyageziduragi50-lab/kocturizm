@@ -147,7 +147,7 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
             </div>
           </section>
 
-          {!rental && <section aria-labelledby="konaklama" className="rounded-2xl border bg-white p-5">
+          {!rental && !tour.hideLodging && <section aria-labelledby="konaklama" className="rounded-2xl border bg-white p-5">
             <h2 id="konaklama" className="mb-2 flex items-center gap-2 text-lg font-extrabold text-navy"><Hotel className="size-5" aria-hidden /> Konaklama</h2>
             <p className="text-sm text-slate-700">{tour.hotel}</p>
             <h3 className="mb-2 mt-5 flex items-center gap-2 font-bold text-navy"><Users className="size-4" aria-hidden /> Kontenjan</h3>

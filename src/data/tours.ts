@@ -70,6 +70,8 @@ export interface Tour {
   boardingLinks?: Record<string, string>;
   /** Tur Hareket Noktaları kutusunun altında gösterilen uyarı notu */
   boardingNote?: string;
+  /** true ise tur sayfasındaki "Konaklama / Kontenjan" kutusu gösterilmez */
+  hideLodging?: boolean;
   /** "Önemli Bilgiler" bölümünün altında gösterilen tura özel uyarı bloğu */
   extraInfo?: { title: string; items: string[]; note?: string; navLabel?: string };
   /** Tura özel iade tablosu (sözleşme bölümünde standart/günübirlik tablo yerine gösterilir) */
