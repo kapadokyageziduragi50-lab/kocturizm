@@ -662,6 +662,17 @@
     "boardingPoints": [
       "21.00 – Niğde",
       "22.30 – Nevşehir İtfaiye önü"
-    ]
+    ],
+    "extraInfo": {
+      "title": "Zorunlu Ekstra",
+      "items": [
+        "İlk Gün Sabah Kahvaltısı",
+        "Adalar Gidiş Dönüş Vapur Ücreti",
+        "Teleferik Ücreti",
+        "Boğaz Manzaralı Tekne Turu"
+      ],
+      "note": "Zorunlu ekstra ücreti: +₺3.500",
+      "navLabel": "Zorunlu Ekstra"
+    }
   }
 ]
