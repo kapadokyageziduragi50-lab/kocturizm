@@ -178,7 +178,7 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
           <TourInfoAndFaq tour={tour} hideInfo={rental} />
         </div>
 
-        <aside className="lg:sticky lg:top-32 lg:h-fit"><div className="hidden lg:block">{rental ? <RentalQuote tour={tour} telefon={getCompany().kiralamaTelefon} id="teklif-masaustu" /> : <BookingPanel tour={tour} seats={seats} anchorId="rezervasyon-masaustu" />}</div></aside>
+        <aside className="lg:sticky lg:top-32 lg:h-fit"><div className="hidden lg:block">{rental ? <RentalQuote tour={tour} telefon={getCompany().kiralamaTelefon} id="teklif-masaustu" /> : <BookingPanel tour={tour} seats={seats} instagram={getCompany().instagram} facebook={getCompany().facebook} anchorId="rezervasyon-masaustu" />}</div></aside>
       </div>
 
       {related.length > 0 && (
@@ -189,7 +189,7 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
       )}
 
       {/* Mobil: rezervasyon formu + sabit alt çubuk */}
-      <div className="mt-10 lg:hidden">{rental ? <RentalQuote tour={tour} telefon={getCompany().kiralamaTelefon} /> : <BookingPanel tour={tour} seats={seats} />}</div>
+      <div className="mt-10 lg:hidden">{rental ? <RentalQuote tour={tour} telefon={getCompany().kiralamaTelefon} /> : <BookingPanel tour={tour} seats={seats} instagram={getCompany().instagram} facebook={getCompany().facebook} />}</div>
       <div className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-3 border-t bg-white px-4 py-3 shadow-[0_-4px_16px_rgba(0,0,0,.08)] lg:hidden">
         <div><p className="text-[11px] text-slate-500">{tour.priceUnit ?? "kişi başı"}</p><p className="text-xl font-extrabold text-action">{formatPrice(tour.price)}</p></div>
         <a href={rental ? "#teklif" : "#rezervasyon"} className={cn(actionButton, "px-8")}>{rental ? "Teklif Al" : "Rezervasyon Yap"}</a>
