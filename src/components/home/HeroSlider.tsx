@@ -68,8 +68,7 @@ export function HeroSlider() {
         <div className="absolute inset-0 bg-gradient-to-b from-navy/35 via-navy/10 to-navy/30" />
       </div>
 
-      <div className="absolute right-3 top-2 z-10 scale-90 sm:scale-100 flex items-center gap-2 rounded-full bg-navy/60 px-3 py-1.5 text-white backdrop-blur sm:right-5 sm:top-5">
-        <span className="hidden text-xs font-semibold sm:inline" aria-live="off">{heroSlides[active].city}</span>
+      <div className="absolute right-3 top-2 z-10 scale-90 sm:scale-100 flex items-center rounded-full bg-navy/60 px-3 py-1.5 text-white backdrop-blur sm:right-5 sm:top-5">
         <div className="flex gap-1.5" role="group" aria-label="Fotoğraf seç">
           {heroSlides.map((s, k) => (
             <button key={s.city} type="button" aria-label={`${s.city} fotoğrafı`} aria-current={k === active} onClick={() => dispatch({ type: "jump", to: k })}
