@@ -9,6 +9,7 @@ const art: Record<CategoryId, { grad: string; Icon: LucideIcon }> = {
   karadeniz: { grad: "from-emerald-500 via-teal-500 to-sky-400", Icon: Trees },
   gap: { grad: "from-amber-400 via-orange-400 to-red-400", Icon: Landmark },
   ege: { grad: "from-sky-400 via-cyan-400 to-blue-500", Icon: Waves },
+  marmara: { grad: "from-sky-400 via-cyan-400 to-blue-500", Icon: Waves },
   antalya: { grad: "from-cyan-400 via-teal-400 to-emerald-500", Icon: Sun },
   istanbul: { grad: "from-slate-500 via-blue-500 to-sky-400", Icon: Landmark },
   kiralama: { grad: "from-blue-500 via-indigo-500 to-blue-900", Icon: Bus },

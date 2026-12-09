@@ -294,7 +294,7 @@
   {
     "slug": "bursa-canakkale-turu",
     "title": "Bursa - Çanakkale Turu",
-    "category": "ege",
+    "category": "marmara",
     "destination": "Bursa – Çanakkale",
     "region": "Marmara",
     "summary": "Bursa ve Çanakkale'yi gezdiren, Bandırma'da konaklamalı 1 gece 2 günlük tur.",
@@ -355,7 +355,7 @@
     "slug": "eskisehir-turu",
     "badge": "Günübirlik Tur",
     "title": "Masallar Diyarı Eskişehir Turu",
-    "category": "ege",
+    "category": "marmara",
     "destination": "Eskişehir",
     "region": "İç Anadolu",
     "summary": "Niğde kalkışlı günübirlik Eskişehir turu.",
@@ -675,7 +675,10 @@
       "navLabel": "Zorunlu Ekstra",
       "priceBox": true
     },
-    "programTitle": "Tur Programı"
+    "programTitle": "Tur Programı",
+    "extraCategories": [
+      "marmara"
+    ]
   },
   {
     "slug": "konya-mevlana-turu",

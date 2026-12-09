@@ -1,4 +1,4 @@
-export type CategoryId = "kapadokya" | "karadeniz" | "gap" | "ege" | "antalya" | "istanbul" | "kiralama" | "bilet" | "balkanlar" | "gurcistan";
+export type CategoryId = "kapadokya" | "karadeniz" | "gap" | "ege" | "marmara" | "antalya" | "istanbul" | "kiralama" | "bilet" | "balkanlar" | "gurcistan";
 export type GroupId = "yurtici" | "yurtdisi" | "kiralama" | "bilet";
 export type Transport = "ucak" | "otobus" | "karma";
 
@@ -86,6 +86,7 @@ export const categories: { id: CategoryId; group: GroupId; name: string; tagline
   { id: "kapadokya", group: "yurtici", name: "Kapadokya Turları", tagline: "Peri bacaları, balon ve yeraltı şehirleri" },
   { id: "karadeniz", group: "yurtici", name: "Karadeniz Turları", tagline: "Yaylalar, şelaleler ve yeşilin her tonu" },
   { id: "gap", group: "yurtici", name: "GAP Turları", tagline: "Mardin, Urfa, Nemrut ve Gaziantep lezzetleri" },
+  { id: "marmara", group: "yurtici", name: "Marmara Bölgesi Turları", tagline: "Bursa, Çanakkale, Eskişehir ve İstanbul" },
   { id: "ege", group: "yurtici", name: "Ege Turları", tagline: "Efes, Pamukkale, Bodrum ve zeytin kokulu koylar" },
   { id: "antalya", group: "yurtici", name: "Antalya Turları", tagline: "Kaleiçi, Aspendos, Düden ve Akdeniz'in turkuaz koyları" },
   { id: "istanbul", group: "yurtici", name: "İstanbul Turları", tagline: "Boğaz, tarihi yarımada ve iki kıtanın buluştuğu şehir" },
