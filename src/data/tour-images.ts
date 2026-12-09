@@ -24,6 +24,9 @@ const bySlug: Record<string, Photo[]> = {
   "bodrum-datca-mavi-yolculuk": [photos.bodrum],
   "antalya-kaleici-aspendos-ucakli": [photos.antalya],
   "istanbul-bogaz-tarihi-yarimada": [photos.istanbul],
+  "eskisehir-turu": [
+    p("eskisehir-kapak", "Eskişehir Sazova Parkı'nda mavi kuleli Masal Şatosu"),
+  ],
   "bursa-canakkale-turu": [
     p("bursa-canakkale-kapak", "Gün batımında Çanakkale Şehitler Anıtı"),
     p("canakkale-57-alay", "57. Alay Şehitliği anıtı, gül bahçesi ve Türk bayrağı"),
