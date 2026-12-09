@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { getTours } from "@/lib/tour-store";
+import { isRegularTour } from "@/data/tours";
 import { CompactTourCard } from "@/components/tours/CompactTourCard";
 
 export function FeaturedTours() {
-  const tours = [...getTours()].sort((a, b) => b.reviewCount - a.reviewCount).slice(0, 4);
+  const tours = getTours().filter(isRegularTour).sort((a, b) => b.reviewCount - a.reviewCount).slice(0, 4);
   return (
     <section aria-labelledby="kesfet" className="mx-auto max-w-7xl px-4 pt-8">
       <span className="mb-2 block h-1 w-16 rounded-full bg-action" aria-hidden />

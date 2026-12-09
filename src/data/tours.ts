@@ -269,6 +269,8 @@ export const getToursByCategory = (c: CategoryId) => getTours().filter((t) => t.
 export const getRelatedTours = (t: Tour) =>
   getTours().filter((x) => x.slug !== t.slug && x.category === t.category).slice(0, 3);
 /** Otobüs kiralama: tarih/kontenjan/kişi sayısı yok; fiyat teklifle (WhatsApp/telefon) netleşir. */
+/** Genel tur listelerinde (ana sayfa, tüm turlar) görünen turlar: otobüs kiralama ve uçak bileti yalnızca kendi kategorisinde çıkar. */
+export const isRegularTour = (t: { category: CategoryId }) => t.category !== "kiralama" && t.category !== "bilet";
 export const isRental = (t: { category: CategoryId }) => t.category === "kiralama";
 /** Konaklamalı turlarda rezervasyonda otel oda tipi seçilir (günübirlik, kiralama ve bilet hariç). */
 export const hasRooms = (t: { category: CategoryId; nights: number }) => t.nights > 0 && !isRental(t);

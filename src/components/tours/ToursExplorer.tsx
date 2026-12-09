@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { Bus, ChevronDown, ChevronLeft, ChevronRight, LayoutGrid, List, MessageCircle, Plane, Route, SlidersHorizontal, X, type LucideIcon } from "lucide-react";
-import { getGroupOfCategory, groups, transportLabels, type GroupId, type Tour, type Transport } from "@/data/tours";
+import { getGroupOfCategory, isRegularTour, groups, transportLabels, type GroupId, type Tour, type Transport } from "@/data/tours";
 import { continentOf, geoRegionOf } from "@/lib/geo";
 import { TourCard } from "./TourCard";
 import { CompactTourCard } from "./CompactTourCard";
@@ -102,7 +102,7 @@ export function ToursExplorer({ tours, initial, eurRate, heading, headingIcon, w
   }, [group, regions, countries, q, tarih, month, people, city, durs, deal, transports, lo, hi, sort, MAX_PRICE]);
 
   const regionOf = (t: Tour) => (foreign ? continentOf(countryOf(t)) : geoRegionOf(t));
-  const inGroup = useMemo(() => tours.filter((t) => { const cats = [t.category, ...(t.extraCategories ?? [])]; return (!group || cats.some((c) => getGroupOfCategory(c) === group)) && (!initial.kategori || cats.some((c) => initial.kategori!.split(",").includes(c))); }), [tours, group, initial.kategori]);
+  const inGroup = useMemo(() => tours.filter((t) => { const cats = [t.category, ...(t.extraCategories ?? [])]; return (group ? true : isRegularTour(t)) && (!group || cats.some((c) => getGroupOfCategory(c) === group)) && (!initial.kategori || cats.some((c) => initial.kategori!.split(",").includes(c))); }), [tours, group, initial.kategori]);
   const list = useMemo(() => {
     const r = inGroup.filter((t) =>
       (!q || norm(`${t.title} ${t.destination} ${t.region} ${t.departureCity}`).includes(norm(q))) &&
