@@ -8,6 +8,7 @@ import { after } from "next/server";
 import { notifyAdmin } from "./mail";
 import { clearFailures, endUserSession, getUser, hashPassword, isBlocked, newSalt, rateLimit, recordFailure, safeEqual, startUserSession } from "./auth";
 import { looksLikeBot } from "./spam";
+import { normalizePhoneTR } from "./validate";
 import { createReservationCore, fail, clean, type Fail, type ReservationInput } from "./reservation-core";
 
 const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -40,15 +41,20 @@ export async function subscribe(emailRaw: string, hp?: string, ms?: number): Pro
   return { ok: true };
 }
 
-export async function registerUser(input: { name: string; email: string; password: string }): Promise<{ ok: true; name: string } | Fail> {
-  const name = clean(input.name, 80), email = clean(input.email, 120).toLowerCase(), password = String(input.password ?? "");
-  if (name.length < 3) return fail("Lütfen adınızı ve soyadınızı girin.");
+export async function registerUser(input: { firstName: string; lastName: string; phone: string; email: string; password: string; marketing: boolean }): Promise<{ ok: true; name: string } | Fail> {
+  const first = clean(input.firstName, 40), last = clean(input.lastName, 40), email = clean(input.email, 120).toLowerCase(), password = String(input.password ?? "");
+  const phone = normalizePhoneTR(clean(input.phone, 25));
+  if (first.length < 2 || last.length < 2) return fail("Lütfen adınızı ve soyadınızı girin.");
+  if (!phone) return fail("Geçerli bir cep telefonu girin (örn. 0532 123 45 67).");
   if (!emailRe.test(email)) return fail("Geçerli bir e-posta girin.");
   if (password.length < 8 || password.length > 100) return fail("Şifre en az 8 karakter olmalıdır.");
   if (!rateLimit(`reg:${email}`, 5, 15 * 60_000)) return fail("Çok fazla deneme, lütfen daha sonra tekrar deneyin.");
   if (one("SELECT id FROM users WHERE email = ?", email)) return fail("Bu e-posta ile kayıtlı bir hesap zaten var.");
+  const name = `${first} ${last}`, marketing = input.marketing === true;
   const salt = newSalt();
-  const res = run("INSERT INTO users (email, name, pass_hash, salt) VALUES (?,?,?,?)", email, name, hashPassword(password, salt), salt);
+  const res = run("INSERT INTO users (email, name, pass_hash, salt, phone, marketing_consent, marketing_consent_at) VALUES (?,?,?,?,?,?,?)", email, name, hashPassword(password, salt), salt, phone, marketing ? 1 : 0, marketing ? new Date().toISOString() : null);
+  // Açık onay verdiyse e-posta bültenine de eklenir (iptal bağlantısı her iletide bulunur)
+  if (marketing) run("INSERT OR IGNORE INTO subscribers (email, token) VALUES (?, ?)", email, crypto.randomBytes(16).toString("hex"));
   await startUserSession(Number(res.lastInsertRowid));
   return { ok: true, name };
 }

@@ -94,6 +94,8 @@ export function db(): DatabaseSync {
     const oh = new Set((d.prepare("PRAGMA table_info(message_optout)").all() as unknown as { name: string }[]).map((c) => c.name));
     if (!oh.has("source")) d.exec("ALTER TABLE message_optout ADD COLUMN source TEXT");
     if (!sh.has("token")) d.exec("ALTER TABLE subscribers ADD COLUMN token TEXT");
+    const uh = new Set((d.prepare("PRAGMA table_info(users)").all() as unknown as { name: string }[]).map((c) => c.name));
+    for (const [name, type] of [["phone", "TEXT"], ["marketing_consent", "INTEGER NOT NULL DEFAULT 0"], ["marketing_consent_at", "TEXT"]]) if (!uh.has(name)) d.exec(`ALTER TABLE users ADD COLUMN ${name} ${type}`);
     globalThis.__nigkocDb = d;
   }
   return globalThis.__nigkocDb;

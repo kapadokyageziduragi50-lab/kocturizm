@@ -81,7 +81,7 @@ export function Header({ info }: { info: SiteInfo }) {
           <Suspense fallback={<div className="hidden lg:block lg:w-[560px]" />}><NavLinks /></Suspense>
           <div className="hidden items-center gap-2 lg:flex">
             <Link href="/turlar" aria-label="Tur ara" className="inline-flex size-11 items-center justify-center rounded-full bg-sky-50 text-navy hover:bg-sky-100"><Search className="size-5" aria-hidden /></Link>
-            <Link href="/favoriler" aria-label={`Favorilerim (${favCount})`} className="relative inline-flex size-11 items-center justify-center rounded-full bg-sky-50 text-navy hover:bg-sky-100"><Heart className="size-5" aria-hidden />{<span className="absolute -right-1 -top-1 rounded-full bg-action px-1.5 text-[10px] font-bold text-white">{favCount}</span>}</Link>
+            <Link href="/favoriler" aria-label={favCount > 0 ? `Favorilerim (${favCount})` : "Favorilerim"} className="relative inline-flex size-11 items-center justify-center rounded-full bg-sky-50 text-navy hover:bg-sky-100"><Heart className="size-5" aria-hidden />{favCount > 0 && <span className="absolute -right-1 -top-1 rounded-full bg-action px-1.5 text-[10px] font-bold text-white">{favCount}</span>}</Link>
             <Link href="/sepetim" aria-label={`Sepetim (${cartCount})`} className="relative inline-flex size-11 items-center justify-center rounded-full bg-sky-50 text-navy hover:bg-sky-100"><ShoppingCart className="size-5" aria-hidden />{cartCount > 0 && <span className="absolute -right-1 -top-1 rounded-full bg-action px-1.5 text-[10px] font-bold text-white">{cartCount}</span>}</Link>
             {user ? (
               <span className="inline-flex items-center gap-1 rounded-full bg-sky-50 py-1 pl-4 pr-1 text-sm font-medium text-navy"><UserCircle className="size-5 text-sky-500" aria-hidden /><Link href="/hesabim" className="hover:underline">{user.split(" ")[0]}</Link><button type="button" onClick={logout} className="ml-2 rounded-full bg-white px-3 py-1.5 text-xs font-semibold hover:bg-slate-100">Çıkış</button></span>
@@ -106,7 +106,7 @@ export function Header({ info }: { info: SiteInfo }) {
               </nav>
             </SheetContent>
           </Sheet>
-          <AuthSheet open={authOpen} onOpenChange={setAuthOpen} onAuth={setUser} />
+          <AuthSheet open={authOpen} onOpenChange={setAuthOpen} onAuth={setUser} agencyName={company.agencyName} />
         </div>
       </div>
     </header>
