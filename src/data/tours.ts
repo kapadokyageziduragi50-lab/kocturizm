@@ -375,7 +375,9 @@ const extraTours: RawTour[] = [
   },
 ];
 
-const allTours = [...baseTours, ...extraTours];
+// Veritabanında (panelden / betikle) oluşturulmuş, koda taşınmış turlar: scripts/export-tours.mjs bu dosyayı üretir.
+import dbTours from "./db-tours.json";
+const allTours = [...baseTours, ...extraTours, ...(dbTours as unknown as RawTour[])];
 /** Veritabanına ilk kurulumda yazılan örnek turlar. */
 export const seedTours: RawTour[] = allTours;
 export const standardCancellation = standardCancel;

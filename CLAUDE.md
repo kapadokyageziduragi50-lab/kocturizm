@@ -29,6 +29,11 @@ Dil: **Türkçe** (`<html lang="tr">`, tüm arayüz metinleri, TRY fiyatlar, `tr
 - Favori / karşılaştırma / son bakılanlar / **Sepetim** (`/sepetim`, `lib/cart.ts`; "slug|tarih|kişi", kontenjan ayırmaz, rezervasyon her tur için ayrı tamamlanır): yalnızca tarayıcıda (`src/lib/local-list.ts`).
 - Varsayılan olarak Server Component; yalnızca etkileşim gerekiyorsa `"use client"` (arama barı, slider, filtreler, galeri).
 
+## Ekip çalışması: tur verisi git ile taşınır (ÖNEMLİ)
+- İki kişi ayrı bilgisayarda çalışır; `.data/app.db` git'e girmez. **Tur eklemek/değiştirmek için veritabanına doğrudan yazma**; turu `src/data/tours.ts`te (veya `src/data/db-tours.json`da) tanımla. Sunucu açılırken `tour-store.ts` `syncSeedTours()` koddaki yeni/değişen turları veritabanına işler (tur kodu ve yüklenen fotoğraflar korunur).
+- Tur zaten veritabanına/panelden eklenmişse: `node scripts/export-tours.mjs` koddaki tanımı olmayan turları `src/data/db-tours.json`a yazar; commit + push edilir, diğer taraf pull yapınca turlar kendiliğinden gelir.
+- Ek fotoğraflar `public/img/photos`a konup `src/data/tour-images.ts`e eşlenir (git ile gider). Rezervasyon/müşteri verisi git'e girmez, paylaşılmaz.
+
 ## Mimari Kuralları
 - `src/app` yalnızca rota/sayfa içindir: `/`, `/turlar`, `/turlar/[slug]`, `/kampanyalar`, `/acentelerimiz`, `/iletisim`, `/hakkimizda`, `/sss`, `/bilgilendirme/[slug]` (hukuki), `/rezervasyon/[kod]`, `/hesabim`, `/favoriler`, `/karsilastir`, `/yonetim`.
 - `src/components/{layout,home,tours,shared,ui}`: alan bazlı bileşenler. `ui/` dosyaları Shadcn'den gelir, elle kirletilmez.

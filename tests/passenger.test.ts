@@ -72,10 +72,10 @@ describe("Excel şeması", () => {
     const aoa = XLSX.utils.sheet_to_json<unknown[]>(ws, { header: 1 });
     expect(aoa[0]).toEqual([...COLUMNS]);
     expect(aoa).toHaveLength(3);
-    expect(ws["F2"].t).toBe("s"); expect(ws["F2"].v).toBe("905320000000");
-    expect(ws["E3"].v).toBe("U12345678");
-    expect(ws["I2"].t).toBe("n"); expect(ws["I2"].v).toBe(43800);
-    expect(ws["!cols"]).toHaveLength(11);
+    expect(ws["G2"].t).toBe("s"); expect(ws["G2"].v).toBe("905320000000");
+    expect(ws["F3"].v).toBe("U12345678");
+    expect(ws["K2"].t).toBe("n"); expect(ws["K2"].v).toBe(43800);
+    expect(ws["!cols"]).toHaveLength(COLUMNS.length);
     expect(ws["!cols"]![1].wch).toBeGreaterThan(30);
   });
 });

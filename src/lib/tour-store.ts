@@ -1,4 +1,5 @@
 import { hydrate, seedTours, type CategoryId, type RawTour, type Tour } from "@/data/tours";
+import { createHash } from "node:crypto";
 import { all, one, run, db } from "./db";
 
 type Row = { slug: string; data: string; active: number; sort: number };
@@ -14,8 +15,35 @@ function ensureSeeded() {
     catch (e) { d.exec("ROLLBACK"); throw e; }
   }
   migrateRentalTicket();
+  syncSeedTours();
   assignCodes();
   seeded = true;
+}
+
+/**
+ * Koddaki (src/data/tours.ts) tur tanımlarını veritabanıyla eşitler — kodla çalışan ekip için:
+ * - Veritabanında olmayan yeni tur eklenir.
+ * - Koddaki tur tanımı son eşitlemeden beri değiştiyse veritabanındaki kayıt koddan güncellenir
+ *   (tur kodu ve yüklenen fotoğraflar korunur). Değişmediyse panelden yapılan düzenlemelere dokunulmaz.
+ * - Panelden silinen tur, tanımı değişmedikçe geri gelmez.
+ * İlk çalışmada mevcut kayıtlar yalnızca işaretlenir (üzerine yazılmaz).
+ */
+function syncSeedTours() {
+  let sort = (one<{ m: number | null }>("SELECT MAX(sort) AS m FROM tours")?.m ?? 0) + 1;
+  for (const t of seedTours) {
+    const key = "seedhash:" + t.slug;
+    const hash = createHash("sha1").update(JSON.stringify(t)).digest("hex");
+    const prev = one<{ value: string }>("SELECT value FROM settings WHERE key = ?", key)?.value;
+    if (prev === hash) continue;
+    const row = one<Row>("SELECT * FROM tours WHERE slug = ?", t.slug);
+    if (!row) { if (prev === undefined) run("INSERT INTO tours (slug, data, active, sort) VALUES (?,?,1,?)", t.slug, JSON.stringify(t), sort++); }
+    else if (prev !== undefined) {
+      const old = JSON.parse(row.data) as RawTour;
+      const merged: RawTour = { ...t, ...(old.tourCode ? { tourCode: old.tourCode } : {}), ...(old.photos ? { photos: old.photos } : {}) };
+      run("UPDATE tours SET data = ? WHERE slug = ?", JSON.stringify(merged), t.slug);
+    }
+    run("INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)", key, hash);
+  }
 }
 
 /** Eski "gemi"/"Kıbrıs" örnek turlarını kaldırır (rezervasyonlu olanlar pasife alınır), Otobüs Kiralama ve Uçak Bileti örneklerini ekler. Bir kez çalışır. */
