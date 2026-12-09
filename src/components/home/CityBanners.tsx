@@ -12,7 +12,7 @@ const banners = [
 /** Çıkış şehrine göre kısa yollar: fotoğraf + kırmızı başlık + "Tıkla rezervasyon yap!" düğmesi. */
 export function CityBanners() {
   return (
-    <section aria-label="Çıkış şehrine göre turlar" className="mx-auto grid max-w-7xl grid-cols-1 gap-4 px-4 pb-2 sm:grid-cols-2">
+    <section aria-label="Çıkış şehrine göre turlar" className="grid grid-cols-1 gap-4 sm:grid-cols-2">
       {banners.map((b) => (
         <Link key={b.title} href={b.href} className="group relative flex h-40 items-end justify-between gap-3 overflow-hidden rounded-2xl bg-navy p-3 shadow-md sm:h-44">
           <Image src={b.photo} alt={b.alt} fill sizes="(min-width:640px) 50vw, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />

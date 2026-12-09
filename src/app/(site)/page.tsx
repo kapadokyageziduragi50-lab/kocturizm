@@ -27,11 +27,11 @@ export default function Home() {
       <Hero destinations={getTours().filter(isRegularTour).map((t) => t.destination)} />
       <TrustFeatures />
       <CategoryCards />
-      <CityBanners />
       <FeaturedTours />
       <div className="mx-auto max-w-7xl space-y-14 px-4 py-12">
         {getCampaigns().length > 0 && <CampaignSlider campaigns={getCampaigns()} />}
         <PopularDestinations />
+        <CityBanners />
         <DealTours />
         <RecentlyViewed tours={getTours()} />
         {categories.filter((c) => isRegularTour({ category: c.id }) && getToursByCategory(c.id).length > 0).map((c) => (
