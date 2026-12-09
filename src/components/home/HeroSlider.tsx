@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { useCallback, useEffect, useReducer, useRef, useSyncExternalStore } from "react";
 import { heroSlides } from "@/data/tour-images";
-import { cn } from "@/lib/utils";
 
 const N = heroSlides.length;
 const INTERVAL = 5000;
@@ -66,15 +65,6 @@ export function HeroSlider() {
           })}
         </div>
         <div className="absolute inset-0 bg-gradient-to-b from-navy/35 via-navy/10 to-navy/30" />
-      </div>
-
-      <div className="absolute right-3 top-2 z-10 scale-90 sm:scale-100 flex items-center rounded-full bg-navy/60 px-3 py-1.5 text-white backdrop-blur sm:right-5 sm:top-5">
-        <div className="flex gap-1.5" role="group" aria-label="Fotoğraf seç">
-          {heroSlides.map((s, k) => (
-            <button key={s.city} type="button" aria-label={`${s.city} fotoğrafı`} aria-current={k === active} onClick={() => dispatch({ type: "jump", to: k })}
-              className="inline-flex size-4 items-center justify-center"><span className={cn("block h-1.5 rounded-full transition-all", k === active ? "w-5 bg-white" : "w-1.5 bg-white/50")} /></button>
-          ))}
-        </div>
       </div>
     </>
   );
