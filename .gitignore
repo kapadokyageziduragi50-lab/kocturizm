@@ -45,3 +45,6 @@ next-env.d.ts
 
 # e2e ciktilari
 /e2e/shots/
+
+# geliştirme sunucusu günlüğü
+.next-dev.log
