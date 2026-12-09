@@ -66,6 +66,8 @@ export interface Tour {
   programNote?: string;
   /** Süre etiketi yerine gösterilecek metin (örn. "Günübirlik Tur") */
   durationText?: string;
+  /** Biniş noktası adı → harita bağlantısı (Tur Hareket Noktaları kutusunda "Konumu aç" olarak görünür) */
+  boardingLinks?: Record<string, string>;
   /** "Önemli Bilgiler" bölümünün altında gösterilen tura özel uyarı bloğu */
   extraInfo?: { title: string; items: string[]; note?: string; navLabel?: string };
   /** Tura özel iade tablosu (sözleşme bölümünde standart/günübirlik tablo yerine gösterilir) */

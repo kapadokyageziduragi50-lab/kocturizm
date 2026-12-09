@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AlertTriangle, Bus, Check, Clock, Hotel, MapPin, ShieldCheck, Star, Users, X } from "lucide-react";
+import { AlertTriangle, Bus, ExternalLink, Check, Clock, Hotel, MapPin, ShieldCheck, Star, Users, X } from "lucide-react";
 import { categories, cancellationTiers, dayTripTiers, isDayTrip } from "@/data/tours";
 import { getRelatedTours, getTourBySlug, allSlugs } from "@/lib/tour-store";
 import { seatsMap } from "@/lib/seats";
@@ -110,6 +110,7 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
                       <div className="min-w-0">
                         <p className="flex items-center gap-1.5 text-2xl font-extrabold leading-none tabular-nums"><Clock className="size-5 text-white/70" aria-hidden />{p.time}</p>
                         <p className="mt-1.5 flex items-center gap-1.5 text-sm font-semibold text-white/90"><MapPin className="size-4 shrink-0" aria-hidden />{p.place}</p>
+                        {tour.boardingLinks?.[p.place] && <a href={tour.boardingLinks[p.place]} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-white px-3 text-xs font-bold text-navy hover:bg-white/90">Konumu aç <ExternalLink className="size-3.5" aria-hidden /><span className="sr-only"> (yeni sekmede haritada açılır)</span></a>}
                       </div>
                     </li>
                   ))}

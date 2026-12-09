@@ -397,6 +397,9 @@
       "00.30 – Nevşehir İtfaiye önü"
     ],
     "programNote": "Niğde’ye tahmini 18.00 civarlarında dönüş yolculuğu",
-    "durationText": "Günübirlik Tur"
+    "durationText": "Günübirlik Tur",
+    "boardingLinks": {
+      "Nevşehir İtfaiye önü": "https://www.google.com/maps/search/?api=1&query=Nev%C5%9Fehir%20%C4%B0tfaiye%20M%C3%BCd%C3%BCrl%C3%BC%C4%9F%C3%BC"
+    }
   }
 ]
