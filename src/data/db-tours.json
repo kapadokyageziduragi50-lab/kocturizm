@@ -455,6 +455,7 @@
     },
     "boardingNote": "Balon seyrine geç kalmamak adına belirtilen güzergâhlarda 15 dk önce bulunmanız gerekmektedir. Araç tam saatinde hareket etmektedir!",
     "programTitle": "Tur Programı",
-    "hideLodging": true
+    "hideLodging": true,
+    "hideBaggage": true
   }
 ]

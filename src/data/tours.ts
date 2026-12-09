@@ -72,6 +72,8 @@ export interface Tour {
   boardingNote?: string;
   /** true ise tur sayfasındaki "Konaklama / Kontenjan" kutusu gösterilmez */
   hideLodging?: boolean;
+  /** true ise "Önemli Bilgiler" içindeki bagaj maddesi gösterilmez */
+  hideBaggage?: boolean;
   /** "Önemli Bilgiler" bölümünün altında gösterilen tura özel uyarı bloğu */
   extraInfo?: { title: string; items: string[]; note?: string; navLabel?: string };
   /** Tura özel iade tablosu (sözleşme bölümünde standart/günübirlik tablo yerine gösterilir) */
