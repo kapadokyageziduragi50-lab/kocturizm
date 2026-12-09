@@ -40,6 +40,12 @@ export default async function SettingsPage({ searchParams }: PageProps<"/yonetim
           <div className="hidden sm:block" />
           <Field name="topbarCampaign" label="Üst şerit kampanya metni (boşsa gizlenir)" c={c} max={80} />
           <Field name="topbarHref" label="Üst şerit bağlantısı" c={c} max={120} />
+          <h3 className="border-t pt-4 text-sm font-bold text-navy sm:col-span-2">Kırmızı kampanya bandı (sayfanın en üstü, kar yağışlı, geri sayımlı)</h3>
+          <Field name="promoTitle" label="Başlık (boşsa band gizlenir)" c={c} max={80} />
+          <Field name="promoText" label="Alt metin" c={c} max={140} />
+          <div><label htmlFor="promoEnd" className={lab}>Bitiş tarihi ve saati (süre dolunca band kendiliğinden kalkar)</label><input id="promoEnd" name="promoEnd" type="datetime-local" defaultValue={c.promoEnd} className={inp} /></div>
+          <Field name="promoButton" label="Buton yazısı" c={c} max={30} />
+          <Field name="promoHref" label="Buton bağlantısı" c={c} max={120} />
           <div className="sm:col-span-2"><button className="h-11 rounded-xl bg-navy px-6 text-sm font-bold text-white">Kaydet</button></div>
         </form>
       </Card>

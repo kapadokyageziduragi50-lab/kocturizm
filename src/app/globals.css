@@ -144,3 +144,12 @@
 .dual-range input[type="range"]::-webkit-slider-runnable-track { background: transparent; }
 .dual-range input[type="range"]::-moz-range-track { background: transparent; }
 .dual-range input[type="range"]:focus-visible::-webkit-slider-thumb { outline: 3px solid rgb(11 42 91 / .45); }
+
+/* Üst kampanya bandı: kar yağışı */
+@keyframes promo-snow {
+  0% { transform: translate3d(0, -12px, 0); opacity: 0; }
+  10% { opacity: .9; }
+  100% { transform: translate3d(var(--drift, 12px), 140px, 0); opacity: 0; }
+}
+.promo-flake { position: absolute; top: 0; border-radius: 9999px; background: #fff; animation: promo-snow linear infinite; }
+@media (prefers-reduced-motion: reduce) { .promo-flake { animation: none; opacity: .5; top: 30%; } }
