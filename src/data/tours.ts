@@ -62,6 +62,18 @@ export interface Tour {
   highlightsTitle?: string;
   /** Turun ayrıca listelendiği ek kategoriler (örn. yurt dışı turun Karadeniz/yurt içi listesinde de görünmesi) */
   extraCategories?: CategoryId[];
+  /** Tur programının sonunda mavi kutuda gösterilen kısa not (örn. dönüş saati) */
+  programNote?: string;
+  /** Süre etiketi yerine gösterilecek metin (örn. "Günübirlik Tur") */
+  durationText?: string;
+  /** Biniş noktası adı → harita bağlantısı (Tur Hareket Noktaları kutusunda "Konumu aç" olarak görünür) */
+  boardingLinks?: Record<string, string>;
+  /** Tur Hareket Noktaları kutusunun altında gösterilen uyarı notu */
+  boardingNote?: string;
+  /** true ise tur sayfasındaki "Konaklama / Kontenjan" kutusu gösterilmez */
+  hideLodging?: boolean;
+  /** true ise "Önemli Bilgiler" içindeki bagaj maddesi gösterilmez */
+  hideBaggage?: boolean;
   /** "Önemli Bilgiler" bölümünün altında gösterilen tura özel uyarı bloğu */
   extraInfo?: { title: string; items: string[]; note?: string; navLabel?: string };
   /** Tura özel iade tablosu (sözleşme bölümünde standart/günübirlik tablo yerine gösterilir) */

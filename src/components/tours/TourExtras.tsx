@@ -44,7 +44,7 @@ export function TourInfoAndFaq({ tour, hideInfo = false }: { tour: Tour; hideInf
           <li>Rahat yürüyüş ayakkabısı ve mevsime uygun giysi önerilir.</li>
           <li>Buluşma noktası ve saati, hareketten önce SMS veya WhatsApp grubu üzerinden iletilir.</li>
           <li>Rehber tarafından yol, hava durumu ve önemli bilgilendirmeler WhatsApp üzerinden duyurulacaktır.</li>
-          <li>{tour.transport === "otobus" ? "Otobüste kişi başı bir valiz ve bir el çantası hakkı vardır." : "Uçuş bagaj hakkı havayolu kurallarına tabidir."}</li>
+          {!tour.hideBaggage && <li>{tour.transport === "otobus" ? "Otobüste kişi başı bir valiz ve bir el çantası hakkı vardır." : "Uçuş bagaj hakkı havayolu kurallarına tabidir."}</li>}
         </ul>
         {tour.extraInfo && (
           <div id="ozel-kurallar" className="mt-4 scroll-mt-44 rounded-xl border border-rose-200 bg-rose-50 p-4">

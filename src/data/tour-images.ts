@@ -24,6 +24,34 @@ const bySlug: Record<string, Photo[]> = {
   "bodrum-datca-mavi-yolculuk": [photos.bodrum],
   "antalya-kaleici-aspendos-ucakli": [photos.antalya],
   "istanbul-bogaz-tarihi-yarimada": [photos.istanbul],
+  "kuzey-ege-turu": [
+    p("kuzey-ege-kapak", "Sahil, kaya mezarları ve teknesiyle Ege kıyısı; cip safari eğlencesi", true),
+  ],
+  "olimpos-adrasan-tatili": [
+    p("olimpos-adrasan-kapak", "Olimpos ve Adrasan: turkuaz koy, antik kalıntılar, rafting ve ATV", true),
+  ],
+  "gunubirlik-kapadokya-turu": [
+    p("gunubirlik-kapadokya-kapak", "Gün doğumunda Kapadokya peri bacaları üzerinde uçan balonlar"),
+  ],
+  "eskisehir-turu": [
+    p("eskisehir-kapak", "Eskişehir Sazova Parkı'nda mavi kuleli Masal Şatosu"),
+    p("eskisehir-odunpazari", "Odunpazarı'nda renkli cumbalı tarihi evler ve arnavut kaldırımlı sokak"),
+    p("eskisehir-porsuk", "Porsuk Çayı'nda gondol ve tekne turu"),
+    p("eskisehir-masal-satosu", "Sazova Parkı'nda Masal Şatosu"),
+    p("eskisehir-korsan-gemisi", "Sazova Parkı'nda Korsan Gemisi ve süs havuzu"),
+    p("eskisehir-kanal-kopru", "Kanal boyunda yeşil köprü ve tekne"),
+  ],
+  "bursa-canakkale-turu": [
+    p("bursa-canakkale-kapak", "Gün batımında Çanakkale Şehitler Anıtı"),
+    p("canakkale-57-alay", "57. Alay Şehitliği anıtı, gül bahçesi ve Türk bayrağı"),
+    p("canakkale-seyit-onbasi", "Seyit Onbaşı Anıtı ve Çanakkale Boğazı", true),
+    p("canakkale-abide-hava", "Çanakkale Şehitler Abidesi ve Boğaz kıyısı (havadan görünüm)"),
+    p("canakkale-abide-bayrak", "Şehitler Abidesi, dalgalanan Türk bayrağı ve Çanakkale Boğazı"),
+    p("canakkale-truva-ati", "Çanakkale sahilinde akşam ışıklarıyla Truva Atı"),
+    p("canakkale-1915-koprusu", "Akşam ışıklarıyla 1915 Çanakkale Köprüsü"),
+    p("canakkale-anitlar", "Çanakkale Şehitler Abidesi, Seyit Onbaşı Anıtı ve Truva Atı", true),
+    p("canakkale-dur-yolcu", "Gelibolu Yarımadası'nda \"Dur Yolcu\" yazılı tepe ve Türk bayrağı", true),
+  ],
   "batum-dogu-karadeniz-turu": [
     p("batum-cay-terasi", "Doğu Karadeniz'de çay terasları ve geleneksel evler"),
     p("batum-ali-nino", "Batum'un simgesi Ali ve Nino Heykeli", true),

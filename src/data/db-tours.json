@@ -290,5 +290,315 @@
     "extraCategories": [
       "karadeniz"
     ]
+  },
+  {
+    "slug": "bursa-canakkale-turu",
+    "title": "Bursa - Çanakkale Turu",
+    "category": "ege",
+    "destination": "Bursa – Çanakkale",
+    "region": "Marmara",
+    "summary": "Bursa ve Çanakkale'yi gezdiren, Bandırma'da konaklamalı 1 gece 2 günlük tur.",
+    "transport": "otobus",
+    "departureCity": "Niğde",
+    "nights": 1,
+    "days": 2,
+    "price": 6500,
+    "departureDays": [],
+    "minPeople": 18,
+    "maxPeople": 46,
+    "capacity": 46,
+    "rating": 0,
+    "reviewCount": 0,
+    "highlights": [
+      "Bursa",
+      "Bandırma",
+      "Çanakkale"
+    ],
+    "itinerary": [
+      {
+        "day": 1,
+        "title": "Niğde – Bursa – Bandırma",
+        "description": "Belirtilen Saatlerde hareket ediyor, konforlu gece yolculuğumuzun ardından sabahın huzurlu serinliğinde Osmanlı’nın kalbi Bursa’ya ulaşıyoruz.\n\nGüne, taş sokakları ve rengârenk cumbalı evleriyle adeta bir zaman tünelini andıran Cumalıkızık’ta alacağımız yöresel köy kahvaltısıyla başlıyoruz. Tarihi konakların arasında kuş sesleri eşliğinde yapılan bu kahvaltı, turumuzun en keyifli anlarından biri oluyor.\n\nArdından fetih ruhunu iliklerimize kadar hissedeceğimiz Panorama 1326 Bursa Fetih Müzesi’nde Osmanlı’nın Bursa’yı fethettiği anı 360° görseller ve etkileyici canlandırmalarla adeta yaşıyor, kendimizi tarihin tam ortasında buluyoruz.\n\nManevi atmosferiyle huzur veren Emir Sultan Külliyesi ziyaretimizin ardından öğle yemeğinde Bursa’nın meşhur lezzeti İskender kebabının tadına bakıyor, şehrin gastronomi kültürünü de deneyimliyoruz.\n\nSonrasında Tophane Parkı’ndan Bursa’yı kuşbakışı izlerken, Osmanlı’nın kurucuları Osman Gazi ve Orhan Gazi’nin türbelerinde tarihe saygı duruşunda bulunuyoruz.\n\n600 yıllık ihtişamıyla Ulu Cami’nin kubbeleri altında huzuru hissedip, tarihi ipek ticaretinin kalbi Koza Han’da serbest zamanın tadını çıkarıyoruz; kahve molaları, alışveriş ve bol bol fotoğraf…\n\nGünün sonunda ise Bandırma’daki otelimize yerleşiyor, dinlenerek ertesi gün yaşayacağımız Çanakkale destanı için enerji topluyoruz."
+      },
+      {
+        "day": 2,
+        "title": "Çanakkale – Gelibolu Yarımadası – Niğde",
+        "description": "Otelde alacağımız kahvaltının ardından Gelibolu Yarımadası’na doğru hareket ediyoruz. Bugün sadece bir gezi değil; bir milletin kaderinin yazıldığı topraklarda, tarihle iç içe unutulmaz bir yolculuk bizi bekliyor.\n\nBoğazın kilidi olarak inşa edilen görkemli Kilitbahir Kalesi’nden başlayarak tabyalar, siperler ve cepheler arasında ilerliyor; Namazgah Tabyası’nda top seslerinin yankılandığı günleri rehberimizin anlatımıyla adeta yaşıyoruz.\n\nŞehitlerimizin aziz hatırasına saygıyla Şahindere Şehitliği ve Yahya Çavuş Şehitliği ziyaretlerimizi gerçekleştiriyor, fedakârlığın ve cesaretin gerçek hikâyelerini dinlerken duygusal anlar yaşıyoruz.\n\nÖğle saatlerinde ise Gelibolu’nun meşhur köylerinden Alçıtepe’de mola veriyoruz. Burada alacağımız köfte menümüz ile hem dinleniyor hem de yöresel lezzetlerin tadını çıkarıyoruz. Sıcacık ekmek, nefis köfte ve samimi köy atmosferi eşliğinde keyifli bir öğle yemeği molası vererek günün enerjisini tazeliyoruz.\n\nArdından turumuzun en anlamlı duraklarından biri olan 57. Alay Şehitliği’ne ulaşıyor; Mustafa Kemal Atatürk’ün tarihe geçen emrinin verildiği bu kutsal topraklarda o ruhu derinden hissediyoruz. Conkbayırı’ndan boğaza bakarken destanın yazıldığı anları hayal ediyoruz.\n\nİnsanüstü bir güçle mermi kaldırarak savaşın kaderini değiştiren kahramanı simgeleyen Seyit Onbaşı Anıtı’nı gördükten sonra turumuzu gün batımında Çanakkale Şehitler Abidesi’nde tamamlıyoruz. Gökyüzü kızıl renge bürünürken yaşanan o gurur ve hüzün… işte Çanakkale’nin unutulmaz hissi tam da bu.\n\nAkşam saatlerinde Eceabat feribotu ile dönüş yolculuğuna geçiyor, kalbimizde vatan sevgisi ve nice hatıralarla Niğde’ye doğru yola çıkıyoruz."
+      }
+    ],
+    "included": [
+      "Konforlu araçlarla gidiş – dönüş ulaşım",
+      "Bandırma’da 1 gece otel konaklaması",
+      "Profesyonel rehberlik hizmeti",
+      "İlk gün Cumalıkızık’ta yöresel köy kahvaltısı",
+      "Otelde açık büfe veya set menü 1 sabah kahvaltısı",
+      "1 akşam yemeği",
+      "Zorunlu seyahat sigortası",
+      "Programda belirtilen tüm çevre gezileri ve panoramik turlar",
+      "Niğkoç Turizm araç içi ikramları"
+    ],
+    "excluded": [
+      "Müze ve ören yeri giriş ücretleri",
+      "Program dışı ekstra organizasyonlar ve aktiviteler",
+      "Öğle yemekleri",
+      "Kişisel harcamalar"
+    ],
+    "hotel": "Bandırma’da konaklama",
+    "cancellationPolicy": "Hareketten 30 gün ve öncesinde iptalde ücretin %90'ı, 29-15 gün arası %60'ı, 14-7 gün arası %30'u iade edilir; son 7 günde iade yapılmaz. Asgari katılımcı sayısına ulaşılamazsa tur, en geç 20 gün önce bildirilerek iptal edilir ve ücretin tamamı iade edilir.",
+    "boardingPoints": [
+      "18.30 – Niğde Merkez Ofis önü",
+      "19.30 – Nevşehir İtfaiye önü"
+    ],
+    "highlightsTitle": "Gezilecek Şehirler"
+  },
+  {
+    "slug": "eskisehir-turu",
+    "badge": "Günübirlik Tur",
+    "title": "Masallar Diyarı Eskişehir Turu",
+    "category": "ege",
+    "destination": "Eskişehir",
+    "region": "İç Anadolu",
+    "summary": "Niğde kalkışlı günübirlik Eskişehir turu.",
+    "transport": "otobus",
+    "departureCity": "Niğde",
+    "nights": 0,
+    "days": 1,
+    "price": 1999,
+    "departureDays": [],
+    "minPeople": 18,
+    "maxPeople": 46,
+    "capacity": 46,
+    "rating": 0,
+    "reviewCount": 0,
+    "highlights": [],
+    "itinerary": [
+      {
+        "day": 1,
+        "title": "Niğde – Eskişehir – Niğde",
+        "description": "Anadolu’nun köklü geçmişini modern şehir yaşamıyla harmanlayan, tarihi dokusu, kültürel zenginlikleri ve kendine özgü atmosferiyle ziyaretçilerini büyüleyen Eskişehir’de unutulmaz bir keşif yolculuğuna çıkıyoruz!\n\nİlk durağımızda, geçmişin izlerini günümüze taşıyan Odunpazarı Evlerinin tarihi sokaklarında dolaşacak, Osmanlı döneminden günümüze ulaşan geleneksel mimariyi yakından tanıyacağız. Renkli cumbalı evleri, taş döşeli sokakları ve tarihi atmosferiyle fotoğraf tutkunlarının vazgeçilmez adreslerinden biri olan Odunpazarı’nda kendimizi adeta zamanda yolculuk yapıyor gibi hissedeceğiz.\n\nGeleneksel el sanatlarımızın yaşatıldığı Atlıhan El Sanatları Çarşısında lületaşından yapılan birbirinden özel eserleri ve yöresel el işçiliğini keşfedecek, Kurşunlu Camii ve Külliyesinin tarihi ve mimari güzelliklerine tanıklık edeceğiz. Ardından Balmumu Heykeller Müzesinde tarihe ve toplumsal hafızaya iz bırakmış önemli isimlerin gerçekçi heykellerini yakından görerek farklı bir müze deneyimi yaşayacağız.\n\nTürk mühendislik tarihinin gurur simgelerinden Devrim Arabasını ziyaret ederek Türkiye'nin ilk yerli otomobil çalışmalarının hikâyesine tanıklık edecek, geçmişten geleceğe uzanan bu önemli mirası yakından inceleyeceğiz.\n\nEskişehir denildiğinde akla gelen en güzel manzaralardan biri olan Porsuk Çayı ve Adalar Bölgesinde şehrin modern yüzünü keşfedecek, nehir çevresindeki hareketli yaşamı, köprüleri ve eşsiz şehir manzarasını seyredeceğiz. Şehrin kendine has atmosferini hissedeceğimiz bu bölgede birbirinden güzel fotoğraflar çekmek için de bolca fırsatımız olacak.\n\nGezimizin bir diğer önemli durağı ise rengârenk dünyasıyla ziyaretçilerini karşılayan Sazova Bilim Kültür ve Sanat Parkı! Avrupa masallarını aratmayan mimarisiyle dikkat çeken Masal Şatosu'nu görecek, Korsan Gemisi ile farklı bir dünyaya adım atacak, parkın geniş yeşil alanlarında keyifli vakit geçireceğiz. Hayvanat Bahçesi ve Su Altı Dünyası'nda birbirinden farklı canlı türlerini tanıyarak doğanın büyüleyici çeşitliliğini keşfedeceğiz.\n\nŞehrin önemli dinlenme ve yaşam alanlarından Kentparkta doğayla iç içe vakit geçirecek, Bilim Sanat Merkezi ile Eskişehir'in bilim, eğitim ve kültür alanındaki gelişimini yakından tanıyacağız.\n\nVe elbette Eskişehir'in meşhur lezzetlerini tatmak, şehrin caddelerinde dolaşmak, alışveriş yapmak ve bu güzel atmosferin tadını çıkarmak için Eskişehir merkezde serbest zaman imkânımız olacak.\n\nTarihi sokaklardan modern şehir manzaralarına, geleneksel el sanatlarından masalsı parklara, müzelerden doğa ve bilim merkezlerine uzanan dopdolu bir programla Eskişehir'in birbirinden farklı güzelliklerini birlikte keşfedeceğiz.\n\nÇünkü bazı şehirler yalnızca gezilmez; tarihiyle tanınır, kültürüyle hissedilir ve anılarıyla hatırlanır."
+      }
+    ],
+    "included": [
+      "Gidiş dönüş ulaşım",
+      "Profesyonel kokartlı rehberlik hizmeti",
+      "Seyahat sigortası",
+      "Programda belirtilen çevre gezileri",
+      "Otobüs içi ikramlar"
+    ],
+    "excluded": [
+      "Balmumu Müzesi giriş ücreti",
+      "Sabah kahvaltısı ve öğle yemeği",
+      "Özel harcamalar"
+    ],
+    "hotel": "Günübirlik (konaklama yok)",
+    "cancellationPolicy": "Hareketten 30 gün ve öncesinde iptalde ücretin %90'ı, 29-15 gün arası %60'ı, 14-7 gün arası %30'u iade edilir; son 7 günde iade yapılmaz. Asgari katılımcı sayısına ulaşılamazsa tur, en geç 20 gün önce bildirilerek iptal edilir ve ücretin tamamı iade edilir.",
+    "boardingPoints": [
+      "23.30 – Niğde Merkez Ofis önü",
+      "00.30 – Nevşehir İtfaiye önü"
+    ],
+    "programNote": "Niğde’ye tahmini 18.00 civarlarında dönüş yolculuğu",
+    "durationText": "Günübirlik Tur",
+    "boardingLinks": {
+      "Nevşehir İtfaiye önü": "https://www.google.com/maps/search/?api=1&query=Emek%2C%20%C3%9Cstad%20Necip%20Faz%C4%B1l%20Bulv.%2C%2050130%20Nev%C5%9Fehir%20Merkez%2FNev%C5%9Fehir",
+      "Niğde Merkez Ofis önü": "https://www.google.com/maps/search/?api=1&query=MERKEZ%2C%20Dr.%20Sami%20Ya%C4%9F%C4%B1z%20Cd.%20K%C3%BClt%C3%BCr%20Plaza%20No%3A32%2F6%2C%2051100%20Ni%C4%9Fde%20Merkez%2FNi%C4%9Fde"
+    },
+    "programTitle": "Tur Programı"
+  },
+  {
+    "slug": "gunubirlik-kapadokya-turu",
+    "badge": "Günübirlik Tur",
+    "title": "Niğde Çıkışlı Balon Seyirli Kapadokya Turu",
+    "category": "kapadokya",
+    "destination": "Kapadokya",
+    "region": "Kapadokya",
+    "summary": "Niğde’den Kapadokya’nın masalsı atmosferine doğru unutulmaz bir yolculuğa çıkıyoruz! Peribacaları, eşsiz manzaralar ve bol bol fotoğrafla dolu keyifli bir gün sizi bekliyor.",
+    "transport": "otobus",
+    "departureCity": "Niğde",
+    "nights": 0,
+    "days": 1,
+    "price": 799,
+    "departureDays": [],
+    "minPeople": 18,
+    "maxPeople": 46,
+    "capacity": 46,
+    "rating": 0,
+    "reviewCount": 0,
+    "highlights": [],
+    "itinerary": [
+      {
+        "day": 1,
+        "title": "Niğde Çıkışlı Balon Seyirli Kapadokya Turu",
+        "description": "Sabah 05.00’te ofisimizin önünden hareket ederek, binlerce yıllık medeniyetlerin izlerini taşıyan Kapadokya’nın gizemli dünyasına doğru yola çıkıyoruz. Yaklaşık 1 saatlik yolculuğun ardından, gün doğumuyla birlikte masalsı bir tabloya dönüşen Göreme Balon Kalkış Alanı’na ulaşıyoruz. Volkanik tüf kayalara oyulmuş vadilerin üzerinde süzülen sıcak hava balonlarını yakından izlerken, Kapadokya’nın yüzyıllardır dillerden düşmeyen büyüsüne ilk adımımızı atıyoruz. Ardından, efsanelerle anılan ve sıra dışı kaya oluşumlarıyla ünlü Aşk Vadisi’ne geçerek gün doğumunu bu etkileyici manzara eşliğinde karşılıyoruz.\n\nAşk Vadisi’nde verilen serbest zamanın ardından, bölgenin ruhunu daha yakından tanımak üzere Güvercinlik Vadisi’ne geçiyoruz. Rehberimizin anlatımıyla Hititlerden Romalılara, Bizans’tan Selçuklulara uzanan Kapadokya tarihini, kayalara oyulmuş yaşam alanlarını ve yüzyıllar boyunca insanların doğayla kurduğu benzersiz uyumu dinliyoruz. Güvercin yuvalarıyla süslü vadide fotoğraf molası verdikten sonra, Kapadokya’nın en hâkim noktalarından biri olan Uçhisar’a ulaşıyoruz. Bölgenin koruyucu kalesi konumundaki Uçhisar Kalesi’ni ve uçsuz bucaksız vadileri izleyebileceğiniz Hermes Kafe’de çay ve kahve molası veriyoruz.\n\nBu keyifli molanın ardından, Kapadokya’nın yer altından çıkarılan doğal taşlarının ustalıkla işlendiği taş atölyesine gidiyor, bölgenin kadim zanaat geleneğini yakından tanıyoruz. Ardından Göreme yolunda yer alan Panorama Noktası’nda, peribacalarıyla bezeli eşsiz coğrafyayı kuşbakışı izleyip fotoğraflıyoruz.\n\nSonrasında, Kapadokya’nın en heyecan verici aktivitelerinden biri olan ATV turu ile vadilerin arasında macera dolu bir yolculuğa çıkıyoruz. Yaklaşık 1 saat süren bu sürüşte, doğanın milyonlarca yılda şekillendirdiği peri bacaları, tüneller ve dar patikalar arasında unutulmaz anlar yaşıyoruz. Turun ardından açık büfe öğle yemeğimizi alıyor ve Kızılırmak’ın hayat verdiği Avanos’a doğru yola çıkıyoruz.\n\nAvanos’ta, yüzyıllardır kesintisiz devam eden çömlekçilik geleneğini temsil eden ünlü Chez Ali Çömlek Atölyesi’ni ziyaret ediyoruz. Hititlerden günümüze uzanan bu toprak sanatında ustamızın anlatımını dinliyor, dileyen misafirlerimizin çömlek yapımını bizzat deneyimlemesine tanıklık ediyoruz. Kızılırmak üzerindeki sallanan köprüde verilen serbest zamanın ardından, hayal gücünü zorlayan şekilleriyle ünlü Dervent Vadisi’ne geçerek fotoğraf molası veriyoruz.\n\nTurumuzun finalinde ise Kapadokya’nın yerin metrelerce altına uzanan gizemli dünyasına, Nevşehir merkezdeki Kayaşehir Yeraltı Şehri’ne iniyoruz. Binlerce yıl önce savaşlardan korunmak ve yaşamı sürdürebilmek için kayalara oyulan bu labirent şehirde, Kapadokya’nın saklı tarihine tanıklık ediyor ve bu büyülü yolculuğumuzu unutulmaz anılarla sonlandırıyoruz."
+      }
+    ],
+    "included": [
+      "Lüks araçlar ile ulaşım",
+      "Araç içi ikramlar",
+      "Profesyonel kokartlı rehberlik",
+      "TÜRSAB güvencesi"
+    ],
+    "excluded": [
+      "Öğle yemeği (açık büfe)",
+      "ATV turu (opsiyonel)",
+      "Kayaşehir Yer Altı Şehri giriş ücreti"
+    ],
+    "hotel": "Günübirlik (konaklama yok)",
+    "cancellationPolicy": "Hareketten 30 gün ve öncesinde iptalde ücretin %90'ı, 29-15 gün arası %60'ı, 14-7 gün arası %30'u iade edilir; son 7 günde iade yapılmaz. Asgari katılımcı sayısına ulaşılamazsa tur, en geç 20 gün önce bildirilerek iptal edilir ve ücretin tamamı iade edilir.",
+    "boardingPoints": [
+      "05.00 – Ömer Halisdemir Üniversitesi",
+      "05.15 – Niğde Merkez Ofis önü"
+    ],
+    "durationText": "Günübirlik",
+    "boardingLinks": {
+      "Ömer Halisdemir Üniversitesi": "https://www.google.com/maps/search/?api=1&query=%C3%96mer%20Halisdemir%20%C3%9Cniversitesi%2C%20Sar%C4%B1k%C3%B6pr%C3%BC%2C%2051000%20Ni%C4%9Fde%20Merkez%2FNi%C4%9Fde",
+      "Niğde Merkez Ofis önü": "https://www.google.com/maps/search/?api=1&query=MERKEZ%2C%20Dr.%20Sami%20Ya%C4%9F%C4%B1z%20Cd.%20K%C3%BClt%C3%BCr%20Plaza%20No%3A32%2F6%2C%2051100%20Ni%C4%9Fde%20Merkez%2FNi%C4%9Fde"
+    },
+    "boardingNote": "Balon seyrine geç kalmamak adına belirtilen güzergâhlarda 15 dk önce bulunmanız gerekmektedir. Araç tam saatinde hareket etmektedir!",
+    "programTitle": "Tur Programı",
+    "hideLodging": true,
+    "hideBaggage": true,
+    "weeklyDay": 0,
+    "programNote": "Misafirlerimiz ile vedalaşıyoruz. Turun sonuna geliyoruz."
+  },
+  {
+    "slug": "olimpos-adrasan-tatili",
+    "title": "Olimpos Adrasan Tatili",
+    "category": "antalya",
+    "destination": "Olimpos – Adrasan",
+    "region": "Akdeniz",
+    "summary": "Denize Doyacağınız Unutulmaz Bir Tatil...",
+    "transport": "otobus",
+    "departureCity": "Niğde",
+    "nights": 3,
+    "days": 4,
+    "price": 9500,
+    "departureDays": [],
+    "minPeople": 18,
+    "maxPeople": 46,
+    "capacity": 46,
+    "rating": 0,
+    "reviewCount": 0,
+    "highlights": [],
+    "itinerary": [
+      {
+        "day": 1,
+        "title": "Niğde’den Hareket",
+        "description": "Niğde’den 23.00 Hareket Ediyoruz."
+      },
+      {
+        "day": 2,
+        "title": "Olimpos Sahili",
+        "description": "Sabah saat 08:00 - 09:00 arasında Yazır Kumluca mevkiinde bulunan Köfteci Yusuf'a varış. Kahvaltı molamızın ardından otelimize hareket ediyoruz.\n\nSaat 10:30 - 11:00 sularında otelimize varış ve odalara yerleşme.\n\nSaat 13:00 - 13:30 arasında otelimizden hareket ederek otobüsümüzle Olimpos Sahili'ne gidiyoruz.\n\nOlimpos Sahili'ne varışın ardından yüzme molası ve serbest zaman.\n\nSaat 17:30'da otobüsümüzde buluşarak otelimize dönüş yapıyoruz.\n\nOtelde akşam yemeği ve konaklama.\n\nAkşam yemeğinin ardından dileyen misafirlerimiz ekstra ücretli olarak Çıralı Yanartaş turuna katılabilirler."
+      },
+      {
+        "day": 3,
+        "title": "Adrasan – Suluada Tekne Turu",
+        "description": "Otelde alacağımız sabah kahvaltısının ardından saat 08:00'de hareket ediyoruz.\n\nAdrasan Sahili'ne ulaşıyoruz. Otobüsümüz otoparka park ettikten sonra kısa bir yürüyüş yaparak sahilde bizi bekleyen teknemize biniyoruz.\n\nGün boyu sürecek olan, öğle yemekli Suluada Tekne Turu'na katılıyoruz. Tur boyunca Suluada'nın eşsiz koylarında yüzme molaları ve serbest zaman imkânı buluyoruz.\n\nSaat 16:00 - 17:00 arasında tekne turumuz sona eriyor ve Adrasan Sahili'ne geri dönüyoruz. Ardından otobüsümüzle otelimize hareket ediyoruz.\n\nOtelde akşam yemeği. ( Fiyata dahil )\n\nSaat 21:00'de otel önünde buluşarak otobüsümüzle Shadow Bar'a gidiyoruz.\n\nSaat 00:00'da Shadow Bar'dan ayrılarak otelimize dönüş yapıyoruz."
+      },
+      {
+        "day": 4,
+        "title": "Adrasan Sahili",
+        "description": "Otelde alacağımız sabah kahvaltısının ardından saat 10:00'da hareket ediyoruz.\n\nAdrasan Sahili'ne ulaşıyoruz. Burada, yeme-içme hizmeti aldığımız ve sahile oldukça yakın konumda bulunan işletmede serbest zaman veriyoruz. İşletmenin denize uzaklığı yaklaşık 50 metre olup, misafirlerimiz gün boyunca denizin ve güneşin tadını çıkarabilirler.\n\nAdrasan'ın eşsiz atmosferinde doyasıya yüzme molası ve serbest zamanın ardından saat 15:30'da sahilden ayrılarak otelimize hareket ediyoruz.\n\nOtele varışımızın ardından, dileyen misafirlerimiz için ekstra ücretli ATV turu düzenlenmektedir. ATV turuna katılmak isteyen misafirlerimizle belirlenen saatte buluşarak keyifli bir maceraya çıkıyoruz.\n\nAkşam saatlerinde otelimizde akşam yemeğimizi alıyoruz."
+      },
+      {
+        "day": 5,
+        "title": "Köprülü Kanyon – Dönüş",
+        "description": "Otelde alacağımız sabah kahvaltısının ardından saat 08:00'de hareket ediyoruz.\n\nDoğanın eşsiz güzellikleriyle ünlü Köprülü Kanyon'a ulaşıyoruz. Burada, rafting yapmak isteyen misafirlerimizle birlikte profesyonel rehberler eşliğinde heyecan dolu rafting aktivitemizi gerçekleştiriyoruz.\n\nRafting etkinliğimizin ardından öğle yemeğimizi alıyor ve kısa bir dinlenme molası veriyoruz.\n\nKeyifli geçen etkinliğimizin ardından dönüş yolculuğumuza başlıyoruz. Yol boyunca vereceğimiz molaların ardından bir başka organizasyonda buluşmak üzere siz değerli misafirlerimizle vedalaşıyoruz.\n\nTurumuzun Sonu bir sonraki Niğkoç Turizm turlarında görüşmek üzere vedalaşıyoruz."
+      }
+    ],
+    "included": [
+      "Turizm otobüsleri ile ulaşım",
+      "3 gece otel konaklaması",
+      "Otelde 3 akşam yemeği",
+      "Otelde 3 sabah kahvaltısı",
+      "Olimpos Sahili transfer",
+      "Adrasan Sahili transfer",
+      "Shadow Bar transfer",
+      "Seyahat sigortası",
+      "Araç içi ikramlar",
+      "Niğtur Travel refakatı"
+    ],
+    "excluded": [
+      "İlk gün sabah kahvaltısı",
+      "Suluada Tekne Turu (öğlen yemekli)",
+      "Rafting (öğlen yemekli)",
+      "Çıralı Yanartaş",
+      "ATV turu",
+      "Tüplü dalış",
+      "Zipline",
+      "Yamaç paraşütü",
+      "Kişisel harcamalar",
+      "(Ekstra ücretli aktivitelere katılmak isteğe bağlıdır)"
+    ],
+    "hotel": "Otel bilgisi eklenecektir",
+    "cancellationPolicy": "Hareketten 30 gün ve öncesinde iptalde ücretin %90'ı, 29-15 gün arası %60'ı, 14-7 gün arası %30'u iade edilir; son 7 günde iade yapılmaz. Asgari katılımcı sayısına ulaşılamazsa tur, en geç 20 gün önce bildirilerek iptal edilir ve ücretin tamamı iade edilir.",
+    "boardingPoints": [
+      "23.00 – Niğde Merkez Ofis önü",
+      "00.00 – Aksaray",
+      "03.00 – Konya"
+    ],
+    "hideLodging": true
+  },
+  {
+    "slug": "kuzey-ege-turu",
+    "title": "Kuzey Ege Turu",
+    "category": "ege",
+    "destination": "Kuzey Ege",
+    "region": "Ege",
+    "summary": "Tarihin, doğanın, masmavi koyların ve şirin sahil kasabalarının buluştuğu Kuzey Ege’de keşfedilmeyi bekleyen güzelliklere doğru yola çıkıyoruz. Bol manzara, bol keyif ve unutulmaz anılarla dolu bir tatil sizi bekliyor!",
+    "transport": "otobus",
+    "departureCity": "Niğde",
+    "nights": 2,
+    "days": 3,
+    "price": 9500,
+    "departureDays": [],
+    "minPeople": 18,
+    "maxPeople": 46,
+    "capacity": 46,
+    "rating": 0,
+    "reviewCount": 0,
+    "highlights": [],
+    "itinerary": [
+      {
+        "day": 1,
+        "title": "Niğde’den Hareket",
+        "description": "Niğde’den 17.00 Hareket."
+      },
+      {
+        "day": 2,
+        "title": "Şeytan Sofrası – Ayvalık Tekne Turu – Cunda Adası",
+        "description": "Belirtilen noktalarda ve saatlerde siz değerli misafirlerimizi karşıladıktan sonra Niğde Çıkışlı Kuzey Ege Turu programımız başlıyor.\n\nSabah saatlerinde  Şeytan Sofrasına ulaşıyoruz.45 dk lık Fotoğraf Molası ve serbest zaman sonrasında; Ayvalık Limanından Eski adı CUNDA şimdiki adı ALİBEY adasın da yapacağımız nostaljik gezi ile sizleri eskiye götürüyoruz. Limanda bizi bekleyen teknemize binip  Ayvalık Tekne Turumuza çıkıyoruz. (Hava şartları ve iklim şartlarına bağlı olarak tekne turumuz hareket edecektir ve teknelerde verilen yüzme molaları hava ve deniz durumuna göre tekne kaptanları tarafından değiştirilebilir.) Ortunç Koyu, Akvaryum Koyu, Cennet Koyu görüp uygun olan koylarda yüzme molaları vereceğiz.\n\nÖğle yemeğini teknede alıyoruz.  Tekne bizleri Ege Denizi’nde bulunan Gökçeada, Bozcaada ve Uzunada’dan sonra gelen dördüncü büyük adası ve yerli turizmin gözdesi Cunda Adası ile programımıza başlıyoruz. Taksiyarhis Kilisesinin yanında geçerek,  Arnavut kaldırımlı taş sokaklarda yapacağımız yürüyüşün sonrasında rehberimizin vereceği serbest zaman bitimin de adadan ayrılıp dinlemek üzere otelimize doğru yol alıyoruz."
+      },
+      {
+        "day": 3,
+        "title": "Sığacık Köyü – Çeşme Marina – Çeşme Kalesi – Alaçatı",
+        "description": "Sabah otelde alınan kahvaltı sonrası turizmin yeni gözdesi Sığacık Köyüne doğru yola çıkıyoruz. Bu şirin ege kasabasında rehberimizin vereceği serbest zaman ile kahvelerimizi içip sokaklarında fotoğraflarımızı çekildikten sonra Çeşme'ye doğru geçiyoruz. Çeşme kasabasında vereceğimiz öğle yemeği ve serbest zaman molası sırasında Çeşme Marina ve Çeşme Kalesini gezebilirsiniz. Saatimizi tamamladıktan sonra  Alaçatı’ya doğru yola çıkıyoruz. Rengarenk taş evleri  ve hayat dolu sokaklarını rehberimizin anlatımı eşliğinde gezdikten sonra dinlenmek üzere otelimize geçiyoruz.Otelimiz sahile yürüme mesafesinde Akşam Kordon Sahile çıkabilir barlar sokağında gezebilirsiniz."
+      },
+      {
+        "day": 4,
+        "title": "Efes Antik Kenti – Şirince – Hierapolis – Pamukkale",
+        "description": "Sabah otelde alınan kahvaltıdan sonra Efes Antik Kenti ile günün programına başlıyoruz. Efes Antik Kenti gezimizi tamamladıktan sonra evleri ve meyve şaraplarıyla ünlü eski bir Rum köyü olan Şirince ile programımıza devam ediyoruz. Rehberimizin  eşliğinde yörenin meşhur meyve şarapları hakkında bilgi almak ve tatmak için şarap mahzeni ziyareti ardından rehberimizin belirlediği saatte buluşarak Pamukkale Travertenleri’ne doğru yola çıkıyoruz. Termal suların hava ile etkileşimi sonucunda oluşan beyaz travertenleri donmuş bir şelale benzeri kademeli şekiller oluşturduğu ve kısım kısım teras şeklinde havuzlar meydana getirdiği Pamukkale’nin çekiciliğini beraber keşfediyoruz. Pamukkale gezimizi tamamladıktan sonra eve dönüş yolculuğumuz başlıyor. Siz değerli misafirlerimizi karşıladığımız noktalarda başka bir NİĞKOÇ TURİZM organizasyonunda görüşmek üzere vedalaşıyoruz."
+      }
+    ],
+    "included": [
+      "Ulaşım",
+      "İzmir’de 2 gece konaklama",
+      "2 sabah kahvaltısı (otelde)",
+      "2 akşam yemeği (otelde)",
+      "Profesyonel rehberlik hizmeti",
+      "Seyahat sigortası"
+    ],
+    "excluded": [
+      "Öğle yemekleri",
+      "Müze ve ören yeri girişleri (Müze Kart ile giriş)",
+      "Ayvalık Tekne Turu (yemekli)"
+    ],
+    "hotel": "İzmir’de otel konaklaması",
+    "cancellationPolicy": "Hareketten 30 gün ve öncesinde iptalde ücretin %90'ı, 29-15 gün arası %60'ı, 14-7 gün arası %30'u iade edilir; son 7 günde iade yapılmaz. Asgari katılımcı sayısına ulaşılamazsa tur, en geç 20 gün önce bildirilerek iptal edilir ve ücretin tamamı iade edilir.",
+    "boardingPoints": [
+      "17.00 – Niğde Merkez Ofis önü",
+      "18.30 – Aksaray",
+      "20.30 – Konya"
+    ]
   }
 ]

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AlertTriangle, Bus, Check, Clock, Hotel, MapPin, ShieldCheck, Star, Users, X } from "lucide-react";
+import { AlertTriangle, Bus, ExternalLink, Check, Clock, Hotel, MapPin, ShieldCheck, Star, Users, X } from "lucide-react";
 import { categories, cancellationTiers, dayTripTiers, isDayTrip } from "@/data/tours";
 import { getRelatedTours, getTourBySlug, allSlugs } from "@/lib/tour-store";
 import { seatsMap } from "@/lib/seats";
@@ -69,7 +69,7 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
             </div>
             {!rental && <div className="mt-5 flex flex-wrap items-center gap-2">
               <TransportBadge transport={tour.transport} />
-              <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700"><Clock className="size-3.5" aria-hidden /> {durationLabel(tour.nights, tour.days)}</span>
+              <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700"><Clock className="size-3.5" aria-hidden /> {durationLabel(tour.nights, tour.days, tour.durationText)}</span>
               <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700"><MapPin className="size-3.5" aria-hidden /> {tour.departureCity} çıkışlı</span>
               {!rental && tour.reviewCount > 0 && <span className="inline-flex items-center gap-1 text-sm"><Star className="size-4 fill-amber-400 text-amber-400" aria-hidden /> <strong>{tour.rating}</strong> <span className="text-slate-500">({tour.reviewCount} değerlendirme)</span></span>}
             </div>}
@@ -78,14 +78,14 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
             <p className="mt-3 text-slate-600">{tour.summary}</p>
             <div className="mt-4"><ShareButtons title={tour.title} whatsappUrl={rental ? waLink(getCompany().kiralamaTelefon) : waUrlOf(getCompany())} telefon={rental ? getCompany().kiralamaTelefon : getCompany().telefon} /></div>
           </div>
-          <SectionNav hide={rental ? ["tarihler", "yorumlar", "sozlesme"] : []} extra={tour.extraInfo ? { id: "ozel-kurallar", label: tour.extraInfo.navLabel ?? "Önemli Kurallar" } : undefined} />
+          <SectionNav hide={[...(rental ? ["tarihler", "yorumlar", "sozlesme"] : []), ...(tour.highlights.length ? [] : ["one-cikanlar"])]} extra={tour.extraInfo ? { id: "ozel-kurallar", label: tour.extraInfo.navLabel ?? "Önemli Kurallar" } : undefined} />
 
-          <section id="one-cikanlar" aria-labelledby="one-cikanlar-b" className="scroll-mt-44">
+          {tour.highlights.length > 0 && <section id="one-cikanlar" aria-labelledby="one-cikanlar-b" className="scroll-mt-44">
             <h2 id="one-cikanlar-b" className={h2}>{tour.highlightsTitle ?? "Tur Öne Çıkanlar"}</h2>
             <ul className="grid gap-2 sm:grid-cols-2">
               {tour.highlights.map((h) => <li key={h} className="flex items-center gap-2 rounded-xl bg-slate-50 px-4 py-3 text-sm">{tour.highlightIcon === "pin" ? <MapPin className="size-4 shrink-0 text-navy" aria-hidden /> : <Check className="size-4 shrink-0 text-emerald-600" aria-hidden />} {h}</li>)}
             </ul>
-          </section>
+          </section>}
 
           {tour.importantNotice && tour.importantNotice.length > 0 && (
             <section id="onemli-bilgilendirme" aria-labelledby="onemli-b" className="scroll-mt-44">
@@ -114,10 +114,12 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
                       <div className="min-w-0">
                         <p className="flex items-center gap-1.5 text-2xl font-extrabold leading-none tabular-nums"><Clock className="size-5 text-white/70" aria-hidden />{p.time}</p>
                         <p className="mt-1.5 flex items-center gap-1.5 text-sm font-semibold text-white/90"><MapPin className="size-4 shrink-0" aria-hidden />{p.place}</p>
+                        {tour.boardingLinks?.[p.place] && <a href={tour.boardingLinks[p.place]} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-white px-3 text-xs font-bold text-navy hover:bg-white/90">Konumu aç <ExternalLink className="size-3.5" aria-hidden /><span className="sr-only"> (yeni sekmede haritada açılır)</span></a>}
                       </div>
                     </li>
                   ))}
                 </ol>
+                {tour.boardingNote && <p className="mt-4 flex items-start gap-2 rounded-xl bg-amber-400 px-4 py-3 text-sm font-bold text-amber-950"><AlertTriangle className="mt-0.5 size-4 shrink-0" aria-hidden />{tour.boardingNote}</p>}
               </div>
             </section>
           )}
@@ -133,6 +135,9 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
                 </li>
               ))}
             </ol>
+            {tour.programNote && (
+              <p className="mt-4 flex items-center gap-3 rounded-xl border border-sky-200 bg-sky-50 p-4 text-sm font-semibold text-sky-900"><Bus className="size-5 shrink-0 text-sky-600" aria-hidden />{tour.programNote}</p>
+            )}
           </section>
 
           <section id="dahil" aria-labelledby="dahil-b" className="grid scroll-mt-44 gap-4 md:grid-cols-2">
@@ -146,7 +151,7 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
             </div>
           </section>
 
-          {!rental && <section aria-labelledby="konaklama" className="rounded-2xl border bg-white p-5">
+          {!rental && !tour.hideLodging && <section aria-labelledby="konaklama" className="rounded-2xl border bg-white p-5">
             <h2 id="konaklama" className="mb-2 flex items-center gap-2 text-lg font-extrabold text-navy"><Hotel className="size-5" aria-hidden /> Konaklama</h2>
             <p className="text-sm text-slate-700">{tour.hotel}</p>
             <h3 className="mb-2 mt-5 flex items-center gap-2 font-bold text-navy"><Users className="size-4" aria-hidden /> Kontenjan</h3>
@@ -177,7 +182,7 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
           <TourInfoAndFaq tour={tour} hideInfo={rental} />
         </div>
 
-        <aside className="lg:sticky lg:top-32 lg:h-fit"><div className="hidden lg:block">{rental ? <RentalQuote tour={tour} telefon={getCompany().kiralamaTelefon} id="teklif-masaustu" /> : <BookingPanel tour={tour} seats={seats} anchorId="rezervasyon-masaustu" />}</div></aside>
+        <aside className="lg:sticky lg:top-32 lg:h-fit"><div className="hidden lg:block">{rental ? <RentalQuote tour={tour} telefon={getCompany().kiralamaTelefon} id="teklif-masaustu" /> : <BookingPanel tour={tour} seats={seats} instagram={getCompany().instagram} facebook={getCompany().facebook} anchorId="rezervasyon-masaustu" />}</div></aside>
       </div>
 
       {related.length > 0 && (
@@ -188,7 +193,7 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
       )}
 
       {/* Mobil: rezervasyon formu + sabit alt çubuk */}
-      <div className="mt-10 lg:hidden">{rental ? <RentalQuote tour={tour} telefon={getCompany().kiralamaTelefon} /> : <BookingPanel tour={tour} seats={seats} />}</div>
+      <div className="mt-10 lg:hidden">{rental ? <RentalQuote tour={tour} telefon={getCompany().kiralamaTelefon} /> : <BookingPanel tour={tour} seats={seats} instagram={getCompany().instagram} facebook={getCompany().facebook} />}</div>
       <div className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-3 border-t bg-white px-4 py-3 shadow-[0_-4px_16px_rgba(0,0,0,.08)] lg:hidden">
         <div><p className="text-[11px] text-slate-500">{tour.priceUnit ?? "kişi başı"}</p><p className="text-xl font-extrabold text-action">{formatPrice(tour.price)}</p></div>
         <a href={rental ? "#teklif" : "#rezervasyon"} className={cn(actionButton, "px-8")}>{rental ? "Teklif Al" : "Rezervasyon Yap"}</a>
