@@ -65,7 +65,7 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
             <Gallery tour={tour} />
             {!rental && <div className="mt-5 flex flex-wrap items-center gap-2">
               <TransportBadge transport={tour.transport} />
-              <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700"><Clock className="size-3.5" aria-hidden /> {durationLabel(tour.nights, tour.days, tour.category)}</span>
+              <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700"><Clock className="size-3.5" aria-hidden /> {durationLabel(tour.nights, tour.days)}</span>
               <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700"><MapPin className="size-3.5" aria-hidden /> {tour.departureCity} çıkışlı</span>
               {!rental && tour.reviewCount > 0 && <span className="inline-flex items-center gap-1 text-sm"><Star className="size-4 fill-amber-400 text-amber-400" aria-hidden /> <strong>{tour.rating}</strong> <span className="text-slate-500">({tour.reviewCount} değerlendirme)</span></span>}
             </div>}
