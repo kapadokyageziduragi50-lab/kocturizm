@@ -145,11 +145,17 @@
 .dual-range input[type="range"]::-moz-range-track { background: transparent; }
 .dual-range input[type="range"]:focus-visible::-webkit-slider-thumb { outline: 3px solid rgb(11 42 91 / .45); }
 
-/* Üst kampanya bandı: kar yağışı */
-@keyframes promo-snow {
-  0% { transform: translate3d(0, -12px, 0); opacity: 0; }
-  10% { opacity: .9; }
-  100% { transform: translate3d(var(--drift, 12px), 140px, 0); opacity: 0; }
+/* Üst kampanya bandı: gerçekçi kar yağışı (düşüş + yanlara savrulma) */
+@keyframes promo-fall {
+  0% { transform: translateY(-12px); opacity: 0; }
+  8% { opacity: var(--o, .9); }
+  85% { opacity: var(--o, .9); }
+  100% { transform: translateY(var(--fall, 340px)); opacity: 0; }
 }
-.promo-flake { position: absolute; top: 0; border-radius: 9999px; background: #fff; animation: promo-snow linear infinite; }
-@media (prefers-reduced-motion: reduce) { .promo-flake { animation: none; opacity: .5; top: 30%; } }
+@keyframes promo-sway {
+  from { transform: translateX(calc(var(--sway, 10px) * -1)); }
+  to { transform: translateX(var(--sway, 10px)); }
+}
+.promo-flake { position: absolute; top: 0; animation: promo-fall linear infinite; will-change: transform; }
+.promo-flake > i { display: block; border-radius: 9999px; background: radial-gradient(circle at 35% 35%, #fff, #f1f5f9 70%); animation: promo-sway ease-in-out infinite alternate; }
+@media (prefers-reduced-motion: reduce) { .promo-flake, .promo-flake > i { animation: none; } .promo-flake { top: 30%; opacity: .6; } }
