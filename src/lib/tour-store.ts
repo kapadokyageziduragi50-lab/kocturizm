@@ -1,4 +1,4 @@
-import { hydrate, seedTours, type CategoryId, type RawTour, type Tour } from "@/data/tours";
+import { hydrate, removedTourSlugs, seedTours, type CategoryId, type RawTour, type Tour } from "@/data/tours";
 import { createHash } from "node:crypto";
 import { all, one, run, db } from "./db";
 
@@ -29,14 +29,19 @@ function ensureSeeded() {
  * İlk çalışmada mevcut kayıtlar yalnızca işaretlenir (üzerine yazılmaz).
  */
 function syncSeedTours() {
-  let sort = (one<{ m: number | null }>("SELECT MAX(sort) AS m FROM tours")?.m ?? 0) + 1;
-  for (const t of seedTours) {
+  for (const slug of removedTourSlugs) {
+    if (!one("SELECT 1 FROM tours WHERE slug = ?", slug)) continue;
+    if (one("SELECT 1 FROM reservations WHERE tour_slug = ?", slug)) run("UPDATE tours SET active = 0 WHERE slug = ?", slug);
+    else run("DELETE FROM tours WHERE slug = ?", slug);
+  }
+  seedTours.forEach((t, i) => run("UPDATE tours SET sort = ? WHERE slug = ? AND sort != ?", i, t.slug, i));
+  for (const [i, t] of seedTours.entries()) {
     const key = "seedhash:" + t.slug;
     const hash = createHash("sha1").update(JSON.stringify(t)).digest("hex");
     const prev = one<{ value: string }>("SELECT value FROM settings WHERE key = ?", key)?.value;
     if (prev === hash) continue;
     const row = one<Row>("SELECT * FROM tours WHERE slug = ?", t.slug);
-    if (!row) { if (prev === undefined) run("INSERT INTO tours (slug, data, active, sort) VALUES (?,?,1,?)", t.slug, JSON.stringify(t), sort++); }
+    if (!row) { if (prev === undefined) run("INSERT INTO tours (slug, data, active, sort) VALUES (?,?,1,?)", t.slug, JSON.stringify(t), i); }
     else if (prev !== undefined) {
       const old = JSON.parse(row.data) as RawTour;
       const merged: RawTour = { ...t, ...(old.tourCode ? { tourCode: old.tourCode } : {}), ...(old.photos ? { photos: old.photos } : {}) };

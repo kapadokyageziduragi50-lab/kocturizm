@@ -99,179 +99,8 @@ const standardCancel =
 
 export type RawTour = Omit<Tour, "departures"> & { departureDays: string[] };
 
-const baseTours: RawTour[] = [
-  {
-    slug: "kapadokya-balon-ucakli-3-gece", badge: "Popüler Tur",
-    title: "Uçaklı Kapadokya Turu: Balon, Göreme ve Yeraltı Şehri",
-    category: "kapadokya", destination: "Kapadokya", region: "Nevşehir",
-    summary: "İstanbul çıkışlı uçuşla Nevşehir'e inin; Göreme Açık Hava Müzesi, Uçhisar ve Derinkuyu'yu keşfedin, isteğe bağlı balon turuyla gün doğumunu gökyüzünde karşılayın.",
-    transport: "ucak", departureCity: "İstanbul", nights: 3, days: 4, price: 14900, oldPrice: 16800,
-    departureDays: ["03-12", "04-09", "05-14", "06-11"],
-    minPeople: 10, maxPeople: 30, rating: 4.8, reviewCount: 412,
-    highlights: ["Göreme Açık Hava Müzesi", "Derinkuyu Yeraltı Şehri", "Paşabağları Peri Bacaları", "Uçhisar Kalesi panoraması", "Mağara otelde konaklama"],
-    itinerary: [
-      { day: 1, title: "İstanbul – Nevşehir – Uçhisar", description: "Sabah uçuşu ile Nevşehir Kapadokya Havalimanı'na varış. Uçhisar Kalesi ve Güvercinlik Vadisi gezisi, akşam otelde yemek." },
-      { day: 2, title: "Göreme ve Paşabağları", description: "Opsiyonel balon turu (sabah). Göreme Açık Hava Müzesi, Avanos çömlek atölyesi, Paşabağları ve Devrent Vadisi. Akşam isteğe bağlı Türk gecesi." },
-      { day: 3, title: "Derinkuyu ve Ihlara", description: "Derinkuyu Yeraltı Şehri, Ihlara Vadisi yürüyüşü, Selime Manastırı. Akşam serbest zaman." },
-      { day: 4, title: "Ürgüp – Nevşehir – İstanbul", description: "Ürgüp'te yöresel ürün durağı, ardından havalimanına transfer ve İstanbul'a dönüş uçuşu." },
-    ],
-    included: ["Gidiş-dönüş uçak bileti", "3 gece konaklama (kahvaltı dahil)", "Havalimanı ve tur transferleri", "Profesyonel rehberlik", "Zorunlu seyahat sigortası"],
-    excluded: ["Balon turu (yaklaşık ₺9.500)", "Müze girişleri", "Öğle ve akşam yemekleri", "Kişisel harcamalar"],
-    hotel: "Göreme / Uçhisar bölgesi 4* butik mağara otel", cancellationPolicy: standardCancel,
-  },
-  {
-    slug: "dogu-karadeniz-yaylalar-ucakli", badge: "Doğa Turu",
-    title: "Uçaklı Batum Dahil Doğu Karadeniz & Yaylalar Turu",
-    category: "karadeniz", destination: "Trabzon – Rize – Ayder", region: "Doğu Karadeniz",
-    summary: "Sümela Manastırı, Uzungöl, Ayder Yaylası ve Zil Kale… Trabzon girişli, Rize çıkışlı tam kapsamlı Karadeniz rotası.",
-    transport: "ucak", departureCity: "İstanbul", nights: 4, days: 5, price: 18750, oldPrice: 21200,
-    departureDays: ["05-21", "06-18", "07-09", "08-06"],
-    minPeople: 12, maxPeople: 35, rating: 4.9, reviewCount: 538,
-    highlights: ["Sümela Manastırı", "Uzungöl", "Ayder Yaylası ve kaplıcaları", "Zil Kale ve Fırtına Vadisi", "Ayasofya Müzesi (Trabzon)"],
-    itinerary: [
-      { day: 1, title: "İstanbul – Trabzon", description: "Uçuş, Trabzon şehir turu: Ayasofya, Atatürk Köşkü, Boztepe çay bahçesi." },
-      { day: 2, title: "Sümela – Uzungöl", description: "Altındere Vadisi'nde Sümela Manastırı ziyareti, Uzungöl'de serbest zaman ve konaklama." },
-      { day: 3, title: "Rize – Ayder Yaylası", description: "Çay bahçeleri, Zil Kale ve Fırtına Vadisi, Ayder'de kaplıca ve yayla yemeği." },
-      { day: 4, title: "Çamlıhemşin – Pokut", description: "Çamlıhemşin köprüleri, Pokut Yaylası manzarası (hava koşullarına bağlı), Rize'de çay tadımı." },
-      { day: 5, title: "Rize – Artvin Havalimanı – İstanbul", description: "Transfer ve İstanbul'a dönüş uçuşu." },
-    ],
-    included: ["Gidiş-dönüş uçak bileti", "4 gece otel (kahvaltı + 2 akşam yemeği)", "Tüm transferler", "Rehberlik", "Zorunlu seyahat sigortası"],
-    excluded: ["Müze girişleri", "Öğle yemekleri", "Kişisel harcamalar"],
-    hotel: "Uzungöl ve Ayder'de 3-4* dağ otelleri", cancellationPolicy: standardCancel,
-  },
-  {
-    slug: "bati-karadeniz-amasra-safranbolu",
-    title: "Batı Karadeniz Turu: Amasra, Safranbolu, Abant",
-    category: "karadeniz", destination: "Amasra – Safranbolu", region: "Batı Karadeniz",
-    summary: "UNESCO listesindeki Safranbolu evleri, Amasra'nın tarihi limanı ve Abant Gölü'nde doğa yürüyüşü.",
-    transport: "otobus", departureCity: "İstanbul", nights: 2, days: 3, price: 6200,
-    departureDays: ["04-16", "05-07", "09-17", "10-08"],
-    minPeople: 15, maxPeople: 45, rating: 4.7, reviewCount: 301,
-    highlights: ["Safranbolu Çarşı ve Hıdırlık Tepesi", "Amasra Kalesi", "Inkumu sahili", "Abant Gölü"],
-    itinerary: [
-      { day: 1, title: "İstanbul – Abant – Safranbolu", description: "Abant Gölü'nde mola, öğleden sonra Safranbolu eski çarşı ve konak gezisi." },
-      { day: 2, title: "Amasra – Bartın", description: "Amasra Kalesi, Küçük Liman, Tarihi Çarşı ve Inkumu sahili." },
-      { day: 3, title: "Yedigöller / Dönüş", description: "Bolu üzerinden İstanbul'a dönüş." },
-    ],
-    included: ["Otobüs ile ulaşım", "2 gece otel (kahvaltı dahil)", "Rehberlik", "Zorunlu seyahat sigortası"],
-    excluded: ["Müze girişleri", "Öğle ve akşam yemekleri"],
-    hotel: "Safranbolu tarihi konak otel", cancellationPolicy: standardCancel,
-  },
-  {
-    slug: "gap-mardin-sanliurfa-nemrut-ucakli", badge: "Tarihi Tur",
-    title: "Uçaklı GAP Turu: Mardin, Şanlıurfa, Göbeklitepe ve Nemrut",
-    category: "gap", destination: "Mardin – Şanlıurfa – Adıyaman", region: "Güneydoğu Anadolu",
-    summary: "Taş sokaklarıyla Mardin, 12.000 yıllık Göbeklitepe, Balıklıgöl ve Nemrut Dağı'nda gün batımı.",
-    transport: "ucak", departureCity: "İstanbul", nights: 4, days: 5, price: 21900, oldPrice: 24500,
-    departureDays: ["03-26", "04-23", "05-28", "09-24"],
-    minPeople: 10, maxPeople: 30, rating: 4.9, reviewCount: 276,
-    highlights: ["Göbeklitepe", "Mardin Eski Şehir ve Deyrulzafaran", "Balıklıgöl ve Harran", "Nemrut Dağı gün batımı", "Dara Antik Kenti"],
-    itinerary: [
-      { day: 1, title: "İstanbul – Mardin", description: "Uçuş, Mardin Eski Şehir yürüyüşü, Zinciriye Medresesi, akşam Mardin mutfağı." },
-      { day: 2, title: "Deyrulzafaran – Dara – Şanlıurfa", description: "Deyrulzafaran Manastırı, Dara Antik Kenti, Şanlıurfa yolculuğu." },
-      { day: 3, title: "Göbeklitepe – Balıklıgöl – Harran", description: "Göbeklitepe, Balıklıgöl, Gümrük Hanı ve Harran kümbet evleri." },
-      { day: 4, title: "Nemrut Dağı", description: "Atatürk Barajı, Karakuş Tümülüsü, Cendere Köprüsü ve Nemrut'ta gün batımı." },
-      { day: 5, title: "Adıyaman – İstanbul", description: "Adıyaman Havalimanı'ndan dönüş uçuşu." },
-    ],
-    included: ["Gidiş-dönüş uçak bileti", "4 gece otel (kahvaltı dahil)", "Tüm şehirler arası ulaşım", "Rehberlik", "Zorunlu seyahat sigortası"],
-    excluded: ["Müze girişleri", "Öğle ve akşam yemekleri"],
-    hotel: "Mardin taş otel, Şanlıurfa 4* otel", cancellationPolicy: standardCancel,
-  },
-  {
-    slug: "gaziantep-lezzet-turu-otobus",
-    title: "Gaziantep Gastronomi ve Zeugma Turu",
-    category: "gap", destination: "Gaziantep – Kilis", region: "Güneydoğu Anadolu",
-    summary: "Baklava atölyesi, Zeugma Mozaik Müzesi, bakırcılar çarşısı ve Antep sofrasında lezzet yolculuğu.",
-    transport: "karma", departureCity: "Niğde", nights: 2, days: 3, price: 9800,
-    departureDays: ["04-02", "05-14", "10-15", "11-12"],
-    minPeople: 12, maxPeople: 30, rating: 4.7, reviewCount: 188,
-    highlights: ["Zeugma Mozaik Müzesi", "Baklava atölyesi", "Bakırcılar Çarşısı", "Gaziantep Kalesi"],
-    itinerary: [
-      { day: 1, title: "Niğde – Gaziantep", description: "Uçuş, Gaziantep Kalesi, Bakırcılar Çarşısı ve katmer kahvaltısı / akşam beyran." },
-      { day: 2, title: "Zeugma ve Rumkale", description: "Zeugma Mozaik Müzesi, Yesemek, Rumkale tekne turu (sezonluk)." },
-      { day: 3, title: "Baklava atölyesi – Dönüş", description: "Baklava yapım atölyesi ve alışveriş, dönüş uçuşu." },
-    ],
-    included: ["Uçak bileti", "2 gece otel (kahvaltı dahil)", "Transferler", "Rehberlik", "Zorunlu seyahat sigortası"],
-    excluded: ["Müze girişleri", "Yemekler (opsiyonel)"],
-    hotel: "Gaziantep 4* otel", cancellationPolicy: standardCancel,
-  },
-  {
-    slug: "ege-efes-pamukkale-otobus", badge: "Doğa Turu",
-    title: "Efes, Şirince ve Pamukkale Turu",
-    category: "ege", destination: "İzmir – Efes – Pamukkale", region: "Ege",
-    summary: "Antik Efes, Meryem Ana Evi, Şirince şarap tadımı ve Pamukkale travertenlerinde gün batımı.",
-    transport: "otobus", departureCity: "İzmir", nights: 2, days: 3, price: 5400,
-    departureDays: ["03-19", "04-16", "05-21", "06-18"],
-    minPeople: 15, maxPeople: 45, rating: 4.7, reviewCount: 744,
-    highlights: ["Efes Antik Kenti", "Şirince Köyü", "Pamukkale travertenleri", "Hierapolis Antik Havuz"],
-    itinerary: [
-      { day: 1, title: "İzmir – Efes – Şirince", description: "Efes Antik Kenti, Meryem Ana Evi, Şirince'de yöresel şarap ve sabun tadımı." },
-      { day: 2, title: "Pamukkale – Hierapolis", description: "Travertenler, Antik Havuz ve Hierapolis Antik Tiyatrosu." },
-      { day: 3, title: "Afrodisias – İzmir", description: "Afrodisias Antik Kenti ve İzmir'e dönüş." },
-    ],
-    included: ["Otobüs ile ulaşım", "2 gece otel (kahvaltı dahil)", "Rehberlik", "Zorunlu seyahat sigortası"],
-    excluded: ["Müze girişleri", "Antik havuz girişi", "Öğle ve akşam yemekleri"],
-    hotel: "Selçuk ve Pamukkale 4* termal otel", cancellationPolicy: standardCancel,
-  },
-  {
-    slug: "bodrum-datca-mavi-yolculuk",
-    title: "Bodrum – Datça – Knidos Koyları Turu",
-    category: "ege", destination: "Bodrum – Datça", region: "Ege / Akdeniz",
-    summary: "Bodrum Kalesi, Datça'nın badem çiçekleri, Knidos Antik Kenti ve Akyarlar koylarında yüzme molaları.",
-    transport: "ucak", departureCity: "İstanbul", nights: 3, days: 4, price: 12600, oldPrice: 14200,
-    departureDays: ["05-28", "06-25", "07-16", "09-10"],
-    minPeople: 10, maxPeople: 28, rating: 4.8, reviewCount: 219,
-    highlights: ["Bodrum Sualtı Arkeoloji Müzesi", "Knidos Antik Kenti", "Datça Eski Datça köyü", "Tekne turu ve yüzme molaları"],
-    itinerary: [
-      { day: 1, title: "İstanbul – Bodrum", description: "Uçuş, Bodrum Kalesi ve Marina gezisi." },
-      { day: 2, title: "Bodrum – Datça", description: "Marmaris üzerinden Datça'ya, Eski Datça ve Hayıtbükü." },
-      { day: 3, title: "Knidos ve tekne turu", description: "Knidos Antik Kenti, koy turu ve yüzme molaları." },
-      { day: 4, title: "Datça – Bodrum – İstanbul", description: "Serbest zaman, Bodrum Havalimanı'ndan dönüş." },
-    ],
-    included: ["Gidiş-dönüş uçak bileti", "3 gece otel (kahvaltı dahil)", "Tekne turu", "Rehberlik", "Zorunlu seyahat sigortası"],
-    excluded: ["Müze girişleri", "Öğle ve akşam yemekleri"],
-    hotel: "Bodrum ve Datça 4* butik oteller", cancellationPolicy: standardCancel,
-  },
-  {
-    slug: "antalya-kaleici-aspendos-ucakli",
-    title: "Antalya Kaleiçi, Aspendos ve Düden Turu",
-    category: "antalya", destination: "Antalya – Perge – Aspendos", region: "Akdeniz",
-    summary: "Kaleiçi sokakları, Hadrian Kapısı, Perge ve Aspendos antik kentleri, Düden Şelalesi ve tekne turu.",
-    transport: "ucak", departureCity: "İstanbul", nights: 3, days: 4, price: 11400, oldPrice: 12900,
-    departureDays: ["04-09", "05-14", "06-11", "09-17"],
-    minPeople: 10, maxPeople: 30, rating: 4.7, reviewCount: 305,
-    highlights: ["Kaleiçi ve Hadrian Kapısı", "Aspendos Antik Tiyatrosu", "Perge Antik Kenti", "Düden Şelalesi ve tekne turu"],
-    itinerary: [
-      { day: 1, title: "İstanbul – Antalya", description: "Uçuş, Kaleiçi ve eski liman yürüyüşü, Hadrian Kapısı." },
-      { day: 2, title: "Perge – Aspendos – Side", description: "Perge Antik Kenti, Aspendos Tiyatrosu ve Side Apollon Tapınağı." },
-      { day: 3, title: "Düden ve tekne turu", description: "Yukarı Düden Şelalesi, Antalya koylarında tekne turu ve yüzme molası." },
-      { day: 4, title: "Antalya – İstanbul", description: "Serbest zaman, Antalya Havalimanı'ndan dönüş." },
-    ],
-    included: ["Gidiş-dönüş uçak bileti", "3 gece otel (kahvaltı dahil)", "Tekne turu", "Rehberlik", "Zorunlu seyahat sigortası"],
-    excluded: ["Müze ve ören yeri girişleri", "Öğle ve akşam yemekleri"],
-    hotel: "Kaleiçi çevresinde 4* otel", cancellationPolicy: standardCancel,
-  },
-  {
-    slug: "istanbul-bogaz-tarihi-yarimada", badge: "Kültür Turu",
-    title: "İstanbul Boğaz ve Tarihi Yarımada Kültür Turu",
-    category: "istanbul", destination: "İstanbul", region: "Marmara",
-    summary: "Ayasofya, Topkapı, Sultanahmet, Boğaz vapur turu ve Kapalıçarşı; rehber eşliğinde iki kıtanın şehri.",
-    transport: "otobus", departureCity: "Niğde", nights: 2, days: 3, price: 4950,
-    departureDays: ["03-27", "04-24", "05-29", "10-09"],
-    minPeople: 15, maxPeople: 45, rating: 4.6, reviewCount: 512,
-    highlights: ["Ayasofya ve Sultanahmet", "Topkapı Sarayı", "Boğaz vapur turu", "Kapalıçarşı ve Mısır Çarşısı"],
-    itinerary: [
-      { day: 1, title: "Niğde – İstanbul", description: "Sabah hareket, öğleden sonra Sultanahmet Meydanı ve Yerebatan Sarnıcı." },
-      { day: 2, title: "Tarihi Yarımada", description: "Ayasofya, Topkapı Sarayı, Kapalıçarşı ve Mısır Çarşısı." },
-      { day: 3, title: "Boğaz – Niğde", description: "Boğaz vapur turu, Ortaköy gezisi ve Niğde'ye dönüş." },
-    ],
-    included: ["Otobüs ile ulaşım", "2 gece otel (kahvaltı dahil)", "Boğaz vapur turu", "Rehberlik", "Zorunlu seyahat sigortası"],
-    excluded: ["Müze girişleri", "Öğle ve akşam yemekleri"],
-    hotel: "Sultanahmet / Fatih 3-4* otel", cancellationPolicy: standardCancel,
-  },
-];
+const baseTours: RawTour[] = [];
 
-const crossBorder = standardCancel;
 
 const extraTours: RawTour[] = [
   {
@@ -361,29 +190,26 @@ const extraTours: RawTour[] = [
     hotel: "Konaklama yok (uçak bileti)", cancellationPolicy: standardCancel,
     documents: "Yurt içi uçuşlarda T.C. kimlik kartı veya geçerli pasaport gerekir; yolcu adı kimlikteki gibi yazılmalıdır.",
   },
-  {
-    slug: "balkanlar-saraybosna-mostar-ucakli", badge: "Özel Rota", title: "Uçaklı Saraybosna ve Mostar Turu",
-    category: "balkanlar", destination: "Saraybosna – Mostar", region: "Bosna-Hersek", country: "Bosna-Hersek",
-    summary: "Başçarşı, Latin Köprüsü ve Mostar Köprüsü; Osmanlı mirası ve doğasıyla Balkanların kalbine yolculuk.",
-    transport: "ucak", departureCity: "İstanbul", nights: 3, days: 4, price: 21400,
-    departureDays: ["04-09", "05-07", "06-04", "09-10", "10-08"], minPeople: 10, maxPeople: 30, rating: 4.8, reviewCount: 143,
-    highlights: ["Saraybosna Başçarşı", "Mostar Köprüsü", "Blagay Tekkesi", "Kravice Şelaleleri"],
-    itinerary: [
-      { day: 1, title: "İstanbul – Saraybosna", description: "Uçuş, Başçarşı, Gazi Hüsrev Bey Camii ve Latin Köprüsü." },
-      { day: 2, title: "Saraybosna – Mostar", description: "Konjic üzerinden Mostar'a, Mostar Köprüsü ve eski çarşı." },
-      { day: 3, title: "Blagay ve Kravice", description: "Blagay Tekkesi, Počitelj ve Kravice Şelaleleri." },
-      { day: 4, title: "Saraybosna – İstanbul", description: "Serbest zaman ve dönüş uçuşu." },
-    ],
-    included: ["Gidiş-dönüş uçak bileti", "3 gece otel (kahvaltı dahil)", "Transferler", "Rehberlik", "Zorunlu seyahat sigortası"],
-    excluded: ["Giriş ücretleri", "Öğle ve akşam yemekleri"],
-    hotel: "Saraybosna 4* otel", cancellationPolicy: crossBorder,
-    documents: "Pasaport zorunludur. Giriş şartlarını (vize/vizesiz) seyahat öncesi doğrulayın; temsilcimiz rezervasyonda bilgilendirir.",
-  },
 ];
 
 // Veritabanında (panelden / betikle) oluşturulmuş, koda taşınmış turlar: scripts/export-tours.mjs bu dosyayı üretir.
 import dbTours from "./db-tours.json";
-const allTours = [...baseTours, ...extraTours, ...(dbTours as unknown as RawTour[])];
+// Sıra: önce db-tours.json (yeni eklenenler en başta), sonra diğerleri. Sitedeki varsayılan liste sırası budur.
+/** Sitedan kaldırılan turlar: sunucu açılırken veritabanından silinir (rezervasyonu olan pasife alınır). Böylece kaldırma pull ile herkese ulaşır. */
+export const removedTourSlugs: string[] = [
+  "kapadokya-balon-ucakli-3-gece",
+  "dogu-karadeniz-yaylalar-ucakli",
+  "bati-karadeniz-amasra-safranbolu",
+  "gap-mardin-sanliurfa-nemrut-ucakli",
+  "gaziantep-lezzet-turu-otobus",
+  "ege-efes-pamukkale-otobus",
+  "bodrum-datca-mavi-yolculuk",
+  "antalya-kaleici-aspendos-ucakli",
+  "istanbul-bogaz-tarihi-yarimada",
+  "balkanlar-saraybosna-mostar-ucakli"
+];
+
+const allTours = [...(dbTours as unknown as RawTour[]), ...baseTours, ...extraTours];
 /** Veritabanına ilk kurulumda yazılan örnek turlar. */
 export const seedTours: RawTour[] = allTours;
 export const standardCancellation = standardCancel;

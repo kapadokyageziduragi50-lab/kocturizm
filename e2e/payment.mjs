@@ -72,7 +72,7 @@ await page.goto(`${base}/rezervasyon/${code1}`, { waitUntil: "networkidle" });
 ok("tl: tekrar açılınca hâlâ ödendi", await page.getByRole("heading", { name: "Rezervasyon Başarılı" }).isVisible());
 
 // 2) Yurt dışı: EUR, pasaport zorunlu, çocuk fiyatı
-await fill("balkanlar-saraybosna-mostar-ucakli", { foreign: true, kids: 1 });
+await fill("batum-dogu-karadeniz-turu", { foreign: true, kids: 1 });
 ok("yurt dışı: TC seçeneği yok", (await page.getByLabel("T.C. Kimlik No (11 hane)").count()) === 0);
 await page.selectOption("#para", "EUR");
 // 2 yetişkin 21400 + çocuk %75 = 58850 TL / 45 = 1307.78 EUR

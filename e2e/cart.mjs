@@ -10,7 +10,7 @@ for (const mobile of [false, true]) {
   await p.goto(base + "/sepetim", { waitUntil: "networkidle" });
   await p.getByRole("button", { name: "Kabul Et" }).click().catch(() => {});
   ok(`${tag}: boş sepet mesajı`, await p.getByText("Sepetiniz boş").isVisible());
-  await p.goto(base + "/turlar/kapadokya-balon-ucakli-3-gece", { waitUntil: "networkidle" });
+  await p.goto(base + "/turlar/butik-gap-turu-1-gece-2-gun", { waitUntil: "networkidle" });
   await p.waitForTimeout(1500);
   const add = p.getByRole("button", { name: "Sepete Ekle" }); const n = await add.count();
   for (let i = 0; i < n; i++) if (await add.nth(i).isVisible()) { await add.nth(i).click(); break; }
