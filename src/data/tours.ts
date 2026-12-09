@@ -56,6 +56,12 @@ export interface Tour {
   weeklyDay?: number;
   /** "Tur Hakkında Önemli Bilgilendirme" kutusu (her öğe bir paragraf) */
   importantNotice?: string[];
+  /** "Tur Öne Çıkanlar" maddelerinde onay işareti yerine konum simgesi */
+  highlightIcon?: "pin";
+  /** "Tur Öne Çıkanlar" başlığı yerine gösterilecek başlık */
+  highlightsTitle?: string;
+  /** "Önemli Bilgiler" bölümünün altında gösterilen tura özel uyarı bloğu */
+  extraInfo?: { title: string; items: string[]; note?: string; navLabel?: string };
   /** Tura özel iade tablosu (sözleşme bölümünde standart/günübirlik tablo yerine gösterilir) */
   cancellationTiers?: { range: string; refund: string }[];
   /** Yönetici iade önerisi: hareketten en az minDays gün önce iptalde %refundPercent iade */
