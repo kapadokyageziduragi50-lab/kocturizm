@@ -63,8 +63,8 @@ export function Header({ info }: { info: SiteInfo }) {
           <a href={`tel:${tel}`} className="inline-flex shrink-0 items-center gap-2 font-medium"><Phone className="size-4" aria-hidden /> <span className="hidden sm:inline">7/24 Müşteri Destek Hattı:</span> <strong className="whitespace-nowrap text-xs sm:text-sm">{company.telefon}</strong></a>
           <a href={info.whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp ile yazın" className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-white px-3 text-sm font-extrabold text-navy shadow-sm transition-transform hover:scale-105 sm:px-4"><WhatsAppIcon className="size-5 text-[#25D366] sm:size-6" /> WhatsApp</a>
           </div>
-          <span className="hidden items-center gap-2 md:inline-flex"><ShieldCheck className="size-4" aria-hidden /> Güvenli Rezervasyon</span>
           <div className="flex min-w-0 items-center gap-3">
+          <span className="hidden shrink-0 items-center gap-2 md:inline-flex"><ShieldCheck className="size-4" aria-hidden /> Güvenli Rezervasyon</span>
           <div className="hidden shrink-0 items-center gap-2 sm:flex">
             <a href={info.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram sayfamız" className="inline-flex size-9 items-center justify-center rounded-full bg-white shadow-sm transition-transform hover:scale-110"><InstagramIcon className="size-6" /></a>
             <a href={info.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook sayfamız" className="inline-flex size-9 items-center justify-center rounded-full bg-white shadow-sm transition-transform hover:scale-110"><FacebookIcon className="size-6" /></a>
