@@ -290,5 +290,43 @@
     "extraCategories": [
       "karadeniz"
     ]
+  },
+  {
+    "slug": "bursa-canakkale-turu",
+    "title": "Bursa - Çanakkale Turu",
+    "category": "ege",
+    "destination": "Bursa – Çanakkale",
+    "region": "Marmara",
+    "summary": "Bursa ve Çanakkale'yi gezdiren, Bandırma'da konaklamalı 1 gece 2 günlük tur.",
+    "transport": "otobus",
+    "departureCity": "Niğde",
+    "nights": 1,
+    "days": 2,
+    "price": 6500,
+    "departureDays": [],
+    "minPeople": 18,
+    "maxPeople": 46,
+    "capacity": 46,
+    "rating": 0,
+    "reviewCount": 0,
+    "highlights": [
+      "Bursa",
+      "Çanakkale"
+    ],
+    "itinerary": [
+      {
+        "day": 1,
+        "title": "Tur programı eklenecektir",
+        "description": "Tur programı eklenecektir."
+      }
+    ],
+    "included": [],
+    "excluded": [],
+    "hotel": "Bandırma’da konaklama",
+    "cancellationPolicy": "Hareketten 30 gün ve öncesinde iptalde ücretin %90'ı, 29-15 gün arası %60'ı, 14-7 gün arası %30'u iade edilir; son 7 günde iade yapılmaz. Asgari katılımcı sayısına ulaşılamazsa tur, en geç 20 gün önce bildirilerek iptal edilir ve ücretin tamamı iade edilir.",
+    "boardingPoints": [
+      "18.30 – Niğde Merkez Ofis önü",
+      "19.30 – Nevşehir İtfaiye önü"
+    ]
   }
 ]
