@@ -65,6 +65,11 @@ CREATE TABLE IF NOT EXISTS reviews (
 CREATE TABLE IF NOT EXISTS password_resets (token_hash TEXT PRIMARY KEY, user_id INTEGER NOT NULL, expires_at INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS subscribers (
   id INTEGER PRIMARY KEY AUTOINCREMENT, email TEXT NOT NULL UNIQUE, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS message_log (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, channel TEXT NOT NULL, kind TEXT NOT NULL, reservation_code TEXT,
+  phone TEXT NOT NULL, status TEXT NOT NULL, provider_id TEXT, error TEXT, preview TEXT, actor TEXT, batch TEXT);
+CREATE INDEX IF NOT EXISTS message_log_res ON message_log (reservation_code, kind, channel);
+CREATE TABLE IF NOT EXISTS message_optout (phone TEXT PRIMARY KEY, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, note TEXT);
 `;
 
 export function db(): DatabaseSync {

@@ -5,6 +5,7 @@ import { retrieveCheckout } from "@/lib/iyzico";
 import { applyPaymentResult } from "@/lib/payments";
 import { syncReservation } from "@/lib/sheets";
 import { notifyReservation } from "@/lib/mail";
+import { notifyPaymentSuccess } from "@/lib/notifications";
 
 export const dynamic = "force-dynamic";
 
@@ -21,7 +22,7 @@ export async function POST(req: NextRequest) {
     const result = await retrieveCheckout(token, r.code);
     const out = applyPaymentResult(token, result);
     if (out.ok) {
-      if (!out.already) after(async () => { await syncReservation(out.code); await notifyReservation(out.code); });
+      if (!out.already) after(async () => { await syncReservation(out.code); await notifyReservation(out.code); await notifyPaymentSuccess(out.code); });
       return go(`/rezervasyon/${out.code}?odeme=basarili`);
     }
     return go(`/rezervasyon/${r.code}?odeme=hata&m=${encodeURIComponent(out.message.slice(0, 160))}`);
