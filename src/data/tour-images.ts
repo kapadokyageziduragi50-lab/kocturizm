@@ -26,6 +26,13 @@ const bySlug: Record<string, Photo[]> = {
   "istanbul-bogaz-tarihi-yarimada": [photos.istanbul],
   "bursa-canakkale-turu": [
     p("bursa-canakkale-kapak", "Gün batımında Çanakkale Şehitler Anıtı"),
+    p("canakkale-57-alay", "57. Alay Şehitliği anıtı, gül bahçesi ve Türk bayrağı"),
+    p("canakkale-abide-hava", "Çanakkale Şehitler Abidesi ve Boğaz kıyısı (havadan görünüm)"),
+    p("canakkale-abide-bayrak", "Şehitler Abidesi, dalgalanan Türk bayrağı ve Çanakkale Boğazı"),
+    p("canakkale-truva-ati", "Çanakkale sahilinde akşam ışıklarıyla Truva Atı"),
+    p("canakkale-1915-koprusu", "Akşam ışıklarıyla 1915 Çanakkale Köprüsü"),
+    p("canakkale-anitlar", "Çanakkale Şehitler Abidesi, Seyit Onbaşı Anıtı ve Truva Atı", true),
+    p("canakkale-dur-yolcu", "Gelibolu Yarımadası'nda \"Dur Yolcu\" yazılı tepe ve Türk bayrağı", true),
   ],
   "batum-dogu-karadeniz-turu": [
     p("batum-cay-terasi", "Doğu Karadeniz'de çay terasları ve geleneksel evler"),
