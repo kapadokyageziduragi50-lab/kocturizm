@@ -1058,6 +1058,9 @@
       "Kayseri Batum Turu",
       "Kayseri Doğu Karadeniz Turu"
     ],
-    "importantNoticeTone": "orange"
+    "importantNoticeTone": "orange",
+    "boardingLinks": {
+      "Kayseri Otogar karşısı": "https://www.google.com/maps/search/?api=1&query=Kayseri%20Otogar%20kar%C5%9F%C4%B1s%C4%B1%2C%2038070%20Melikgazi%2FKayseri"
+    }
   }
 ]
