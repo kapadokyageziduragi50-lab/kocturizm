@@ -113,10 +113,13 @@ const bySlug: Record<string, Photo[]> = {
     p("mm-gece-teras", "Akşam ışıklarıyla aydınlanmış taş konak ve teraslar", true),
   ],
   "butik-gap-turu-1-gece-2-gun": [
-    p("gap-diyarbakir-ulu-cami", "Diyarbakır Ulu Camii avlusu, bazalt taş cepheler ve şadırvan"),
-    p("gap-mardin-minare", "Mardin'de akşam ışıklarıyla aydınlanan minare ve Mezopotamya Ovası manzarası"),
-    p("gap-gobeklitepe", "Göbeklitepe arkeolojik alanı ve ziyaretçi yürüyüş yolu"),
-    p("gap-balikligol", "Şanlıurfa Balıklıgöl, revaklar ve Halil-ür Rahman Camii"),
+    p("gap2-gobeklitepe", "Göbeklitepe arkeolojik alanı, hayvan kabartmalı T biçimli dikilitaşlar ve gün batımı"),
+    p("gap2-balikligol", "Şanlıurfa Balıklıgöl, sudaki balıklar, revaklar ve Halil-ür Rahman Camii"),
+    p("gap2-deyrulzafaran", "Mardin yakınlarında taş avlulu, kubbeli Deyrulzafaran Manastırı"),
+    p("gap2-mardin-gunbatimi", "Gün batımında Mardin Kalesi, taş evler, minare ve Mezopotamya Ovası"),
+    p("gap2-beyazsu", "Beyazsu'da çınar gölgesinde dinlenme alanı ve berrak akan su"),
+    p("gap2-midyat", "Midyat'ta oymalı taş konaklar, çan kulesi ve dar taş sokak"),
+    p("gap2-on-gozlu-kopru", "Diyarbakır'da Dicle Nehri üzerindeki On Gözlü Köprü ve surlar"),
   ],
   "kiralama-16-kisilik-vip-minibus": [
     p("k16-yan", "Mercedes-Benz Sprinter 16 kişilik VIP minibüs, yandan açık kapılı görünüm"),
