@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { getBoardingPoints, isRental, type Tour } from "@/data/tours";
 import { durationLabel, formatDateRange, formatPrice, tourPrice } from "./format";
 import { buildDocx, type Para } from "./docx";
@@ -7,6 +9,8 @@ import { getCompany } from "./site-settings";
 export function tourProgramDocx(tour: Tour): Buffer {
   const c = getCompany();
   const P: Para[] = [];
+  const logo = readLogo();
+  if (logo) P.push({ kind: "image", png: logo, widthPx: 1000, heightPx: 205, widthCm: 9, alt: `${c.agencyName} logosu` });
   P.push({ kind: "small", text: `${c.agencyName} · TÜRSAB Belge No: ${c.tursabBelgeNo} · Tel: ${c.telefon}` });
   P.push({ kind: "title", text: tour.title });
   P.push({ kind: "p", text: [tour.tourCode && `Tur kodu: ${tour.tourCode}`, durationLabel(tour.nights, tour.days, tour.durationText), `${tour.departureCity} çıkışlı`].filter(Boolean).join(" · ") });
@@ -57,6 +61,13 @@ export function tourProgramDocx(tour: Tour): Buffer {
   P.push({ kind: "p", text: `Telefon / WhatsApp: ${c.telefon}${c.whatsapp && c.whatsapp !== c.telefon ? ` · WhatsApp: ${c.whatsapp}` : ""}` });
   P.push({ kind: "small", text: "Fiyatlar ve program bilgilendirme amaçlıdır; kesin bilgi rezervasyon sırasında ve paket tur sözleşmesinde yer alır." });
   return buildDocx(tour.title, P);
+}
+
+/** Word belgesinin başındaki logo (public/img/logo-word.png, 1000×205). Dosya yoksa logosuz üretilir. */
+let logoCache: Buffer | null | undefined;
+function readLogo(): Buffer | null {
+  if (logoCache === undefined) { try { logoCache = readFileSync(path.join(process.cwd(), "public/img/logo-word.png")); } catch { logoCache = null; } }
+  return logoCache;
 }
 
 /** İndirilen dosyanın adı: Türkçe karakterler sadeleştirilir. */
