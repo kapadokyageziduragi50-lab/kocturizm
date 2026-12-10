@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AlertTriangle, Bus, CarFront, Motorbike, ExternalLink, Check, Clock, Hotel, MapPin, Sailboat, ShieldCheck, Star, Users, Waves, X } from "lucide-react";
+import { AlertTriangle, Bus, CarFront, Fish, Motorbike, ExternalLink, Check, Clock, Hotel, MapPin, Sailboat, ShieldCheck, Star, Users, Waves, X } from "lucide-react";
 import { categories, cancellationTiers, dayTripTiers, isDayTrip } from "@/data/tours";
 import { getRelatedTours, getTourBySlug, allSlugs } from "@/lib/tour-store";
 import { seatsMap } from "@/lib/seats";
@@ -159,10 +159,10 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
                 <li key={d.day} className="relative rounded-xl border bg-white p-4 shadow-sm">
                   <span className="absolute -left-[39px] top-4 inline-flex size-7 items-center justify-center rounded-full bg-navy text-xs font-bold text-white">{d.day}</span>
                   <h3 className="font-bold text-navy">{d.day}. Gün: {d.title}</h3>
-                  <p className="mt-1 whitespace-pre-line text-sm text-slate-600">{d.description.split(/(^Ekstra Tur\b.*$|^\((?:Atv|Buggy)\b.*\)$)/im).map((part, i) => {
+                  <p className="mt-1 whitespace-pre-line text-sm text-slate-600">{d.description.split(/(^Ekstra Tur\b.*$|^\((?:Atv|Buggy|Dalış)\s.*\)$)/im).map((part, i) => {
                     if (i % 2 === 0) return part;
                     if (!part.startsWith("(")) return <strong key={i} className="font-extrabold text-navy">{part}</strong>;
-                    const Icon = /^\(buggy/i.test(part) ? CarFront : Motorbike;
+                    const Icon = /^\(buggy/i.test(part) ? CarFront : /^\(dalış/i.test(part) ? Fish : Motorbike;
                     return <span key={i} className="inline-flex items-center gap-2 rounded-lg bg-action/10 px-3 py-1.5 font-semibold text-slate-800 ring-1 ring-action/25"><Icon className="size-4 shrink-0 text-action" aria-hidden />{part.slice(1, -1)}</span>;
                   })}</p>
                 </li>
