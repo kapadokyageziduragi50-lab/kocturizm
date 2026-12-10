@@ -1179,6 +1179,9 @@
     ],
     "importantNoticeAfterDates": true,
     "badge": "Kurban Bayramı Turu",
-    "priceEur": 579
+    "priceEur": 579,
+    "boardingLinks": {
+      "Çukurova Havalimanı Dış Hatlar Gidiş Terminali, Ajet kontuarı önü": "https://www.google.com/maps/search/?api=1&query=Karsavran%2C%20Karsavran%20Sokak%20No%3A%2065%2FA%2C%20Tarsus%20%2F%20Mersin"
+    }
   }
 ]
