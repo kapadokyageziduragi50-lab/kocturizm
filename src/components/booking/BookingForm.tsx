@@ -51,14 +51,15 @@ export function BookingForm({ tour, seats, rates, online, initial }: { tour: Tou
   const adults = Math.max(1, Math.min(adultsW, Math.max(1, maxTotal - 0)));
   const children = Math.max(0, Math.min(childrenW, Math.max(0, maxTotal - adults)));
   const people = adults + children;
-  const [hotel, setHotel] = useState(initial.hotel ?? 0);
+  const [hotel, setHotel] = useState<number | null>(initial.hotel ?? null);
+  const [hotelTries, setHotelTries] = useState(0);
   const hotels = tour.hotelOptions ?? [];
   const rooms = hasRooms(tour);
   const [roomW, setRoom] = useState<RoomType>("double");
   // Tek kişi yalnızca single oda alabilir; kişi sayısı azalınca uygunsuz seçim double'a döner
   const room: RoomType = people < 2 ? "single" : roomFits(roomW, people) ? roomW : "double";
   const unit = hotelPrice(tour, hotels.length ? hotel : null, rooms && room === "single");
-  const hotelSingle = !!hotels[hotel]?.singlePrice;
+  const hotelSingle = hotel !== null && !!hotels[hotel]?.singlePrice;
   const [currency, setCurrency] = useState<Currency>("TRY");
   const [mode, setMode] = useState<"online" | "havale">(online ? "online" : "havale");
   const [pax, setPax] = useState<P[]>([]);
@@ -82,12 +83,13 @@ export function BookingForm({ tour, seats, rates, online, initial }: { tour: Tou
   function submit(e: React.FormEvent) {
     e.preventDefault();
     if (locked || left === 0) return;
+    if (hotels.length && hotel === null) { setHotelTries((n) => n + 1); setError("Lütfen otel seçin."); document.getElementById("tarih")?.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
     setError("");
     start(async () => {
       const r = await createReservation({
         slug: tour.slug, date, adults, children, currency, mode,
         passengers: Array.from({ length: people }, (_, i) => { const p = getP(i); return { name: p.ad, idType: p.idType, idNo: p.idNo, dob: p.dob }; }),
-        phone: contact.tel, email: contact.eposta, boarding: contact.boarding || boardingPoints[0], ...(rooms ? { room } : {}), ...(hotels.length ? { hotel } : {}), acceptedContract: okContract, acceptedKvkk: okKvkk,
+        phone: contact.tel, email: contact.eposta, boarding: contact.boarding || boardingPoints[0], ...(rooms ? { room } : {}), ...(hotels.length && hotel !== null ? { hotel } : {}), acceptedContract: okContract, acceptedKvkk: okKvkk,
       });
       if (!r.ok) { setError(r.error); return; }
       setCreated(r.code);
@@ -110,7 +112,7 @@ export function BookingForm({ tour, seats, rates, online, initial }: { tour: Tou
                   {tour.departures.map((d) => <option key={d} value={d} disabled={(seats[d] ?? 0) === 0}>{formatDateRange(d, tour.days)}{(seats[d] ?? 0) === 0 ? " (dolu)" : ` · ${seats[d]} koltuk`}</option>)}
                 </select>
                 {left > 0 && left <= 5 && <p className="mt-1 text-xs font-semibold text-rose-600">Bu tarihte son {left} kişilik yer kaldı!</p>}
-                {hotels.length > 0 && <HotelPicker options={hotels} value={hotel} onChange={setHotel} single={rooms && room === "single"} openKey={date} className="mt-3" />}
+                {hotels.length > 0 && <HotelPicker options={hotels} value={hotel} onChange={(i) => { setHotel(i); setError(""); }} single={rooms && room === "single"} openKey={`${date}|${hotelTries}`} className="mt-3" />}
               </div>
               <Stepper label="Yetişkin" value={adults} min={1} max={Math.max(1, maxTotal - children)} onChange={setAdults} />
               <Stepper label={`Çocuk (${tour.childAges ?? "2-12"} yaş)`} value={children} min={0} max={Math.max(0, maxTotal - adults)} onChange={setChildren} />
@@ -207,7 +209,7 @@ export function BookingForm({ tour, seats, rates, online, initial }: { tour: Tou
 
       <aside className="lg:sticky lg:top-24 lg:self-start">
         <div className="space-y-4 rounded-2xl bg-white p-5 shadow-lg ring-1 ring-black/5">
-          <div><p className="font-extrabold text-navy">{tour.title}</p><div className="mt-1 flex items-center gap-2 text-xs text-slate-600"><TransportBadge transport={tour.transport} /> {durationLabel(tour.nights, tour.days)}</div><p className="mt-1 text-sm text-slate-600">{formatDateRange(date, tour.days)} · {tour.departureCity} çıkışlı</p>{hotels[hotel] && <p className="mt-1 text-xs text-slate-600"><span className="font-semibold">Otel:</span> {hotels[hotel].name}{unit.priceEur ? ` · ${tourPrice(unit)} / kişi` : ""}</p>}</div>
+          <div><p className="font-extrabold text-navy">{tour.title}</p><div className="mt-1 flex items-center gap-2 text-xs text-slate-600"><TransportBadge transport={tour.transport} /> {durationLabel(tour.nights, tour.days)}</div><p className="mt-1 text-sm text-slate-600">{formatDateRange(date, tour.days)} · {tour.departureCity} çıkışlı</p>{hotel !== null && hotels[hotel] && <p className="mt-1 text-xs text-slate-600"><span className="font-semibold">Otel:</span> {hotels[hotel].name}{unit.priceEur ? ` · ${tourPrice(unit)} / kişi` : ""}</p>}</div>
           <dl className="space-y-1 border-t pt-3 text-sm">
             <div className="flex justify-between text-slate-600"><dt>{adults} yetişkin × {formatMoney(q.adultUnit, currency)}</dt><dd>{formatMoney(q.adultUnit * adults, currency)}</dd></div>
             {children > 0 && <div className="flex justify-between text-slate-600"><dt>{children} çocuk × {formatMoney(q.childUnit, currency)}</dt><dd>{formatMoney(q.childUnit * children, currency)}</dd></div>}

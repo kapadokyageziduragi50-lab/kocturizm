@@ -7,12 +7,12 @@ import { tourPrice } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
 /** Tarih seçiminin altındaki açılır-kapanır otel seçimi kutusu. openKey (seçilen tarih) değişince kendiliğinden açılır, otel seçilince kapanır. */
-export function HotelPicker({ options, value, onChange, single = false, openKey, className }: { options: HotelOption[]; value: number; onChange: (i: number) => void; single?: boolean; openKey?: string; className?: string }) {
-  const [open, setOpen] = useState(false);
+export function HotelPicker({ options, value, onChange, single = false, openKey, className }: { options: HotelOption[]; value: number | null; onChange: (i: number) => void; single?: boolean; openKey?: string; className?: string }) {
+  const [open, setOpen] = useState(value === null);
   const [key, setKey] = useState(openKey);
   if (key !== openKey) { setKey(openKey); setOpen(true); }
   const priceOf = (h: HotelOption) => tourPrice(single && h.singlePrice ? { price: h.singlePrice, priceEur: h.singlePriceEur } : h);
-  const sel = options[value];
+  const sel = value === null ? undefined : options[value];
   const listId = useId();
   return (
     <div className={cn("overflow-hidden rounded-xl border-2 border-navy/15 bg-slate-50", className)}>
@@ -20,7 +20,7 @@ export function HotelPicker({ options, value, onChange, single = false, openKey,
         <BedDouble className="size-4 shrink-0 text-navy" aria-hidden />
         <span className="min-w-0 flex-1">
           <span className="block text-xs font-bold uppercase tracking-wide text-navy">Otel seçimi</span>
-          {!open && sel && <span className="mt-0.5 block truncate text-xs text-slate-600">{sel.name}</span>}
+          {!open && (sel ? <span className="mt-0.5 block truncate text-xs text-slate-600">{sel.name}</span> : <span className="mt-0.5 block text-xs font-semibold text-rose-600">Lütfen otel seçin</span>)}
         </span>
         {!open && sel && <span className="shrink-0 rounded-md bg-sky-100 px-2 py-0.5 text-xs font-extrabold text-navy">{priceOf(sel)}</span>}
         <ChevronDown className={cn("size-4 shrink-0 text-navy transition-transform", open && "rotate-180")} aria-hidden />

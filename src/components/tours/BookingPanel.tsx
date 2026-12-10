@@ -18,12 +18,15 @@ export function BookingPanel({ tour, seats, anchorId = "rezervasyon", instagram 
   const [date, setDate] = useState(firstOpen);
   const [wanted, setWanted] = useState(2);
   const [added, setAdded] = useState(false);
-  const [hotel, setHotel] = useState(0);
+  const [hotel, setHotel] = useState<number | null>(null);
+  const [tries, setTries] = useState(0);
   const hotels = tour.hotelOptions ?? [];
   const left = seats[date] ?? 0;
   const max = Math.min(10, left);
   const people = Math.max(1, Math.min(wanted, max || 1));
   const unit = hotelPrice(tour, hotels.length ? hotel : null, people === 1);
+  const needHotel = hotels.length > 0 && hotel === null;
+  const askHotel = () => setTries((n) => n + 1);
 
   useEffect(() => {
     const h = (e: Event) => setDate((e as CustomEvent<string>).detail);
@@ -50,7 +53,8 @@ export function BookingPanel({ tour, seats, anchorId = "rezervasyon", instagram 
           {tour.departures.map((d) => <option key={d} value={d} disabled={(seats[d] ?? 0) === 0}>{formatDateRange(d, tour.days)}{(seats[d] ?? 0) === 0 ? " (dolu)" : ""}</option>)}
         </select>
         {left === 0 ? <p className="mt-1 text-xs font-semibold text-slate-600">Bu tarihte kontenjan dolmuştur.</p> : left <= 5 && <p className="mt-1 text-xs font-semibold text-rose-600">Bu tarihte son {left} kişilik yer kaldı!</p>}
-        {hotels.length > 0 && <HotelPicker options={hotels} value={hotel} onChange={setHotel} single={people === 1} openKey={date} className="mt-3" />}
+        {hotels.length > 0 && <HotelPicker options={hotels} value={hotel} onChange={setHotel} single={people === 1} openKey={`${date}|${tries}`} className="mt-3" />}
+        {needHotel && tries > 0 && <p role="alert" className="mt-1 text-xs font-semibold text-rose-600">Devam etmek için lütfen otel seçin.</p>}
         {(instagram || facebook) && (
           <div className="mt-3 flex items-center gap-2">
             <span className="text-xs text-slate-500">Bizi takip edin:</span>
@@ -69,8 +73,9 @@ export function BookingPanel({ tour, seats, anchorId = "rezervasyon", instagram 
       </div>
       <div className="flex justify-between border-t pt-3 text-sm"><span className="text-slate-600">{tour.priceEur ? "Tahmini toplam" : "Tahmini toplam (KDV dahil)"}</span><strong className="text-lg text-navy">{tourPrice(unit, people)}</strong></div>
       {left === 0 ? <span className={cn(actionButton, "w-full cursor-not-allowed opacity-50")} aria-disabled>Kontenjan dolu</span>
-        : <div className="space-y-2"><Link href={`/rezervasyon/${tour.slug}?tarih=${date}&kisi=${people}${hotels.length ? `&otel=${hotel}` : ""}`} className={cn(actionButton, "w-full")}>Rezervasyona Devam Et</Link>
-          <button type="button" onClick={() => { addToCart({ slug: tour.slug, date, people }); setAdded(true); }} className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl border-2 border-navy text-sm font-bold text-navy hover:bg-navy/5"><ShoppingCart className="size-4" aria-hidden /> Sepete Ekle</button>
+        : <div className="space-y-2">{needHotel ? <button type="button" onClick={askHotel} className={cn(actionButton, "w-full")}>Rezervasyona Devam Et</button>
+            : <Link href={`/rezervasyon/${tour.slug}?tarih=${date}&kisi=${people}${hotel !== null ? `&otel=${hotel}` : ""}`} className={cn(actionButton, "w-full")}>Rezervasyona Devam Et</Link>}
+          <button type="button" onClick={() => { if (needHotel) { askHotel(); return; } addToCart({ slug: tour.slug, date, people }); setAdded(true); }} className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl border-2 border-navy text-sm font-bold text-navy hover:bg-navy/5"><ShoppingCart className="size-4" aria-hidden /> Sepete Ekle</button>
           {added && <p role="status" className="flex items-center justify-center gap-1 text-xs font-semibold text-emerald-700"><Check className="size-3.5" aria-hidden /> Sepete eklendi · <Link href="/sepetim" className="underline">Sepetim</Link></p>}</div>}
       <p className="text-center text-[11px] text-slate-500">Asgari {tour.minPeople} kişi · Çocuk, yolcu bilgileri ve ödeme bir sonraki adımda · Kartla taksit veya havale/EFT</p>
     </div>

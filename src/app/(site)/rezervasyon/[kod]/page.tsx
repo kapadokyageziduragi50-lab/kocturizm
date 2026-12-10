@@ -42,7 +42,7 @@ export default async function ReservationRoute({ params, searchParams }: PagePro
     <>
       <PageHero title="Rezervasyon" crumb="Rezervasyon" description={tour.title} />
       <div className="mx-auto max-w-7xl px-4 py-8">
-        <BookingForm tour={tour} seats={seatsMap(tour)} rates={await getRates()} online={iyzicoConfigured()} initial={{ date: pick("tarih"), adults: adults >= 1 && adults <= 10 ? adults : undefined, hotel: pickHotel(tour, pick("otel")) ?? undefined }} />
+        <BookingForm tour={tour} seats={seatsMap(tour)} rates={await getRates()} online={iyzicoConfigured()} initial={{ date: pick("tarih"), adults: adults >= 1 && adults <= 10 ? adults : undefined, hotel: pick("otel") !== undefined ? (pickHotel(tour, pick("otel")) ?? undefined) : undefined }} />
       </div>
     </>
   );
