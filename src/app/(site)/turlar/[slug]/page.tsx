@@ -117,7 +117,7 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
           )}
           {timedPoints.length > 0 && (
             <section id="hareket-noktalari" aria-labelledby="hareket-b" className="scroll-mt-44">
-              <h2 id="hareket-b" className={h2}>Tur Hareket Noktaları</h2>
+              <h2 id="hareket-b" className={h2}>{tour.boardingTitle ?? "Tur Hareket Noktaları"}</h2>
               <div className="overflow-hidden rounded-2xl border border-navy/15 bg-gradient-to-br from-navy to-navy/90 p-5 text-white shadow-md sm:p-6">
                 <p className="mb-4 flex items-center gap-2 text-sm text-white/80"><Bus className="size-4" aria-hidden /> Aracımız aşağıdaki nokta ve saatlerde sizleri bekleyecektir.</p>
                 <ol className="grid gap-3 sm:grid-cols-2">
