@@ -12,7 +12,7 @@ beforeAll(() => { process.env.DATA_ENCRYPTION_KEY = "test-anahtari"; });
 const row = (o: Partial<ReservationRow> = {}): ReservationRow => ({
   id: 1, code: "NK0123456789ABCD", tour_slug: "t", tour_title: "Uçaklı GAP Turu", departure: "2027-03-26", people: 2, unit_price: 21900, total: 43800,
   name: "Ayşe Yılmaz", phone: "905320000000", email: "a@b.co", user_id: null, status: "beklemede", created_at: "2026-12-07 20:41:00",
-  id_type: "tc", id_no_enc: encryptField("10000000146"), boarding: "İstanbul Havalimanı (IST)", payment_status: "bekliyor", synced_at: null, sync_error: null, passengers: null, birth_date: null, room_type: null, currency: "TRY", children: 0, online: 0, payment_token: null, payment_id: null, paid_at: null, installment: null, fx_rate: 1, refund_amount: 0, note: null, cancel_requested_at: null, cancel_reason: null, anonymized: 0, ...o,
+  id_type: "tc", id_no_enc: encryptField("10000000146"), boarding: "İstanbul Havalimanı (IST)", payment_status: "bekliyor", synced_at: null, sync_error: null, passengers: null, birth_date: null, room_type: null, hotel: null, currency: "TRY", children: 0, online: 0, payment_token: null, payment_id: null, paid_at: null, installment: null, fx_rate: 1, refund_amount: 0, note: null, cancel_requested_at: null, cancel_reason: null, anonymized: 0, ...o,
 });
 
 describe("doğrulama", () => {

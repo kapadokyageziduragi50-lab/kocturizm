@@ -4,14 +4,15 @@ import Link from "next/link";
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { CreditCard, Landmark, Minus, Plus, ShieldCheck } from "lucide-react";
-import { getBoardingPoints, getGroupOfCategory, hasRooms, type Tour } from "@/data/tours";
+import { getBoardingPoints, getGroupOfCategory, hasRooms, hotelPrice, type Tour } from "@/data/tours";
 import { createReservation } from "@/lib/actions";
 import { CURRENCIES, CURRENCY_NAMES, ROOM_LABELS, ROOM_TYPES, SINGLE_SUPPLEMENT_TRY, formatMoney, installmentTable, quote, roomFits, roomSupplementTry, type Currency, type RoomType, type Rates } from "@/lib/pricing";
-import { durationLabel, formatDate, formatDateRange } from "@/lib/format";
+import { durationLabel, formatDateRange, tourPrice } from "@/lib/format";
 import { actionButton } from "@/components/shared/styles";
 import { CheckoutForm } from "@/components/payment/CheckoutForm";
 import { startPayment } from "@/components/payment/startPayment";
 import { TransportBadge } from "@/components/shared/TransportBadge";
+import { HotelPicker } from "@/components/tours/HotelPicker";
 import { cn } from "@/lib/utils";
 
 const input = "h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm outline-none focus:border-action focus:ring-4 focus:ring-action/15";
@@ -37,7 +38,7 @@ function Stepper({ label, value, min, max, onChange }: { label: string; value: n
   );
 }
 
-export function BookingForm({ tour, seats, rates, online, initial }: { tour: Tour; seats: Record<string, number>; rates: Rates; online: boolean; initial: { date?: string; adults?: number } }) {
+export function BookingForm({ tour, seats, rates, online, initial }: { tour: Tour; seats: Record<string, number>; rates: Rates; online: boolean; initial: { date?: string; adults?: number; hotel?: number } }) {
   const router = useRouter();
   const [pending, start] = useTransition();
   const foreign = ["yurtdisi"].includes(getGroupOfCategory(tour.category));
@@ -54,6 +55,9 @@ export function BookingForm({ tour, seats, rates, online, initial }: { tour: Tou
   const [roomW, setRoom] = useState<RoomType>("double");
   // Tek kişi yalnızca single oda alabilir; kişi sayısı azalınca uygunsuz seçim double'a döner
   const room: RoomType = people < 2 ? "single" : roomFits(roomW, people) ? roomW : "double";
+  const [hotel, setHotel] = useState(initial.hotel ?? 0);
+  const hotels = tour.hotelOptions ?? [];
+  const unit = hotelPrice(tour, hotels.length ? hotel : null);
   const [currency, setCurrency] = useState<Currency>("TRY");
   const [mode, setMode] = useState<"online" | "havale">(online ? "online" : "havale");
   const [pax, setPax] = useState<P[]>([]);
@@ -70,7 +74,7 @@ export function BookingForm({ tour, seats, rates, online, initial }: { tour: Tou
   const getP = (i: number): P => ({ ...blank, ...pax[i] });
   const setP = (i: number, patch: Partial<P>) => setPax((prev) => { const n = [...prev]; n[i] = { ...blank, ...n[i], ...patch }; return n; });
 
-  const q = quote({ unitTry: tour.price, adults, children, childPercent: tour.childPercent, supplementTry: rooms ? roomSupplementTry(room, people) : 0, currency, rates });
+  const q = quote({ unitTry: unit.price, adults, children, childPercent: tour.childPercent, supplementTry: rooms ? roomSupplementTry(room, people) : 0, currency, rates });
   const table = installmentTable(q.total, currency);
   const locked = !!created;
 
@@ -82,7 +86,7 @@ export function BookingForm({ tour, seats, rates, online, initial }: { tour: Tou
       const r = await createReservation({
         slug: tour.slug, date, adults, children, currency, mode,
         passengers: Array.from({ length: people }, (_, i) => { const p = getP(i); return { name: p.ad, idType: p.idType, idNo: p.idNo, dob: p.dob }; }),
-        phone: contact.tel, email: contact.eposta, boarding: contact.boarding || boardingPoints[0], ...(rooms ? { room } : {}), acceptedContract: okContract, acceptedKvkk: okKvkk,
+        phone: contact.tel, email: contact.eposta, boarding: contact.boarding || boardingPoints[0], ...(rooms ? { room } : {}), ...(hotels.length ? { hotel } : {}), acceptedContract: okContract, acceptedKvkk: okKvkk,
       });
       if (!r.ok) { setError(r.error); return; }
       setCreated(r.code);
@@ -105,6 +109,7 @@ export function BookingForm({ tour, seats, rates, online, initial }: { tour: Tou
                   {tour.departures.map((d) => <option key={d} value={d} disabled={(seats[d] ?? 0) === 0}>{formatDateRange(d, tour.days)}{(seats[d] ?? 0) === 0 ? " (dolu)" : ` · ${seats[d]} koltuk`}</option>)}
                 </select>
                 {left > 0 && left <= 5 && <p className="mt-1 text-xs font-semibold text-rose-600">Bu tarihte son {left} kişilik yer kaldı!</p>}
+                {hotels.length > 0 && <HotelPicker options={hotels} value={hotel} onChange={setHotel} className="mt-3" />}
               </div>
               <Stepper label="Yetişkin" value={adults} min={1} max={Math.max(1, maxTotal - children)} onChange={setAdults} />
               <Stepper label={`Çocuk (${tour.childAges ?? "2-12"} yaş)`} value={children} min={0} max={Math.max(0, maxTotal - adults)} onChange={setChildren} />
@@ -201,7 +206,7 @@ export function BookingForm({ tour, seats, rates, online, initial }: { tour: Tou
 
       <aside className="lg:sticky lg:top-24 lg:self-start">
         <div className="space-y-4 rounded-2xl bg-white p-5 shadow-lg ring-1 ring-black/5">
-          <div><p className="font-extrabold text-navy">{tour.title}</p><div className="mt-1 flex items-center gap-2 text-xs text-slate-600"><TransportBadge transport={tour.transport} /> {durationLabel(tour.nights, tour.days)}</div><p className="mt-1 text-sm text-slate-600">{formatDate(date)} · {tour.departureCity} çıkışlı</p></div>
+          <div><p className="font-extrabold text-navy">{tour.title}</p><div className="mt-1 flex items-center gap-2 text-xs text-slate-600"><TransportBadge transport={tour.transport} /> {durationLabel(tour.nights, tour.days)}</div><p className="mt-1 text-sm text-slate-600">{formatDateRange(date, tour.days)} · {tour.departureCity} çıkışlı</p>{hotels[hotel] && <p className="mt-1 text-xs text-slate-600"><span className="font-semibold">Otel:</span> {hotels[hotel].name}{unit.priceEur ? ` · ${tourPrice(unit)} / kişi` : ""}</p>}</div>
           <dl className="space-y-1 border-t pt-3 text-sm">
             <div className="flex justify-between text-slate-600"><dt>{adults} yetişkin × {formatMoney(q.adultUnit, currency)}</dt><dd>{formatMoney(q.adultUnit * adults, currency)}</dd></div>
             {children > 0 && <div className="flex justify-between text-slate-600"><dt>{children} çocuk × {formatMoney(q.childUnit, currency)}</dt><dd>{formatMoney(q.childUnit * children, currency)}</dd></div>}

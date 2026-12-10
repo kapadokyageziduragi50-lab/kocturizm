@@ -70,6 +70,8 @@ export interface Tour {
   cityOnly?: boolean;
   /** Sabit Euro fiyatı (kişi başı): sayfada ve kartlarda bu gösterilir; `price` bunun TL karşılığıdır (ödeme TL hesaplanır). */
   priceEur?: number;
+  /** Otel seçenekleri: tarih seçildikten sonra sorulur; seçilen otelin kişi başı fiyatı (TL, varsa Euro gösterimi) tur fiyatının yerine geçer. */
+  hotelOptions?: HotelOption[];
   /** Programın altında ekstra turlar + toplu alım paketi kutusu. icon: sehir | atv | tekne | piramit | nil */
   extraPackage?: { title: string; items: { text: string; price: string; icon: string }[]; regularPrice: string; packageLabel: string; packagePrice: string };
   /** Arama motorları için sayfa başlığı ve açıklaması (yoksa tur adı ve özeti kullanılır). */
@@ -313,6 +315,18 @@ export const getRelatedTours = (t: Tour) =>
 export const isRegularTour = (t: { category: CategoryId }) => t.category !== "kiralama" && t.category !== "bilet";
 export const isRental = (t: { category: CategoryId }) => t.category === "kiralama";
 /** Konaklamalı turlarda rezervasyonda otel oda tipi seçilir (günübirlik, kiralama ve bilet hariç). */
+export interface HotelOption { name: string; price: number; priceEur?: number }
+/** Seçilen otel seçeneğinin indeksi (geçersizse 0); otel seçeneği yoksa null. */
+export const pickHotel = (t: { hotelOptions?: HotelOption[] }, v: unknown): number | null => {
+  if (!t.hotelOptions?.length) return null;
+  const i = Math.floor(Number(v));
+  return Number.isInteger(i) && i >= 0 && i < t.hotelOptions.length ? i : 0;
+};
+/** Seçilen otele göre kişi başı fiyat (TL ve varsa Euro). */
+export const hotelPrice = <T extends { price: number; priceEur?: number; hotelOptions?: HotelOption[] }>(t: T, i: number | null) => {
+  const h = i === null ? undefined : t.hotelOptions?.[i];
+  return h ? { price: h.price, priceEur: h.priceEur } : { price: t.price, priceEur: t.priceEur };
+};
 export const hasRooms = (t: { category: CategoryId; nights: number }) => t.nights > 0 && !isRental(t);
 export const getGroupOfCategory = (c: CategoryId) => categories.find((x) => x.id === c)!.group;
 /** Biniş / buluşma noktaları (örnek operasyon verisi; gerçek noktalar acenta tarafından teyit edilmelidir). */

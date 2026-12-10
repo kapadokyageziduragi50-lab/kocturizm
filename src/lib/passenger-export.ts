@@ -51,7 +51,7 @@ export function toRecord(r: ReservationRow): PassengerRecord {
     "Telefon": r.phone,
     "Kişi Sayısı": r.people,
     "Biniş Noktası": r.boarding ?? "",
-    "Oda Tipi": roomLabel(r.room_type),
+    "Oda Tipi": [r.hotel, roomLabel(r.room_type)].filter(Boolean).join(" · "),
     "Toplam Tutar": r.total,
     "Ödeme Durumu": paymentLabel(r),
     "Para Birimi": r.currency ?? "TRY",

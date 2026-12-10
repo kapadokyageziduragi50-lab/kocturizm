@@ -116,6 +116,7 @@ export default async function ReservationAdminPage({ params, searchParams }: Pag
             <dl className="space-y-2 p-5 text-sm">
               <div className="flex justify-between"><dt className="text-slate-500">Toplam</dt><dd className="font-extrabold text-navy">{formatMoney(r.total, r.currency)}</dd></div>
               <div className="flex justify-between"><dt className="text-slate-500">Yetişkin fiyatı</dt><dd>{formatMoney(r.unit_price, r.currency)}</dd></div>
+              {r.hotel && <div className="flex justify-between gap-3"><dt className="text-slate-500">Otel</dt><dd className="text-right">{r.hotel}</dd></div>}
               {r.room_type && <div className="flex justify-between"><dt className="text-slate-500">Oda tipi</dt><dd>{roomLabel(r.room_type)}</dd></div>}
               <div className="flex justify-between"><dt className="text-slate-500">Kişi</dt><dd>{r.people}{r.children > 0 && ` (${r.children} çocuk)`}</dd></div>
               <div className="flex justify-between"><dt className="text-slate-500">Satış anı kuru</dt><dd>{r.currency === "TRY" ? "—" : `1 ${r.currency} = ₺${r.fx_rate}`}</dd></div>

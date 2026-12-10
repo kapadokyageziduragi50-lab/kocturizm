@@ -1,7 +1,7 @@
 import crypto from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { after } from "next/server";
-import { getBoardingPoints, getGroupOfCategory, hasRooms } from "@/data/tours";
+import { getBoardingPoints, getGroupOfCategory, hasRooms, hotelPrice, pickHotel } from "@/data/tours";
 import { isCurrency, isRoomType, quote, roomFits, roomSupplementTry, type RoomType } from "./pricing";
 import { getRates } from "./fx";
 import { getTourBySlug } from "./tour-store";
@@ -32,7 +32,7 @@ export function parseBirthDate(raw: unknown): string | null {
 export interface ReservationInput {
   slug: string; date: string; adults: number; children: number; currency: string; mode: string;
   passengers: { name: string; idType: string; idNo: string; /** Doğum tarihi "GG-AA-YYYY" */ dob?: string }[];
-  phone: string; email: string; boarding: string; /** Otel oda tipi (konaklamalı turlarda zorunlu) */ room?: string; acceptedContract: boolean; acceptedKvkk: boolean;
+  phone: string; email: string; boarding: string; /** Otel oda tipi (konaklamalı turlarda zorunlu) */ room?: string; /** Otel seçeneği indeksi (otel seçenekli turlarda) */ hotel?: number; acceptedContract: boolean; acceptedKvkk: boolean;
 }
 
 export interface CoreOptions { /** Yönetici adına açılıyorsa kullanıcı adı: onay kutuları ve hız sınırı aranmaz. */ admin?: string; userId?: number | null }
@@ -81,8 +81,11 @@ export async function createReservationCore(input: ReservationInput, opts: CoreO
     if (!room) return fail("Lütfen oda tipini seçin.");
     if (!roomFits(room, people)) return fail("Seçtiğiniz oda tipi kişi sayısına uygun değil.");
   }
+  const hotelIdx = pickHotel(tour, input.hotel);
+  if (hotelIdx !== null && !opts.admin && Number(input.hotel) !== hotelIdx) return fail("Lütfen listeden bir otel seçin.");
+  const hotelName = hotelIdx === null ? null : tour.hotelOptions![hotelIdx].name;
   const rates = await getRates();
-  const q = quote({ unitTry: tour.price, adults, children, childPercent: tour.childPercent, supplementTry: roomSupplementTry(room, people), currency, rates });
+  const q = quote({ unitTry: hotelPrice(tour, hotelIdx).price, adults, children, childPercent: tour.childPercent, supplementTry: roomSupplementTry(room, people), currency, rates });
   const [lead, ...others] = parsed;
   const extra = others.map((p) => ({ name: p.name, idType: p.idType, idNoEnc: encryptField(p.idNo), ...(p.dob ? { dob: p.dob } : {}) }));
     const code = "NK" + crypto.randomBytes(7).toString("hex").toUpperCase();
@@ -91,8 +94,8 @@ export async function createReservationCore(input: ReservationInput, opts: CoreO
   try {
     const left = seatsLeft(tour, input.date);
     if (people > left) { d.exec("ROLLBACK"); return fail(left === 0 ? "Bu tarihte kontenjan dolmuştur." : `Bu tarihte yalnızca ${left} kişilik yer kaldı.`); }
-    run(`INSERT INTO reservations (code, tour_slug, tour_title, departure, people, unit_price, total, name, phone, email, user_id, id_type, id_no_enc, boarding, passengers, currency, children, online, fx_rate, birth_date, room_type)
-         VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`, code, tour.slug, tour.title, input.date, people, q.adultUnit, q.total, lead.name, phone, email, opts.userId ?? null, lead.idType, encryptField(lead.idNo), boarding, extra.length ? JSON.stringify(extra) : null, currency, children, mode === "online" ? 1 : 0, rates[currency], lead.dob, room);
+    run(`INSERT INTO reservations (code, tour_slug, tour_title, departure, people, unit_price, total, name, phone, email, user_id, id_type, id_no_enc, boarding, passengers, currency, children, online, fx_rate, birth_date, room_type, hotel)
+         VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`, code, tour.slug, tour.title, input.date, people, q.adultUnit, q.total, lead.name, phone, email, opts.userId ?? null, lead.idType, encryptField(lead.idNo), boarding, extra.length ? JSON.stringify(extra) : null, currency, children, mode === "online" ? 1 : 0, rates[currency], lead.dob, room, hotelName);
     d.exec("COMMIT");
   } catch (e) {
     d.exec("ROLLBACK");

@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Check, Minus, Plus, ShoppingCart } from "lucide-react";
 import { addToCart } from "@/lib/cart";
-import type { Tour } from "@/data/tours";
+import { hotelPrice, type Tour } from "@/data/tours";
+import { HotelPicker } from "@/components/tours/HotelPicker";
 import { formatDateRange, formatPrice, tourPrice } from "@/lib/format";
 import { actionButton } from "@/components/shared/styles";
 import { cn } from "@/lib/utils";
@@ -17,6 +18,9 @@ export function BookingPanel({ tour, seats, anchorId = "rezervasyon", instagram 
   const [date, setDate] = useState(firstOpen);
   const [wanted, setWanted] = useState(2);
   const [added, setAdded] = useState(false);
+  const [hotel, setHotel] = useState(0);
+  const hotels = tour.hotelOptions ?? [];
+  const unit = hotelPrice(tour, hotels.length ? hotel : null);
   const left = seats[date] ?? 0;
   const max = Math.min(10, left);
   const people = Math.max(1, Math.min(wanted, max || 1));
@@ -31,7 +35,7 @@ export function BookingPanel({ tour, seats, anchorId = "rezervasyon", instagram 
     <div id={anchorId} className="space-y-4 rounded-2xl border bg-white p-5 shadow-lg">
       <div>
         {tour.oldPrice && <p className="text-sm text-slate-400 line-through">{formatPrice(tour.oldPrice)}</p>}
-        <p className="text-3xl font-extrabold text-action">{tourPrice(tour)} <span className="text-sm font-medium text-slate-500">/ {tour.priceUnit ?? "kişi"}</span></p>
+        <p className="text-3xl font-extrabold text-action">{hotels.length > 0 && <span className="block text-xs font-semibold uppercase tracking-wide text-slate-500">başlayan fiyatlarla</span>}{tourPrice(tour)} <span className="text-sm font-medium text-slate-500">/ {tour.priceUnit ?? "kişi"}</span></p>
       </div>
       {tour.extraInfo?.priceBox && (
         <div className="rounded-xl border-2 border-action/40 bg-action/10 p-3">
@@ -46,6 +50,7 @@ export function BookingPanel({ tour, seats, anchorId = "rezervasyon", instagram 
           {tour.departures.map((d) => <option key={d} value={d} disabled={(seats[d] ?? 0) === 0}>{formatDateRange(d, tour.days)}{(seats[d] ?? 0) === 0 ? " (dolu)" : ""}</option>)}
         </select>
         {left === 0 ? <p className="mt-1 text-xs font-semibold text-slate-600">Bu tarihte kontenjan dolmuştur.</p> : left <= 5 && <p className="mt-1 text-xs font-semibold text-rose-600">Bu tarihte son {left} kişilik yer kaldı!</p>}
+        {hotels.length > 0 && <HotelPicker options={hotels} value={hotel} onChange={setHotel} className="mt-3" />}
         {(instagram || facebook) && (
           <div className="mt-3 flex items-center gap-2">
             <span className="text-xs text-slate-500">Bizi takip edin:</span>
@@ -62,9 +67,9 @@ export function BookingPanel({ tour, seats, anchorId = "rezervasyon", instagram 
           <button type="button" aria-label="Artır" disabled={people >= max} onClick={() => setWanted(people + 1)} className="inline-flex size-11 touch-manipulation items-center justify-center rounded-full bg-slate-100 active:bg-slate-200 disabled:opacity-40 sm:size-9"><Plus className="size-4" /></button>
         </div>
       </div>
-      <div className="flex justify-between border-t pt-3 text-sm"><span className="text-slate-600">{tour.priceEur ? "Tahmini toplam" : "Tahmini toplam (KDV dahil)"}</span><strong className="text-lg text-navy">{tourPrice(tour, people)}</strong></div>
+      <div className="flex justify-between border-t pt-3 text-sm"><span className="text-slate-600">{tour.priceEur ? "Tahmini toplam" : "Tahmini toplam (KDV dahil)"}</span><strong className="text-lg text-navy">{tourPrice(unit, people)}</strong></div>
       {left === 0 ? <span className={cn(actionButton, "w-full cursor-not-allowed opacity-50")} aria-disabled>Kontenjan dolu</span>
-        : <div className="space-y-2"><Link href={`/rezervasyon/${tour.slug}?tarih=${date}&kisi=${people}`} className={cn(actionButton, "w-full")}>Rezervasyona Devam Et</Link>
+        : <div className="space-y-2"><Link href={`/rezervasyon/${tour.slug}?tarih=${date}&kisi=${people}${hotels.length ? `&otel=${hotel}` : ""}`} className={cn(actionButton, "w-full")}>Rezervasyona Devam Et</Link>
           <button type="button" onClick={() => { addToCart({ slug: tour.slug, date, people }); setAdded(true); }} className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl border-2 border-navy text-sm font-bold text-navy hover:bg-navy/5"><ShoppingCart className="size-4" aria-hidden /> Sepete Ekle</button>
           {added && <p role="status" className="flex items-center justify-center gap-1 text-xs font-semibold text-emerald-700"><Check className="size-3.5" aria-hidden /> Sepete eklendi · <Link href="/sepetim" className="underline">Sepetim</Link></p>}</div>}
       <p className="text-center text-[11px] text-slate-500">Asgari {tour.minPeople} kişi · Çocuk, yolcu bilgileri ve ödeme bir sonraki adımda · Kartla taksit veya havale/EFT</p>

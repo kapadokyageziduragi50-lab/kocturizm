@@ -1182,6 +1182,28 @@
     "priceEur": 579,
     "boardingLinks": {
       "Çukurova Havalimanı Dış Hatlar Gidiş Terminali, Ajet kontuarı önü": "https://www.google.com/maps/search/?api=1&query=Karsavran%2C%20Karsavran%20Sokak%20No%3A%2065%2FA%2C%20Tarsus%20%2F%20Mersin"
-    }
+    },
+    "hotelOptions": [
+      {
+        "name": "4*Pyramid Front Hotel vb. (Oda & Kahvaltı) + 4* Oriental Rivoli Hotel vb. (Her Şey Dahil Konsept)",
+        "price": 32126,
+        "priceEur": 579
+      },
+      {
+        "name": "4*Pyramid Front Hotel vb. (Oda & Kahvaltı) + 5* Safir Sharm Waterfalls Resort vb. (Her Şey Dahil Konsept)",
+        "price": 37675,
+        "priceEur": 679
+      },
+      {
+        "name": "4*Pyramid Front Hotel vb. (Oda & Kahvaltı) + 5* Marriott Renaissance Sharm El Sheikh Golden View Beach Resort vb. (Her Şey Dahil Konsept)",
+        "price": 40449,
+        "priceEur": 729
+      },
+      {
+        "name": "4*Pyramid Front Hotel vb. (Oda & Kahvaltı) + 5* Pickalbatros Royal Moderna vb. (Her Şey Dahil Konsept)",
+        "price": 45998,
+        "priceEur": 829
+      }
+    ]
   }
 ]

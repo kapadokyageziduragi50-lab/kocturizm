@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { isRental } from "@/data/tours";
+import { isRental, pickHotel } from "@/data/tours";
 import { PageHero } from "@/components/shared/PageHero";
 import { PrintButton } from "@/components/shared/PrintButton";
 import { getLegalDoc } from "@/data/legal";
@@ -42,7 +42,7 @@ export default async function ReservationRoute({ params, searchParams }: PagePro
     <>
       <PageHero title="Rezervasyon" crumb="Rezervasyon" description={tour.title} />
       <div className="mx-auto max-w-7xl px-4 py-8">
-        <BookingForm tour={tour} seats={seatsMap(tour)} rates={await getRates()} online={iyzicoConfigured()} initial={{ date: pick("tarih"), adults: adults >= 1 && adults <= 10 ? adults : undefined }} />
+        <BookingForm tour={tour} seats={seatsMap(tour)} rates={await getRates()} online={iyzicoConfigured()} initial={{ date: pick("tarih"), adults: adults >= 1 && adults <= 10 ? adults : undefined, hotel: pickHotel(tour, pick("otel")) ?? undefined }} />
       </div>
     </>
   );
@@ -59,7 +59,7 @@ async function ReservationView({ code, sp }: { code: string; sp: SP }) {
   const rows: [string, string][] = [
     ["Rezervasyon kodu", r.code], ["Tur", r.tour_title], ["Hareket tarihi", formatDate(r.departure)], ["Kişi sayısı", r.children > 0 ? `${r.people - r.children} yetişkin, ${r.children} çocuk` : String(r.people)],
     ["Yetişkin fiyatı", formatMoney(r.unit_price, r.currency)], ["Toplam (KDV dahil)", formatMoney(r.total, r.currency)], ["Ad soyad", r.name], ["Telefon", r.phone], ["E-posta", r.email],
-    [r.id_type === "pasaport" ? "Pasaport No" : "T.C. Kimlik No", r.id_no_enc ? maskId(decryptField(r.id_no_enc)) : "-"], ["Biniş noktası", r.boarding ?? "-"], ...(r.room_type ? [["Oda tipi", roomLabel(r.room_type)] as [string, string]] : []), ...extraPassengers(r).map((p, i): [string, string] => [`${i + 2}. yolcu`, `${p.name} · ${maskId(decryptField(p.idNoEnc))}`]), ["Durum", statusLabel[r.status]], ["Ödeme durumu", paymentLabel(r)],
+    [r.id_type === "pasaport" ? "Pasaport No" : "T.C. Kimlik No", r.id_no_enc ? maskId(decryptField(r.id_no_enc)) : "-"], ["Biniş noktası", r.boarding ?? "-"], ...(r.hotel ? [["Otel", r.hotel] as [string, string]] : []), ...(r.room_type ? [["Oda tipi", roomLabel(r.room_type)] as [string, string]] : []), ...extraPassengers(r).map((p, i): [string, string] => [`${i + 2}. yolcu`, `${p.name} · ${maskId(decryptField(p.idNoEnc))}`]), ["Durum", statusLabel[r.status]], ["Ödeme durumu", paymentLabel(r)],
   ];
   return (
     <>
