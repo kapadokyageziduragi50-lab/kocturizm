@@ -33,7 +33,7 @@ const bySlug: Record<string, Photo[]> = {
   "cukurova-cikisli-sharm-el-sheikh-kahire-turu": [
     p("sharm-kahire-kapak", "Kızıldeniz’de mercan resifleri arasında şnorkelle yüzen tatilci, arkada Sina dağları"),
   ],
-  "cukurova-cikisli-sharm-el-sheikh-kahire-turu-kopya": [
+  "cukurova-cikisli-sharm-el-sheikh-kahire-ramazan-bayrami-turu": [
     p("sharm-ramazan-kapak", "Kızıldeniz’de turuncu mercan balıkları ve renkli resifler arasında dalış yapan iki dalgıç"),
   ],
   "istanbul-turu": [
