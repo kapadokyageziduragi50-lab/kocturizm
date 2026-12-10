@@ -776,6 +776,9 @@
     "boardingLinks": {
       "Nevşehir İtfaiye önü": "https://www.google.com/maps/search/?api=1&query=Emek%2C%20%C3%9Cstad%20Necip%20Faz%C4%B1l%20Bulv.%2C%2050130%20Nev%C5%9Fehir%20Merkez%2FNev%C5%9Fehir"
     },
-    "hideBaggage": true
+    "hideBaggage": true,
+    "importantNotice": [
+      "Bu tur içeriğinde Plajda Denize Girme – Tekne Turu içeriği bulunmaktadır."
+    ]
   }
 ]
