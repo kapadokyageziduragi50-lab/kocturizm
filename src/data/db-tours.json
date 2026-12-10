@@ -1201,7 +1201,9 @@
       {
         "name": "4*Pyramid Front Hotel vb. (Oda & Kahvaltı) + 5* Marriott Renaissance Sharm El Sheikh Golden View Beach Resort vb. (Her Şey Dahil Konsept)",
         "price": 40449,
-        "priceEur": 729
+        "priceEur": 729,
+        "singlePrice": 48772,
+        "singlePriceEur": 879
       },
       {
         "name": "4*Pyramid Front Hotel vb. (Oda & Kahvaltı) + 5* Pickalbatros Royal Moderna vb. (Her Şey Dahil Konsept)",
