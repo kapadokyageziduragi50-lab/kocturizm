@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, Bus, CalendarDays, Plane, Route } from "lucide-react";
-import type { Tour } from "@/data/tours";
+import { isDayTrip, isRegularTour, type Tour } from "@/data/tours";
 import { formatPrice, tourPrice } from "@/lib/format";
 import { formatMoney } from "@/lib/pricing";
 import { TourImage } from "@/components/shared/TourImage";
@@ -12,7 +12,10 @@ const transport = { ucak: { Icon: Plane, label: "Uçak ile" }, otobus: { Icon: B
 /** Vitrin / liste kartı: geniş görsel, süre + ulaşım, fiyat ve "Turu İncele". */
 export function CompactTourCard({ tour, popular, compare, eurRate }: { tour: Tour; popular?: boolean; compare?: boolean; eurRate?: number }) {
   const T = transport[tour.transport];
-  const badge = tour.badge || (popular ? "Popüler Tur" : "");
+  // Tur tipi rozeti: konaklamasız turlar "Günübirlik", gecelemeli turlar "Konaklamalı" (eski "Günübirlik Tur"/"Butik Tur" etiketleri bunun yerine geçer)
+  const typeBadge = isDayTrip(tour) ? "Günübirlik" : tour.nights > 0 && isRegularTour(tour) ? "Konaklamalı" : "";
+  const own = tour.badge && !["Günübirlik Tur", "Butik Tur"].includes(tour.badge) ? tour.badge : "";
+  const badge = own || typeBadge || (popular ? "Popüler Tur" : "");
   const money = (n: number) => (eurRate ? formatMoney(Math.round(n / eurRate), "EUR") : formatPrice(n));
   return (
     <div className="relative h-full">

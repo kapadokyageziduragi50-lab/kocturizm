@@ -19,9 +19,9 @@ export const formatDateRange = (iso: string, days: number) =>
 export const formatShortDate = (iso: string) =>
   new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "short" }).format(new Date(iso));
 
-/** Süre etiketi. Konaklamasız tek günlük turlar (kiralama/bilet dahil) "Günübirlik" yazar; çok günlük konaklamasız hizmetlerde "N Gün". Turda `durationText` varsa o kullanılır. */
+/** Süre etiketi. Konaklamasız tek günlük turlar (kiralama/bilet dahil) "Günübirlik" yazar; çok günlük konaklamasız hizmetlerde "N Gün". Turda `durationText` varsa o kullanılır (sondaki "Tur" kelimesi atılır: "Günübirlik Tur" → "Günübirlik"). */
 export const durationLabel = (nights: number, days: number, text?: string) =>
-  text ? text : nights === 0 ? (days <= 1 ? "Günübirlik" : `${days} Gün`) : `${nights} Gece / ${days} Gün`;
+  text ? text.replace(/\s+Tur(u)?$/i, "") : nights === 0 ? (days <= 1 ? "Günübirlik" : `${days} Gün`) : `${nights} Gece / ${days} Gün`;
 
 /** Bugünden verilen ISO tarihe kalan gün (geçmişse negatif). */
 export const daysUntil = (iso: string) => Math.ceil((new Date(iso).getTime() - Date.now()) / 86_400_000);
