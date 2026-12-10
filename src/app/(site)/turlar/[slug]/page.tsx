@@ -159,7 +159,7 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
                 <li key={d.day} className="relative rounded-xl border bg-white p-4 shadow-sm">
                   <span className="absolute -left-[39px] top-4 inline-flex size-7 items-center justify-center rounded-full bg-navy text-xs font-bold text-white">{d.day}</span>
                   <h3 className="font-bold text-navy">{d.day}. Gün: {d.title}</h3>
-                  <p className="mt-1 whitespace-pre-line text-sm text-slate-600">{d.description}</p>
+                  <p className="mt-1 whitespace-pre-line text-sm text-slate-600">{d.description.split(/(^Ekstra Tur\b.*$)/m).map((part, i) => (i % 2 ? <strong key={i} className="font-extrabold text-navy">{part}</strong> : part))}</p>
                 </li>
               ))}
             </ol>
