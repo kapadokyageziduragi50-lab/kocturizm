@@ -101,10 +101,13 @@ const bySlug: Record<string, Photo[]> = {
     p("batum-sumela", "Altındere Vadisi'nde kayalıklara kurulu Sümela Manastırı"),
   ],
   "safranbolu-amasra-turu": [
-    p("safranbolu-amasra-kapak", "Alacakaranlıkta ışıklandırılmış Amasra, tarihî köprü ve Karadeniz manzarası"),
-    p("safranbolu-evleri", "Safranbolu'nun kırmızı kiremitli tarihî Osmanlı konakları"),
-    p("safranbolu-konak-sokak", "Safranbolu'da taş duvarlı, arnavut kaldırımlı tarihî sokak ve konaklar"),
-    p("amasra-kopru-hava", "Amasra'da tarihî taş köprü, minare ve Karadeniz kıyısı (havadan görünüm)"),
+    p("sa2-amasra-gunbatimi", "Gün batımında tarihî konaklar, Kemere Köprüsü ve Amasra koyu"),
+    p("sa2-otobus-sahil-yolu", "Karadeniz sahil yolunda tur otobüsü, uzakta Amasra limanı"),
+    p("sa2-amasra-kale", "Amasra Kalesi, turkuaz koy ve renkli kıyı evleri"),
+    p("sa2-safranbolu-carsi", "Safranbolu çarşısında arnavut kaldırımlı sokak ve bakırcı dükkânları"),
+    p("sa2-cam-teras", "Tokatlı Kanyonu üzerindeki Kristal Cam Seyir Terası, Safranbolu"),
+    p("sa2-amasra-liman", "Gün batımında Amasra limanında balıkçı tekneleri ve kale surları"),
+    p("sa2-safranbolu-konaklar", "Safranbolu'nun kırmızı kiremitli tarihî Osmanlı konakları ve Saat Kulesi"),
   ],
   "mardin-midyat-turu": [
     p("mm2-mardin-gunbatimi", "Gün batımında Mardin Ulu Camii minaresi, taş evler ve Mezopotamya Ovası"),
