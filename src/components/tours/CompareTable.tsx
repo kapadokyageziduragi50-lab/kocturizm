@@ -117,7 +117,7 @@ export function CompareTable({ tours }: { tours: Tour[] }) {
 
   return (
     <Layout tours={tours} selected={slugs}>
-    <div className="space-y-4">
+    <div className={cn("space-y-4", cols === 1 ? "sm:max-w-[calc(11rem+302px)]" : cols === 2 ? "sm:max-w-[calc(11rem+562px)]" : "")}>
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white p-3 pl-4 shadow-sm ring-1 ring-black/5">
         <div>
           <p className="font-extrabold text-navy">{list.length} tur karşılaştırılıyor</p>
@@ -135,8 +135,9 @@ export function CompareTable({ tours }: { tours: Tour[] }) {
         </div>
       </div>
 
-      <div className="overflow-x-auto rounded-3xl bg-white shadow-sm ring-1 ring-black/5">
-        <table className="w-full table-fixed border-separate border-spacing-0 text-sm" style={{ minWidth: `calc(7rem + ${cols} * 240px)` }}>
+      {/* 1-2 turda sütunlar sayfayı doldurmaz; tablo kendi genişliğinde kalır (tek tur dev görünmesin) */}
+      <div className={cn("overflow-x-auto rounded-3xl bg-white shadow-sm ring-1 ring-black/5", cols < 3 && "sm:w-fit")}>
+        <table className={cn("table-fixed border-separate border-spacing-0 text-sm", cols === 1 ? "w-full sm:w-[calc(11rem+300px)]" : cols === 2 ? "w-full sm:w-[calc(11rem+560px)]" : "w-full")} style={{ minWidth: `calc(7rem + ${cols} * 240px)` }}>
           <caption className="sr-only">Seçilen turların karşılaştırması</caption>
           <colgroup><col className={labelW} />{list.map((t) => <col key={t.slug} />)}</colgroup>
           <thead>
