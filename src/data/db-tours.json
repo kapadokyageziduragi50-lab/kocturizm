@@ -1070,7 +1070,7 @@
     "country": "Mısır",
     "destination": "Sharm El Sheikh – Kahire",
     "region": "Mısır",
-    "summary": "Çukurova Havalimanı’ndan Ajet charter uçuşuyla Sharm El Sheikh’te 3 gece Kızıldeniz tatili ve Kahire’de 1 gece; isteğe bağlı piramitler, Ras Mohammed ve Nil turları.",
+    "summary": "Kurban Bayramı’na özel 18–22 Mayıs 2027: Çukurova Havalimanı’ndan Ajet charter uçuşuyla Sharm El Sheikh’te 3 gece Kızıldeniz tatili ve Kahire’de 1 gece; isteğe bağlı piramitler, Ras Mohammed ve Nil turları.",
     "transport": "ucak",
     "departureCity": "Çukurova",
     "nights": 4,
@@ -1177,6 +1177,7 @@
       "Programda belirtilen uçuş saatleri planlanan saatler olup, operasyon tarihine kadar ilgili havayolu ve/veya yetkili otoriteler tarafından güncellenebilir. Charter seferlerin doğası gereği uçuş saatleri ve/veya havalimanlarında operasyonel değişiklikler yaşanabilir.",
       "Niğkoç Travel olası değişikliklerde tur programının en uygun şekilde gerçekleştirilmesi, misafirlerimizin seyahat konforunun korunması ve mümkün olan en uygun uçuş alternatifinin sunulması için gerekli planlamaları yapar."
     ],
-    "importantNoticeAfterDates": true
+    "importantNoticeAfterDates": true,
+    "badge": "Kurban Bayramı Turu"
   }
 ]
