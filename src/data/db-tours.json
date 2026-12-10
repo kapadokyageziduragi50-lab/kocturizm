@@ -1194,7 +1194,9 @@
       {
         "name": "4*Pyramid Front Hotel vb. (Oda & Kahvaltı) + 5* Safir Sharm Waterfalls Resort vb. (Her Şey Dahil Konsept)",
         "price": 37675,
-        "priceEur": 679
+        "priceEur": 679,
+        "singlePrice": 45443,
+        "singlePriceEur": 819
       },
       {
         "name": "4*Pyramid Front Hotel vb. (Oda & Kahvaltı) + 5* Marriott Renaissance Sharm El Sheikh Golden View Beach Resort vb. (Her Şey Dahil Konsept)",
