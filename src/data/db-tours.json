@@ -1208,7 +1208,9 @@
       {
         "name": "4*Pyramid Front Hotel vb. (Oda & Kahvaltı) + 5* Pickalbatros Royal Moderna vb. (Her Şey Dahil Konsept)",
         "price": 45998,
-        "priceEur": 829
+        "priceEur": 829,
+        "singlePrice": 57095,
+        "singlePriceEur": 1029
       }
     ]
   }
