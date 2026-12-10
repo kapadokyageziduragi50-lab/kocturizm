@@ -1,8 +1,9 @@
-import { Crown, Gift, Landmark, Leaf, Route, Snowflake, Tag, type LucideIcon } from "lucide-react";
+import { Crown, Gift, Landmark, Leaf, Route, Snowflake, Sun, Tag, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const known: Record<string, { Icon: LucideIcon; cls: string }> = {
   "Popüler Tur": { Icon: Crown, cls: "bg-action" },
+  "Günübirlik Tur": { Icon: Sun, cls: "bg-gradient-to-r from-amber-400 via-action to-action-dark ring-2 ring-white/70" },
   "Doğa Turu": { Icon: Leaf, cls: "bg-action" },
   "Tarihi Tur": { Icon: Landmark, cls: "bg-action" },
   "Kış Turu": { Icon: Snowflake, cls: "bg-navy" },
