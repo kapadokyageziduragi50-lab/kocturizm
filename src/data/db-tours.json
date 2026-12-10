@@ -779,6 +779,7 @@
     "hideBaggage": true,
     "importantNotice": [
       "Bu tur içeriğinde Plajda Denize Girme – Tekne Turu içeriği bulunmaktadır."
-    ]
+    ],
+    "importantNoticeTone": "orange"
   }
 ]

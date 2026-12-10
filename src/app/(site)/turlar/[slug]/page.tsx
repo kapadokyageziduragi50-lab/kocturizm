@@ -89,14 +89,14 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
 
           {tour.importantNotice && tour.importantNotice.length > 0 && (
             <section id="onemli-bilgilendirme" aria-labelledby="onemli-b" className="scroll-mt-44">
-              <div className="overflow-hidden rounded-2xl border-2 border-amber-400 bg-amber-50 shadow-md">
-                <div className="flex items-center gap-3 bg-amber-400 px-5 py-3 text-amber-950">
+              <div className={cn("overflow-hidden rounded-2xl border-2 shadow-md", tour.importantNoticeTone === "orange" ? "border-action bg-action/10" : "border-amber-400 bg-amber-50")}>
+                <div className={cn("flex items-center gap-3 px-5 py-3", tour.importantNoticeTone === "orange" ? "bg-action text-white" : "bg-amber-400 text-amber-950")}>
                   <AlertTriangle className="size-6 shrink-0" aria-hidden />
                   <h2 id="onemli-b" className="text-lg font-extrabold uppercase tracking-wide">Tur Hakkında Önemli Bilgilendirme</h2>
                 </div>
-                <ul className="space-y-3 p-5 text-sm leading-relaxed text-amber-950">
+                <ul className={cn("space-y-3 p-5 text-sm leading-relaxed", tour.importantNoticeTone === "orange" ? "text-slate-900" : "text-amber-950")}>
                   {tour.importantNotice.map((t) => (
-                    <li key={t} className="flex gap-3"><span className="mt-1.5 size-2 shrink-0 rounded-full bg-amber-500" aria-hidden /><span className="font-semibold">{t}</span></li>
+                    <li key={t} className="flex gap-3"><span className={cn("mt-1.5 size-2 shrink-0 rounded-full", tour.importantNoticeTone === "orange" ? "bg-action" : "bg-amber-500")} aria-hidden /><span className="font-semibold">{t}</span></li>
                   ))}
                 </ul>
               </div>

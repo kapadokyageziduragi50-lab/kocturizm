@@ -56,6 +56,8 @@ export interface Tour {
   weeklyDay?: number;
   /** "Tur Hakkında Önemli Bilgilendirme" kutusu (her öğe bir paragraf) */
   importantNotice?: string[];
+  /** Önemli bilgilendirme kutusunun rengi (varsayılan sarı). */
+  importantNoticeTone?: "orange";
   /** "Tur Öne Çıkanlar" maddelerinde onay işareti yerine konum simgesi */
   highlightIcon?: "pin";
   /** "Tur Öne Çıkanlar" başlığı yerine gösterilecek başlık */
