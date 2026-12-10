@@ -796,5 +796,61 @@
       "Nevşehir çıkışlı turlar"
     ],
     "cityOnly": true
+  },
+  {
+    "slug": "nevsehir-kalkisli-eskisehir-turu",
+    "badge": "Günübirlik Tur",
+    "title": "Nevşehir Kalkışlı Masallar Diyarı Eskişehir Turu",
+    "category": "marmara",
+    "destination": "Eskişehir",
+    "region": "İç Anadolu",
+    "summary": "Nevşehir kalkışlı günübirlik Eskişehir turu.",
+    "transport": "otobus",
+    "departureCity": "Nevşehir",
+    "nights": 0,
+    "days": 1,
+    "price": 2000,
+    "departureDays": [],
+    "minPeople": 18,
+    "maxPeople": 46,
+    "capacity": 46,
+    "rating": 0,
+    "reviewCount": 0,
+    "highlights": [],
+    "itinerary": [
+      {
+        "day": 1,
+        "title": "Nevşehir – Eskişehir – Nevşehir",
+        "description": "Anadolu’nun köklü geçmişini modern şehir yaşamıyla harmanlayan, tarihi dokusu, kültürel zenginlikleri ve kendine özgü atmosferiyle ziyaretçilerini büyüleyen Eskişehir’de unutulmaz bir keşif yolculuğuna çıkıyoruz!\n\nİlk durağımızda, geçmişin izlerini günümüze taşıyan Odunpazarı Evlerinin tarihi sokaklarında dolaşacak, Osmanlı döneminden günümüze ulaşan geleneksel mimariyi yakından tanıyacağız. Renkli cumbalı evleri, taş döşeli sokakları ve tarihi atmosferiyle fotoğraf tutkunlarının vazgeçilmez adreslerinden biri olan Odunpazarı’nda kendimizi adeta zamanda yolculuk yapıyor gibi hissedeceğiz.\n\nGeleneksel el sanatlarımızın yaşatıldığı Atlıhan El Sanatları Çarşısında lületaşından yapılan birbirinden özel eserleri ve yöresel el işçiliğini keşfedecek, Kurşunlu Camii ve Külliyesinin tarihi ve mimari güzelliklerine tanıklık edeceğiz. Ardından Balmumu Heykeller Müzesinde tarihe ve toplumsal hafızaya iz bırakmış önemli isimlerin gerçekçi heykellerini yakından görerek farklı bir müze deneyimi yaşayacağız.\n\nTürk mühendislik tarihinin gurur simgelerinden Devrim Arabasını ziyaret ederek Türkiye'nin ilk yerli otomobil çalışmalarının hikâyesine tanıklık edecek, geçmişten geleceğe uzanan bu önemli mirası yakından inceleyeceğiz.\n\nEskişehir denildiğinde akla gelen en güzel manzaralardan biri olan Porsuk Çayı ve Adalar Bölgesinde şehrin modern yüzünü keşfedecek, nehir çevresindeki hareketli yaşamı, köprüleri ve eşsiz şehir manzarasını seyredeceğiz. Şehrin kendine has atmosferini hissedeceğimiz bu bölgede birbirinden güzel fotoğraflar çekmek için de bolca fırsatımız olacak.\n\nGezimizin bir diğer önemli durağı ise rengârenk dünyasıyla ziyaretçilerini karşılayan Sazova Bilim Kültür ve Sanat Parkı! Avrupa masallarını aratmayan mimarisiyle dikkat çeken Masal Şatosu'nu görecek, Korsan Gemisi ile farklı bir dünyaya adım atacak, parkın geniş yeşil alanlarında keyifli vakit geçireceğiz. Hayvanat Bahçesi ve Su Altı Dünyası'nda birbirinden farklı canlı türlerini tanıyarak doğanın büyüleyici çeşitliliğini keşfedeceğiz.\n\nŞehrin önemli dinlenme ve yaşam alanlarından Kentparkta doğayla iç içe vakit geçirecek, Bilim Sanat Merkezi ile Eskişehir'in bilim, eğitim ve kültür alanındaki gelişimini yakından tanıyacağız.\n\nVe elbette Eskişehir'in meşhur lezzetlerini tatmak, şehrin caddelerinde dolaşmak, alışveriş yapmak ve bu güzel atmosferin tadını çıkarmak için Eskişehir merkezde serbest zaman imkânımız olacak.\n\nTarihi sokaklardan modern şehir manzaralarına, geleneksel el sanatlarından masalsı parklara, müzelerden doğa ve bilim merkezlerine uzanan dopdolu bir programla Eskişehir'in birbirinden farklı güzelliklerini birlikte keşfedeceğiz.\n\nÇünkü bazı şehirler yalnızca gezilmez; tarihiyle tanınır, kültürüyle hissedilir ve anılarıyla hatırlanır."
+      }
+    ],
+    "included": [
+      "Gidiş dönüş ulaşım",
+      "Profesyonel kokartlı rehberlik hizmeti",
+      "Seyahat sigortası",
+      "Programda belirtilen çevre gezileri",
+      "Otobüs içi ikramlar"
+    ],
+    "excluded": [
+      "Balmumu Müzesi giriş ücreti",
+      "Sabah kahvaltısı ve öğle yemeği",
+      "Özel harcamalar"
+    ],
+    "hotel": "Günübirlik (konaklama yok)",
+    "cancellationPolicy": "Hareketten 30 gün ve öncesinde iptalde ücretin %90'ı, 29-15 gün arası %60'ı, 14-7 gün arası %30'u iade edilir; son 7 günde iade yapılmaz. Asgari katılımcı sayısına ulaşılamazsa tur, en geç 20 gün önce bildirilerek iptal edilir ve ücretin tamamı iade edilir.",
+    "boardingPoints": [
+      "00.30 – Nevşehir İtfaiye önü"
+    ],
+    "durationText": "Günübirlik Tur",
+    "boardingLinks": {
+      "Nevşehir İtfaiye önü": "https://www.google.com/maps/search/?api=1&query=Emek%2C%20%C3%9Cstad%20Necip%20Faz%C4%B1l%20Bulv.%2C%2050130%20Nev%C5%9Fehir%20Merkez%2FNev%C5%9Fehir"
+    },
+    "programTitle": "Tur Programı",
+    "boardingTitle": "Tur Kalkış Noktası",
+    "lodgingTitle": "GÜNÜBİRLİK TUR",
+    "hideHotelText": true,
+    "hideBaggage": true,
+    "cityOnly": true,
+    "weeklyDay": 6
   }
 ]
