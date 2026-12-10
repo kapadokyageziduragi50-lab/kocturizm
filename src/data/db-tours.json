@@ -1120,6 +1120,39 @@
       "09.00 – Çukurova Havalimanı Dış Hatlar Gidiş Terminali, Ajet kontuarı önü"
     ],
     "boardingTitle": "Buluşma Noktası",
-    "programTitle": "Tur Programı"
+    "programTitle": "Tur Programı",
+    "extraPackage": {
+      "title": "Ekstra Turlar Paketi",
+      "items": [
+        {
+          "text": "Sharm Şehir Turu (Yetişkin)",
+          "price": "40 USD",
+          "icon": "sehir"
+        },
+        {
+          "text": "ATV Safari – Tek Kişilik Araç (Yetişkin, araç başı)",
+          "price": "60 USD",
+          "icon": "atv"
+        },
+        {
+          "text": "Ras Mohammed Tekne Gezisi – Tam Gün / Öğle Yemekli (Yetişkin, dalış dahil değildir)",
+          "price": "75 USD",
+          "icon": "tekne"
+        },
+        {
+          "text": "Öğle Yemekli Kahire Müzesi & Giza Piramitleri & Sfenks Turu (Kişi başı)",
+          "price": "120 USD",
+          "icon": "piramit"
+        },
+        {
+          "text": "Nil Üzerinde Yemekli Tekne Turu (Kişi başı)",
+          "price": "60 USD",
+          "icon": "nil"
+        }
+      ],
+      "regularPrice": "335 USD",
+      "packageLabel": "Avantajlı Toplu Alım Paketi",
+      "packagePrice": "305 USD"
+    }
   }
 ]

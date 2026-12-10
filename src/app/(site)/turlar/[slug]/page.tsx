@@ -25,6 +25,7 @@ import { TourCard } from "@/components/tours/TourCard";
 import { actionButton } from "@/components/shared/styles";
 import { cn } from "@/lib/utils";
 import { getTourPhotos } from "@/data/tour-images";
+import { ExtraPackage } from "@/components/tours/ExtraPackage";
 
 export const dynamic = "force-dynamic"; // kalan kontenjan veritabanından okunur
 export function generateStaticParams() {
@@ -172,6 +173,8 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
               <p className="mt-4 flex items-center gap-3 rounded-xl border border-sky-200 bg-sky-50 p-4 text-sm font-semibold text-sky-900"><Bus className="size-5 shrink-0 text-sky-600" aria-hidden />{tour.programNote}</p>
             )}
           </section>
+
+          {tour.extraPackage && <ExtraPackage pkg={tour.extraPackage} />}
 
           <section id="dahil" aria-labelledby="dahil-b" className="grid scroll-mt-44 gap-4 md:grid-cols-2">
             <div className="rounded-2xl border bg-white p-5">

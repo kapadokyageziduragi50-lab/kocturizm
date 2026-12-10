@@ -130,6 +130,7 @@ export async function saveTour(formData: FormData) {
     ...(prev?.raw.lodgingTitle ? { lodgingTitle: prev.raw.lodgingTitle } : {}),
     ...(prev?.raw.hideHotelText ? { hideHotelText: true } : {}),
     ...(prev?.raw.cityOnly ? { cityOnly: true } : {}),
+    ...(prev?.raw.extraPackage ? { extraPackage: prev.raw.extraPackage } : {}),
     ...(prev?.raw.seoTitle ? { seoTitle: prev.raw.seoTitle } : {}),
     ...(prev?.raw.seoDescription ? { seoDescription: prev.raw.seoDescription } : {}),
     ...(prev?.raw.seoKeywords?.length ? { seoKeywords: prev.raw.seoKeywords } : {}),
