@@ -24,7 +24,7 @@ export function ExtraPackage({ pkg }: { pkg: NonNullable<Tour["extraPackage"]> }
         })}
       </ul>
       <div className="flex flex-col gap-2 border-t-2 border-action/30 bg-white px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm text-slate-500">Ayrı ayrı alındığında toplam <span className="font-bold line-through">{pkg.regularPrice}</span></p>
+        <p className="text-sm text-slate-500">Ayrı ayrı alındığında toplam <span className="font-bold text-slate-700">{pkg.regularPrice}</span></p>
         <p className="flex flex-wrap items-center gap-2"><span className="text-sm font-extrabold uppercase text-navy">{pkg.packageLabel}:</span> <span className="rounded-xl bg-action px-3 py-1.5 text-xl font-extrabold text-white shadow">{pkg.packagePrice}</span></p>
       </div>
     </section>
