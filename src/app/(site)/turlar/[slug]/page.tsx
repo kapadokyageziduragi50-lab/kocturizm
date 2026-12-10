@@ -162,7 +162,7 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
                   <h3 className="font-bold text-navy">{d.day}. Gün: {d.title}</h3>
                   <p className="mt-1 whitespace-pre-line text-sm text-slate-600">{d.description.split(/(^Ekstra Tur\b.*$|^\((?:Atv|Buggy|Dalış)\s.*\)$)/im).map((part, i) => {
                     if (i % 2 === 0) return part;
-                    if (!part.startsWith("(")) return <strong key={i} className="font-extrabold text-navy">{part}</strong>;
+                    if (!part.startsWith("(")) return <strong key={i} className="font-semibold text-navy">{part}</strong>;
                     const Icon = /^\(buggy/i.test(part) ? CarFront : /^\(dalış/i.test(part) ? Fish : Motorbike;
                     return <span key={i} className="inline-flex items-center gap-2 rounded-lg bg-action/10 px-3 py-1.5 font-semibold text-slate-800 ring-1 ring-action/25"><Icon className="size-4 shrink-0 text-action" aria-hidden />{part.slice(1, -1)}</span>;
                   })}</p>
