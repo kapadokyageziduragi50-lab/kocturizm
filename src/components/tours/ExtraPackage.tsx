@@ -18,7 +18,7 @@ export function ExtraPackage({ pkg }: { pkg: NonNullable<Tour["extraPackage"]> }
             <li key={it.text} className="flex items-center gap-3 px-5 py-3">
               <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-white text-action shadow-sm ring-1 ring-action/25"><Icon className="size-5" aria-hidden /></span>
               <span className="min-w-0 flex-1 text-sm font-semibold text-slate-800">{it.text}</span>
-              <span className="shrink-0 rounded-lg bg-white px-2.5 py-1 text-sm font-extrabold text-navy ring-1 ring-black/5">{it.price}</span>
+              <span className="shrink-0 rounded-lg bg-white px-2.5 py-1 text-sm font-extrabold text-action ring-1 ring-black/5">{it.price}</span>
             </li>
           );
         })}

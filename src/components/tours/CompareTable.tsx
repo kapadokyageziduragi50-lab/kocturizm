@@ -19,7 +19,7 @@ export function CompareTable({ tours }: { tours: Tour[] }) {
     <div className="overflow-x-auto rounded-2xl border bg-white">
       <table className="w-full min-w-[640px] text-sm">
         <thead><tr><th className="w-40 p-3 text-left text-xs uppercase text-slate-500">Özellik</th>{list.map((t) => <th key={t.slug} className="p-3 text-left align-top"><Link href={`/turlar/${t.slug}`} className="font-bold text-navy hover:underline">{t.title}</Link><button type="button" onClick={() => compare.toggle(t.slug)} className="mt-1 block text-xs font-semibold text-rose-600 underline">Kaldır</button></th>)}</tr></thead>
-        <tbody className="divide-y">{rows.map(([k, f]) => <tr key={k}><th scope="row" className="bg-slate-50 p-3 text-left text-xs font-bold uppercase text-slate-500">{k}</th>{list.map((t) => <td key={t.slug} className="p-3 align-top text-slate-700">{f(t)}</td>)}</tr>)}</tbody>
+        <tbody className="divide-y">{rows.map(([k, f]) => <tr key={k}><th scope="row" className="bg-slate-50 p-3 text-left text-xs font-bold uppercase text-slate-500">{k}</th>{list.map((t) => <td key={t.slug} className={`p-3 align-top ${k === "Fiyat" ? "font-extrabold text-action" : "text-slate-700"}`}>{f(t)}</td>)}</tr>)}</tbody>
       </table>
     </div>
   );

@@ -164,7 +164,7 @@ export function ToursExplorer({ tours, initial, eurRate, heading, headingIcon, w
       )}
       <Section title="Fiyat Aralığı">
         <DualRange min={0} max={MAX_PRICE} step={STEP} low={lo} high={hi} onChange={(a, b) => { setLo(a); setHi(b); }} labelLow="En düşük fiyat" labelHigh="En yüksek fiyat" />
-        <div className="flex justify-between text-xs font-bold text-navy"><span>{money(lo)}</span><span>{money(hi)}{hi >= MAX_PRICE ? "+" : ""}</span></div>
+        <div className="flex justify-between text-xs font-bold text-action"><span>{money(lo)}</span><span>{money(hi)}{hi >= MAX_PRICE ? "+" : ""}</span></div>
       </Section>
       <Section title="Diğer">
         <label htmlFor="sehir" className="block pt-1 text-xs font-bold text-slate-500">Çıkış şehri</label>

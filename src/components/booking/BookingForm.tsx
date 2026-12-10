@@ -223,16 +223,16 @@ export function BookingForm({ tour, seats, rates, online, initial }: { tour: Tou
         <div className="space-y-4 rounded-2xl bg-white p-5 shadow-lg ring-1 ring-black/5">
           <div><p className="font-extrabold text-navy">{tour.title}</p><div className="mt-1 flex items-center gap-2 text-xs text-slate-600"><TransportBadge transport={tour.transport} /> {durationLabel(tour.nights, tour.days)}</div><p className="mt-1 text-sm text-slate-600">{formatDateRange(date, tour.days)}{tour.departureLabel && <span className="font-semibold text-navy"> ({tour.departureLabel})</span>} · {tour.departureCity} çıkışlı</p>{hotel !== null && hotels[hotel] && <p className="mt-1 text-xs text-slate-600"><span className="font-semibold">Otel:</span> {hotels[hotel].name}{unit.priceEur ? ` · ${tourPrice(unit)} / kişi` : ""}</p>}</div>
           <dl className="space-y-1 border-t pt-3 text-sm">
-            <div className="flex justify-between text-slate-600"><dt>{adults} yetişkin × {formatMoney(q.adultUnit, currency)}</dt><dd>{formatMoney(q.adultUnit * adults, currency)}</dd></div>
-            {children > 0 && <div className="flex justify-between text-slate-600"><dt>{children} çocuk × {formatMoney(q.childUnit, currency)}</dt><dd>{formatMoney(q.childUnit * children, currency)}</dd></div>}
-            {q.supplement > 0 && <div className="flex justify-between text-slate-600"><dt>Single oda farkı ({people} kişi)</dt><dd>{formatMoney(q.supplement, currency)}</dd></div>}
+            <div className="flex justify-between text-slate-600"><dt>{adults} yetişkin × {formatMoney(q.adultUnit, currency)}</dt><dd className="font-semibold text-action">{formatMoney(q.adultUnit * adults, currency)}</dd></div>
+            {children > 0 && <div className="flex justify-between text-slate-600"><dt>{children} çocuk × {formatMoney(q.childUnit, currency)}</dt><dd className="font-semibold text-action">{formatMoney(q.childUnit * children, currency)}</dd></div>}
+            {q.supplement > 0 && <div className="flex justify-between text-slate-600"><dt>Single oda farkı ({people} kişi)</dt><dd className="font-semibold text-action">{formatMoney(q.supplement, currency)}</dd></div>}
             <div className="flex items-end justify-between border-t pt-2"><dt className="text-slate-700">Toplam (KDV dahil)</dt><dd data-testid="toplam" className="text-2xl font-extrabold text-action">{formatMoney(q.total, currency)}</dd></div>
           </dl>
           {currency !== "TRY" && <p className="text-xs text-slate-500">Tutar, güncel kurla (1 {currency} ≈ {formatMoney(rates[currency], "TRY")}) hesaplanır. Kur örnektir; kesin tutar ödeme anında gösterilir.</p>}
           <div>
             <p className="mb-1 text-xs font-bold uppercase tracking-wide text-slate-500">Taksit tablosu</p>
             <table className="w-full text-sm"><tbody className="divide-y">{table.map((t) => (
-              <tr key={t.count}><td className="py-1.5 text-slate-600">{t.count === 1 ? "Tek çekim" : `${t.count} taksit`}</td><td className="py-1.5 text-right font-semibold text-navy">{t.count === 1 ? formatMoney(t.total, currency) : `${t.count} × ${formatMoney(t.monthly, currency)}`}</td></tr>))}</tbody></table>
+              <tr key={t.count}><td className="py-1.5 text-slate-600">{t.count === 1 ? "Tek çekim" : `${t.count} taksit`}</td><td className="py-1.5 text-right font-semibold text-action">{t.count === 1 ? formatMoney(t.total, currency) : `${t.count} × ${formatMoney(t.monthly, currency)}`}</td></tr>))}</tbody></table>
             <p className="mt-1 text-[11px] text-slate-500">{currency === "TRY" ? "Taksit seçenekleri kartınızın bankasına göre ödeme formunda netleşir; vade farkı bankaya göre değişebilir." : "Yabancı para ile ödemelerde tek çekim yapılır."}</p>
           </div>
           <button type="submit" disabled={pending || locked || left === 0} className={cn(actionButton, "w-full")}>{pending ? "İşleniyor…" : mode === "online" ? "Ödemeye Geç" : "Rezervasyonu Tamamla"}</button>

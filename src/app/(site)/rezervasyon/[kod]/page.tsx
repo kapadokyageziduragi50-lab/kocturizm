@@ -71,7 +71,7 @@ async function ReservationView({ code, sp }: { code: string; sp: SP }) {
             <h2 className="text-2xl font-extrabold text-emerald-800">Rezervasyon Başarılı</h2>
             <p className="mt-1 text-sm text-emerald-900">Ödemeniz alındı ve rezervasyonunuz onaylandı. Bu sayfa makbuzunuzdur; e-posta ile de bilgilendirildiniz.</p>
             <dl className="mx-auto mt-4 grid max-w-md grid-cols-2 gap-1 text-left text-sm">
-              <dt className="text-emerald-800/80">Ödenen tutar</dt><dd className="font-bold text-emerald-900">{formatMoney(r.total, r.currency)}</dd>
+              <dt className="text-emerald-800/80">Ödenen tutar</dt><dd className="font-bold text-action">{formatMoney(r.total, r.currency)}</dd>
               {r.installment && r.installment > 1 && <><dt className="text-emerald-800/80">Taksit</dt><dd className="font-bold text-emerald-900">{r.installment} taksit</dd></>}
               {r.payment_id && <><dt className="text-emerald-800/80">İşlem no</dt><dd className="font-mono text-emerald-900">{r.payment_id}</dd></>}
               {r.paid_at && <><dt className="text-emerald-800/80">Ödeme tarihi</dt><dd className="text-emerald-900">{formatRecordDate(r.paid_at)}</dd></>}
@@ -86,7 +86,7 @@ async function ReservationView({ code, sp }: { code: string; sp: SP }) {
         ) : null}
         <h1 className="hidden text-2xl font-bold print:block">{company.legalName} — Rezervasyon Belgesi</h1>
         <dl className="divide-y rounded-2xl border bg-white">
-          {rows.map(([k, v]) => <div key={k} className="grid grid-cols-3 gap-2 p-3 text-sm"><dt className="font-semibold text-slate-500">{k}</dt><dd className="col-span-2 font-medium text-navy">{v}</dd></div>)}
+          {rows.map(([k, v]) => <div key={k} className="grid grid-cols-3 gap-2 p-3 text-sm"><dt className="font-semibold text-slate-500">{k}</dt><dd className={`col-span-2 ${/fiyat|Toplam/.test(k) ? "font-bold text-action" : "font-medium text-navy"}`}>{v}</dd></div>)}
         </dl>
         {r.payment_status !== "odendi" && <p className="mt-4 rounded-xl bg-amber-50 p-4 text-sm text-amber-900">Bu belge bir <strong>rezervasyon talebidir</strong>. Ödeme onaylanana kadar yeriniz kesinleşmiş sayılmaz; temsilcimiz sözleşme imzası için sizinle iletişime geçecektir.</p>}
         {r.payment_status === "bekliyor" && r.status !== "iptal" && iyzicoConfigured() && (
@@ -104,7 +104,7 @@ async function ReservationView({ code, sp }: { code: string; sp: SP }) {
                 <div className="flex gap-2"><dt className="w-32 font-semibold text-slate-500">Hesap sahibi</dt><dd>{process.env.PAYMENT_ACCOUNT_NAME ?? company.legalName}</dd></div>
                 {process.env.PAYMENT_BANK && <div className="flex gap-2"><dt className="w-32 font-semibold text-slate-500">Banka</dt><dd>{process.env.PAYMENT_BANK}</dd></div>}
                 <div className="flex gap-2"><dt className="w-32 font-semibold text-slate-500">IBAN</dt><dd className="font-mono">{process.env.PAYMENT_IBAN}</dd></div>
-                <div className="flex gap-2"><dt className="w-32 font-semibold text-slate-500">Tutar</dt><dd className="font-bold text-navy">{formatMoney(r.total, r.currency)}</dd></div>
+                <div className="flex gap-2"><dt className="w-32 font-semibold text-slate-500">Tutar</dt><dd className="font-bold text-action">{formatMoney(r.total, r.currency)}</dd></div>
                 <div className="flex gap-2"><dt className="w-32 font-semibold text-slate-500">Açıklama</dt><dd className="font-mono">{r.code}</dd></div>
               </dl>
             ) : <p>Ödeme bilgileri temsilcimiz tarafından size iletilecektir.</p>}

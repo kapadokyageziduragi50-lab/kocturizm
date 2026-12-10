@@ -23,7 +23,7 @@ export function HotelPicker({ options, value, onChange, single = false, openKey,
           <span className="block text-xs font-bold uppercase tracking-wide text-navy">Otel seçimi</span>
           {!open && (sel ? <span className="mt-0.5 block truncate text-xs text-slate-600">{sel.name}</span> : <span className="mt-0.5 block text-xs font-semibold text-rose-600">Lütfen otel seçin</span>)}
         </span>
-        {!open && sel && <span className="shrink-0 rounded-md bg-sky-100 px-2 py-0.5 text-xs font-extrabold text-navy">{priceOf(sel)}</span>}
+        {!open && sel && <span className="shrink-0 rounded-md bg-orange-50 px-2 py-0.5 text-xs font-extrabold text-action">{priceOf(sel)}</span>}
         <ChevronDown className={cn("size-4 shrink-0 text-navy transition-transform", open && "rotate-180")} aria-hidden />
       </button>
       {open && (
@@ -34,7 +34,7 @@ export function HotelPicker({ options, value, onChange, single = false, openKey,
                 <input type="radio" name="otel" checked={value === i} onChange={() => { onChange(i); if (!alwaysOpen) setOpen(false); }} className="sr-only" />
                 <span className={cn("mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full border-2", value === i ? "border-navy bg-navy text-white" : "border-slate-300")} aria-hidden>{value === i && <Check className="size-3" />}</span>
                 <span className="min-w-0 flex-1 leading-snug text-slate-700">{h.name}</span>
-                <span className="shrink-0 rounded-md bg-sky-100 px-2 py-0.5 text-xs font-extrabold text-navy">{priceOf(h)}</span>
+                <span className="shrink-0 rounded-md bg-orange-50 px-2 py-0.5 text-xs font-extrabold text-action">{priceOf(h)}</span>
               </label>
             ))}
           </div>

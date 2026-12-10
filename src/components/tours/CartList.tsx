@@ -54,7 +54,7 @@ export function CartList({ tours }: { tours: Tour[] }) {
       <aside className="h-fit space-y-3 rounded-2xl border bg-white p-5 shadow-sm lg:sticky lg:top-32">
         <h2 className="text-lg font-extrabold text-navy">Sepet Özeti</h2>
         <dl className="space-y-1 text-sm"><div className="flex justify-between"><dt className="text-slate-600">Ürün</dt><dd>{rows.length}</dd></div><div className="flex justify-between"><dt className="text-slate-600">Toplam kişi / adet</dt><dd>{rows.reduce((s, r) => s + r.i.people, 0)}</dd></div></dl>
-        <div className="flex justify-between border-t pt-3"><span className="text-slate-600">Tahmini toplam (KDV dahil)</span><strong className="text-xl text-navy">{formatPrice(total)}</strong></div>
+        <div className="flex justify-between border-t pt-3"><span className="text-slate-600">Tahmini toplam (KDV dahil)</span><strong className="text-xl text-action">{formatPrice(total)}</strong></div>
         <p className="text-xs text-slate-500">Çocuk fiyatı, yolcu bilgileri, taksit ve ödeme her tur için rezervasyon adımında tamamlanır; kesin tutar orada hesaplanır. Sepet bu tarayıcıda saklanır ve kontenjan ayırmaz.</p>
         <button type="button" onClick={clearCart} className="text-sm font-semibold text-slate-600 underline">Sepeti temizle</button>
       </aside>
