@@ -7,7 +7,9 @@ import { categories } from "@/data/tours";
 import { cn } from "@/lib/utils";
 
 type Item = { href: string; label: string; match: string; items?: { href: string; label: string }[] };
-const sub = (g: string) => categories.filter((c) => c.group === g).map((c) => ({ href: `/turlar?kategori=${c.id}`, label: c.name }));
+/** Menüde açılır listede gösterilmeyen kategoriler (sayfaları ve turları yerinde kalır). */
+const hiddenInMenu = new Set(["gurcistan"]);
+const sub = (g: string) => categories.filter((c) => c.group === g && !hiddenInMenu.has(c.id)).map((c) => ({ href: `/turlar?kategori=${c.id}`, label: c.name }));
 const menus: Item[] = [
   { href: "/turlar", label: "Turlar", match: "all", items: [{ href: "/turlar", label: "Tüm Turlar" }, { href: "/turlar?grup=yurtici", label: "Yurt İçi Turları" }, { href: "/turlar?grup=yurtdisi", label: "Yurt Dışı Turları" }, { href: "/turlar?grup=kiralama", label: "Otobüs Kiralama" }, { href: "/turlar?sehir=Nev%C5%9Fehir", label: "Nevşehir Çıkışlı Turlar" }, { href: "/turlar?sehir=Kayseri", label: "Kayseri Çıkışlı Turlar" }] },
   { href: "/turlar?grup=yurtici", label: "Yurt İçi", match: "yurtici", items: sub("yurtici") },
