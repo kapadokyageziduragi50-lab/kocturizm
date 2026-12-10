@@ -127,6 +127,7 @@ export async function saveTour(formData: FormData) {
     ...(prev?.raw.importantNotice?.length ? { importantNotice: prev.raw.importantNotice } : {}),
     ...(prev?.raw.importantNoticeTone ? { importantNoticeTone: prev.raw.importantNoticeTone } : {}),
     ...(prev?.raw.boardingTitle ? { boardingTitle: prev.raw.boardingTitle } : {}),
+    ...(prev?.raw.lodgingTitle ? { lodgingTitle: prev.raw.lodgingTitle } : {}),
     ...(prev?.raw.importantNoticeTitle ? { importantNoticeTitle: prev.raw.importantNoticeTitle } : {}),
     ...(prev?.raw.importantNoticeIcons?.length ? { importantNoticeIcons: prev.raw.importantNoticeIcons } : {}),
     ...(prev?.raw.programTitle ? { programTitle: prev.raw.programTitle } : {}),
