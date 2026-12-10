@@ -27,6 +27,14 @@ export function Gallery({ tour }: { tour: Tour }) {
   const cur = slides[i];
   const [paused, setPaused] = useState(false);
   const touchX = useRef<number | null>(null);
+  const strip = useRef<HTMLDivElement>(null);
+  const scrollable = slides.length > 5;
+  // 5'ten fazla fotoğrafta küçük resimler tek sırada kayar; seçili olan görünür alana getirilir (sayfa kaydırılmaz).
+  useEffect(() => {
+    const el = strip.current, b = el?.children[i] as HTMLElement | undefined;
+    if (!el || !b || !scrollable) return;
+    if (b.offsetLeft < el.scrollLeft || b.offsetLeft + b.offsetWidth > el.scrollLeft + el.clientWidth) el.scrollTo({ left: b.offsetLeft - (el.clientWidth - b.offsetWidth) / 2, behavior: "smooth" });
+  }, [i, scrollable]);
   // Birden çok gerçek fotoğraf varsa otomatik kayar (fareyle/dokunuşla durur; hareket azaltma tercihine uyar).
   useEffect(() => {
     if (!real || !many || paused) return;
@@ -51,9 +59,9 @@ export function Gallery({ tour }: { tour: Tour }) {
         )}
       </div>
       {many && (
-        <div className={cn("mt-3 grid gap-2", slides.length >= 5 ? "grid-cols-5" : slides.length >= 4 ? "grid-cols-4" : "grid-cols-3 sm:grid-cols-4")}>
+        <div ref={strip} className={cn("mt-3 gap-2", scrollable ? "relative flex snap-x snap-mandatory overflow-x-auto p-0.5 pb-2 [scrollbar-width:thin]" : cn("grid", slides.length >= 5 ? "grid-cols-5" : slides.length >= 4 ? "grid-cols-4" : "grid-cols-3 sm:grid-cols-4"))}>
           {slides.map((s, idx) => (
-            <button key={idx} type="button" aria-label={`${idx + 1}. görseli göster`} aria-current={idx === i} onClick={() => setI(idx)} className={cn("relative aspect-[16/10] overflow-hidden rounded-xl ring-2", idx === i ? "ring-action" : "ring-transparent opacity-80 hover:opacity-100")}>
+            <button key={idx} type="button" aria-label={`${idx + 1}. görseli göster`} aria-current={idx === i} onClick={() => setI(idx)} className={cn("relative aspect-[16/10] overflow-hidden rounded-xl ring-2", scrollable && "w-[calc((100%-2rem)/5)] shrink-0 snap-start", idx === i ? "ring-action" : "ring-transparent opacity-80 hover:opacity-100")}>
               <Image src={s.src} alt="" fill unoptimized={!real} sizes="160px" className="object-cover" style={{ objectPosition: s.pos }} />
             </button>
           ))}
