@@ -7,8 +7,9 @@ import { tourPrice } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
 /** Tarih seçiminin altındaki açılır-kapanır otel seçimi kutusu. openKey (seçilen tarih) değişince kendiliğinden açılır, otel seçilince kapanır. */
-export function HotelPicker({ options, value, onChange, single = false, openKey, className }: { options: HotelOption[]; value: number | null; onChange: (i: number) => void; single?: boolean; openKey?: string; className?: string }) {
-  const [open, setOpen] = useState(value === null);
+export function HotelPicker({ options, value, onChange, single = false, openKey, alwaysOpen = false, className }: { options: HotelOption[]; value: number | null; onChange: (i: number) => void; single?: boolean; openKey?: string; /** Açılır-kapanır olmadan her zaman açık liste (pencere içinde) */ alwaysOpen?: boolean; className?: string }) {
+  const [openState, setOpen] = useState(value === null);
+  const open = alwaysOpen || openState;
   const [key, setKey] = useState(openKey);
   if (key !== openKey) { setKey(openKey); setOpen(true); }
   const priceOf = (h: HotelOption) => tourPrice(single && h.singlePrice ? { price: h.singlePrice, priceEur: h.singlePriceEur } : h);
@@ -30,7 +31,7 @@ export function HotelPicker({ options, value, onChange, single = false, openKey,
           <div className="space-y-2" role="radiogroup" aria-label="Otel seçimi">
             {options.map((h, i) => (
               <label key={h.name} className={cn("flex min-h-11 cursor-pointer items-start gap-2.5 rounded-lg border bg-white p-2.5 text-sm transition", value === i ? "border-navy ring-2 ring-navy/20" : "border-slate-200 hover:border-navy/40")}>
-                <input type="radio" name="otel" checked={value === i} onChange={() => { onChange(i); setOpen(false); }} className="sr-only" />
+                <input type="radio" name="otel" checked={value === i} onChange={() => { onChange(i); if (!alwaysOpen) setOpen(false); }} className="sr-only" />
                 <span className={cn("mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full border-2", value === i ? "border-navy bg-navy text-white" : "border-slate-300")} aria-hidden>{value === i && <Check className="size-3" />}</span>
                 <span className="min-w-0 flex-1 leading-snug text-slate-700">{h.name}</span>
                 <span className="shrink-0 rounded-md bg-sky-100 px-2 py-0.5 text-xs font-extrabold text-navy">{priceOf(h)}</span>
