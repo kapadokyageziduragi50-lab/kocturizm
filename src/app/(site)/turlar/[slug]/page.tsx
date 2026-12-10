@@ -24,6 +24,7 @@ import { waLink } from "@/lib/wa";
 import { TourCard } from "@/components/tours/TourCard";
 import { actionButton } from "@/components/shared/styles";
 import { cn } from "@/lib/utils";
+import { getTourPhotos } from "@/data/tour-images";
 
 export const dynamic = "force-dynamic"; // kalan kontenjan veritabanından okunur
 export function generateStaticParams() {
@@ -32,7 +33,18 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/turlar/[slug]">): Promise<Metadata> {
   const tour = getTourBySlug((await params).slug);
-  return tour ? { title: tour.title, description: tour.summary } : {};
+  if (!tour) return {};
+  const title = tour.seoTitle ?? tour.title;
+  const description = tour.seoDescription ?? tour.summary;
+  const cover = getTourPhotos(tour.slug, tour.category, tour.photos, tour.title)[0];
+  const url = `/turlar/${tour.slug}`;
+  return {
+    title, description,
+    ...(tour.seoKeywords?.length ? { keywords: tour.seoKeywords } : {}),
+    alternates: { canonical: url },
+    openGraph: { type: "website", locale: "tr_TR", url, title, description, ...(cover ? { images: [{ url: cover.src, alt: cover.alt }] } : {}) },
+    twitter: { card: "summary_large_image", title, description },
+  };
 }
 
 const h2 = "mb-4 text-xl font-extrabold text-navy";
@@ -48,7 +60,10 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
   const seats = seatsMap(tour);
 
   const jsonLd = {
-    "@context": "https://schema.org", "@type": "TouristTrip", name: tour.title, description: tour.summary,
+    "@context": "https://schema.org", "@type": "TouristTrip", name: tour.seoTitle ?? tour.title, description: tour.seoDescription ?? tour.summary,
+    url: `${(process.env.NEXT_PUBLIC_SITE_URL ?? "").replace(/\/$/, "")}/turlar/${tour.slug}`,
+    ...(getTourPhotos(tour.slug, tour.category, tour.photos)[0] ? { image: getTourPhotos(tour.slug, tour.category, tour.photos)[0].src } : {}),
+    provider: { "@type": "TravelAgency", name: getCompany().agencyName },
     touristType: "Paket tur", itinerary: tour.itinerary.map((d) => ({ "@type": "TouristDestination", name: d.title })),
     offers: { "@type": "Offer", priceCurrency: "TRY", price: tour.price, availability: "https://schema.org/InStock" },
     ...(!rental && tour.reviewCount > 0 ? { aggregateRating: { "@type": "AggregateRating", ratingValue: tour.rating, reviewCount: tour.reviewCount } } : {}),

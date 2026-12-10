@@ -64,6 +64,10 @@ export interface Tour {
   lodgingTitle?: string;
   /** Konaklama kutusunda otel metnini gizler (başlık ve kontenjan kalır). */
   hideHotelText?: boolean;
+  /** Arama motorları için sayfa başlığı ve açıklaması (yoksa tur adı ve özeti kullanılır). */
+  seoTitle?: string;
+  seoDescription?: string;
+  seoKeywords?: string[];
   /** Önemli bilgilendirme kutusunun başlığı (varsayılan "Tur Hakkında Önemli Bilgilendirme"). */
   importantNoticeTitle?: string;
   /** Önemli bilgilendirme kutusunda gösterilecek büyük simgeler. */

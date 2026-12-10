@@ -5,6 +5,7 @@ import "./globals.css";
 const geist = Geist({ variable: "--font-sans", subsets: ["latin", "latin-ext"] });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
   title: { default: "Nigkoc Turizm | Kapadokya, Karadeniz, GAP ve Ege Turları", template: "%s | Nigkoc Turizm" },
   description: "TÜRSAB belgeli acenta güvencesiyle uçaklı ve otobüslü yurtiçi paket turlar.",
 };
