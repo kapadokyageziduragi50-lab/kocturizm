@@ -1120,7 +1120,16 @@
       "Havalimanı transferleri",
       "Türkçe rehberlik hizmeti"
     ],
-    "excluded": [],
+    "excluded": [
+      "Yurtdışı çıkış harç pulu",
+      "Seyahat sigortası (65 yaşa kadar)",
+      "Seyahat sigortası (66–75 yaş arası)",
+      "Her türlü otel ekstraları ve kişisel harcamalar",
+      "Opsiyonel turlar",
+      "Kapıda ödemeli Kahire vizesi",
+      "İptal Güvence Paketi: 50 EUR (İptal Güvence paketi uygulaması ile misafirlerimize, her koşulda rezervasyonlarını cezasız iptal etme hakkı sunuyoruz. Bu uygulama ile turun hareket tarihine 10 iş günü kalana kadar rezervasyonunuzu iptal etmeniz mümkün. Rezervasyon iptalinde, tur ücretinin tamamı iade edilirken iptal güvence paketi bedeli ve varsa ek hizmet bedelleri (vize, sigorta vs.) iade edilmez.)",
+      "City tax, check point ücretleri, yerel hizmet bedelleri, handling fee, otobüs giriş ücretleri ve operasyonel hizmet giderlerini kapsayan kişi başı 50 USD tutarındaki zorunlu ödeme, turun hareketinden önce rehber tarafından nakit olarak toplanacaktır."
+    ],
     "hotel": "Sharm El Sheikh’te 3 gece, Kahire’de 1 gece otel konaklaması",
     "cancellationPolicy": "Hareketten 30 gün ve öncesinde iptalde ücretin %90'ı, 29-15 gün arası %60'ı, 14-7 gün arası %30'u iade edilir; son 7 günde iade yapılmaz. Asgari katılımcı sayısına ulaşılamazsa tur, en geç 20 gün önce bildirilerek iptal edilir ve ücretin tamamı iade edilir.",
     "boardingPoints": [
