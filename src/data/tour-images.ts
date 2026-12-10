@@ -77,6 +77,7 @@ const bySlug: Record<string, Photo[]> = {
     p("batum-sumela", "Altındere Vadisi'nde kayalıklara kurulu Sümela Manastırı"),
   ],
   "nevsehir-kalkisli-batum-dogu-karadeniz-turu": [
+    p("nevsehir-batum-sumela-kapak", "Altındere Vadisi’nde sarp kayalıklara kurulu Sümela Manastırı ve yemyeşil ormanlar"),
     p("batum-cay-terasi", "Doğu Karadeniz'de çay terasları ve geleneksel evler"),
     p("batum-ali-nino", "Batum'un simgesi Ali ve Nino Heykeli", true),
     p("batum-uzungol", "Uzungöl'de göl kenarı, cami ve ahşap evlerin sudaki yansıması"),
