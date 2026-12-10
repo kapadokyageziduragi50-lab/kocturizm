@@ -111,7 +111,7 @@ export function ToursExplorer({ tours, initial, eurRate, heading, headingIcon, w
       (!regions.length || regions.includes(foreign ? continentOf(countryOf(t)) : geoRegionOf(t))) && (!countries.length || countries.includes(countryOf(t))) &&
       (!transports.length || transports.includes(t.transport)) &&
       (!month || t.departures.some((x) => x.startsWith(month))) &&
-      (!city || t.departureCity === city) && (!durs.length || durs.some((d) => durations.find((x) => x.id === d)?.test(t))) && (!deal || !!t.oldPrice) &&
+      (!city || t.departureCity === city) && (!t.cityOnly || city === t.departureCity) && (!durs.length || durs.some((d) => durations.find((x) => x.id === d)?.test(t))) && (!deal || !!t.oldPrice) &&
       t.price >= lo && (hi >= MAX_PRICE || t.price <= hi) && (!people || t.maxPeople >= people));
     const s = [...r];
     if (sort === "fiyat-artan") s.sort((a, b) => a.price - b.price);

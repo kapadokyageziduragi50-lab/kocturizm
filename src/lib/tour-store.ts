@@ -135,6 +135,6 @@ export const deleteRawTour = (slug: string) => { ensureSeeded(); run("DELETE FRO
 /** Sitede gösterilen (aktif) turlar. */
 export const getTours = (): Tour[] => listAdminTours().filter((t) => t.active).map((t) => t.tour);
 export const getTourBySlug = (slug: string) => getTours().find((t) => t.slug === slug);
-export const getToursByCategory = (c: CategoryId) => getTours().filter((t) => t.category === c || t.extraCategories?.includes(c));
-export const getRelatedTours = (t: Tour) => getTours().filter((x) => x.slug !== t.slug && x.category === t.category).slice(0, 3);
+export const getToursByCategory = (c: CategoryId) => getTours().filter((t) => !t.cityOnly && (t.category === c || t.extraCategories?.includes(c)));
+export const getRelatedTours = (t: Tour) => getTours().filter((x) => x.slug !== t.slug && !x.cityOnly && x.category === t.category).slice(0, 3);
 export const allSlugs = () => getTours().map((t) => t.slug);

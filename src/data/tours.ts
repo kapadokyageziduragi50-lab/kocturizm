@@ -64,6 +64,8 @@ export interface Tour {
   lodgingTitle?: string;
   /** Konaklama kutusunda otel metnini gizler (başlık ve kontenjan kalır). */
   hideHotelText?: boolean;
+  /** Yalnızca kendi çıkış şehri sayfasında (/turlar?sehir=…) listelenir; tüm turlar, ana sayfa ve benzer turlarda görünmez. */
+  cityOnly?: boolean;
   /** Arama motorları için sayfa başlığı ve açıklaması (yoksa tur adı ve özeti kullanılır). */
   seoTitle?: string;
   seoDescription?: string;
