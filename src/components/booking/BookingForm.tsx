@@ -109,7 +109,7 @@ export function BookingForm({ tour, seats, rates, online, initial }: { tour: Tou
               <div className="sm:col-span-2">
                 <label htmlFor="tarih" className={lab}>Hareket tarihi</label>
                 <select id="tarih" value={date} onChange={(e) => setDate(e.target.value)} className={input}>
-                  {tour.departures.map((d) => <option key={d} value={d} disabled={(seats[d] ?? 0) === 0}>{formatDateRange(d, tour.days)}{(seats[d] ?? 0) === 0 ? " (dolu)" : ` · ${seats[d]} koltuk`}</option>)}
+                  {tour.departures.map((d) => <option key={d} value={d} disabled={(seats[d] ?? 0) === 0}>{formatDateRange(d, tour.days)}{(seats[d] ?? 0) === 0 ? " (dolu)" : ""}</option>)}
                 </select>
                 {left > 0 && left <= 5 && <p className="mt-1 text-xs font-semibold text-rose-600">Bu tarihte son {left} kişilik yer kaldı!</p>}
                 {hotels.length > 0 && <HotelPicker options={hotels} value={hotel} onChange={(i) => { setHotel(i); setError(""); }} single={rooms && room === "single"} openKey={`${date}|${hotelTries}`} className="mt-3" />}
