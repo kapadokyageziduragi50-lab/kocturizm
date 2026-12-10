@@ -1,4 +1,4 @@
-export type CategoryId = "kapadokya" | "karadeniz" | "gap" | "ege" | "marmara" | "antalya" | "istanbul" | "kiralama" | "bilet" | "balkanlar" | "gurcistan";
+export type CategoryId = "kapadokya" | "karadeniz" | "gap" | "ege" | "marmara" | "antalya" | "istanbul" | "kiralama" | "bilet" | "balkanlar" | "gurcistan" | "misir";
 export type GroupId = "yurtici" | "yurtdisi" | "kiralama" | "bilet";
 export type Transport = "ucak" | "otobus" | "karma";
 
@@ -112,6 +112,7 @@ export const categories: { id: CategoryId; group: GroupId; name: string; tagline
   { id: "bilet", group: "bilet", name: "Uçak Bileti", tagline: "Yurt içi uçuşlarda uygun fiyatlı gidiş-dönüş biletler" },
   { id: "balkanlar", group: "yurtdisi", name: "Balkan Turları", tagline: "Saraybosna, Mostar ve Balkan masalı şehirleri" },
   { id: "gurcistan", group: "yurtdisi", name: "Gürcistan Turları", tagline: "Batum, Tiflis ve Kafkasya'nın yeşil vadileri" },
+  { id: "misir", group: "yurtdisi", name: "Mısır Turları", tagline: "Kahire, Giza piramitleri ve Kızıldeniz'in Sharm El Sheikh kıyıları" },
 ];
 
 export const groups: { id: GroupId; name: string; tagline: string }[] = [
