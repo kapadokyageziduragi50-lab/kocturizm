@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import type { ReactNode } from "react";
-import { ArrowRight, BedDouble, Bus, CalendarDays, Check, Clock, FileText, GitCompareArrows, MapPin, Plane, Plus, Route, Sparkles, Star, Trash2, Users, Wallet, X } from "lucide-react";
-import { isDayTrip, isRental, transportLabels, type Tour } from "@/data/tours";
+import { useMemo, useState, type ReactNode } from "react";
+import { ArrowRight, BedDouble, Bus, CalendarDays, Check, Clock, FileText, GitCompareArrows, MapPin, Plane, Plus, Route, Search, Sparkles, Star, Trash2, Users, Wallet, X } from "lucide-react";
+import { isDayTrip, isRegularTour, isRental, transportLabels, type Tour } from "@/data/tours";
 import { compare } from "@/lib/local-list";
 import { durationLabel, formatDate, tourPrice } from "@/lib/format";
 import { cn } from "@/lib/utils";
@@ -34,16 +34,19 @@ const List = ({ items, ok }: { items: string[]; ok: boolean }) =>
 
 export function CompareTable({ tours }: { tours: Tour[] }) {
   const slugs = compare.useList();
-  const list = slugs.map((s) => tours.find((t) => t.slug === s)).filter((t): t is Tour => !!t);
+  // Depoda en yeni başta tutulur; ekranda ilk seçilen solda, sonra seçilen sağında görünür
+  const list = [...slugs].reverse().map((s) => tours.find((t) => t.slug === s)).filter((t): t is Tour => !!t);
 
   if (list.length < 1)
     return (
+      <Layout tours={tours} selected={slugs}>
       <div className="mx-auto max-w-xl rounded-3xl border border-dashed border-slate-300 bg-white p-10 text-center">
         <span className="mx-auto mb-4 flex size-16 items-center justify-center rounded-2xl bg-navy/5 text-navy"><GitCompareArrows className="size-8" aria-hidden /></span>
         <h2 className="text-xl font-extrabold text-navy">Karşılaştırma listeniz boş</h2>
-        <p className="mt-2 text-slate-600">Tur kartlarındaki <GitCompareArrows className="inline size-4 align-[-2px]" aria-label="karşılaştırma" /> simgesine dokunarak en fazla {compare.max} turu seçin; fiyat, süre, konaklama ve hizmetleri burada yan yana görün.</p>
-        <Link href="/turlar" className="mt-6 inline-flex h-11 items-center gap-2 rounded-full bg-navy px-6 font-bold text-white hover:bg-navy/90">Turlara Göz At <ArrowRight className="size-4" aria-hidden /></Link>
+        <p className="mt-2 text-slate-600"><span className="hidden lg:inline">Sağdaki</span><span className="lg:hidden">Aşağıdaki</span> listeden bir tur seçin, ardından karşılaştırmak istediğiniz diğer turu ekleyin (en fazla {compare.max} tur). Fiyat, süre, konaklama ve hizmetler burada yan yana görünür.</p>
+        <a href="#tur-sec" className="mt-6 inline-flex h-11 items-center gap-2 rounded-full bg-navy px-6 font-bold text-white hover:bg-navy/90 lg:hidden">Tur Seç <ArrowRight className="size-4" aria-hidden /></a>
       </div>
+      </Layout>
     );
 
   // Vurgular yalnızca birden fazla tur varken anlamlıdır
@@ -109,6 +112,7 @@ export function CompareTable({ tours }: { tours: Tour[] }) {
   const labelW = "w-28 min-w-28 sm:w-48 sm:min-w-48";
 
   return (
+    <Layout tours={tours} selected={slugs}>
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm text-slate-600"><span className="font-bold text-navy">{list.length}</span> / {compare.max} tur seçildi</p>
@@ -147,11 +151,11 @@ export function CompareTable({ tours }: { tours: Tour[] }) {
               })}
               {Array.from({ length: empty }, (_, i) => (
                 <td key={`bos-${i}`} className={cn(colW, "p-3 align-top")}>
-                  <Link href="/turlar" className="flex h-full min-h-64 flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed border-slate-200 p-4 text-center text-slate-500 hover:border-navy/30 hover:bg-slate-50 hover:text-navy">
+                  <a href="#tur-sec" className="flex h-full min-h-64 flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed border-slate-200 p-4 text-center text-slate-500 hover:border-navy/30 hover:bg-slate-50 hover:text-navy">
                     <span className="flex size-12 items-center justify-center rounded-full bg-slate-100"><Plus className="size-6" aria-hidden /></span>
                     <span className="font-semibold">Tur ekle</span>
-                    <span className="text-xs">Karşılaştırmak için bir tur daha seçin</span>
-                  </Link>
+                    <span className="text-xs"><span className="hidden lg:inline">Sağdaki</span><span className="lg:hidden">Aşağıdaki</span> listeden karşılaştırılacak turu seçin</span>
+                  </a>
                 </td>
               ))}
             </tr>
@@ -178,5 +182,66 @@ export function CompareTable({ tours }: { tours: Tour[] }) {
       </div>
       <p className="text-xs text-slate-500">Fiyatlar KDV dahildir; tarih ve kontenjan bilgisi anlıktır. Ayrıntılı program, iptal koşulları ve paket tur sözleşmesi için tur sayfasına bakın.</p>
     </div>
+    </Layout>
+  );
+}
+
+/** Sol: karşılaştırma; sağ (mobilde altta): tur seçme listesi. */
+function Layout({ tours, selected, children }: { tours: Tour[]; selected: string[]; children: ReactNode }) {
+  return (
+    <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
+      <div className="min-w-0">{children}</div>
+      <TourPicker tours={tours} selected={selected} />
+    </div>
+  );
+}
+
+const norm = (x: string) => x.toLocaleLowerCase("tr-TR");
+
+/** Karşılaştırmaya tur ekleme listesi: arama + tıklayınca ekle/çıkar. */
+function TourPicker({ tours, selected }: { tours: Tour[]; selected: string[] }) {
+  const [q, setQ] = useState("");
+  const all = useMemo(() => tours.filter(isRegularTour), [tours]);
+  const shown = useMemo(() => {
+    const n = norm(q.trim());
+    return n ? all.filter((t) => norm(`${t.title} ${t.destination} ${t.departureCity}`).includes(n)) : all;
+  }, [all, q]);
+  const full = selected.length >= compare.max;
+  return (
+    <aside id="tur-sec" aria-labelledby="tur-sec-baslik" className="scroll-mt-44 overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-black/5 lg:sticky lg:top-44">
+      <div className="border-b border-slate-100 p-4">
+        <h2 id="tur-sec-baslik" className="text-lg font-extrabold text-navy">{selected.length ? "Karşılaştırılacak turu seçin" : "Bir tur seçin"}</h2>
+        <p className="mt-1 text-xs text-slate-500">{full ? `En fazla ${compare.max} tur karşılaştırılabilir; yeni tur eklemek için birini çıkarın.` : selected.length ? "Seçtiğiniz tur, önceki turla yan yana karşılaştırılır." : "İlk turu seçin, ardından ikinci turu ekleyin."}</p>
+        <label htmlFor="tur-ara" className="sr-only">Tur ara</label>
+        <div className="relative mt-3">
+          <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-400" aria-hidden />
+          <input id="tur-ara" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Tur, şehir ara…" className="h-11 w-full rounded-full border border-slate-200 bg-slate-50 pl-9 pr-4 text-sm outline-none focus:border-navy focus:bg-white focus:ring-2 focus:ring-navy/20" />
+        </div>
+      </div>
+      <ul className="max-h-[70vh] divide-y lg:max-h-[calc(100vh-22rem)] divide-slate-100 overflow-y-auto">
+        {shown.map((t) => {
+          const on = selected.includes(t.slug);
+          const disabled = !on && full;
+          return (
+            <li key={t.slug}>
+              <button type="button" aria-pressed={on} disabled={disabled} onClick={() => compare.toggle(t.slug)}
+                className={cn("flex w-full items-center gap-3 p-3 text-left transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50", on && "bg-navy/5 hover:bg-navy/10")}>
+                <TourImage category={t.category} label={t.destination} slug={t.slug} uploaded={t.photos} sizes="80px" className="aspect-[4/3] w-20 shrink-0 rounded-xl" />
+                <span className="min-w-0 flex-1">
+                  <span className="line-clamp-2 text-sm font-bold leading-snug text-navy">{t.title}</span>
+                  <span className="mt-0.5 block text-xs text-slate-500">{durationLabel(t.nights, t.days, t.durationText)} · {t.departureCity}</span>
+                  <span className="mt-0.5 block text-sm font-extrabold text-action">{tourPrice(t)}</span>
+                </span>
+                <span className={cn("inline-flex size-9 shrink-0 items-center justify-center rounded-full", on ? "bg-navy text-white" : "bg-slate-100 text-navy")}>
+                  {on ? <Check className="size-4" aria-hidden /> : <Plus className="size-4" aria-hidden />}
+                  <span className="sr-only">{on ? "Karşılaştırmadan çıkar" : "Karşılaştırmaya ekle"}</span>
+                </span>
+              </button>
+            </li>
+          );
+        })}
+        {!shown.length && <li className="p-6 text-center text-sm text-slate-500">Aramanıza uygun tur bulunamadı.</li>}
+      </ul>
+    </aside>
   );
 }
