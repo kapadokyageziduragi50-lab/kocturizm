@@ -1062,5 +1062,64 @@
     "boardingLinks": {
       "Kayseri Otogar karşısı": "https://www.google.com/maps/search/?api=1&query=Kayseri%20Otogar%20kar%C5%9F%C4%B1s%C4%B1%2C%2038070%20Melikgazi%2FKayseri"
     }
+  },
+  {
+    "slug": "cukurova-cikisli-sharm-el-sheikh-kahire-turu",
+    "title": "Çukurova Çıkışlı Sharm El Sheikh-Kahire Turu",
+    "category": "misir",
+    "country": "Mısır",
+    "destination": "Sharm El Sheikh – Kahire",
+    "region": "Mısır",
+    "summary": "Çukurova Havalimanı’ndan Ajet charter uçuşuyla Sharm El Sheikh’te 3 gece Kızıldeniz tatili ve Kahire’de 1 gece; isteğe bağlı piramitler, Ras Mohammed ve Nil turları.",
+    "transport": "ucak",
+    "departureCity": "Çukurova",
+    "nights": 4,
+    "days": 5,
+    "price": 0,
+    "departureDays": [
+      "05-18"
+    ],
+    "minPeople": 18,
+    "maxPeople": 46,
+    "capacity": 46,
+    "rating": 0,
+    "reviewCount": 0,
+    "highlights": [],
+    "itinerary": [
+      {
+        "day": 1,
+        "title": "Çukurova – Sharm El Sheikh",
+        "description": "Çukurova Havalimanı Dış Hatlar Gidiş Terminali’nde Ajet Havayolları kontuarı önünde 18 Mayıs saat 09:00’da buluşma. Bagaj ve bilet işlemlerimizin ardından Ajet Havayolları Charter Seferi ile saat 12:05’te Sharm’a hareket. Yerel saat 13:10’de Sharm’a varışımızın ardından Otelimize Transfer. Dileyen misafirlerimiz ile Sharm Şehir turu ve Çölde ATV/ BUGGY Safari & Yıldızlar Altında Bedevi gecesi Turlarına katılıyoruz. Turlarımız sonrasında otele transfer. Geceleme Sharm otelimizdedir.\n\nEkstra Tur: Sharm Şehir Turu (Yetişkin 40Usd / Çocuk 35Usd Kişi Başı)\n\nÖğleden sonra başlayacak olan turumuzda cami, kilise Eski çarşı ve Naama Bay gezilecektir.\n\nEkstra Tur: Çölde ATV/Buy Safari & Yıldızlar Altında Bedevi gecesi Turu\n\n(Atv Tek Kişilik Araç Yetişkin 60 Usd Araç Başı)\n\n(Atv İki Kişilik Araç Yetişkin 75 Usd Araç Başı)\n\n(Buggy iki Kişilik Araç Yetişkin 90 Usd Araç Başı)\n\n(Buggy Dört Kişilik Araç Yetişkin 130 Usd Araç Başı)\n\nMacera ve adrenalin tutkunları için benzersiz bir deneyim. Çölü karış karış bilen profesyonel ekip liderlerimizi takip ederek çölün uçsuz bucaksız coğrafyasında hayatınız boyunca unutamayacağınız bir gezi sizleri bekliyor. Çölde bir Bedevi kampı ziyareti ve kampta naneli çay ikramı fiyata dahildir. Turumuzun ardında Günün 2 etabı olarak ise akşam Yıldızlar altında Bedevi Gecesini geçireceğimiz Bedevi kamp alanına yine Atv ve Buggy araçlarımızla ulaşıyoruz. Sinai çölünde Bedevi çayı, Geleneksel Bedevi akşam yemeği ile kaçırılmayacak bir gün sizleri bekliyor. Bedevi gecesi bitiminde yine ATV ve BUGGY araçlarımızla Toplanma alanına dönerek otellere transferlerimiz otobüsler ile gerçekleşecektir\n\nGeceleme Sharm Otelimizde."
+      },
+      {
+        "day": 2,
+        "title": "Sharm El Sheikh",
+        "description": "Sabah otelde alınacak sabah kahvaltısının ardından serbest zaman. Misafirlerimiz tüm gün deniz, kum, güneşin keyfini çıkarabilirler. Geceleme Sharm otelimizde."
+      },
+      {
+        "day": 3,
+        "title": "Sharm El Sheikh",
+        "description": "Sabah otelde alınacak sabah kahvaltısının ardından serbest zaman. Misafirlerimiz tüm gün deniz, kum, güneşin keyfini çıkarabilirler. Arzu eden misafirlerimiz ile Ras Mohammed Tekne Gezisi Tam Gün/Öğle Yemekli Turuna katılıyoruz. Turlarımız sonrasında otele transfer. Geceleme Sharm otelimizde.\n\nEkstra Tur: Ras Mohammed Tekne Gezisi Tam Gün/Öğle Yemekli (Yetişkin 75Usd / Çocuk 60Usd Kişi Başı)\n\n(Dalış Dahil Yetişkin 85Usd )\n\nBatıda Süveyş Kanalı, doğuda ise Akabe Körfezine bakan Ras Mohamed Milli Parkı, Kızıldeniz'in en güzel yerlerinden birisidir. Mangrov ağaçları, tuz göletleri, bakir plajları, doğal çöl yapısı, inanılmaz güzellikteki sualtı yaşamı ile Mısır'a gidenlerin mutlaka ziyaret etmek istedikleri yerlerden birisidir. Tam günlük ve öğle yemekli tekne gezimizde Ras Mohamed'in tüm güzelliklerinin tadını doyasıya çıkarabileceksiniz. Teknemizde, alkolsüz limitli içecekler ikram edilecektir. Dileyen misafirlerimiz rehberimize önceden haber vermek kaydı ile scuba dalış gerçekleştirebilirler."
+      },
+      {
+        "day": 4,
+        "title": "Sharm El Sheikh – Kahire",
+        "description": "Sabahın Erken saatlerinde Kahire’ye Hareket. Yaklaşık 6 Saat Sürecek Yolculuğumuzun ardından Kahire Varış. Varışımızla birlikte arzu eden misafirlerimiz ile Tam Günlük Öğle Yemekli Kahire Pirmitler Turuna katılıyoruz. Turlarımız sonrasında otele transfer. Akşam dileyen misafirlerimiz ile Nil Üzerinde Yemekli Tekne Turumuza katılıyoruz. Geceleme Kahire otelimizde.\n\nEkstra Tur: Öğlen Yemekli Kahire Müzesi & Giza Piramitleri & Sfenks Turu (Kişi başı 120Usd)\n\nİlk olarak Mısır'ın belirleyici bir sembolü ve dünyanın antik Yedi Harikası'nın sonuncusu olan Keops Piramidini görüyoruz. Günümüzde Mısır’ın başkenti Kahire'nin bir parçası olan Giza'yı çevreleyen antik “Gize mezar kenti”nde bulunan üç anıtsal piramitten en eski ve en büyük olanıdır. Ardından Kefren ve Mikerinos piramitlerini ve Giza piramitleri bölgesinde yer alan Pençelerinin arasında bir tapınak olan ve yatan aslan biçiminde kafası ile bir firavun başı şeklinde olan heykel Sfenksi’ni görüyoruz. Ardından öğle yemeğimizi alıyoruz. Antik Mısır’ın en görkemli koleksiyonunu barındıran, dünyanın en önemli müzelerinden Kahire Müzesini geziyoruz.\n\nEkstra Tur: Nil Üzerinde Yemekli Tekne Turu (Kişi başı 60Usd)\n\nNil Nehri üzerinde yapacağımız tekne turunda hem canlı müzik eşliğinde akşam yemeğimizi alıp hem de Kahire’nin ışıklarının ve gece manzaralarının tadını çıkarma fırsatını bulacağız. Otelden tekneye ulaşım, akşam yemeği, canlı müzik ve dansöz gösterisi fiyata dahildir. Yemekte alınacak içecekler ekstradır."
+      },
+      {
+        "day": 5,
+        "title": "Kahire – Çukurova",
+        "description": "Sabah kahvaltımızın ardından Serbest zaman. Rehberimizin belirleyeceği saate Kahire Havalimanına Transferimiz gerçekleşiyor. Havalimanına varışın ardından Bilet, bagaj ve uçuş işlemlerinin ardından Ajet Havayolları Charter Seferi ile gece saat 22:00’te Çukurova’ya hareket. Rahat ve konforlu bir uçuşun ardından saat 00:40’ta Çukurova Havalimanına varış ve turumuzun sonu. Bir sonraki turumuz da görüşmek dileğiyle"
+      }
+    ],
+    "included": [],
+    "excluded": [],
+    "hotel": "Sharm El Sheikh’te 3 gece, Kahire’de 1 gece otel konaklaması",
+    "cancellationPolicy": "Hareketten 30 gün ve öncesinde iptalde ücretin %90'ı, 29-15 gün arası %60'ı, 14-7 gün arası %30'u iade edilir; son 7 günde iade yapılmaz. Asgari katılımcı sayısına ulaşılamazsa tur, en geç 20 gün önce bildirilerek iptal edilir ve ücretin tamamı iade edilir.",
+    "boardingPoints": [
+      "09.00 – Çukurova Havalimanı Dış Hatlar Gidiş Terminali, Ajet kontuarı önü"
+    ],
+    "boardingTitle": "Buluşma Noktası",
+    "programTitle": "Tur Programı"
   }
 ]
