@@ -1415,7 +1415,9 @@
     "excluded": [],
     "hotel": "",
     "cancellationPolicy": "Hareketten 30 gün ve öncesinde iptalde ücretin %90'ı, 29-15 gün arası %60'ı, 14-7 gün arası %30'u iade edilir; son 7 günde iade yapılmaz. Asgari katılımcı sayısına ulaşılamazsa tur, en geç 20 gün önce bildirilerek iptal edilir ve ücretin tamamı iade edilir.",
-    "boardingPoints": [],
+    "boardingPoints": [
+      "05.00 – Niğde Merkez Ofis önü"
+    ],
     "programTitle": "Tur Programı",
     "hideLodging": true,
     "importantNoticeTone": "pink",
@@ -1432,6 +1434,9 @@
       "Ankara kültür turu",
       "Niğde Ankara gezisi"
     ],
-    "importantNoticeAfterDates": true
+    "importantNoticeAfterDates": true,
+    "boardingLinks": {
+      "Niğde Merkez Ofis önü": "https://www.google.com/maps/search/?api=1&query=MERKEZ%2C%20Dr.%20Sami%20Ya%C4%9F%C4%B1z%20Cd.%20K%C3%BClt%C3%BCr%20Plaza%20No%3A32%2F6%2C%2051100%20Ni%C4%9Fde%20Merkez%2FNi%C4%9Fde"
+    }
   }
 ]
