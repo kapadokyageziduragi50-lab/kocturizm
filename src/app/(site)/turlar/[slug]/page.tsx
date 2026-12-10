@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AlertTriangle, Bus, ExternalLink, Check, Clock, Hotel, MapPin, ShieldCheck, Star, Users, X } from "lucide-react";
+import { AlertTriangle, Bus, ExternalLink, Check, Clock, Hotel, MapPin, Sailboat, ShieldCheck, Star, Users, Waves, X } from "lucide-react";
 import { categories, cancellationTiers, dayTripTiers, isDayTrip } from "@/data/tours";
 import { getRelatedTours, getTourBySlug, allSlugs } from "@/lib/tour-store";
 import { seatsMap } from "@/lib/seats";
@@ -91,12 +91,25 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
             <section id="onemli-bilgilendirme" aria-labelledby="onemli-b" className="scroll-mt-44">
               <div className={cn("overflow-hidden rounded-2xl border-2 shadow-md", tour.importantNoticeTone === "orange" ? "border-action bg-action/10" : "border-amber-400 bg-amber-50")}>
                 <div className={cn("flex items-center gap-3 px-5 py-3", tour.importantNoticeTone === "orange" ? "bg-action text-white" : "bg-amber-400 text-amber-950")}>
-                  <AlertTriangle className="size-6 shrink-0" aria-hidden />
+                  <AlertTriangle className={cn("size-6 shrink-0", tour.importantNoticeTone === "orange" && "animate-pulse")} aria-hidden />
                   <h2 id="onemli-b" className="text-lg font-extrabold uppercase tracking-wide">Tur Hakkında Önemli Bilgilendirme</h2>
                 </div>
+                {tour.importantNoticeIcons && tour.importantNoticeIcons.length > 0 && (
+                  <div className="flex flex-wrap justify-center gap-4 px-5 pt-5 sm:justify-start">
+                    {tour.importantNoticeIcons.map((k) => {
+                      const I = k === "plaj" ? Waves : Sailboat;
+                      return (
+                        <span key={k} className="flex flex-col items-center gap-1.5">
+                          <span className="inline-flex size-16 items-center justify-center rounded-full bg-action text-white shadow-lg ring-4 ring-action/20"><I className="size-8" aria-hidden /></span>
+                          <span className="text-xs font-extrabold uppercase tracking-wide text-action-dark">{k === "plaj" ? "Plajda Denize Girme" : "Tekne Turu"}</span>
+                        </span>
+                      );
+                    })}
+                  </div>
+                )}
                 <ul className={cn("space-y-3 p-5 text-sm leading-relaxed", tour.importantNoticeTone === "orange" ? "text-slate-900" : "text-amber-950")}>
                   {tour.importantNotice.map((t) => (
-                    <li key={t} className="flex gap-3"><span className={cn("mt-1.5 size-2 shrink-0 rounded-full", tour.importantNoticeTone === "orange" ? "bg-action" : "bg-amber-500")} aria-hidden /><span className="font-semibold">{t}</span></li>
+                    <li key={t} className="flex gap-3"><span className={cn("mt-1.5 size-2 shrink-0 rounded-full", tour.importantNoticeTone === "orange" ? "bg-action" : "bg-amber-500")} aria-hidden /><span className={tour.importantNoticeTone === "orange" ? "text-base font-bold" : "font-semibold"}>{t}</span></li>
                   ))}
                 </ul>
               </div>
