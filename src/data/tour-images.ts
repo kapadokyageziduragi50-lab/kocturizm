@@ -107,10 +107,12 @@ const bySlug: Record<string, Photo[]> = {
     p("amasra-kopru-hava", "Amasra'da tarihî taş köprü, minare ve Karadeniz kıyısı (havadan görünüm)"),
   ],
   "mardin-midyat-turu": [
-    p("mm-mardin-gece", "Geceleri ışıklandırılan Mardin Kalesi ve taş evlerle Eski Mardin manzarası"),
-    p("gap-mardin-minare", "Mardin'de akşam ışıklarıyla aydınlanan minare ve Mezopotamya Ovası manzarası"),
-    p("mm-suryani-kilise", "Süryani manastırının taş çan kulesi ve çatısı, gün batımı ışığı"),
-    p("mm-gece-teras", "Akşam ışıklarıyla aydınlanmış taş konak ve teraslar", true),
+    p("mm2-mardin-gunbatimi", "Gün batımında Mardin Ulu Camii minaresi, taş evler ve Mezopotamya Ovası"),
+    p("mm2-mardin-sofrasi", "Taş kemerli Mardin konağında yöresel sofra, kebaplar ve canlı müzik"),
+    p("mm2-tas-merdiven", "Mardin'de çiçekli taş konaklar, kemerli geçit ve merdivenli sokak"),
+    p("mm2-zinciriye", "Kubbeli taş medrese avlusu, şadırvan ve ovaya bakan teras"),
+    p("mm2-tas-konak", "Midyat'ta şadırvanlı avlusu ve merdivenleriyle tarihî taş konak"),
+    p("mm2-midyat-sokak", "Midyat'ta oymalı kapılı taş evler, çan kulesi ve arnavut kaldırımlı sokak"),
   ],
   "butik-gap-turu-1-gece-2-gun": [
     p("gap2-gobeklitepe", "Göbeklitepe arkeolojik alanı, hayvan kabartmalı T biçimli dikilitaşlar ve gün batımı"),
