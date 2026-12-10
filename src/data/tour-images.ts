@@ -36,6 +36,9 @@ const bySlug: Record<string, Photo[]> = {
   "cukurova-cikisli-sharm-el-sheikh-kahire-ramazan-bayrami-turu": [
     p("sharm-ramazan-kapak", "Kızıldeniz’de turuncu mercan balıkları ve renkli resifler arasında dalış yapan iki dalgıç"),
   ],
+  "nigde-cikisli-ankara-turu": [
+    p("ankara-anitkabir-kapak", "Anıtkabir’in sütunlu Şeref Holü ve önündeki ıslak taş meydan, gün batımı bulutları altında"),
+  ],
   "istanbul-turu": [
     p("istanbul-turu-kapak", "Gün doğumunda Ortaköy Camii ve Boğaz Köprüsü, İstanbul"),
   ],
