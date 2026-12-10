@@ -101,7 +101,7 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
                       return (
                         <span key={k} className="flex flex-col items-center gap-1.5">
                           <span className="inline-flex size-16 items-center justify-center rounded-full bg-action text-white shadow-lg ring-4 ring-action/20"><I className="size-8" aria-hidden /></span>
-                          <span className="text-xs font-extrabold uppercase tracking-wide text-action-dark">{k === "plaj" ? "Plajda Denize Girme" : "Tekne Turu"}</span>
+                          <span className="text-xs font-extrabold uppercase tracking-wide text-action-dark">{k === "plaj" ? "Plajda Deniz Keyfi" : "Tekne Turu"}</span>
                         </span>
                       );
                     })}
