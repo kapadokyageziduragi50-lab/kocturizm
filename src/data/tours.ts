@@ -76,6 +76,8 @@ export interface Tour {
   departureLabel?: string;
   /** Tur güzergâhının Google Haritalar bağlantısı (program bölümünde "Güzergâhı Haritada Gör" düğmesi). */
   routeUrl?: string;
+  /** Küçük gömülü harita için güzergâh durakları (sırasıyla; ilk = başlangıç, son = varış). */
+  routeStops?: string[];
   /** Programın altında ekstra turlar + toplu alım paketi kutusu. icon: sehir | atv | tekne | piramit | nil */
   extraPackage?: { title: string; items: { text: string; price: string; icon: string }[]; regularPrice: string; packageLabel: string; packagePrice: string };
   /** Arama motorları için sayfa başlığı ve açıklaması (yoksa tur adı ve özeti kullanılır). */

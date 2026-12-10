@@ -186,6 +186,13 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
                 </li>
               ))}
             </ol>
+            {tour.routeStops && tour.routeStops.length >= 2 && (
+              <div className="mt-4 overflow-hidden rounded-xl border-2 border-navy/15 bg-white shadow-sm">
+                <iframe title={`${tour.title} güzergâh haritası`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="block h-64 w-full sm:h-72"
+                  src={`https://www.google.com/maps?output=embed&hl=tr&saddr=${encodeURIComponent(tour.routeStops[0])}&daddr=${tour.routeStops.slice(1).map(encodeURIComponent).join("+to:")}`} />
+                <p className="border-t px-4 py-2 text-xs text-slate-600">{tour.routeStops.join(" → ")}</p>
+              </div>
+            )}
             {tour.routeUrl && /^https:\/\/(maps\.app\.goo\.gl|(www\.)?google\.[a-z.]+\/maps)\//.test(tour.routeUrl) && (
               <a href={tour.routeUrl} target="_blank" rel="noopener noreferrer" className="mt-4 flex min-h-12 items-center gap-3 rounded-xl border-2 border-navy/15 bg-white p-4 text-sm font-bold text-navy shadow-sm hover:border-navy/40 hover:bg-slate-50">
                 <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-navy text-white"><Route className="size-5" aria-hidden /></span>
