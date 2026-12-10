@@ -94,8 +94,8 @@ export function listAdminTours(): AdminTour[] {
 }
 export const getRawTour = (slug: string) => { ensureSeeded(); const r = one<Row>("SELECT * FROM tours WHERE slug = ?", slug); return r ? { raw: JSON.parse(r.data) as RawTour, active: !!r.active } : undefined; };
 
-/** Tur kodu öneki ve ilk numara çıkış şehrine göre: Nevşehir çıkışlılar Nev-50, Nev-51…; diğerleri Niğkoç-101… */
-const codeSeries = (city?: string): [string, number] => (city === "Nevşehir" ? ["Nev-", 50] : ["Niğkoç-", 101]);
+/** Tur kodu öneki ve ilk numara çıkış şehrine göre: Nevşehir çıkışlılar Nev-50…, Kayseri çıkışlılar Kay-50…; diğerleri Niğkoç-101… */
+const codeSeries = (city?: string): [string, number] => (city === "Nevşehir" ? ["Nev-", 50] : city === "Kayseri" ? ["Kay-", 50] : ["Niğkoç-", 101]);
 const codeNum = (c?: string) => { const m = /(\d+)\s*$/.exec(c ?? ""); return m ? Number(m[1]) : 0; };
 /** Sıradaki boş tur kodu: aynı önekteki en büyük sayının bir fazlası (serinin ilk numarasından az olmaz). */
 function nextTourCode(city?: string): string {

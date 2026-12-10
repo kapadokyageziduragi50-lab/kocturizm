@@ -83,6 +83,13 @@ const bySlug: Record<string, Photo[]> = {
     p("batum-uzungol", "Uzungöl'de göl kenarı, cami ve ahşap evlerin sudaki yansıması"),
     p("batum-sumela", "Altındere Vadisi'nde kayalıklara kurulu Sümela Manastırı"),
   ],
+  "kayseri-cikisli-karadeniz-turlari": [
+    p("nevsehir-batum-sumela-kapak", "Altındere Vadisi’nde sarp kayalıklara kurulu Sümela Manastırı ve yemyeşil ormanlar"),
+    p("batum-cay-terasi", "Doğu Karadeniz'de çay terasları ve geleneksel evler"),
+    p("batum-ali-nino", "Batum'un simgesi Ali ve Nino Heykeli", true),
+    p("batum-uzungol", "Uzungöl'de göl kenarı, cami ve ahşap evlerin sudaki yansıması"),
+    p("batum-sumela", "Altındere Vadisi'nde kayalıklara kurulu Sümela Manastırı"),
+  ],
   "safranbolu-amasra-turu": [
     p("safranbolu-amasra-kapak", "Alacakaranlıkta ışıklandırılmış Amasra, tarihî köprü ve Karadeniz manzarası"),
     p("safranbolu-evleri", "Safranbolu'nun kırmızı kiremitli tarihî Osmanlı konakları"),
