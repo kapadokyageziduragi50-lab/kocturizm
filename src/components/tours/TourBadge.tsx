@@ -4,10 +4,10 @@ import { isDayTrip, isRegularTour, type Tour } from "@/data/tours";
 
 const known: Record<string, { Icon: LucideIcon; cls: string }> = {
   "Popüler Tur": { Icon: Crown, cls: "bg-action" },
-  "Kurban Bayramı Turu": { Icon: Gift, cls: "bg-action-dark" },
-  "Ramazan Bayramı Turu": { Icon: Gift, cls: "bg-action-dark" },
-  "Günübirlik": { Icon: Sun, cls: "bg-action-dark" },
-  "Konaklamalı": { Icon: BedDouble, cls: "bg-action-dark" },
+  "Kurban Bayramı Turu": { Icon: Gift, cls: "bg-gradient-to-r from-amber-500 via-action to-action-dark" },
+  "Ramazan Bayramı Turu": { Icon: Gift, cls: "bg-gradient-to-r from-amber-500 via-action to-action-dark" },
+  "Günübirlik": { Icon: Sun, cls: "bg-gradient-to-r from-amber-500 via-action to-action-dark" },
+  "Konaklamalı": { Icon: BedDouble, cls: "bg-gradient-to-r from-amber-500 via-action to-action-dark" },
   "Doğa Turu": { Icon: Leaf, cls: "bg-action" },
   "Tarihi Tur": { Icon: Landmark, cls: "bg-action" },
   "Kış Turu": { Icon: Snowflake, cls: "bg-navy" },
