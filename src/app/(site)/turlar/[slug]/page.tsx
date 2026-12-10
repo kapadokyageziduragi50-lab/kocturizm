@@ -92,7 +92,7 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
               <div className={cn("overflow-hidden rounded-2xl border-2 shadow-md", tour.importantNoticeTone === "orange" ? "border-action bg-action/10" : "border-amber-400 bg-amber-50")}>
                 <div className={cn("flex items-center gap-3 px-5 py-3", tour.importantNoticeTone === "orange" ? "bg-action text-white" : "bg-amber-400 text-amber-950")}>
                   <AlertTriangle className={cn("size-6 shrink-0", tour.importantNoticeTone === "orange" && "animate-pulse")} aria-hidden />
-                  <h2 id="onemli-b" className="text-lg font-extrabold uppercase tracking-wide">Tur Hakkında Önemli Bilgilendirme</h2>
+                  <h2 id="onemli-b" className="text-lg font-extrabold uppercase tracking-wide">{tour.importantNoticeTitle ?? "Tur Hakkında Önemli Bilgilendirme"}</h2>
                 </div>
                 {tour.importantNoticeIcons && tour.importantNoticeIcons.length > 0 && (
                   <div className="flex flex-wrap justify-center gap-4 px-5 pt-5 sm:justify-start">

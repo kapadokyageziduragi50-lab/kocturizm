@@ -58,6 +58,8 @@ export interface Tour {
   importantNotice?: string[];
   /** Önemli bilgilendirme kutusunun rengi (varsayılan sarı). */
   importantNoticeTone?: "orange";
+  /** Önemli bilgilendirme kutusunun başlığı (varsayılan "Tur Hakkında Önemli Bilgilendirme"). */
+  importantNoticeTitle?: string;
   /** Önemli bilgilendirme kutusunda gösterilecek büyük simgeler. */
   importantNoticeIcons?: ("plaj" | "tekne")[];
   /** "Tur Öne Çıkanlar" maddelerinde onay işareti yerine konum simgesi */
