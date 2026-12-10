@@ -24,6 +24,13 @@ export async function generateMetadata({ searchParams }: PageProps<"/turlar">): 
   const cat = categories.find((c) => c.id === pick(sp, "kategori"));
   const grp = groups.find((g) => g.id === pick(sp, "grup"));
   const h = cat ?? grp;
+  if (!cat && grp?.id === "yurtdisi") return {
+    title: "Niğde Yurt Dışı Turları | Niğde Çıkışlı Batum ve Gürcistan Turları",
+    description: "Niğde çıkışlı yurt dışı turları Niğkoç Turizm'de: Batum, Gürcistan ve Doğu Karadeniz turlarının programlarını, tarihlerini ve fiyatlarını inceleyin, TÜRSAB güvencesiyle yerinizi ayırtın.",
+    keywords: ["Niğde yurt dışı turları", "Niğde çıkışlı yurt dışı turları", "Niğde Batum turu", "Niğde Gürcistan turu", "Niğde çıkışlı Batum turu"],
+    alternates: { canonical: "/turlar?grup=yurtdisi" },
+    openGraph: { type: "website", locale: "tr_TR", url: "/turlar?grup=yurtdisi", title: "Niğde Yurt Dışı Turları", description: "Niğde çıkışlı yurt dışı turları: Batum, Gürcistan ve daha fazlası." },
+  };
   return h
     ? { title: h.name, description: `${h.name}: ${h.tagline} Uçaklı ve otobüslü paket turları karşılaştırın.` }
     : { title: "Tüm Turlar", description: "Kapadokya, Karadeniz, GAP ve Ege paket turlarını filtreleyin ve karşılaştırın." };
@@ -43,7 +50,7 @@ export default async function ToursPage({ searchParams }: PageProps<"/turlar">) 
   return (
     <>
       {baked ? (
-        <ListingBanner variant={baked} icon={<Icon className="size-8 sm:size-9" aria-hidden />} title={grp!.name} text={bannerText[baked].text} tag={bannerText[baked].tag} />
+        <ListingBanner variant={baked} icon={<Icon className="size-8 sm:size-9" aria-hidden />} title={baked === "yurtdisi" ? "Niğde Çıkışlı Yurt Dışı Turları" : grp!.name} text={bannerText[baked].text} tag={bannerText[baked].tag} />
       ) : (
         <section className="relative isolate overflow-hidden bg-navy text-white">
           <Image src={photo.src} alt="" fill priority unoptimized={photo.src.endsWith(".svg")} sizes="100vw" className="-z-10 object-cover" />
@@ -68,7 +75,7 @@ export default async function ToursPage({ searchParams }: PageProps<"/turlar">) 
             </ul>
           )}
         </div>
-        <ToursExplorer whatsappUrl={waUrlOf(getCompany())} key={JSON.stringify(initial)} tours={getTours()} initial={initial} eurRate={eurRate} heading={grp?.id === "yurtdisi" ? "Yurt Dışı Turları" : undefined} headingIcon={<Icon className="size-5 text-navy" aria-hidden />} />
+        <ToursExplorer whatsappUrl={waUrlOf(getCompany())} key={JSON.stringify(initial)} tours={getTours()} initial={initial} eurRate={eurRate} heading={grp?.id === "yurtdisi" ? "Niğde Çıkışlı Yurt Dışı Turları" : undefined} headingIcon={<Icon className="size-5 text-navy" aria-hidden />} />
         <div className="mt-10 flex justify-center"><TursabBadge /></div>
       </div>
     </>
