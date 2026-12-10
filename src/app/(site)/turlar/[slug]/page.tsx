@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AlertTriangle, Bus, CarFront, Fish, Motorbike, ExternalLink, Check, Clock, Hotel, MapPin, Sailboat, ShieldCheck, Star, Users, Waves, X } from "lucide-react";
-import { categories, cancellationTiers, dayTripTiers, isDayTrip } from "@/data/tours";
+import { AlertTriangle, Bus, CarFront, Fish, Motorbike, ExternalLink, Check, Clock, Hotel, MapPin, Sailboat, Star, Users, Waves, X } from "lucide-react";
+import { categories } from "@/data/tours";
 import { getRelatedTours, getTourBySlug, allSlugs } from "@/lib/tour-store";
 import { seatsMap } from "@/lib/seats";
 import { getCompany, waUrlOf } from "@/lib/site-settings";
@@ -122,7 +122,7 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
             <p className="mt-3 text-slate-600">{tour.summary}</p>
             <div className="mt-4"><ShareButtons title={tour.title} whatsappUrl={rental ? waLink(getCompany().kiralamaTelefon) : waUrlOf(getCompany())} telefon={rental ? getCompany().kiralamaTelefon : getCompany().telefon} /></div>
           </div>
-          <SectionNav hide={[...(rental ? ["tarihler", "yorumlar", "sozlesme"] : []), ...(tour.highlights.length ? [] : ["one-cikanlar"])]} extra={tour.extraInfo && !tour.extraInfo.priceBox ? { id: "ozel-kurallar", label: tour.extraInfo.navLabel ?? "Önemli Kurallar" } : undefined} />
+          <SectionNav hide={["sozlesme", ...(rental ? ["tarihler", "yorumlar"] : []), ...(tour.highlights.length ? [] : ["one-cikanlar"])]} extra={tour.extraInfo && !tour.extraInfo.priceBox ? { id: "ozel-kurallar", label: tour.extraInfo.navLabel ?? "Önemli Kurallar" } : undefined} />
 
           {tour.highlights.length > 0 && <section id="one-cikanlar" aria-labelledby="one-cikanlar-b" className="scroll-mt-44">
             <h2 id="one-cikanlar-b" className={h2}>{tour.highlightsTitle ?? "Tur Öne Çıkanlar"}</h2>
@@ -203,19 +203,7 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
           </section>}
           {tour.importantNoticeAfterDates && noticeBox}
 
-          {!rental && <section id="sozlesme" aria-labelledby="sozlesme-b" className="scroll-mt-44 rounded-2xl border-2 border-navy/15 bg-slate-50 p-5">
-            <h2 id="sozlesme-b" className="mb-3 flex items-center gap-2 text-lg font-extrabold text-navy"><ShieldCheck className="size-5" aria-hidden /> Paket Tur Sözleşmesi ve Ön Bilgilendirme</h2>
-            <p className="mb-3 text-sm text-slate-700">Bu tur, 6502 sayılı Tüketicinin Korunması Hakkında Kanun ve Paket Tur Sözleşmeleri Yönetmeliği kapsamında düzenlenir. Rezervasyon öncesinde sözleşme ve ön bilgilendirme formu onayınıza sunulur.</p>
-            <h3 className="font-bold text-navy">İptal ve İade Koşulları</h3>
-            <div className="mb-3 mt-1 space-y-2 text-sm text-slate-700">{tour.cancellationPolicy.split("\n\n").map((para, i) => <p key={i}>{para}</p>)}</div>
-            <table className="mb-4 w-full max-w-md overflow-hidden rounded-lg border bg-white text-sm"><caption className="sr-only">Kademeli iade tablosu</caption><thead className="bg-slate-100 text-left text-xs uppercase text-slate-500"><tr><th className="p-2">Hareketten önce</th><th className="p-2">İade</th></tr></thead><tbody className="divide-y">{(tour.cancellationTiers ?? (isDayTrip(tour) ? dayTripTiers : cancellationTiers)).map((t) => <tr key={t.range}><td className="p-2">{t.range}</td><td className="p-2 font-semibold text-navy">{t.refund}</td></tr>)}</tbody></table>
-            <ul className="list-disc space-y-1 pl-5 text-sm text-slate-700">
-              <li>Fiyatlar KDV dahil TL cinsindendir; ek ücretler yukarıda ayrıca belirtilmiştir.</li>
-              <li>Zorunlu seyahat sigortası fiyata dahildir.</li>
-              <li>Program; hava, yol ve resmi kurum koşullarına göre sırası değiştirilerek uygulanabilir.</li>
-            </ul>
-            <div className="mt-4"><TursabBadge /></div>
-          </section>}
+          {!rental && <div><TursabBadge /></div>}
 
           {!rental && <RealReviews slug={tour.slug} />}
           {!rental && <TourReviews tour={tour} />}

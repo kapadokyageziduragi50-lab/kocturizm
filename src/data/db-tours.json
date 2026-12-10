@@ -1214,7 +1214,8 @@
       }
     ],
     "childPercent": 100,
-    "departureLabel": "Kurban Bayramına Özel"
+    "departureLabel": "Kurban Bayramına Özel",
+    "cancelNoticeDays": 10
   },
   {
     "slug": "cukurova-cikisli-sharm-el-sheikh-kahire-ramazan-bayrami-turu",
@@ -1367,6 +1368,7 @@
       }
     ],
     "childPercent": 100,
-    "departureLabel": "Ramazan Bayramına Özel"
+    "departureLabel": "Ramazan Bayramına Özel",
+    "cancelNoticeDays": 10
   }
 ]

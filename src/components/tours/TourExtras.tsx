@@ -1,4 +1,4 @@
-import { Backpack, ChevronDown, Star } from "lucide-react";
+import { ChevronDown, Star } from "lucide-react";
 import { isRental, type Tour } from "@/data/tours";
 
 // ÖRNEK İÇERİK — yayından önce gerçek müşteri yorumlarıyla değiştirilmelidir.
@@ -37,23 +37,13 @@ export function TourInfoAndFaq({ tour, hideInfo = false }: { tour: Tour; hideInf
   ];
   return (
     <>
-      {!hideInfo && <section aria-labelledby="onemli" className="rounded-2xl border bg-white p-5">
-        <h2 id="onemli" className="mb-3 flex items-center gap-2 text-lg font-extrabold text-navy"><Backpack className="size-5" aria-hidden /> Önemli Bilgiler</h2>
-        <ul className="list-disc space-y-1.5 pl-5 text-sm text-slate-700">
-          <li>{tour.documents ?? "Kimlik (T.C. kimlik kartı veya pasaport) yanınızda bulunmalıdır."}</li>
-          <li>Rahat yürüyüş ayakkabısı ve mevsime uygun giysi önerilir.</li>
-          <li>Buluşma noktası ve saati, hareketten önce SMS veya WhatsApp grubu üzerinden iletilir.</li>
-          <li>Rehber tarafından yol, hava durumu ve önemli bilgilendirmeler WhatsApp üzerinden duyurulacaktır.</li>
-          {!tour.hideBaggage && <li>{tour.transport === "otobus" ? "Otobüste kişi başı bir valiz ve bir el çantası hakkı vardır." : "Uçuş bagaj hakkı havayolu kurallarına tabidir."}</li>}
-        </ul>
-        {tour.extraInfo && !tour.extraInfo.priceBox && (
-          <div id="ozel-kurallar" className="mt-4 scroll-mt-44 rounded-xl border border-rose-200 bg-rose-50 p-4">
-            <h3 className="mb-2 font-extrabold uppercase tracking-wide text-rose-800">{tour.extraInfo.title}</h3>
-            <ul className="list-disc space-y-1 pl-5 text-sm font-medium text-slate-800">{tour.extraInfo.items.map((x) => <li key={x}>{x}</li>)}</ul>
-            {tour.extraInfo.note && <p className="mt-3 text-sm font-semibold text-rose-800">{tour.extraInfo.note}</p>}
-          </div>
-        )}
-      </section>}
+      {!hideInfo && tour.extraInfo && !tour.extraInfo.priceBox && (
+        <div id="ozel-kurallar" className="scroll-mt-44 rounded-xl border border-rose-200 bg-rose-50 p-4">
+          <h3 className="mb-2 font-extrabold uppercase tracking-wide text-rose-800">{tour.extraInfo.title}</h3>
+          <ul className="list-disc space-y-1 pl-5 text-sm font-medium text-slate-800">{tour.extraInfo.items.map((x) => <li key={x}>{x}</li>)}</ul>
+          {tour.extraInfo.note && <p className="mt-3 text-sm font-semibold text-rose-800">{tour.extraInfo.note}</p>}
+        </div>
+      )}
       <section id="sss" aria-labelledby="sss-b" className="scroll-mt-44">
         <h2 id="sss-b" className="mb-4 text-xl font-extrabold text-navy">Sık Sorulan Sorular</h2>
         <div className="space-y-3">
