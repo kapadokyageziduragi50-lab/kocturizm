@@ -185,7 +185,7 @@ export async function updatePassengers(formData: FormData) {
     if (seen.has(plain)) return err("Aynı kimlik numarası iki yolcuda var.");
     seen.add(plain);
     // Doğum tarihi (müşterinin girdiği) düzenlemede korunur
-    out.push({ name, idType: idType as "tc" | "pasaport", idNoEnc, ...(existing[i].dob ? { dob: existing[i].dob } : {}) });
+    out.push({ name, idType: idType as "tc" | "pasaport", idNoEnc, ...(existing[i].dob ? { dob: existing[i].dob } : {}), ...(existing[i].tcEnc ? { tcEnc: existing[i].tcEnc } : {}) });
   }
   const [lead, ...rest] = out;
   run("UPDATE reservations SET name = ?, id_type = ?, id_no_enc = ?, passengers = ? WHERE id = ?", lead.name, lead.idType, lead.idNoEnc, rest.length ? JSON.stringify(rest) : null, r.id);

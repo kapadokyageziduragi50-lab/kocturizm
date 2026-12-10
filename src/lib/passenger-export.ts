@@ -35,7 +35,7 @@ export const neutralize = (v: string) => (/^[=+\-@\t\r]/.test(v) ? `'${v}` : v);
 /** Doğum tarihi ISO (yyyy-mm-dd) → "GG-AA-YYYY". */
 export const formatBirth = (iso?: string | null) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso ?? ""); return m ? `${m[3]}-${m[2]}-${m[1]}` : ""; };
 
-export interface ExtraPassenger { name: string; idType: "tc" | "pasaport"; idNoEnc: string; dob?: string }
+export interface ExtraPassenger { name: string; idType: "tc" | "pasaport"; idNoEnc: string; dob?: string; /** Yurt dışı turlarda pasaporta ek T.C. Kimlik No (şifreli) */ tcEnc?: string }
 export function extraPassengers(r: Pick<ReservationRow, "passengers">): ExtraPassenger[] {
   try { const v = JSON.parse(r.passengers ?? "[]"); return Array.isArray(v) ? v : []; } catch { return []; }
 }
