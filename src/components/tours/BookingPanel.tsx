@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { Check, Minus, Plus, ShoppingCart } from "lucide-react";
 import { addToCart } from "@/lib/cart";
 import type { Tour } from "@/data/tours";
-import { formatDate, formatPrice, tourPrice } from "@/lib/format";
+import { formatDateRange, formatPrice, tourPrice } from "@/lib/format";
 import { actionButton } from "@/components/shared/styles";
 import { cn } from "@/lib/utils";
 
@@ -43,7 +43,7 @@ export function BookingPanel({ tour, seats, anchorId = "rezervasyon", instagram 
       <div>
         <label htmlFor={`${anchorId}-tarih`} className="mb-1 block text-xs font-bold uppercase text-slate-500">Hareket tarihi</label>
         <select id={`${anchorId}-tarih`} value={date} onChange={(e) => setDate(e.target.value)} className={input}>
-          {tour.departures.map((d) => <option key={d} value={d} disabled={(seats[d] ?? 0) === 0}>{formatDate(d)}{(seats[d] ?? 0) === 0 ? " (dolu)" : ""}</option>)}
+          {tour.departures.map((d) => <option key={d} value={d} disabled={(seats[d] ?? 0) === 0}>{formatDateRange(d, tour.days)}{(seats[d] ?? 0) === 0 ? " (dolu)" : ""}</option>)}
         </select>
         {left === 0 ? <p className="mt-1 text-xs font-semibold text-slate-600">Bu tarihte kontenjan dolmuştur.</p> : left <= 5 && <p className="mt-1 text-xs font-semibold text-rose-600">Bu tarihte son {left} kişilik yer kaldı!</p>}
         {(instagram || facebook) && (

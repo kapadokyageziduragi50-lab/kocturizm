@@ -8,6 +8,10 @@ export const formatPrice = (n: number) =>
 export const formatDate = (iso: string) =>
   new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "long", year: "numeric" }).format(new Date(iso));
 
+/** Çok günlük turlarda "18 Mayıs 2027 – 22 Mayıs 2027" (başlangıç – bitiş); tek günlükte yalnızca tarih. */
+export const formatDateRange = (iso: string, days: number) =>
+  days > 1 ? `${formatDate(iso)} – ${formatDate(new Date(Date.parse(iso) + (days - 1) * 86_400_000).toISOString().slice(0, 10))}` : formatDate(iso);
+
 export const formatShortDate = (iso: string) =>
   new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "short" }).format(new Date(iso));
 
