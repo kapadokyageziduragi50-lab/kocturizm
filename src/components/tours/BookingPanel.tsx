@@ -62,7 +62,7 @@ export function BookingPanel({ tour, seats, anchorId = "rezervasyon", instagram 
           <button type="button" aria-label="Artır" disabled={people >= max} onClick={() => setWanted(people + 1)} className="inline-flex size-11 touch-manipulation items-center justify-center rounded-full bg-slate-100 active:bg-slate-200 disabled:opacity-40 sm:size-9"><Plus className="size-4" /></button>
         </div>
       </div>
-      <div className="flex justify-between border-t pt-3 text-sm"><span className="text-slate-600">Tahmini toplam (KDV dahil)</span><strong className="text-lg text-navy">{tourPrice(tour, people)}</strong></div>
+      <div className="flex justify-between border-t pt-3 text-sm"><span className="text-slate-600">{tour.priceEur ? "Tahmini toplam" : "Tahmini toplam (KDV dahil)"}</span><strong className="text-lg text-navy">{tourPrice(tour, people)}</strong></div>
       {left === 0 ? <span className={cn(actionButton, "w-full cursor-not-allowed opacity-50")} aria-disabled>Kontenjan dolu</span>
         : <div className="space-y-2"><Link href={`/rezervasyon/${tour.slug}?tarih=${date}&kisi=${people}`} className={cn(actionButton, "w-full")}>Rezervasyona Devam Et</Link>
           <button type="button" onClick={() => { addToCart({ slug: tour.slug, date, people }); setAdded(true); }} className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl border-2 border-navy text-sm font-bold text-navy hover:bg-navy/5"><ShoppingCart className="size-4" aria-hidden /> Sepete Ekle</button>
