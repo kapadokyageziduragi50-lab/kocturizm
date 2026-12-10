@@ -30,6 +30,9 @@ const bySlug: Record<string, Photo[]> = {
   "nevsehir-kalkisli-safranbolu-amasra-turu": [
     p("nevsehir-safranbolu-kapak", "Gün batımında Safranbolu’nun kırmızı kiremitli tarihî konakları"),
   ],
+  "cukurova-cikisli-sharm-el-sheikh-kahire-turu": [
+    p("sharm-kahire-kapak", "Kızıldeniz’de mercan resifleri arasında şnorkelle yüzen tatilci, arkada Sina dağları"),
+  ],
   "istanbul-turu": [
     p("istanbul-turu-kapak", "Gün doğumunda Ortaköy Camii ve Boğaz Köprüsü, İstanbul"),
   ],
