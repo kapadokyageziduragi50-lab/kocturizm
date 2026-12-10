@@ -72,6 +72,8 @@ export interface Tour {
   priceEur?: number;
   /** Otel seçenekleri: tarih seçildikten sonra sorulur; seçilen otelin kişi başı fiyatı (TL, varsa Euro gösterimi) tur fiyatının yerine geçer. */
   hotelOptions?: HotelOption[];
+  /** Hareket tarihinin yanında gösterilen not, örn. "Kurban Bayramına Özel" (tarih seçimi ve tarih tablosu). */
+  departureLabel?: string;
   /** Programın altında ekstra turlar + toplu alım paketi kutusu. icon: sehir | atv | tekne | piramit | nil */
   extraPackage?: { title: string; items: { text: string; price: string; icon: string }[]; regularPrice: string; packageLabel: string; packagePrice: string };
   /** Arama motorları için sayfa başlığı ve açıklaması (yoksa tur adı ve özeti kullanılır). */

@@ -27,7 +27,7 @@ export function DepartureTable({ tour, seats }: { tour: Tour; seats: Record<stri
             const left = seats[d] ?? 0;
             return (
               <tr key={d}>
-                <td className="p-3 font-semibold text-navy">{formatDateRange(d, tour.days)}</td>
+                <td className="p-3 font-semibold text-navy">{formatDateRange(d, tour.days)}{tour.departureLabel && <span className="ml-2 inline-block rounded-full bg-action/10 px-2 py-0.5 text-xs font-bold text-action-dark ring-1 ring-action/25">{tour.departureLabel}</span>}</td>
                 <td className="p-3 font-bold text-action">{tourPrice(tour)}</td>
                 <td className="p-3">{left === 0 ? <span className="font-semibold text-slate-500">Kontenjan doldu</span> : left <= 5 ? <span className="font-semibold text-rose-600">Son {left} kişi!</span> : <span className="text-emerald-700">{left} kişilik yer var</span>}</td>
                 <td className="p-3 text-right"><button type="button" disabled={left === 0} onClick={() => choose(d)} className="min-h-10 rounded-lg bg-navy px-4 text-xs font-bold text-white hover:bg-navy-light disabled:opacity-40">Bu Tarihi Seç</button></td>
