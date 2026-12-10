@@ -26,6 +26,7 @@ import { actionButton } from "@/components/shared/styles";
 import { cn } from "@/lib/utils";
 import { getTourPhotos } from "@/data/tour-images";
 import { ExtraPackage } from "@/components/tours/ExtraPackage";
+import { SendProgram } from "@/components/tours/SendProgram";
 
 export const dynamic = "force-dynamic"; // kalan kontenjan veritabanından okunur
 export function generateStaticParams() {
@@ -176,6 +177,7 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
           </section>
 
           {tour.extraPackage && <ExtraPackage pkg={tour.extraPackage} />}
+          {!rental && <SendProgram slug={tour.slug} />}
 
           <section id="dahil" aria-labelledby="dahil-b" className="grid scroll-mt-44 gap-4 md:grid-cols-2">
             <div className="rounded-2xl border bg-white p-5">

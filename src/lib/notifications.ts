@@ -4,7 +4,7 @@ import { getCompany } from "./site-settings";
 import { siteBase } from "./mail";
 import { formatTourDate } from "./passenger-export";
 import { isOptedOut, optoutSet } from "./optout";
-import { sendWhatsApp, waConfig } from "./whatsapp";
+import { sendWhatsApp, sendWhatsAppDocument, waConfig } from "./whatsapp";
 import { OPTOUT_NOTE, firstName, normalizePhone, paymentSms, paymentWhatsAppParams, renderTemplate, type MessageVars } from "./notify-text";
 
 /**
@@ -95,6 +95,28 @@ export async function notifyCustomerSms(phoneRaw: string, text: string, kind: st
     if (!phone || !activeChannels().includes("sms")) return;
     logMsg("sms", kind, phone, await sendSms(phone, text), { code, preview: text });
   } catch (e) { console.error("[bildirim] SMS hatası:", e instanceof Error ? e.message : e); }
+}
+
+/**
+ * Tur sayfasındaki "Tur programını telefonuma gönder": WhatsApp'tan Word belgesi (WHATSAPP_TEMPLATE_PROGRAM onaylı belge şablonu gerekir),
+ * SMS'ten belgenin indirme bağlantısı gider. Gönderilen kanalları döndürür; hiçbir kanal tanımlı değilse boş dizi.
+ */
+export async function sendTourProgram(phoneRaw: string, tour: { slug: string; title: string; filename: string }): Promise<{ sent: Channel[]; blocked: boolean }> {
+  const phone = normalizePhone(phoneRaw);
+  if (!phone) return { sent: [], blocked: false };
+  if (isOptedOut(phone)) return { sent: [], blocked: true };
+  const link = `${siteBase()}/api/tur-programi/${tour.slug}`;
+  const agency = getCompany().agencyName;
+  const sent: Channel[] = [];
+  for (const ch of activeChannels()) {
+    if (ch === "whatsapp" && !wa()?.tplProgram && process.env.NOTIFY_MODE !== "test") continue;
+    const text = `${agency}: ${tour.title.slice(0, 80)} tur programı (Word): ${link}`;
+    const res = ch === "sms" ? await sendSms(phone, text) : await sendWhatsAppDocument(phone, wa()?.tplProgram ?? "", { link, filename: tour.filename }, [tour.title]);
+    const st = logMsg(ch, "program", phone, res, { preview: text });
+    if (st === "gonderildi" || st === "simulasyon") sent.push(ch);
+    else if (st === "hata") console.error(`[bildirim] tur programı ${ch} hatası:`, "error" in res ? res.error : "");
+  }
+  return { sent, blocked: false };
 }
 
 // ---- Toplu bilgilendirme (yönetim) ----

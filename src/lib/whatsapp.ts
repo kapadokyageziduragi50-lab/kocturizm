@@ -9,7 +9,7 @@ export const REPLY_ONAY = "Mesaj listesine yeniden eklendiniz. Teşekkür ederiz
 
 const testMode = () => process.env.NOTIFY_MODE === "test";
 export const waConfig = () => (process.env.WHATSAPP_TOKEN && process.env.WHATSAPP_PHONE_NUMBER_ID
-  ? { token: process.env.WHATSAPP_TOKEN, phoneId: process.env.WHATSAPP_PHONE_NUMBER_ID, lang: process.env.WHATSAPP_TEMPLATE_LANG ?? "tr", tplPayment: process.env.WHATSAPP_TEMPLATE_PAYMENT ?? "", tplBulk: process.env.WHATSAPP_TEMPLATE_BULK ?? "" }
+  ? { token: process.env.WHATSAPP_TOKEN, phoneId: process.env.WHATSAPP_PHONE_NUMBER_ID, lang: process.env.WHATSAPP_TEMPLATE_LANG ?? "tr", tplPayment: process.env.WHATSAPP_TEMPLATE_PAYMENT ?? "", tplBulk: process.env.WHATSAPP_TEMPLATE_BULK ?? "", tplProgram: process.env.WHATSAPP_TEMPLATE_PROGRAM ?? "" }
   : null);
 
 export interface WaResult { ok: boolean; id?: string; error?: string; blocked?: boolean }
@@ -40,6 +40,21 @@ export async function sendWhatsApp(phone: string, template: string, params: stri
   if (!c) return { ok: false, error: "WhatsApp tanımlı değil" };
   if (!template) return { ok: false, error: "WhatsApp şablon adı tanımlı değil" };
   return call(c.phoneId, c.token, { to: p, type: "template", template: { name: template, language: { code: c.lang }, components: [{ type: "body", parameters: params.map((text) => ({ type: "text", text: waParam(text) })) }] } });
+}
+
+/**
+ * Belge başlıklı onaylı şablonla dosya gönderir (ör. tur programı .docx). Meta dosyayı `link` adresinden kendisi indirir, bu yüzden adres internetten erişilebilir olmalıdır.
+ * Numara "RED" listesindeyse istek yapılmaz.
+ */
+export async function sendWhatsAppDocument(phone: string, template: string, doc: { link: string; filename: string }, params: string[]): Promise<WaResult> {
+  const p = normalizePhone(phone);
+  if (!p) return { ok: false, error: "Geçersiz telefon" };
+  if (isOptedOut(p)) return { ok: false, blocked: true, error: "Kara listede (RED)" };
+  if (testMode()) return { ok: true, id: "test" };
+  const c = waConfig();
+  if (!c) return { ok: false, error: "WhatsApp tanımlı değil" };
+  if (!template) return { ok: false, error: "WhatsApp şablon adı tanımlı değil" };
+  return call(c.phoneId, c.token, { to: p, type: "template", template: { name: template, language: { code: c.lang }, components: [{ type: "header", parameters: [{ type: "document", document: { link: doc.link, filename: doc.filename } }] }, { type: "body", parameters: params.map((text) => ({ type: "text", text: waParam(text) })) }] } });
 }
 
 /** Müşterinin az önce yazdığı konuşma penceresinde (24 saat) serbest metin yanıtı — yalnızca RED/ONAY yanıtları için; liste denetimi yapmaz. */
