@@ -1153,6 +1153,7 @@
       "regularPrice": "335 USD",
       "packageLabel": "Avantajlı Toplu Alım Paketi",
       "packagePrice": "305 USD"
-    }
+    },
+    "hideCapacity": true
   }
 ]

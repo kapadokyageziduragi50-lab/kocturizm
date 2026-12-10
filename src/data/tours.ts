@@ -64,6 +64,8 @@ export interface Tour {
   lodgingTitle?: string;
   /** Konaklama kutusunda otel metnini gizler (başlık ve kontenjan kalır). */
   hideHotelText?: boolean;
+  /** Konaklama kutusundaki "Kontenjan" satırını gizler. */
+  hideCapacity?: boolean;
   /** Yalnızca kendi çıkış şehri sayfasında (/turlar?sehir=…) listelenir; tüm turlar, ana sayfa ve benzer turlarda görünmez. */
   cityOnly?: boolean;
   /** Programın altında ekstra turlar + toplu alım paketi kutusu. icon: sehir | atv | tekne | piramit | nil */
