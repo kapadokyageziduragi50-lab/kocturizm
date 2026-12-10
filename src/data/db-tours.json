@@ -1411,7 +1411,12 @@
         "description": "Niğkoç Turizm ayrıcalığıyla düzenlenen Niğde çıkışlı günübirlik Ankara turu ile Türkiye Cumhuriyeti'nin başkentini keşfediyor, Cumhuriyet tarihimizin en önemli yapılarını ziyaret ediyor ve Ankara'nın birbirinden özel noktalarında keyifli bir gün geçiriyoruz.\n\nAnkara kültür turumuzun ilk durağında, Cumhuriyetimizin kurucusu Gazi Mustafa Kemal Atatürk'ün ebedi istirahatgâhı Anıtkabir'i ziyaret ediyoruz. Türk milletinin bağımsızlık mücadelesini ve Cumhuriyetimizin kuruluş ruhunu en derinden hissedeceğimiz bu anlamlı ziyaretin ardından, tarihimizin en önemli kararlarının alındığı I. ve II. Türkiye Büyük Millet Meclisi binalarını (Kurtuluş Savaşı Müzesi) keşfediyoruz. Millî Mücadele yıllarının izlerini taşıyan bu tarihi mekânlarda Cumhuriyetimizin hangi şartlarda ve fedakârlıklarla kurulduğuna yakından tanıklık ediyoruz.\n\nKültür ve tarih yolculuğumuza, Türkiye'nin yakın siyasi ve toplumsal tarihine ışık tutan Ulucanlar Cezaevi Müzesi ile devam ediyoruz. Geçmişin izlerini ve yaşanmışlıklarını yerinde keşfettikten sonra Ankara gezimize keyifli molalarla devam ediyoruz.\n\nAlışveriş ve serbest zaman için Nata Vega Outlet ziyaretimizi gerçekleştiriyor, ardından Aqua Vega Akvaryum'da su altı dünyasının büyüleyici atmosferini keşfediyoruz. Etkileyici akvaryum tüneli ve birbirinden farklı deniz canlılarıyla günümüze eğlenceli ve unutulmaz anılar ekliyoruz.\n\nTarihi, kültürü, alışverişi ve eğlenceyi bir araya getiren Niğde çıkışlı Ankara turumuzda siz de yerinizi alın!"
       }
     ],
-    "included": [],
+    "included": [
+      "Gidiş Dönüş Ulaşım",
+      "Araç İçi Rehberlik",
+      "Profesyonel Kokartlı Tur Rehberi",
+      "Araç İçi Simit, Poğaça, Çay, Kahve İkramı"
+    ],
     "excluded": [],
     "hotel": "",
     "cancellationPolicy": "Hareketten 30 gün ve öncesinde iptalde ücretin %90'ı, 29-15 gün arası %60'ı, 14-7 gün arası %30'u iade edilir; son 7 günde iade yapılmaz. Asgari katılımcı sayısına ulaşılamazsa tur, en geç 20 gün önce bildirilerek iptal edilir ve ücretin tamamı iade edilir.",
