@@ -33,7 +33,7 @@ export function TourInfoAndFaq({ tour, hideInfo = false }: { tour: Tour; hideInf
     ...(rental ? [] : [{ q: "Tura kimler katılabilir?", a: "Her yaştan misafir katılabilir. Sağlık durumunuzla ilgili kısıtlamalar için rezervasyon sırasında temsilcimize bilgi verin." }]),
     { q: "Ödemeyi nasıl yapabilirim?", a: "Rezervasyon talebinden sonra temsilcimiz sözleşmeyi ve ödeme seçeneklerini sizinle paylaşır." },
     { q: "Program değişebilir mi?", a: "Hava, yol ve resmi kurum koşulları nedeniyle durakların sırası değişebilir; içerik ve kalite korunur." },
-    { q: "Minimum kişi sayısına ulaşılmazsa?", a: rental ? "Kişi sayısına uygun olarak otobüs ayarlanmaktadır." : `Asgari katılımcı sayısı ${tour.minPeople} kişidir. Ulaşılamazsa tur en geç ${tour.cancelNoticeDays ?? 20} gün önce bildirilerek iptal edilir, Acenta tarafından yapılan iptallerde ücretin tamamı iade edilir.` },
+    { q: "Minimum kişi sayısına ulaşılmazsa?", a: rental ? "Kişi sayısına uygun olarak otobüs ayarlanmaktadır." : `${tour.hideCapacity ? "Asgari katılımcı sayısına ulaşılamazsa" : `Asgari katılımcı sayısı ${tour.minPeople} kişidir. Ulaşılamazsa`} tur en geç ${tour.cancelNoticeDays ?? 20} gün önce bildirilerek iptal edilir, Acenta tarafından yapılan iptallerde ücretin tamamı iade edilir.` },
   ];
   return (
     <>

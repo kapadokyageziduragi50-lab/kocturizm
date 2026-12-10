@@ -77,7 +77,7 @@ export function BookingPanel({ tour, seats, anchorId = "rezervasyon", instagram 
             : <Link href={`/rezervasyon/${tour.slug}?tarih=${date}&kisi=${people}${hotel !== null ? `&otel=${hotel}` : ""}`} className={cn(actionButton, "w-full")}>Rezervasyona Devam Et</Link>}
           <button type="button" onClick={() => { if (needHotel) { askHotel(); return; } addToCart({ slug: tour.slug, date, people }); setAdded(true); }} className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl border-2 border-navy text-sm font-bold text-navy hover:bg-navy/5"><ShoppingCart className="size-4" aria-hidden /> Sepete Ekle</button>
           {added && <p role="status" className="flex items-center justify-center gap-1 text-xs font-semibold text-emerald-700"><Check className="size-3.5" aria-hidden /> Sepete eklendi · <Link href="/sepetim" className="underline">Sepetim</Link></p>}</div>}
-      <p className="text-center text-[11px] text-slate-500">Asgari {tour.minPeople} kişi · Çocuk, yolcu bilgileri ve ödeme bir sonraki adımda · Kartla taksit veya havale/EFT</p>
+      <p className="text-center text-[11px] text-slate-500">{!tour.hideCapacity && `Asgari ${tour.minPeople} kişi · `}Çocuk, yolcu bilgileri ve ödeme bir sonraki adımda · Kartla taksit veya havale/EFT</p>
     </div>
   );
 }

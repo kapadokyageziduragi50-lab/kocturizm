@@ -224,7 +224,7 @@ export function BookingForm({ tour, seats, rates, online, initial }: { tour: Tou
             <p className="mt-1 text-[11px] text-slate-500">{currency === "TRY" ? "Taksit seçenekleri kartınızın bankasına göre ödeme formunda netleşir; vade farkı bankaya göre değişebilir." : "Yabancı para ile ödemelerde tek çekim yapılır."}</p>
           </div>
           <button type="submit" disabled={pending || locked || left === 0} className={cn(actionButton, "w-full")}>{pending ? "İşleniyor…" : mode === "online" ? "Ödemeye Geç" : "Rezervasyonu Tamamla"}</button>
-          <p className="flex items-center justify-center gap-1 text-center text-[11px] text-slate-500"><ShieldCheck className="size-3.5" aria-hidden /> Asgari {tour.minPeople} kişi · Kart bilgisi sitemizde tutulmaz</p>
+          <p className="flex items-center justify-center gap-1 text-center text-[11px] text-slate-500"><ShieldCheck className="size-3.5" aria-hidden /> {!tour.hideCapacity && `Asgari ${tour.minPeople} kişi · `}Kart bilgisi sitemizde tutulmaz</p>
         </div>
       </aside>
     </form>
