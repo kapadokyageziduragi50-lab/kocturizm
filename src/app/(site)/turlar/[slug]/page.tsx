@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AlertTriangle, Bus, Heart, CarFront, Fish, Motorbike, ExternalLink, Check, Clock, Hotel, MapPin, Sailboat, Star, Users, Waves, X } from "lucide-react";
+import { AlertTriangle, Bus, Heart, Route, CarFront, Fish, Motorbike, ExternalLink, Check, Clock, Hotel, MapPin, Sailboat, Star, Users, Waves, X } from "lucide-react";
 import { categories } from "@/data/tours";
 import { getRelatedTours, getTourBySlug, allSlugs } from "@/lib/tour-store";
 import { seatsMap } from "@/lib/seats";
@@ -186,6 +186,13 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
                 </li>
               ))}
             </ol>
+            {tour.routeUrl && /^https:\/\/(maps\.app\.goo\.gl|(www\.)?google\.[a-z.]+\/maps)\//.test(tour.routeUrl) && (
+              <a href={tour.routeUrl} target="_blank" rel="noopener noreferrer" className="mt-4 flex min-h-12 items-center gap-3 rounded-xl border-2 border-navy/15 bg-white p-4 text-sm font-bold text-navy shadow-sm hover:border-navy/40 hover:bg-slate-50">
+                <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-navy text-white"><Route className="size-5" aria-hidden /></span>
+                <span className="flex-1"><span className="block">Tur Güzergâhını Haritada Gör</span><span className="block text-xs font-medium text-slate-600">Google Haritalar’da açılır</span></span>
+                <ExternalLink className="size-4 shrink-0" aria-hidden />
+              </a>
+            )}
             {tour.programNote && (
               <p className="mt-4 flex items-center gap-3 rounded-xl border border-sky-200 bg-sky-50 p-4 text-sm font-semibold text-sky-900"><Bus className="size-5 shrink-0 text-sky-600" aria-hidden />{tour.programNote}</p>
             )}
