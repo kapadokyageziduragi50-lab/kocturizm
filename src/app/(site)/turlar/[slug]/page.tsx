@@ -69,6 +69,34 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
     offers: { "@type": "Offer", priceCurrency: "TRY", price: tour.price, availability: "https://schema.org/InStock" },
     ...(!rental && tour.reviewCount > 0 ? { aggregateRating: { "@type": "AggregateRating", ratingValue: tour.rating, reviewCount: tour.reviewCount } } : {}),
   };
+  const noticeBox = tour.importantNotice && tour.importantNotice.length > 0 ? (
+            <section id="onemli-bilgilendirme" aria-labelledby="onemli-b" className="scroll-mt-44">
+              <div className={cn("overflow-hidden rounded-2xl border-2 shadow-md", tour.importantNoticeTone === "orange" ? "border-action bg-action/10" : "border-amber-400 bg-amber-50")}>
+                <div className={cn("flex items-center gap-3 px-5 py-3", tour.importantNoticeTone === "orange" ? "bg-action text-white" : "bg-amber-400 text-amber-950")}>
+                  <AlertTriangle className={cn("size-6 shrink-0", tour.importantNoticeTone === "orange" && "animate-pulse")} aria-hidden />
+                  <h2 id="onemli-b" className="text-lg font-extrabold uppercase tracking-wide">{tour.importantNoticeTitle ?? "Tur Hakkında Önemli Bilgilendirme"}</h2>
+                </div>
+                {tour.importantNoticeIcons && tour.importantNoticeIcons.length > 0 && (
+                  <div className="flex flex-wrap justify-center gap-4 px-5 pt-5 sm:justify-start">
+                    {tour.importantNoticeIcons.map((k) => {
+                      const I = k === "plaj" ? Waves : Sailboat;
+                      return (
+                        <span key={k} className="flex flex-col items-center gap-1.5">
+                          <span className="inline-flex size-16 items-center justify-center rounded-full bg-action text-white shadow-lg ring-4 ring-action/20"><I className="size-8" aria-hidden /></span>
+                          <span className="text-xs font-extrabold uppercase tracking-wide text-action-dark">{k === "plaj" ? "Plajda Deniz Keyfi" : "Tekne Turu"}</span>
+                        </span>
+                      );
+                    })}
+                  </div>
+                )}
+                <ul className={cn("space-y-3 p-5 text-sm leading-relaxed", tour.importantNoticeTone === "orange" ? "text-slate-900" : "text-amber-950")}>
+                  {tour.importantNotice.map((t) => (
+                    <li key={t} className="flex gap-3"><span className={cn("mt-1.5 size-2 shrink-0 rounded-full", tour.importantNoticeTone === "orange" ? "bg-action" : "bg-amber-500")} aria-hidden /><span className={tour.importantNoticeTone === "orange" ? "text-base font-bold" : "font-semibold"}>{t}</span></li>
+                  ))}
+                </ul>
+              </div>
+            </section>
+  ) : null;
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 pb-28 lg:pb-10">
       <TrackView slug={tour.slug} />
@@ -103,34 +131,7 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
             </ul>
           </section>}
 
-          {tour.importantNotice && tour.importantNotice.length > 0 && (
-            <section id="onemli-bilgilendirme" aria-labelledby="onemli-b" className="scroll-mt-44">
-              <div className={cn("overflow-hidden rounded-2xl border-2 shadow-md", tour.importantNoticeTone === "orange" ? "border-action bg-action/10" : "border-amber-400 bg-amber-50")}>
-                <div className={cn("flex items-center gap-3 px-5 py-3", tour.importantNoticeTone === "orange" ? "bg-action text-white" : "bg-amber-400 text-amber-950")}>
-                  <AlertTriangle className={cn("size-6 shrink-0", tour.importantNoticeTone === "orange" && "animate-pulse")} aria-hidden />
-                  <h2 id="onemli-b" className="text-lg font-extrabold uppercase tracking-wide">{tour.importantNoticeTitle ?? "Tur Hakkında Önemli Bilgilendirme"}</h2>
-                </div>
-                {tour.importantNoticeIcons && tour.importantNoticeIcons.length > 0 && (
-                  <div className="flex flex-wrap justify-center gap-4 px-5 pt-5 sm:justify-start">
-                    {tour.importantNoticeIcons.map((k) => {
-                      const I = k === "plaj" ? Waves : Sailboat;
-                      return (
-                        <span key={k} className="flex flex-col items-center gap-1.5">
-                          <span className="inline-flex size-16 items-center justify-center rounded-full bg-action text-white shadow-lg ring-4 ring-action/20"><I className="size-8" aria-hidden /></span>
-                          <span className="text-xs font-extrabold uppercase tracking-wide text-action-dark">{k === "plaj" ? "Plajda Deniz Keyfi" : "Tekne Turu"}</span>
-                        </span>
-                      );
-                    })}
-                  </div>
-                )}
-                <ul className={cn("space-y-3 p-5 text-sm leading-relaxed", tour.importantNoticeTone === "orange" ? "text-slate-900" : "text-amber-950")}>
-                  {tour.importantNotice.map((t) => (
-                    <li key={t} className="flex gap-3"><span className={cn("mt-1.5 size-2 shrink-0 rounded-full", tour.importantNoticeTone === "orange" ? "bg-action" : "bg-amber-500")} aria-hidden /><span className={tour.importantNoticeTone === "orange" ? "text-base font-bold" : "font-semibold"}>{t}</span></li>
-                  ))}
-                </ul>
-              </div>
-            </section>
-          )}
+          {!tour.importantNoticeAfterDates && noticeBox}
           {timedPoints.length > 0 && (
             <section id="hareket-noktalari" aria-labelledby="hareket-b" className="scroll-mt-44">
               <h2 id="hareket-b" className={h2}>{tour.boardingTitle ?? "Tur Hareket Noktaları"}</h2>
@@ -200,6 +201,7 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
             <h2 id="tarihler-b" className={h2}>Hareket Tarihleri ve Kontenjan</h2>
             <DepartureTable tour={tour} seats={seats} />
           </section>}
+          {tour.importantNoticeAfterDates && noticeBox}
 
           {!rental && <section id="sozlesme" aria-labelledby="sozlesme-b" className="scroll-mt-44 rounded-2xl border-2 border-navy/15 bg-slate-50 p-5">
             <h2 id="sozlesme-b" className="mb-3 flex items-center gap-2 text-lg font-extrabold text-navy"><ShieldCheck className="size-5" aria-hidden /> Paket Tur Sözleşmesi ve Ön Bilgilendirme</h2>

@@ -76,6 +76,8 @@ export interface Tour {
   seoKeywords?: string[];
   /** Önemli bilgilendirme kutusunun başlığı (varsayılan "Tur Hakkında Önemli Bilgilendirme"). */
   importantNoticeTitle?: string;
+  /** Önemli bilgilendirme kutusunu hareket tarihleri tablosunun altında gösterir. */
+  importantNoticeAfterDates?: boolean;
   /** Önemli bilgilendirme kutusunda gösterilecek büyük simgeler. */
   importantNoticeIcons?: ("plaj" | "tekne")[];
   /** "Tur Öne Çıkanlar" maddelerinde onay işareti yerine konum simgesi */
