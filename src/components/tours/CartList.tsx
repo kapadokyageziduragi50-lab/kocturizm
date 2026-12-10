@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Minus, Plus, ShoppingCart, Trash2 } from "lucide-react";
 import type { Tour } from "@/data/tours";
 import { clearCart, removeFromCart, setCartPeople, useCart, type CartItem } from "@/lib/cart";
-import { formatDate, formatPrice } from "@/lib/format";
+import { formatDate, formatPrice, tourPrice } from "@/lib/format";
 import { actionButton } from "@/components/shared/styles";
 import { TourImage } from "@/components/shared/TourImage";
 
@@ -32,7 +32,7 @@ export function CartList({ tours }: { tours: Tour[] }) {
               <TourImage category={t.category} label={t.title} slug={t.slug} className="h-36 w-full shrink-0 rounded-xl sm:h-28 sm:w-40" sizes="160px" />
               <div className="flex min-w-0 flex-1 flex-col gap-2">
                 <Link href={`/turlar/${t.slug}`} className="line-clamp-2 font-bold text-navy hover:underline">{t.title}</Link>
-                <p className="text-sm text-slate-600">{formatDate(i.date)} · {formatPrice(t.price)} / {t.priceUnit ?? "kişi"}</p>
+                <p className="text-sm text-slate-600">{formatDate(i.date)} · {tourPrice(t)} / {t.priceUnit ?? "kişi"}</p>
                 {!valid && <p role="alert" className="rounded-lg bg-amber-50 p-2 text-xs font-semibold text-amber-900">Bu tarih artık satışta değil. Tur sayfasından yeni bir tarih seçin.</p>}
                 <div className="mt-auto flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-2" role="group" aria-label="Kişi sayısı">
@@ -40,7 +40,7 @@ export function CartList({ tours }: { tours: Tour[] }) {
                     <span className="min-w-8 text-center font-semibold" aria-live="polite">{i.people}</span>
                     <button type="button" aria-label="Artır" disabled={i.people >= max} onClick={() => setCartPeople(i, i.people + 1)} className="inline-flex size-11 items-center justify-center rounded-full bg-slate-100 disabled:opacity-40"><Plus className="size-4" /></button>
                   </div>
-                  <p className="text-lg font-extrabold text-action">{formatPrice(t.price * i.people)}</p>
+                  <p className="text-lg font-extrabold text-action">{tourPrice(t, i.people)}</p>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {valid && <Link href={`/rezervasyon/${t.slug}?tarih=${i.date}&kisi=${i.people}`} className={`${actionButton} h-11 px-5 text-sm`}>Rezervasyonu Tamamla</Link>}

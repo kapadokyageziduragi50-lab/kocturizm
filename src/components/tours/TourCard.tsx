@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Clock, MapPin, Star } from "lucide-react";
 import type { Tour } from "@/data/tours";
-import { durationLabel, formatPrice, formatShortDate } from "@/lib/format";
+import { durationLabel, formatPrice, tourPrice, formatShortDate } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { TourImage } from "@/components/shared/TourImage";
 import { TransportBadge } from "@/components/shared/TransportBadge";
@@ -30,7 +30,7 @@ export function TourCard({ tour, layout = "grid" }: { tour: Tour; layout?: "grid
           <div className="mt-auto flex items-end justify-between border-t pt-3">
             <div>
               {tour.oldPrice && <p className="text-xs text-slate-400 line-through">{formatPrice(tour.oldPrice)}</p>}
-              <p className="text-xl font-extrabold text-action">{formatPrice(tour.price)}</p>
+              <p className="text-xl font-extrabold text-action">{tourPrice(tour)}</p>
               <p className="text-[11px] text-slate-500">{tour.priceUnit ?? "kişi başı"}, KDV dahil</p>
             </div>
             <span className="rounded-lg bg-navy px-3 py-2 text-xs font-semibold text-white">{tour.category === "kiralama" ? "Kirala" : "İncele"}</span>

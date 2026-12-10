@@ -14,7 +14,7 @@ import { DepartureTable } from "@/components/tours/DepartureTable";
 import { ShareButtons } from "@/components/tours/ShareButtons";
 import { RealReviews } from "@/components/tours/RealReviews";
 import { TourReviews, TourInfoAndFaq } from "@/components/tours/TourExtras";
-import { durationLabel, formatPrice } from "@/lib/format";
+import { durationLabel, tourPrice } from "@/lib/format";
 import { TransportBadge } from "@/components/shared/TransportBadge";
 import { TursabBadge } from "@/components/shared/TursabBadge";
 import { BookingPanel } from "@/components/tours/BookingPanel";
@@ -235,7 +235,7 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
       {/* Mobil: rezervasyon formu + sabit alt çubuk */}
       <div className="mt-10 lg:hidden">{rental ? <RentalQuote tour={tour} telefon={getCompany().kiralamaTelefon} /> : <BookingPanel tour={tour} seats={seats} instagram={getCompany().instagram} facebook={getCompany().facebook} />}</div>
       <div className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-3 border-t bg-white px-4 py-3 shadow-[0_-4px_16px_rgba(0,0,0,.08)] lg:hidden">
-        <div><p className="text-[11px] text-slate-500">{tour.priceUnit ?? "kişi başı"}</p><p className="text-xl font-extrabold text-action">{formatPrice(tour.price)}</p></div>
+        <div><p className="text-[11px] text-slate-500">{tour.priceUnit ?? "kişi başı"}</p><p className="text-xl font-extrabold text-action">{tourPrice(tour)}</p></div>
         <a href={rental ? "#teklif" : "#rezervasyon"} className={cn(actionButton, "px-8")}>{rental ? "Teklif Al" : "Rezervasyon Yap"}</a>
       </div>
     </div>

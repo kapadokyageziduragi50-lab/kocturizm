@@ -1,3 +1,7 @@
+/** Tur fiyatı etiketi: turda sabit Euro fiyatı (priceEur) varsa "€579", yoksa TL. n = kişi sayısı çarpanı. */
+export const tourPrice = (t: { price: number; priceEur?: number }, n = 1) =>
+  t.priceEur ? `€${new Intl.NumberFormat("tr-TR").format(t.priceEur * n)}` : formatPrice(t.price * n);
+
 export const formatPrice = (n: number) =>
   `₺${new Intl.NumberFormat("tr-TR").format(n)}`;
 

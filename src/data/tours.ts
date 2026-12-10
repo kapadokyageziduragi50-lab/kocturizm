@@ -68,6 +68,8 @@ export interface Tour {
   hideCapacity?: boolean;
   /** Yalnızca kendi çıkış şehri sayfasında (/turlar?sehir=…) listelenir; tüm turlar, ana sayfa ve benzer turlarda görünmez. */
   cityOnly?: boolean;
+  /** Sabit Euro fiyatı (kişi başı): sayfada ve kartlarda bu gösterilir; `price` bunun TL karşılığıdır (ödeme TL hesaplanır). */
+  priceEur?: number;
   /** Programın altında ekstra turlar + toplu alım paketi kutusu. icon: sehir | atv | tekne | piramit | nil */
   extraPackage?: { title: string; items: { text: string; price: string; icon: string }[]; regularPrice: string; packageLabel: string; packagePrice: string };
   /** Arama motorları için sayfa başlığı ve açıklaması (yoksa tur adı ve özeti kullanılır). */

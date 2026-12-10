@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { Check, Minus, Plus, ShoppingCart } from "lucide-react";
 import { addToCart } from "@/lib/cart";
 import type { Tour } from "@/data/tours";
-import { formatDate, formatPrice } from "@/lib/format";
+import { formatDate, formatPrice, tourPrice } from "@/lib/format";
 import { actionButton } from "@/components/shared/styles";
 import { cn } from "@/lib/utils";
 
@@ -31,7 +31,7 @@ export function BookingPanel({ tour, seats, anchorId = "rezervasyon", instagram 
     <div id={anchorId} className="space-y-4 rounded-2xl border bg-white p-5 shadow-lg">
       <div>
         {tour.oldPrice && <p className="text-sm text-slate-400 line-through">{formatPrice(tour.oldPrice)}</p>}
-        <p className="text-3xl font-extrabold text-action">{formatPrice(tour.price)} <span className="text-sm font-medium text-slate-500">/ {tour.priceUnit ?? "kişi"}</span></p>
+        <p className="text-3xl font-extrabold text-action">{tourPrice(tour)} <span className="text-sm font-medium text-slate-500">/ {tour.priceUnit ?? "kişi"}</span></p>
       </div>
       {tour.extraInfo?.priceBox && (
         <div className="rounded-xl border-2 border-action/40 bg-action/10 p-3">
@@ -62,7 +62,7 @@ export function BookingPanel({ tour, seats, anchorId = "rezervasyon", instagram 
           <button type="button" aria-label="Artır" disabled={people >= max} onClick={() => setWanted(people + 1)} className="inline-flex size-11 touch-manipulation items-center justify-center rounded-full bg-slate-100 active:bg-slate-200 disabled:opacity-40 sm:size-9"><Plus className="size-4" /></button>
         </div>
       </div>
-      <div className="flex justify-between border-t pt-3 text-sm"><span className="text-slate-600">Tahmini toplam (KDV dahil)</span><strong className="text-lg text-navy">{formatPrice(tour.price * people)}</strong></div>
+      <div className="flex justify-between border-t pt-3 text-sm"><span className="text-slate-600">Tahmini toplam (KDV dahil)</span><strong className="text-lg text-navy">{tourPrice(tour, people)}</strong></div>
       {left === 0 ? <span className={cn(actionButton, "w-full cursor-not-allowed opacity-50")} aria-disabled>Kontenjan dolu</span>
         : <div className="space-y-2"><Link href={`/rezervasyon/${tour.slug}?tarih=${date}&kisi=${people}`} className={cn(actionButton, "w-full")}>Rezervasyona Devam Et</Link>
           <button type="button" onClick={() => { addToCart({ slug: tour.slug, date, people }); setAdded(true); }} className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl border-2 border-navy text-sm font-bold text-navy hover:bg-navy/5"><ShoppingCart className="size-4" aria-hidden /> Sepete Ekle</button>
