@@ -51,6 +51,7 @@ const bySlug: Record<string, Photo[]> = {
     p("eskisehir-kanal-kopru", "Kanal boyunda yeşil köprü ve tekne"),
   ],
   "nevsehir-kalkisli-eskisehir-turu": [
+    p("nevsehir-eskisehir-kapak", "Odunpazarı’nda rengârenk tarihî evler ve Arnavut kaldırımlı sokak, Eskişehir"),
     p("eskisehir-kapak", "Eskişehir Sazova Parkı'nda mavi kuleli Masal Şatosu"),
     p("eskisehir-odunpazari", "Odunpazarı'nda renkli cumbalı tarihi evler ve arnavut kaldırımlı sokak"),
     p("eskisehir-porsuk", "Porsuk Çayı'nda gondol ve tekne turu"),
