@@ -38,7 +38,7 @@ export function BookingPanel({ tour, seats, anchorId = "rezervasyon", instagram 
     <div id={anchorId} className="space-y-4 rounded-2xl border bg-white p-5 shadow-lg">
       <div>
         {tour.oldPrice && <p className="text-sm text-slate-400 line-through">{formatPrice(tour.oldPrice)}</p>}
-        <p className="text-3xl font-extrabold text-action">{hotels.length > 0 && <span className="block text-xs font-semibold uppercase tracking-wide text-slate-500">başlayan fiyatlarla</span>}{tourPrice(tour)} <span className="text-sm font-medium text-slate-500">/ {tour.priceUnit ?? "kişi"}</span></p>
+        <p className="text-3xl font-extrabold text-action">{hotels.length > 0 && <span className="block text-xs font-semibold uppercase tracking-wide text-slate-500">başlayan fiyatlarla</span>}{tourPrice(tour)} <span className="text-sm font-medium text-slate-500">/ {tour.priceUnit ?? "kişi başı"}</span></p>
       </div>
       {tour.extraInfo?.priceBox && (
         <div className="rounded-xl border-2 border-action/40 bg-action/10 p-3">

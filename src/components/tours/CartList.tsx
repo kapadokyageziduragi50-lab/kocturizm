@@ -32,7 +32,7 @@ export function CartList({ tours }: { tours: Tour[] }) {
               <TourImage category={t.category} label={t.title} slug={t.slug} className="h-36 w-full shrink-0 rounded-xl sm:h-28 sm:w-40" sizes="160px" />
               <div className="flex min-w-0 flex-1 flex-col gap-2">
                 <Link href={`/turlar/${t.slug}`} className="line-clamp-2 font-bold text-navy hover:underline">{t.title}</Link>
-                <p className="text-sm text-slate-600">{formatDate(i.date)} · {tourPrice(t)} / {t.priceUnit ?? "kişi"}</p>
+                <p className="text-sm text-slate-600">{formatDate(i.date)} · {tourPrice(t)} / {t.priceUnit ?? "kişi başı"}</p>
                 {!valid && <p role="alert" className="rounded-lg bg-amber-50 p-2 text-xs font-semibold text-amber-900">Bu tarih artık satışta değil. Tur sayfasından yeni bir tarih seçin.</p>}
                 <div className="mt-auto flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-2" role="group" aria-label="Kişi sayısı">
