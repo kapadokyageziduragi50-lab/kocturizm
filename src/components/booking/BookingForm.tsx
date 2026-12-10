@@ -110,7 +110,7 @@ export function BookingForm({ tour, seats, rates, online, initial }: { tour: Tou
                   {tour.departures.map((d) => <option key={d} value={d} disabled={(seats[d] ?? 0) === 0}>{formatDateRange(d, tour.days)}{(seats[d] ?? 0) === 0 ? " (dolu)" : ` · ${seats[d]} koltuk`}</option>)}
                 </select>
                 {left > 0 && left <= 5 && <p className="mt-1 text-xs font-semibold text-rose-600">Bu tarihte son {left} kişilik yer kaldı!</p>}
-                {hotels.length > 0 && <HotelPicker options={hotels} value={hotel} onChange={setHotel} single={rooms && room === "single"} className="mt-3" />}
+                {hotels.length > 0 && <HotelPicker options={hotels} value={hotel} onChange={setHotel} single={rooms && room === "single"} openKey={date} className="mt-3" />}
               </div>
               <Stepper label="Yetişkin" value={adults} min={1} max={Math.max(1, maxTotal - children)} onChange={setAdults} />
               <Stepper label={`Çocuk (${tour.childAges ?? "2-12"} yaş)`} value={children} min={0} max={Math.max(0, maxTotal - adults)} onChange={setChildren} />
