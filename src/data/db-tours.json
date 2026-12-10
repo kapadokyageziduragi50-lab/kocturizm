@@ -1417,7 +1417,11 @@
       "Profesyonel Kokartlı Tur Rehberi",
       "Araç İçi Simit, Poğaça, Çay, Kahve İkramı"
     ],
-    "excluded": [],
+    "excluded": [
+      "Meclis Giriş Ücreti (Müze Kart 200₺)",
+      "Ulucanlar Cezaevi Müzesi Giriş Ücreti (Öğrenci 50₺ / Tam 100₺)",
+      "Aqua Vega Akvaryum Giriş Ücreti"
+    ],
     "hotel": "",
     "cancellationPolicy": "Hareketten 30 gün ve öncesinde iptalde ücretin %90'ı, 29-15 gün arası %60'ı, 14-7 gün arası %30'u iade edilir; son 7 günde iade yapılmaz. Asgari katılımcı sayısına ulaşılamazsa tur, en geç 20 gün önce bildirilerek iptal edilir ve ücretin tamamı iade edilir.",
     "boardingPoints": [
