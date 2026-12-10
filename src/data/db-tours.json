@@ -1112,7 +1112,14 @@
         "description": "Sabah kahvaltımızın ardından Serbest zaman. Rehberimizin belirleyeceği saate Kahire Havalimanına Transferimiz gerçekleşiyor. Havalimanına varışın ardından Bilet, bagaj ve uçuş işlemlerinin ardından Ajet Havayolları Charter Seferi ile gece saat 22:00’te Çukurova’ya hareket. Rahat ve konforlu bir uçuşun ardından saat 00:40’ta Çukurova Havalimanına varış ve turumuzun sonu. Bir sonraki turumuz da görüşmek dileğiyle"
       }
     ],
-    "included": [],
+    "included": [
+      "Ajet Hava Yolları ile Çukurova – Sharm // Kahire – Çukurova Havalimanı gidiş dönüş uçak biletleri",
+      "1 gece 4* Pyramid Front Hotel vb. oda & kahvaltı konseptinde Kahire’de konaklama",
+      "Sharm’da 3 gece seçilecek otel kategorisinde her şey dahil konseptinde konaklama",
+      "Kahire – Sharm arası transfer",
+      "Havalimanı transferleri",
+      "Türkçe rehberlik hizmeti"
+    ],
     "excluded": [],
     "hotel": "Sharm El Sheikh’te 3 gece, Kahire’de 1 gece otel konaklaması",
     "cancellationPolicy": "Hareketten 30 gün ve öncesinde iptalde ücretin %90'ı, 29-15 gün arası %60'ı, 14-7 gün arası %30'u iade edilir; son 7 günde iade yapılmaz. Asgari katılımcı sayısına ulaşılamazsa tur, en geç 20 gün önce bildirilerek iptal edilir ve ücretin tamamı iade edilir.",
