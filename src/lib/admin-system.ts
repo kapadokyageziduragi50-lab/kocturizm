@@ -30,7 +30,7 @@ export async function anonymizeCustomer(formData: FormData) {
   if (active > 0) return back("hata=" + encodeURIComponent("Hareketi henüz gerçekleşmemiş aktif rezervasyon var; önce iptal edin veya tamamlanmasını bekleyin."));
   const rows = all<{ id: number; email: string; user_id: number | null }>("SELECT id, email, user_id FROM reservations WHERE phone = ?", phone);
   const emails = [...new Set(rows.map((r) => r.email))];
-  for (const r of rows) run("UPDATE reservations SET name = 'Anonim', phone = ?, email = 'anonim@silindi.invalid', id_no_enc = NULL, id_type = NULL, passengers = NULL, note = NULL, cancel_reason = NULL, anonymized = 1, user_id = NULL WHERE id = ?", `anon${r.id}`, r.id);
+  for (const r of rows) run("UPDATE reservations SET name = 'Anonim', phone = ?, email = 'anonim@silindi.invalid', id_no_enc = NULL, lead_tc_enc = NULL, id_type = NULL, passengers = NULL, note = NULL, cancel_reason = NULL, anonymized = 1, user_id = NULL WHERE id = ?", `anon${r.id}`, r.id);
   for (const e of emails) {
     run("DELETE FROM subscribers WHERE email = ?", e);
     run("DELETE FROM messages WHERE email = ?", e);

@@ -107,7 +107,7 @@ export default async function ReservationAdminPage({ params, searchParams }: Pag
             </Card>
           )}
           <Card title={`Yolcular (${pax.length})`}>
-            <ul className="divide-y">{pax.map((p, i) => <li key={i} className="flex flex-wrap items-center justify-between gap-2 p-4 text-sm"><span className="font-semibold text-navy">{p.name}{i === 0 && <span className="ml-2 text-xs font-normal text-slate-500">(iletişim kişisi)</span>}</span><span className="text-right"><span className="font-mono">{p.type === "pasaport" ? "Pasaport" : "T.C."}: {p.id}</span>{p.dob && <span className="block text-xs text-slate-500">Doğum: {p.dob}</span>}</span></li>)}</ul>
+            <ul className="divide-y">{pax.map((p, i) => <li key={i} className="flex flex-wrap items-center justify-between gap-2 p-4 text-sm"><span className="font-semibold text-navy">{p.name}{i === 0 && <span className="ml-2 text-xs font-normal text-slate-500">(iletişim kişisi)</span>}</span><span className="text-right"><span className="font-mono">{p.type === "pasaport" ? "Pasaport" : "T.C."}: {p.id}</span>{i === 0 && r.lead_tc_enc && <span className="block font-mono">T.C.: {idText(r.lead_tc_enc)}</span>}{p.dob && <span className="block text-xs text-slate-500">Doğum: {p.dob}</span>}</span></li>)}</ul>
             {can(adm.role, "kimlik") && <div className="border-t p-3 text-right">{reveal ? <Link href={`/yonetim/rezervasyonlar/${r.code}`} className="text-sm font-semibold text-navy underline">Maskele</Link> : <Link href={`/yonetim/rezervasyonlar/${r.code}?goster=1`} className="text-sm font-semibold text-navy underline">Kimlik numaralarını göster (kayda alınır)</Link>}</div>}
           </Card>
         </div>

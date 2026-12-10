@@ -64,6 +64,7 @@ export function BookingForm({ tour, seats, rates, online, initial }: { tour: Tou
   const [mode, setMode] = useState<"online" | "havale">(online ? "online" : "havale");
   const [pax, setPax] = useState<P[]>([]);
   const [contact, setContact] = useState({ tel: "", eposta: "", boarding: "" });
+  const [leadTc, setLeadTc] = useState("");
   const [okContract, setOkContract] = useState(false);
   const [okKvkk, setOkKvkk] = useState(false);
   const [error, setError] = useState("");
@@ -89,7 +90,7 @@ export function BookingForm({ tour, seats, rates, online, initial }: { tour: Tou
       const r = await createReservation({
         slug: tour.slug, date, adults, children, currency, mode,
         passengers: Array.from({ length: people }, (_, i) => { const p = getP(i); return { name: p.ad, idType: p.idType, idNo: p.idNo, dob: p.dob }; }),
-        phone: contact.tel, email: contact.eposta, boarding: contact.boarding || boardingPoints[0], ...(rooms ? { room } : {}), ...(hotels.length && hotel !== null ? { hotel } : {}), acceptedContract: okContract, acceptedKvkk: okKvkk,
+        phone: contact.tel, email: contact.eposta, boarding: contact.boarding || boardingPoints[0], ...(rooms ? { room } : {}), ...(hotels.length && hotel !== null ? { hotel } : {}), acceptedContract: okContract, acceptedKvkk: okKvkk, ...(foreign ? { leadTc } : {}),
       });
       if (!r.ok) { setError(r.error); return; }
       setCreated(r.code);
@@ -160,7 +161,14 @@ export function BookingForm({ tour, seats, rates, online, initial }: { tour: Tou
                       <label htmlFor={`dob-${i}`} className={lab}>Doğum tarihi (GG-AA-YYYY)</label>
                       <input id={`dob-${i}`} required inputMode="numeric" autoComplete={i === 0 ? "bday" : "off"} placeholder="GG-AA-YYYY" maxLength={10} pattern="\d{2}-\d{2}-\d{4}" title="GG-AA-YYYY biçiminde, örn. 15-04-1985" className={input} value={p.dob} onChange={(e) => setP(i, { dob: maskDob(e.target.value) })} />
                     </div>
-                    <input aria-label={`${kind} ${p.idType === "tc" ? "T.C. Kimlik No" : "Pasaport No"}`} placeholder={p.idType === "tc" ? "T.C. Kimlik No (11 hane)" : "Pasaport No"} required autoComplete="off" inputMode={p.idType === "tc" ? "numeric" : "text"} maxLength={p.idType === "tc" ? 11 : 9}
+                    {foreign && i === 0 && (
+                      <div className="sm:col-span-2">
+                        <label htmlFor="lead-tc" className={lab}>T.C. Kimlik No</label>
+                        <input id="lead-tc" required autoComplete="off" inputMode="numeric" maxLength={11} pattern="[1-9][0-9]{10}" title="11 haneli T.C. Kimlik No" placeholder="T.C. Kimlik No (11 hane)" className={input} value={leadTc} onChange={(e) => setLeadTc(e.target.value.replace(/\D/g, ""))} />
+                      </div>
+                    )}
+                    {foreign && i === 0 && <label htmlFor={`pp-${i}`} className={cn(lab, "-mb-2 sm:col-span-2")}>Pasaport No</label>}
+                    <input id={foreign && i === 0 ? `pp-${i}` : undefined} aria-label={`${kind} ${p.idType === "tc" ? "T.C. Kimlik No" : "Pasaport No"}`} placeholder={p.idType === "tc" ? "T.C. Kimlik No (11 hane)" : "Pasaport No"} required autoComplete="off" inputMode={p.idType === "tc" ? "numeric" : "text"} maxLength={p.idType === "tc" ? 11 : 9}
                       pattern={p.idType === "tc" ? "[1-9][0-9]{10}" : "[A-Za-z0-9]{6,9}"} className={cn(input, "sm:col-span-2")} value={p.idNo} onChange={(e) => setP(i, { idNo: e.target.value.replace(/\s/g, "") })} />
                   </div>
                 </div>

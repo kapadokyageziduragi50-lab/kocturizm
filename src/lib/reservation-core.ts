@@ -32,7 +32,7 @@ export function parseBirthDate(raw: unknown): string | null {
 export interface ReservationInput {
   slug: string; date: string; adults: number; children: number; currency: string; mode: string;
   passengers: { name: string; idType: string; idNo: string; /** Doğum tarihi "GG-AA-YYYY" */ dob?: string }[];
-  phone: string; email: string; boarding: string; /** Otel oda tipi (konaklamalı turlarda zorunlu) */ room?: string; /** Otel seçeneği indeksi (otel seçenekli turlarda) */ hotel?: number; acceptedContract: boolean; acceptedKvkk: boolean;
+  phone: string; email: string; boarding: string; /** Otel oda tipi (konaklamalı turlarda zorunlu) */ room?: string; /** Yurt dışı turlarda iletişim kişisinin T.C. Kimlik No'su */ leadTc?: string; /** Otel seçeneği indeksi (otel seçenekli turlarda) */ hotel?: number; acceptedContract: boolean; acceptedKvkk: boolean;
 }
 
 export interface CoreOptions { /** Yönetici adına açılıyorsa kullanıcı adı: onay kutuları ve hız sınırı aranmaz. */ admin?: string; userId?: number | null }
@@ -68,6 +68,8 @@ export async function createReservationCore(input: ReservationInput, opts: CoreO
     if (dobRaw ? !dob : !opts.admin) return fail(`${label} doğum tarihini GG-AA-YYYY biçiminde girin (örn. 15-04-1985).`);
     parsed.push({ name, idType, idNo, dob });
   }
+  const leadTc = clean(input.leadTc, 20).replace(/\s+/g, "");
+  if (foreign && (leadTc || !opts.admin) && !isValidTc(leadTc)) return fail("İletişim kişisinin T.C. Kimlik No'sunu (11 hane) girin.");
   const boarding = clean(input.boarding, 120);
   if (!getBoardingPoints(tour).includes(boarding)) return fail("Lütfen listeden bir biniş noktası seçin.");
   if (!opts.admin && (!input.acceptedContract || !input.acceptedKvkk)) return fail("Paket Tur Sözleşmesi ve KVKK Aydınlatma Metni onayı gereklidir.");
@@ -95,8 +97,8 @@ export async function createReservationCore(input: ReservationInput, opts: CoreO
   try {
     const left = seatsLeft(tour, input.date);
     if (people > left) { d.exec("ROLLBACK"); return fail(left === 0 ? "Bu tarihte kontenjan dolmuştur." : `Bu tarihte yalnızca ${left} kişilik yer kaldı.`); }
-    run(`INSERT INTO reservations (code, tour_slug, tour_title, departure, people, unit_price, total, name, phone, email, user_id, id_type, id_no_enc, boarding, passengers, currency, children, online, fx_rate, birth_date, room_type, hotel)
-         VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`, code, tour.slug, tour.title, input.date, people, q.adultUnit, q.total, lead.name, phone, email, opts.userId ?? null, lead.idType, encryptField(lead.idNo), boarding, extra.length ? JSON.stringify(extra) : null, currency, children, mode === "online" ? 1 : 0, rates[currency], lead.dob, room, hotelName);
+    run(`INSERT INTO reservations (code, tour_slug, tour_title, departure, people, unit_price, total, name, phone, email, user_id, id_type, id_no_enc, boarding, passengers, currency, children, online, fx_rate, birth_date, room_type, hotel, lead_tc_enc)
+         VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`, code, tour.slug, tour.title, input.date, people, q.adultUnit, q.total, lead.name, phone, email, opts.userId ?? null, lead.idType, encryptField(lead.idNo), boarding, extra.length ? JSON.stringify(extra) : null, currency, children, mode === "online" ? 1 : 0, rates[currency], lead.dob, room, hotelName, foreign && leadTc ? encryptField(leadTc) : null);
     d.exec("COMMIT");
   } catch (e) {
     d.exec("ROLLBACK");
