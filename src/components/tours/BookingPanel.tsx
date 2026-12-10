@@ -20,10 +20,10 @@ export function BookingPanel({ tour, seats, anchorId = "rezervasyon", instagram 
   const [added, setAdded] = useState(false);
   const [hotel, setHotel] = useState(0);
   const hotels = tour.hotelOptions ?? [];
-  const unit = hotelPrice(tour, hotels.length ? hotel : null);
   const left = seats[date] ?? 0;
   const max = Math.min(10, left);
   const people = Math.max(1, Math.min(wanted, max || 1));
+  const unit = hotelPrice(tour, hotels.length ? hotel : null, people === 1);
 
   useEffect(() => {
     const h = (e: Event) => setDate((e as CustomEvent<string>).detail);
@@ -50,7 +50,7 @@ export function BookingPanel({ tour, seats, anchorId = "rezervasyon", instagram 
           {tour.departures.map((d) => <option key={d} value={d} disabled={(seats[d] ?? 0) === 0}>{formatDateRange(d, tour.days)}{(seats[d] ?? 0) === 0 ? " (dolu)" : ""}</option>)}
         </select>
         {left === 0 ? <p className="mt-1 text-xs font-semibold text-slate-600">Bu tarihte kontenjan dolmuştur.</p> : left <= 5 && <p className="mt-1 text-xs font-semibold text-rose-600">Bu tarihte son {left} kişilik yer kaldı!</p>}
-        {hotels.length > 0 && <HotelPicker options={hotels} value={hotel} onChange={setHotel} className="mt-3" />}
+        {hotels.length > 0 && <HotelPicker options={hotels} value={hotel} onChange={setHotel} single={people === 1} className="mt-3" />}
         {(instagram || facebook) && (
           <div className="mt-3 flex items-center gap-2">
             <span className="text-xs text-slate-500">Bizi takip edin:</span>

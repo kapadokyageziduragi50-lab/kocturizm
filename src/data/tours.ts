@@ -315,17 +315,19 @@ export const getRelatedTours = (t: Tour) =>
 export const isRegularTour = (t: { category: CategoryId }) => t.category !== "kiralama" && t.category !== "bilet";
 export const isRental = (t: { category: CategoryId }) => t.category === "kiralama";
 /** Konaklamalı turlarda rezervasyonda otel oda tipi seçilir (günübirlik, kiralama ve bilet hariç). */
-export interface HotelOption { name: string; price: number; priceEur?: number }
+/** single*: tek kişilik odada (tek kişi katılımda) kişi başı fiyat; yoksa genel single farkı uygulanır. */
+export interface HotelOption { name: string; price: number; priceEur?: number; singlePrice?: number; singlePriceEur?: number }
 /** Seçilen otel seçeneğinin indeksi (geçersizse 0); otel seçeneği yoksa null. */
 export const pickHotel = (t: { hotelOptions?: HotelOption[] }, v: unknown): number | null => {
   if (!t.hotelOptions?.length) return null;
   const i = Math.floor(Number(v));
   return Number.isInteger(i) && i >= 0 && i < t.hotelOptions.length ? i : 0;
 };
-/** Seçilen otele göre kişi başı fiyat (TL ve varsa Euro). */
-export const hotelPrice = <T extends { price: number; priceEur?: number; hotelOptions?: HotelOption[] }>(t: T, i: number | null) => {
+/** Seçilen otele göre kişi başı fiyat (TL ve varsa Euro). single: tek kişilik oda; otelin single fiyatı varsa o kullanılır (ownSingle=true, genel single farkı alınmaz). */
+export const hotelPrice = <T extends { price: number; priceEur?: number; hotelOptions?: HotelOption[] }>(t: T, i: number | null, single = false) => {
   const h = i === null ? undefined : t.hotelOptions?.[i];
-  return h ? { price: h.price, priceEur: h.priceEur } : { price: t.price, priceEur: t.priceEur };
+  if (h && single && h.singlePrice) return { price: h.singlePrice, priceEur: h.singlePriceEur, ownSingle: true };
+  return h ? { price: h.price, priceEur: h.priceEur, ownSingle: false } : { price: t.price, priceEur: t.priceEur, ownSingle: false };
 };
 export const hasRooms = (t: { category: CategoryId; nights: number }) => t.nights > 0 && !isRental(t);
 export const getGroupOfCategory = (c: CategoryId) => categories.find((x) => x.id === c)!.group;

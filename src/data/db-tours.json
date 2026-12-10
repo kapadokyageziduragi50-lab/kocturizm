@@ -1187,7 +1187,9 @@
       {
         "name": "4*Pyramid Front Hotel vb. (Oda & Kahvaltı) + 4* Oriental Rivoli Hotel vb. (Her Şey Dahil Konsept)",
         "price": 32126,
-        "priceEur": 579
+        "priceEur": 579,
+        "singlePrice": 37675,
+        "singlePriceEur": 679
       },
       {
         "name": "4*Pyramid Front Hotel vb. (Oda & Kahvaltı) + 5* Safir Sharm Waterfalls Resort vb. (Her Şey Dahil Konsept)",

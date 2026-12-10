@@ -85,7 +85,8 @@ export async function createReservationCore(input: ReservationInput, opts: CoreO
   if (hotelIdx !== null && !opts.admin && Number(input.hotel) !== hotelIdx) return fail("Lütfen listeden bir otel seçin.");
   const hotelName = hotelIdx === null ? null : tour.hotelOptions![hotelIdx].name;
   const rates = await getRates();
-  const q = quote({ unitTry: hotelPrice(tour, hotelIdx).price, adults, children, childPercent: tour.childPercent, supplementTry: roomSupplementTry(room, people), currency, rates });
+  const unit = hotelPrice(tour, hotelIdx, room === "single");
+  const q = quote({ unitTry: unit.price, adults, children, childPercent: tour.childPercent, supplementTry: unit.ownSingle ? 0 : roomSupplementTry(room, people), currency, rates });
   const [lead, ...others] = parsed;
   const extra = others.map((p) => ({ name: p.name, idType: p.idType, idNoEnc: encryptField(p.idNo), ...(p.dob ? { dob: p.dob } : {}) }));
     const code = "NK" + crypto.randomBytes(7).toString("hex").toUpperCase();
