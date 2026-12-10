@@ -722,5 +722,56 @@
     "programTitle": "Tur Programı",
     "hideLodging": true,
     "weeklyDay": 0
+  },
+  {
+    "slug": "nevsehir-kalkisli-safranbolu-amasra-turu",
+    "badge": "Günübirlik Tur",
+    "title": "Nevşehir Kalkışlı Safranbolu-Amasra Turu",
+    "category": "karadeniz",
+    "destination": "Safranbolu – Amasra",
+    "region": "Karadeniz",
+    "summary": "Her Cumartesi Nevşehir'den hareketli günübirlik tur: Safranbolu tarihî çarşı ve konakları, Tokatlı Kanyonu, Yörük Köyü ve Amasra.",
+    "transport": "otobus",
+    "departureCity": "Nevşehir",
+    "nights": 0,
+    "days": 1,
+    "price": 2250,
+    "departureDays": [],
+    "minPeople": 18,
+    "maxPeople": 46,
+    "capacity": 46,
+    "rating": 0,
+    "reviewCount": 0,
+    "highlights": [
+      "Hıdırlık Tepesi ve Safranbolu tarihî çarşısı",
+      "Tokatlı Kanyonu Kristal Cam Teras",
+      "Yörük Köyü",
+      "Amasra Kalesi ve limanı"
+    ],
+    "itinerary": [
+      {
+        "day": 1,
+        "title": "Nevşehir Kalkışlı Safranbolu-Amasra Turu",
+        "description": "Cuma gecesi saat 00.30'da Nevşehir İtfaiye Önü'nden hareket ederek Karadeniz'in tarihî, kültürel ve doğal güzelliklerini keşfedeceğimiz keyifli yolculuğumuza başlıyoruz.\n\nSabah saatlerinde, Osmanlı döneminden günümüze ulaşan mimarisi ve tarihî dokusuyla UNESCO Dünya Mirası Listesi'nde yer alan Safranbolu'ya ulaşıyoruz. Tarihî konakları, Arnavut kaldırımlı sokakları ve geleneksel çarşılarıyla bizleri geçmişe götüren bu güzel ilçede gezimize başlıyoruz.\n\nSAFRANBOLU'NUN TARİHÎ SOKAKLARINDA YOLCULUK\n\nİlk durağımız, Safranbolu'nun eşsiz manzarasını kuşbakışı izleyebileceğimiz Hıdırlık Tepesi oluyor. Burada tarihî Safranbolu evlerini, dar sokakları ve şehrin kendine özgü siluetini fotoğraflama fırsatı buluyoruz.\n\nArdından Osmanlı döneminin günlük yaşam kültürünü ve geleneksel konak mimarisini yakından tanıyabileceğimiz Kaymakamlar Müze Evi'ni ziyaret ediyoruz.\n\nTarihî çarşı bölgesine geçerek yüzyıllardır yaşatılan zanaat geleneklerinin izlerini taşıyan Demirciler Arastası'nı geziyoruz. El emeği ürünleri ve geleneksel ustalığı yakından tanıdıktan sonra 17. yüzyıl Osmanlı mimarisinin önemli eserlerinden Köprülü Mehmet Paşa Camii'ni görüyoruz.\n\nGezimize, tarihî ticaret ve konaklama hayatının izlerini taşıyan Cinci Hanı ve Hamamı ile şehrin geçmişteki yönetim merkezlerinden Eski Hükümet Konağı'nı ziyaret ederek devam ediyoruz.\n\nZaman ve program akışına bağlı olarak geleneksel Safranbolu evlerinin mimarisini yansıtan Sipahioğlu Konağı'nı da ziyaret ederek tarihî gezimizi tamamlıyoruz.\n\nDOĞANIN BÜYÜLEYİCİ GÜZELLİĞİ: TOKATLI KANYONU\n\nSafranbolu'nun tarihî atmosferinden ayrılarak bu kez doğanın büyüleyici güzelliklerini keşfetmek üzere Tokatlı Kanyonu'na hareket ediyoruz.\n\nDoğanın binlerce yılda şekillendirdiği etkileyici manzarasıyla dikkat çeken Tokatlı Kanyonu'nda, Kristal Cam Teras ziyaretimizi gerçekleştiriyoruz. Burada kanyonun eşsiz manzarasını yüksekten izleme ve birbirinden güzel fotoğraflar çekme fırsatı buluyoruz.\n\nArdından farklı mimarisiyle dikkat çeken Ters Ev'i ziyaret ederek eğlenceli fotoğraf kareleri yakalıyoruz.\n\nYÖRÜK KÖYÜ: GEÇMİŞTEN GÜNÜMÜZE YAŞAYAN TARİH\n\nDoğanın güzelliklerini keşfettikten sonra rotamızı, geleneksel Osmanlı köy yaşamının izlerini günümüze taşıyan Yörük Köyü'ne çeviriyoruz.\n\nTarihî konakları, geleneksel Türk evleri, taş sokakları ve otantik atmosferiyle dikkat çeken bu güzel köyde Anadolu'nun geçmişten günümüze uzanan yaşam kültürünü yakından tanıyoruz. Köyün tarihî dokusu eşliğinde gerçekleştireceğimiz gezimizin ardından Karadeniz'in eşsiz kıyılarına doğru yolculuğumuza devam ediyoruz.\n\nKARADENİZ'İN İNCİSİ AMASRA\n\nGünün son durağı, tarihî geçmişi ve doğal güzellikleriyle Karadeniz'in en özel sahil kasabalarından biri olan Amasra oluyor.\n\nAntik çağlardan itibaren birçok medeniyete ev sahipliği yapan Amasra; Roma, Bizans, Ceneviz ve Osmanlı dönemlerinden izler taşıyan köklü bir liman kentidir.\n\nFatih Sultan Mehmet'in hayranlığını ifade etmek için kullandığı rivayet edilen Çeşm-i Cihan unvanıyla anılan bu güzel sahil kasabasında tarih ve doğanın eşsiz uyumuna tanıklık ediyoruz.\n\nİlk olarak tarihî surları ve mimarisiyle dikkat çeken Amasra Kalesi'ni görüyor, rehberimizin anlatımları eşliğinde bölgenin geçmişini tanıyoruz.\n\nArdından balıkçı tekneleriyle süslenen limanı, tarihî sokakları ve Karadeniz'in eşsiz manzarası eşliğinde Amasra'yı keşfetmeniz için serbest zaman veriyoruz. Bu süre içerisinde dileyen misafirlerimiz yöresel lezzetleri tadabilir, hediyelik alışveriş yapabilir ve deniz manzarası eşliğinde keyifli vakit geçirebilir.\n\nNEVŞEHİR'E DÖNÜŞ\n\nAmasra'da geçireceğimiz keyifli zamanın ardından belirlenen saatte buluşarak aracımıza geçiyor ve Nevşehir'e dönüş yolculuğumuza başlıyoruz.\n\nOsmanlı'nın tarihî sokaklarından Tokatlı Kanyonu'nun büyüleyici doğasına, Yörük Köyü'nün otantik atmosferinden Karadeniz'in eşsiz kıyılarına uzanan bu güzel yolculuğumuzu unutulmaz anılarla tamamlıyoruz.\n\nBizleri tercih eden tüm misafirlerimize teşekkür ediyor, Niğkoç Turizm'in bir sonraki keşif yolculuğunda yeniden buluşmayı diliyoruz."
+      }
+    ],
+    "included": [
+      "Lüks ulaşım",
+      "Araç içi ikramlar",
+      "Koltuk ve Seyahat Sigortası",
+      "Profesyonel Rehberlik hizmeti"
+    ],
+    "excluded": [
+      "Safranbolu’da kahvaltı",
+      "Amasra’da öğle yemeği",
+      "Giriş ücretleri (Kristal Cam Teras, Hıdırlık Tepesi)"
+    ],
+    "hotel": "Günübirlik (konaklama yok)",
+    "cancellationPolicy": "Hareketten 30 gün ve öncesinde iptalde ücretin %90'ı, 29-15 gün arası %60'ı, 14-7 gün arası %30'u iade edilir; son 7 günde iade yapılmaz. Asgari katılımcı sayısına ulaşılamazsa tur, en geç 20 gün önce bildirilerek iptal edilir ve ücretin tamamı iade edilir.",
+    "boardingPoints": [
+      "00.30 – Nevşehir İtfaiye önü"
+    ],
+    "weeklyDay": 6,
+    "programTitle": "Tur Programı"
   }
 ]
