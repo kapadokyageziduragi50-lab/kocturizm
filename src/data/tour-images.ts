@@ -84,6 +84,7 @@ const bySlug: Record<string, Photo[]> = {
     p("batum-sumela", "Altındere Vadisi'nde kayalıklara kurulu Sümela Manastırı"),
   ],
   "kayseri-cikisli-karadeniz-turlari": [
+    p("kayseri-karadeniz-kapak", "Karadeniz yaylası, şelale, Batum’daki Medea Heykeli ve Ali ve Nino kuleleriyle tur kolajı", true),
     p("nevsehir-batum-sumela-kapak", "Altındere Vadisi’nde sarp kayalıklara kurulu Sümela Manastırı ve yemyeşil ormanlar"),
     p("batum-cay-terasi", "Doğu Karadeniz'de çay terasları ve geleneksel evler"),
     p("batum-ali-nino", "Batum'un simgesi Ali ve Nino Heykeli", true),
