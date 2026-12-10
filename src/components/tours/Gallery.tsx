@@ -29,6 +29,9 @@ export function Gallery({ tour }: { tour: Tour }) {
   const touchX = useRef<number | null>(null);
   const strip = useRef<HTMLDivElement>(null);
   const scrollable = slides.length > 5;
+  const [edge, setEdge] = useState({ left: false, right: true });
+  const onStrip = () => { const el = strip.current; if (el) setEdge({ left: el.scrollLeft > 4, right: el.scrollLeft + el.clientWidth < el.scrollWidth - 4 }); };
+  const nudge = (dir: 1 | -1) => { const el = strip.current; if (el) el.scrollBy({ left: dir * el.clientWidth * 0.6, behavior: "smooth" }); };
   // 5'ten fazla fotoğrafta küçük resimler tek sırada kayar; seçili olan görünür alana getirilir (sayfa kaydırılmaz).
   useEffect(() => {
     const el = strip.current, b = el?.children[i] as HTMLElement | undefined;
@@ -59,12 +62,16 @@ export function Gallery({ tour }: { tour: Tour }) {
         )}
       </div>
       {many && (
-        <div ref={strip} className={cn("mt-3 gap-2", scrollable ? "relative flex snap-x snap-mandatory overflow-x-auto p-0.5 pb-2 [scrollbar-width:thin]" : cn("grid", slides.length >= 5 ? "grid-cols-5" : slides.length >= 4 ? "grid-cols-4" : "grid-cols-3 sm:grid-cols-4"))}>
-          {slides.map((s, idx) => (
-            <button key={idx} type="button" aria-label={`${idx + 1}. görseli göster`} aria-current={idx === i} onClick={() => setI(idx)} className={cn("relative aspect-[16/10] overflow-hidden rounded-xl ring-2", scrollable && "w-[calc((100%-2rem)/5)] shrink-0 snap-start", idx === i ? "ring-action" : "ring-transparent opacity-80 hover:opacity-100")}>
-              <Image src={s.src} alt="" fill unoptimized={!real} sizes="160px" className="object-cover" style={{ objectPosition: s.pos }} />
-            </button>
-          ))}
+        <div className="relative mt-3">
+          <div ref={strip} onScroll={onStrip} className={cn("gap-2", scrollable ? "flex snap-x snap-mandatory overflow-x-auto p-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" : cn("grid", slides.length >= 5 ? "grid-cols-5" : slides.length >= 4 ? "grid-cols-4" : "grid-cols-3 sm:grid-cols-4"))}>
+            {slides.map((s, idx) => (
+              <button key={idx} type="button" aria-label={`${idx + 1}. görseli göster`} aria-current={idx === i} onClick={() => setI(idx)} className={cn("relative aspect-[16/10] overflow-hidden rounded-xl ring-2", scrollable && "w-[calc((100%-2rem)/5)] shrink-0 snap-start", idx === i ? "ring-action" : "ring-transparent opacity-80 hover:opacity-100")}>
+                <Image src={s.src} alt="" fill unoptimized={!real} sizes="160px" className="object-cover" style={{ objectPosition: s.pos }} />
+              </button>
+            ))}
+          </div>
+          {scrollable && edge.left && <button type="button" aria-label="Önceki küçük resimler" onClick={() => nudge(-1)} className="absolute left-1 top-1/2 inline-flex size-8 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-navy shadow ring-1 ring-black/10 before:absolute before:-inset-1.5 before:content-[''] hover:bg-white"><ChevronLeft className="size-5" aria-hidden /></button>}
+          {scrollable && edge.right && <button type="button" aria-label="Diğer küçük resimler" onClick={() => nudge(1)} className="absolute right-1 top-1/2 inline-flex size-8 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-navy shadow ring-1 ring-black/10 before:absolute before:-inset-1.5 before:content-[''] hover:bg-white"><ChevronRight className="size-5" aria-hidden /></button>}
         </div>
       )}
     </div>
