@@ -782,6 +782,7 @@
     ],
     "importantNoticeTitle": "Bu Turda Yararlanabileceğiniz Olanaklar",
     "boardingTitle": "Tur Kalkış Noktası",
-    "lodgingTitle": "GÜNÜBİRLİK TUR"
+    "lodgingTitle": "GÜNÜBİRLİK TUR",
+    "hideHotelText": true
   }
 ]
