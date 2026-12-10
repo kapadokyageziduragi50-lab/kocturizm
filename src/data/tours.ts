@@ -57,7 +57,7 @@ export interface Tour {
   /** "Tur Hakkında Önemli Bilgilendirme" kutusu (her öğe bir paragraf) */
   importantNotice?: string[];
   /** Önemli bilgilendirme kutusunun rengi (varsayılan sarı). */
-  importantNoticeTone?: "orange";
+  importantNoticeTone?: "orange" | "pink";
   /** Hareket noktaları kutusunun başlığı (varsayılan "Tur Hareket Noktaları"). */
   boardingTitle?: string;
   /** Konaklama kutusunun başlığı (varsayılan "Konaklama"). */

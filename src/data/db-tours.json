@@ -1418,11 +1418,11 @@
     "boardingPoints": [],
     "programTitle": "Tur Programı",
     "hideLodging": true,
-    "importantNoticeTone": "orange",
+    "importantNoticeTone": "pink",
     "importantNoticeTitle": "Neden Niğkoç Turizm ile Ankara Turu?",
     "importantNotice": [
       "Niğde'den konforlu ulaşım ve özenle hazırlanan gezi programımızla Ankara'nın tarihi ve turistik noktalarını keşfetme fırsatı sizi bekliyor.",
-      "❤️ Tarihi yerinde öğrenmek, yeni yerler keşfetmek ve sevdiklerinizle güzel anılar biriktirmek için Niğkoç Turizm ile yola çıkın!"
+      "Tarihi yerinde öğrenmek, yeni yerler keşfetmek ve sevdiklerinizle güzel anılar biriktirmek için Niğkoç Turizm ile yola çıkın!"
     ],
     "seoTitle": "Niğde Çıkışlı Ankara Turu – Günübirlik Kültür Turu",
     "seoDescription": "Niğde çıkışlı günübirlik Ankara turu ile Anıtkabir, TBMM, Ulucanlar Cezaevi, Nata Vega ve Aqua Vega'yı Niğkoç Turizm ile keşfedin!",
@@ -1431,6 +1431,7 @@
       "Niğde günübirlik turlar",
       "Ankara kültür turu",
       "Niğde Ankara gezisi"
-    ]
+    ],
+    "importantNoticeAfterDates": true
   }
 ]

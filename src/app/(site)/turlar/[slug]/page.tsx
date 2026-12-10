@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AlertTriangle, Bus, CarFront, Fish, Motorbike, ExternalLink, Check, Clock, Hotel, MapPin, Sailboat, Star, Users, Waves, X } from "lucide-react";
+import { AlertTriangle, Bus, Heart, CarFront, Fish, Motorbike, ExternalLink, Check, Clock, Hotel, MapPin, Sailboat, Star, Users, Waves, X } from "lucide-react";
 import { categories } from "@/data/tours";
 import { getRelatedTours, getTourBySlug, allSlugs } from "@/lib/tour-store";
 import { seatsMap } from "@/lib/seats";
@@ -70,7 +70,22 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
     offers: { "@type": "Offer", priceCurrency: "TRY", price: tour.price, availability: "https://schema.org/InStock" },
     ...(!rental && tour.reviewCount > 0 ? { aggregateRating: { "@type": "AggregateRating", ratingValue: tour.rating, reviewCount: tour.reviewCount } } : {}),
   };
-  const noticeBox = tour.importantNotice && tour.importantNotice.length > 0 ? (
+  const pink = tour.importantNoticeTone === "pink";
+  const noticeBox = tour.importantNotice && tour.importantNotice.length > 0 ? (pink ? (
+            <section id="onemli-bilgilendirme" aria-labelledby="onemli-b" className="scroll-mt-44">
+              <div className="overflow-hidden rounded-2xl border-2 border-pink-300 bg-gradient-to-br from-pink-50 via-rose-50 to-white shadow-md">
+                <div className="flex items-center gap-3 bg-gradient-to-r from-pink-500 to-rose-500 px-5 py-3 text-white">
+                  <Heart className="size-6 shrink-0 animate-pulse fill-white" aria-hidden />
+                  <h2 id="onemli-b" className="text-lg font-extrabold tracking-wide">{tour.importantNoticeTitle ?? "Tur Hakkında"}</h2>
+                </div>
+                <ul className="space-y-3 p-5 text-base leading-relaxed text-slate-800">
+                  {tour.importantNotice.map((t) => (
+                    <li key={t} className="flex gap-3"><Heart className="mt-1 size-4 shrink-0 fill-pink-500 text-pink-500" aria-hidden /><span className="font-semibold">{t}</span></li>
+                  ))}
+                </ul>
+              </div>
+            </section>
+  ) : (
             <section id="onemli-bilgilendirme" aria-labelledby="onemli-b" className="scroll-mt-44">
               <div className={cn("overflow-hidden rounded-2xl border-2 shadow-md", tour.importantNoticeTone === "orange" ? "border-action bg-action/10" : "border-amber-400 bg-amber-50")}>
                 <div className={cn("flex items-center gap-3 px-5 py-3", tour.importantNoticeTone === "orange" ? "bg-action text-white" : "bg-amber-400 text-amber-950")}>
@@ -97,7 +112,7 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
                 </ul>
               </div>
             </section>
-  ) : null;
+  )) : null;
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 pb-28 lg:pb-10">
       <TrackView slug={tour.slug} />
