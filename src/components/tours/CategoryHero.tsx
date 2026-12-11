@@ -2,19 +2,17 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 import { ShieldCheck, Compass } from "lucide-react";
 
-/** Kategori / tüm turlar sayfasının üst alanı: tam genişlik fotoğraf, solda başlık bloğu, ortalı yuvarlak kart. */
+/** Kategori / tüm turlar sayfasının üst alanı: tam genişlik fotoğraf, solda başlık bloğu, altta beyaz kavis. */
 export function CategoryHero({ photo, title, text, icon, eyebrow, count }: {
   photo: { src: string; alt?: string }; title: string; text: string; icon: ReactNode; eyebrow?: string; count?: number;
 }) {
   return (
-    // Ekranın tamamına yayılmaz: ortalı, yuvarlak köşeli kart (görsel kendi çözünürlüğünün üstüne büyütülmez)
-    <div className="mx-auto max-w-[1520px] px-4 pt-4">
-    <section className="relative isolate overflow-hidden rounded-3xl bg-navy text-white shadow-sm">
-      <Image src={photo.src} alt="" fill priority unoptimized={photo.src.endsWith(".svg")} sizes="(min-width:1520px) 1488px, 100vw" className="-z-10 object-cover" />
+    <section className="relative isolate overflow-hidden bg-navy text-white">
+      <Image src={photo.src} alt="" fill priority unoptimized={photo.src.endsWith(".svg")} sizes="100vw" className="-z-10 object-cover" />
       <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-navy/90 via-navy/55 to-navy/5" />
       <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-gradient-to-t from-navy/50 to-transparent" />
 
-      <div className="px-5 py-7 sm:px-10 sm:py-9">
+      <div className="mx-auto max-w-[1520px] px-4 pb-9 pt-6 sm:pb-11 sm:pt-7 lg:pb-12 lg:pt-7">
         <div className="max-w-2xl">
           {eyebrow && (
             <p className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider ring-1 ring-white/30 backdrop-blur-md">
@@ -34,7 +32,11 @@ export function CategoryHero({ photo, title, text, icon, eyebrow, count }: {
           </ul>
         </div>
       </div>
+
+      {/* Alt kenar: ana sayfadaki gibi beyaz kavis */}
+      <svg aria-hidden viewBox="0 0 1440 120" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 -bottom-px h-6 w-full text-white sm:h-9 lg:h-10">
+        <path d="M0,20 Q720,190 1440,20 L1440,120 L0,120 Z" fill="currentColor" />
+      </svg>
     </section>
-    </div>
   );
 }
