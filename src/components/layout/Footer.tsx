@@ -53,10 +53,9 @@ export function Footer() {
         <div className="mx-auto max-w-7xl px-4 pt-5">
           <div className="flex flex-col items-center gap-5 rounded-3xl bg-white px-6 py-5 text-navy shadow-sm md:flex-row md:justify-between">
             <div className="flex flex-col items-center gap-5 sm:flex-row">
-              <Image src="/img/logo-kis.webp" alt={`${company.agencyName} logosu`} width={900} height={300} className="h-16 w-auto" />
-              {brands.length > 0 && (
+              <Image src="/img/logo-15-yil.webp" alt={`${company.agencyName} logosu, 15. yıl`} width={1200} height={206} className="h-12 w-auto sm:h-14" />
                 <div className="flex flex-wrap items-center justify-center gap-x-7 gap-y-3 sm:border-l sm:border-slate-200 sm:pl-6">
-                  <p className="text-sm font-semibold text-slate-700">Markalarımız</p>
+                  <p className="text-base font-semibold text-slate-700">Markalarımız</p>
                   {brands.map((b) => {
                     const inner = b.logo
                       ? <Image src={b.logo} alt={`${b.name} logosu`} width={160} height={48} className="h-8 w-auto opacity-70 grayscale transition hover:opacity-100 hover:grayscale-0" />
@@ -66,7 +65,6 @@ export function Footer() {
                       : <span key={b.name} className="inline-flex min-h-11 items-center">{inner}</span>;
                   })}
                 </div>
-              )}
             </div>
             <TursabBadge />
           </div>
