@@ -91,7 +91,7 @@ export function SearchBar({ className, defaults, destinations = [] }: { classNam
               </span>
             </div>
 
-        <button type="submit" className={cn(actionButton, "h-16 rounded-2xl text-base md:px-8")}><Search className="size-5" aria-hidden /> Tur Ara</button>
+        <button type="submit" className={cn(actionButton, "h-16 rounded-2xl bg-gradient-to-r from-[#ff5400] to-[#ff5a00] text-base hover:brightness-110 md:px-8")}><Search className="size-5" aria-hidden /> Tur Ara</button>
       </form>
     </div>
   );
