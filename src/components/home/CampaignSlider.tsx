@@ -8,6 +8,13 @@ import { cn } from "@/lib/utils";
 
 const INTERVAL = 4500;
 
+/** Başlıkta highlight geçiyorsa o kısım sarı-turuncu parlak yazıyla vurgulanır. */
+function titleParts(c: Campaign) {
+  const i = c.highlight ? c.title.indexOf(c.highlight) : -1;
+  if (!c.highlight || i < 0) return c.title;
+  return (<>{c.title.slice(0, i)}<span className="bg-gradient-to-r from-yellow-300 via-amber-300 to-orange-400 bg-clip-text text-transparent">{c.highlight}</span>{c.title.slice(i + c.highlight.length)}</>);
+}
+
 /**
  * Kayan kampanya şeridi: kartlar sırayla sola kayar, ortaya gelen kart büyür (yanlardakiler küçük ve soluk).
  * Otomatik ilerler; fare üstündeyken/odaktayken durur. Oklar, noktalar ve parmakla kaydırma desteklenir.
@@ -39,7 +46,7 @@ export function CampaignSlider({ campaigns }: { campaigns: Campaign[] }) {
       onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}
       onTouchStart={(e) => { setPaused(true); touchX.current = e.touches[0].clientX; }}
       onTouchEnd={(e) => { const s = touchX.current; touchX.current = null; if (s === null) return; const dx = e.changedTouches[0].clientX - s; if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1); }}>
-      <div className="relative -mx-4 h-[340px] overflow-hidden sm:h-[360px] lg:mx-0 lg:h-[420px]">
+      <div className="relative -mx-4 h-[370px] overflow-hidden sm:h-[390px] lg:mx-0 lg:h-[470px]">
         {items.map((c, i) => {
           const off = offsetOf(i);
           const visible = Math.abs(off) <= 1;
@@ -54,7 +61,7 @@ export function CampaignSlider({ campaigns }: { campaigns: Campaign[] }) {
                 center ? "opacity-100 shadow-2xl" : visible ? "opacity-70 shadow-md hover:opacity-90" : "pointer-events-none opacity-0",
               )}>
               <span className="w-fit rounded-full bg-action px-3 py-1 text-xs font-extrabold uppercase">{c.badge}</span>
-              <h2 className="text-2xl font-extrabold leading-tight lg:text-4xl">{c.title}</h2>
+              <h2 className={cn("leading-tight", c.highlight ? "text-[1.7rem] font-black tracking-tight drop-shadow-md lg:text-[2.4rem]" : "text-2xl font-extrabold lg:text-4xl")}>{titleParts(c)}</h2>
               <p className="text-sm text-white/90 lg:text-base">{c.subtitle}</p>
               <span className="mt-1 w-fit text-sm font-bold underline-offset-4 group-hover:underline">{c.cta ?? "Fırsatı Gör →"}</span>
             </Link>
