@@ -43,19 +43,19 @@ export function SearchBar({ className, defaults, destinations = [] }: { classNam
   }
 
   return (
-    <div className={cn("rounded-3xl bg-white/60 px-3 pb-3 text-left shadow-2xl ring-1 ring-white/60 backdrop-blur-xl sm:px-5 sm:pb-5", className)}>
-      {/* Üstte ortalı beyaz çentik: yanlardaki içbükey kıvrımlar kutuya yumuşakça bağlanır */}
-      <div className="relative mx-auto mb-3 w-full rounded-b-3xl bg-white px-1.5 py-1.5 sm:mb-4 sm:w-fit sm:rounded-b-[28px] sm:px-3 sm:py-2">
-        <span aria-hidden className="absolute -left-7 top-0 hidden size-7 bg-[radial-gradient(circle_at_0_100%,transparent_27px,white_28px)] sm:block" />
-        <span aria-hidden className="absolute -right-7 top-0 hidden size-7 bg-[radial-gradient(circle_at_100%_100%,transparent_27px,white_28px)] sm:block" />
+    <div className={cn("rounded-3xl bg-white/20 px-3 pb-3 text-left shadow-2xl ring-1 ring-white/40 backdrop-blur-2xl backdrop-saturate-150 sm:px-5 sm:pb-5", className)}>
+      {/* Üstte ortalı yarı saydam mavi çentik: yanlardaki içbükey kıvrımlar kutuya yumuşakça bağlanır */}
+      <div className="relative mx-auto mb-3 w-full rounded-b-3xl bg-[rgba(11,42,91,0.6)] px-1.5 py-1.5 sm:mb-4 sm:w-fit sm:rounded-b-[28px] sm:px-3 sm:py-2">
+        <span aria-hidden className="absolute -left-7 top-0 hidden size-7 bg-[radial-gradient(circle_at_0_100%,transparent_27px,rgba(11,42,91,0.6)_28px)] sm:block" />
+        <span aria-hidden className="absolute -right-7 top-0 hidden size-7 bg-[radial-gradient(circle_at_100%_100%,transparent_27px,rgba(11,42,91,0.6)_28px)] sm:block" />
       <div role="tablist" aria-label="Tur türü" className="grid grid-cols-4 gap-1 sm:flex sm:gap-1">
         {TABS.map((t) => {
           const on = tab === t.id;
           return (
             <button key={t.id} type="button" role="tab" aria-selected={on} onClick={() => setTab(t.id)}
               className={cn("flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-2xl px-1 text-xs font-semibold transition sm:min-h-11 sm:flex-row sm:gap-1.5 sm:rounded-full sm:px-4 sm:text-sm",
-                on ? "bg-gradient-to-r from-[#004fc7] to-[#00a6e6] text-white shadow-md" : "text-navy hover:bg-sky-50")}>
-              <t.icon className="size-4" aria-hidden />
+                on ? "bg-white text-navy shadow-md" : "text-white hover:bg-white/15")}>
+              <t.icon className={cn("size-4", on && "text-[#0066ff]")} aria-hidden />
               <span className="sm:hidden">{t.short}</span><span className="hidden sm:inline">{t.label}</span>
             </button>
           );
