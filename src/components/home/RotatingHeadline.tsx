@@ -7,7 +7,7 @@ const WORDS = ["Tur", "Rota", "Tatil", "Gezi"];
 const INTERVAL = 2600;
 
 /**
- * "Avantajlı ___ Seçenekleri": ortadaki kelime yarı saydam kutu içinde, altı kırmızı çizgili, sırayla aşağıdan yukarı kayarak değişir.
+ * "Avantajlı ___ Seçenekleri": ortadaki kelime yarı saydam kutu içinde, altı turuncu çizgili, sırayla aşağıdan yukarı kayarak değişir.
  * Ekran okuyucular için başlık sabit metindir; hareket azaltma tercihinde animasyon yapılmaz.
  */
 export function RotatingHeadline() {
@@ -29,7 +29,7 @@ export function RotatingHeadline() {
               {w}
             </span>
           ))}
-          <span className="absolute inset-x-2 bottom-1 h-[3px] rounded-full bg-rose-500 sm:inset-x-3" />
+          <span className="absolute inset-x-2 bottom-1 h-[3px] rounded-full bg-action sm:inset-x-3" />
         </span>
         <span>Seçenekleri</span>
       </span>
