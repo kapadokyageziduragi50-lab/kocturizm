@@ -62,6 +62,13 @@ const bySlug: Record<string, Photo[]> = {
     p("eskisehir-masal-satosu", "Sazova Parkı'nda Masal Şatosu"),
     p("eskisehir-korsan-gemisi", "Sazova Parkı'nda Korsan Gemisi ve süs havuzu"),
     p("eskisehir-kanal-kopru", "Kanal boyunda yeşil köprü ve tekne"),
+    p("es2-sazova-gemi", "Sazova Parkı'nda göl kenarında Masal Şatosu ve Korsan Gemisi"),
+    p("es2-porsuk-gece", "Akşam ışıklarında Porsuk Çayı, aydınlatmalı köprü ve gezi teknesi"),
+    p("es2-odunpazari-sokak", "Odunpazarı'nda hediyelik dükkânlar ve renkli tarihî evler"),
+    p("es2-panorama", "Eskişehir'de Porsuk Çayı, köprüler, renkli evler ve Masal Şatosu manzarası"),
+    p("es2-masal-satosu-lale", "Sazova Parkı'nda laleler arasında Masal Şatosu ve süs havuzu"),
+    p("es2-gondol", "Porsuk Çayı'nda gondol ve gezi teknesi"),
+    p("es2-renkli-evler", "Odunpazarı'nda renkli tarihî evler ve arnavut kaldırımlı sokak"),
   ],
   "nevsehir-kalkisli-eskisehir-turu": [
     p("nevsehir-eskisehir-kapak", "Odunpazarı’nda rengârenk tarihî evler ve Arnavut kaldırımlı sokak, Eskişehir"),
