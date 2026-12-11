@@ -59,7 +59,7 @@ export function Header({ info }: { info: SiteInfo }) {
   const company = info; const tel = company.telefon.replace(/\s/g, "");
   return (
     <header className="sticky -top-11 z-40 overflow-x-clip sm:top-0">
-      <div className="bg-gradient-to-r from-[#0b2a5b] to-[#0b3474] text-white">
+      <div className="bg-gradient-to-r from-[#0b2a5b] to-[#0047b6] text-white">
         <div className="mx-auto flex h-11 max-w-[1520px] items-center justify-between gap-3 px-4 text-xs sm:h-auto sm:justify-between sm:py-2">
           <div className="flex shrink-0 items-center gap-3">
           <a href={`tel:${tel}`} className="inline-flex shrink-0 items-center gap-2 font-medium"><Phone className="size-4" aria-hidden /> <span className="hidden sm:inline">7/24 Müşteri Destek Hattı:</span> <strong className="whitespace-nowrap text-xs sm:text-sm">{company.telefon}</strong></a>
