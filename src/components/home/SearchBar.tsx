@@ -136,7 +136,7 @@ export function SearchBar({ className, defaults, destinations = [], departureDat
                           <li key={d.date + d.name}>
                             <button type="button" disabled={past} onClick={() => { pick(fromIso(d.date)); }}
                               className="flex w-full items-start gap-3 rounded-xl px-2 py-2 text-left transition hover:bg-sky-50 disabled:opacity-50">
-                              <span className={cn("mt-0.5 inline-flex w-11 shrink-0 flex-col items-center rounded-lg py-1 text-[10px] font-semibold uppercase leading-tight", d.kind === "resmi" ? "bg-rose-50 text-rose-600" : "bg-sky-50 text-navy")}>
+                              <span className={cn("mt-0.5 inline-flex w-11 shrink-0 flex-col items-center rounded-lg py-1 text-[10px] font-semibold uppercase leading-tight", d.kind === "resmi" ? "bg-orange-50 text-orange-600" : "bg-sky-50 text-navy")}>
                                 <span className="text-base leading-none">{Number(d.date.slice(8))}</span>{formatDayMonthWeekday(d.date).split(" ")[1].slice(0, 3)}
                               </span>
                               <span className="min-w-0 flex-1">
