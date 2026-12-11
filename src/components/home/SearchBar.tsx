@@ -2,11 +2,15 @@
 
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
-import { CalendarDays, Globe2, MapPin, MapPinned, Minus, Plus, Search, Users } from "lucide-react";
+import { tr } from "react-day-picker/locale";
+import { CalendarDays, ChevronDown, Globe2, MapPin, MapPinned, Minus, Plus, Search, Users } from "lucide-react";
 import { categories } from "@/data/tours";
-import { formatDate } from "@/lib/format";
+import { formatDate, formatDayMonthWeekday } from "@/lib/format";
+import { officialHolidayDates2027, specialDays2027 } from "@/data/special-days";
 import { actionButton } from "@/components/shared/styles";
 import { cn } from "@/lib/utils";
+import { Calendar } from "@/components/ui/calendar";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 
 /* Acenta sitelerindeki yaygın düzen: üstte kalkış şehri sekmeleri, altta beyaz kart içinde
    çerçeveli alanlar ve sağda büyük turuncu arama düğmesi. */
@@ -21,13 +25,29 @@ type TabId = (typeof TABS)[number]["id"];
 const box = "relative flex h-16 min-w-0 items-center gap-3 rounded-2xl bg-white px-4 text-left shadow-sm ring-1 ring-black/5 transition hover:ring-navy/25 focus-within:ring-2 focus-within:ring-navy/40";
 const labelCls = "block text-xs font-medium text-slate-500";
 const valueCls = "block h-6 w-full truncate bg-transparent text-[15px] font-semibold leading-6 text-navy outline-none placeholder:font-normal placeholder:text-slate-400";
-const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+const toIso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const fromIso = (s: string) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+const startOfToday = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
+/** Hızlı seçimler: bu hafta sonu (cumartesi), gelecek hafta sonu, bir ay sonra */
+function quickPicks() {
+  const t = startOfToday();
+  const sat = new Date(t); sat.setDate(t.getDate() + ((6 - t.getDay() + 7) % 7 || 7));
+  const next = new Date(sat); next.setDate(sat.getDate() + 7);
+  const month = new Date(t); month.setMonth(t.getMonth() + 1);
+  return [{ label: "Bu hafta sonu", d: sat }, { label: "Gelecek hafta sonu", d: next }, { label: "1 ay sonra", d: month }];
+}
 
-export function SearchBar({ className, defaults, destinations = [] }: { className?: string; destinations?: string[]; defaults?: { q?: string; tarih?: string; kisi?: string } }) {
+export function SearchBar({ className, defaults, destinations = [], departureDates = [] }: { className?: string; destinations?: string[]; departureDates?: string[]; defaults?: { q?: string; tarih?: string; kisi?: string } }) {
   const router = useRouter();
   const [tab, setTab] = useState<TabId>("nigde");
   const [q, setQ] = useState(defaults?.q ?? "");
   const [date, setDate] = useState(defaults?.tarih ?? "");
+  const [calOpen, setCalOpen] = useState(false);
+  const [calTab, setCalTab] = useState<"takvim" | "gunler">("takvim");
+  const [month, setMonth] = useState<Date | undefined>(undefined);
+  const holidays = useMemo(() => officialHolidayDates2027.map(fromIso), []);
+  const tourDays = useMemo(() => departureDates.map(fromIso), [departureDates]);
+  const pick = (d: Date) => { setDate(toIso(d)); setCalOpen(false); };
   const [people, setPeople] = useState(Math.min(10, Math.max(1, Number(defaults?.kisi) || 2)));
   const suggestions = useMemo(() => [...new Set([...categories.map((c) => c.name.replace(" Turları", "")), ...destinations.flatMap((d) => d.split(" – "))])].sort((a, b) => a.localeCompare(b, "tr")), [destinations]);
 
@@ -72,14 +92,69 @@ export function SearchBar({ className, defaults, destinations = [] }: { classNam
           <datalist id="nereye-onerileri">{suggestions.map((s) => <option key={s} value={s} />)}</datalist>
         </label>
 
-                    <label className={cn(box, "cursor-pointer")}>
-              <CalendarDays className="size-5 shrink-0 text-navy" aria-hidden />
-              <span className="min-w-0 flex-1"><span className={labelCls}>Gidiş tarihi</span>
-                <span className={cn(valueCls, !date && "font-normal text-slate-400")} aria-hidden>{date ? formatDate(date) : "Tarih seçin"}</span>
-              </span>
-              {/* Yerel tarih seçici görünmez; tıklanınca takvim açılır, seçilen tarih okunur biçimde yazılır */}
-              <input type="date" min={today()} value={date} onChange={(e) => setDate(e.target.value)} onClick={(e) => e.currentTarget.showPicker?.()} aria-label="Gidiş tarihi" className="absolute inset-0 cursor-pointer opacity-0" />
-            </label>
+                    <Popover open={calOpen} onOpenChange={(o) => { setCalOpen(o); if (o) { setCalTab("takvim"); setMonth(date ? fromIso(date) : undefined); } }}>
+              <PopoverTrigger render={<button type="button" aria-label={date ? `Gidiş tarihi: ${formatDate(date)}` : "Gidiş tarihi seçin"} className={cn(box, "w-full cursor-pointer", calOpen && "ring-2 ring-navy/40")} />}>
+                <CalendarDays className="size-5 shrink-0 text-navy" aria-hidden />
+                <span className="min-w-0 flex-1"><span className={labelCls}>Gidiş tarihi</span>
+                  <span className={cn(valueCls, !date && "font-normal text-slate-400")}>{date ? formatDate(date) : "Tarih seçin"}</span>
+                </span>
+                <ChevronDown className={cn("size-4 shrink-0 text-slate-400 transition", calOpen && "rotate-180")} aria-hidden />
+              </PopoverTrigger>
+              <PopoverContent align="start" sideOffset={8} className="w-auto max-w-[calc(100vw-1.5rem)] gap-3 rounded-2xl bg-white p-4 shadow-2xl ring-1 ring-black/5">
+                <div role="tablist" aria-label="Tarih seçimi" className="grid grid-cols-2 gap-1 rounded-full bg-slate-100 p-1">
+                  {([["takvim", "Takvim"], ["gunler", "Resmi ve Özel Günler"]] as const).map(([id, label]) => (
+                    <button key={id} type="button" role="tab" aria-selected={calTab === id} onClick={() => setCalTab(id)}
+                      className={cn("min-h-9 rounded-full px-3 text-xs font-semibold transition", calTab === id ? "bg-white text-navy shadow-sm" : "text-slate-500 hover:text-navy")}>{id === "gunler" ? <><span className="sm:hidden">Özel Günler</span><span className="hidden sm:inline">{label}</span></> : label}</button>
+                  ))}
+                </div>
+                {calTab === "takvim" ? (<>
+                <div className="flex flex-wrap gap-1.5">
+                  {quickPicks().map((q) => (
+                    <button key={q.label} type="button" onClick={() => pick(q.d)} className="min-h-9 rounded-full border border-slate-200 px-3 text-xs font-semibold text-navy transition hover:border-navy/40 hover:bg-sky-50">{q.label}</button>
+                  ))}
+                </div>
+                <Calendar mode="single" locale={tr} weekStartsOn={1}
+                  selected={date ? fromIso(date) : undefined}
+                  onSelect={(d) => d && pick(d)}
+                  month={month} onMonthChange={setMonth}
+                  startMonth={startOfToday()}
+                  disabled={{ before: startOfToday() }}
+                  modifiers={{ hareket: tourDays, tatil: holidays }}
+                  modifiersClassNames={{ tatil: "[&_button]:font-bold [&_button]:text-rose-600", hareket: "after:pointer-events-none after:absolute after:bottom-1 after:left-1/2 after:z-20 after:size-1.5 after:-translate-x-1/2 after:rounded-full after:bg-action" }}
+                  className="p-0 [--cell-size:--spacing(10)]" />
+                <div className="flex items-center justify-between gap-3 border-t border-slate-100 pt-3 text-xs text-slate-500">
+                  <span className="flex flex-wrap gap-x-3 gap-y-1"><span className="inline-flex items-center gap-1.5"><span className="size-1.5 rounded-full bg-action" aria-hidden /> Tur hareketi</span><span className="inline-flex items-center gap-1.5"><span className="font-bold text-rose-600">12</span> Resmi tatil</span></span>
+                  {date && <button type="button" onClick={() => { setDate(""); setCalOpen(false); }} className="min-h-9 rounded-full px-3 font-semibold text-navy hover:bg-slate-100">Tarihi temizle</button>}
+                </div>
+                </>) : (
+                  <div className="w-[min(320px,calc(100vw-3.5rem))]">
+                    <p className="mb-2 text-xs text-slate-500">2027 yılı resmi tatilleri ve özel günler. Bir güne dokunarak o tarihi seçebilirsiniz.</p>
+                    <ul className="max-h-80 space-y-1 overflow-y-auto pr-1">
+                      {specialDays2027.map((d) => {
+                        const past = fromIso(d.date) < startOfToday();
+                        return (
+                          <li key={d.date + d.name}>
+                            <button type="button" disabled={past} onClick={() => { pick(fromIso(d.date)); }}
+                              className="flex w-full items-start gap-3 rounded-xl px-2 py-2 text-left transition hover:bg-sky-50 disabled:opacity-50">
+                              <span className={cn("mt-0.5 inline-flex w-11 shrink-0 flex-col items-center rounded-lg py-1 text-[10px] font-semibold uppercase leading-tight", d.kind === "resmi" ? "bg-rose-50 text-rose-600" : "bg-sky-50 text-navy")}>
+                                <span className="text-base leading-none">{Number(d.date.slice(8))}</span>{formatDayMonthWeekday(d.date).split(" ")[1].slice(0, 3)}
+                              </span>
+                              <span className="min-w-0 flex-1">
+                                <span className="block text-sm font-semibold text-navy">{d.name}</span>
+                                <span className="block text-xs text-slate-500">
+                                  {formatDayMonthWeekday(d.date)}{d.days ? ` · ${d.days} gün` : ""}{d.half ? " · yarım gün" : ""} · {d.kind === "resmi" ? "Resmi tatil" : "Özel gün"}
+                                </span>
+                              </span>
+                            </button>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                    <p className="mt-2 border-t border-slate-100 pt-2 text-[11px] text-slate-400">Dini bayram tarihleri Diyanet takvimine göredir.</p>
+                  </div>
+                )}
+              </PopoverContent>
+            </Popover>
 
             <div className={box}>
               <Users className="size-5 shrink-0 text-navy" aria-hidden />
