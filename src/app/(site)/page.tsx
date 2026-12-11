@@ -9,6 +9,7 @@ import { getCampaigns } from "@/lib/content-store";
 import { DealTours } from "@/components/home/DealTours";
 import { Testimonials } from "@/components/home/Testimonials";
 import { BrandStrip } from "@/components/home/BrandStrip";
+import { Awards } from "@/components/home/Awards";
 import { Faq } from "@/components/home/Faq";
 import { Newsletter } from "@/components/home/Newsletter";
 import { RecentlyViewed } from "@/components/home/RecentlyViewed";
@@ -55,6 +56,7 @@ export default function Home() {
         <TursabTrust />
         <Testimonials />
         <BrandStrip />
+        <Awards />
         <Faq />
         <Newsletter />
       </div>
