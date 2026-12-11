@@ -14,7 +14,7 @@ export const photos = {
   kapadokya: p("kapadokya", "Kapadokya'da peri bacaları ve gökyüzünde balonlar"),
   istanbul: p("istanbul", "İstanbul Boğazı, Ortaköy Camii ve vapur"),
   amasra: p("sa2-amasra-kale", "Amasra Kalesi, turkuaz koy ve renkli kıyı evleri"),
-  canakkale: p("bursa-canakkale-kapak", "Gün batımında Çanakkale Şehitler Anıtı"),
+  canakkale: p("bc2-sehitler-abidesi", "Gün batımında Çanakkale Şehitler Abidesi, Türk bayrağı ve Boğaz"),
   /** Kamu malı fotoğraf (ABD Hava Kuvvetleri, "Aviano snowboarder", Wikimedia Commons) */
   kayak: p("kayak-snowboard-gunes", "Güneşli mavi gökyüzünde karlı dağlar önünde atlayış yapan snowboardcu"),
 };
@@ -73,15 +73,12 @@ const bySlug: Record<string, Photo[]> = {
     p("eskisehir-kanal-kopru", "Kanal boyunda yeşil köprü ve tekne"),
   ],
   "bursa-canakkale-turu": [
-    p("bursa-canakkale-kapak", "Gün batımında Çanakkale Şehitler Anıtı"),
-    p("canakkale-57-alay", "57. Alay Şehitliği anıtı, gül bahçesi ve Türk bayrağı"),
-    p("canakkale-seyit-onbasi", "Seyit Onbaşı Anıtı ve Çanakkale Boğazı", true),
-    p("canakkale-abide-hava", "Çanakkale Şehitler Abidesi ve Boğaz kıyısı (havadan görünüm)"),
-    p("canakkale-abide-bayrak", "Şehitler Abidesi, dalgalanan Türk bayrağı ve Çanakkale Boğazı"),
-    p("canakkale-truva-ati", "Çanakkale sahilinde akşam ışıklarıyla Truva Atı"),
-    p("canakkale-1915-koprusu", "Akşam ışıklarıyla 1915 Çanakkale Köprüsü"),
-    p("canakkale-anitlar", "Çanakkale Şehitler Abidesi, Seyit Onbaşı Anıtı ve Truva Atı", true),
-    p("canakkale-dur-yolcu", "Gelibolu Yarımadası'nda \"Dur Yolcu\" yazılı tepe ve Türk bayrağı", true),
+    p("bc2-sehitlik-kabartma", "Çanakkale şehitliğinde Mehmetçik kabartması ve mezar taşları"),
+    p("bc2-sehitler-abidesi", "Gün batımında Çanakkale Şehitler Abidesi, Türk bayrağı ve Boğaz"),
+    p("bc2-koza-han", "Bursa Koza Han avlusunda mescit ve şadırvan"),
+    p("bc2-ulu-cami", "Akşam ışıklarında Bursa Ulu Camii ve arkasında Uludağ"),
+    p("bc2-cumalikizik", "Cumalıkızık köyünde renkli tarihî evler ve hediyelik tezgâhları"),
+    p("bc2-canakkale-top", "Gün batımında Çanakkale Boğazı'na bakan tarihî top"),
   ],
   "batum-dogu-karadeniz-turu": [
     p("bt2-uzungol", "Uzungöl'de sisli dağlar, iki minareli cami ve ahşap evlerin göldeki yansıması"),
