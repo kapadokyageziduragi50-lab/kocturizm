@@ -6,7 +6,7 @@ import { BadgePercent, ChevronLeft, ChevronRight, Flower2, Sun } from "lucide-re
 import type { Campaign } from "@/data/campaigns";
 import { cn } from "@/lib/utils";
 
-const INTERVAL = 4500;
+const INTERVAL = 3000;
 
 /** Başlıkta highlight geçiyorsa o kısım sarı-turuncu parlak yazıyla vurgulanır. */
 function titleParts(c: Campaign) {
