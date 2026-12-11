@@ -74,7 +74,10 @@
       "Niğde Merkez Ofis önü"
     ],
     "childAges": "7-11",
-    "childPercent": 90
+    "childPercent": 90,
+    "boardingLinks": {
+      "Niğde Merkez Ofis önü": "https://www.google.com/maps/search/?api=1&query=MERKEZ%2C%20Dr.%20Sami%20Ya%C4%9F%C4%B1z%20Cd.%20K%C3%BClt%C3%BCr%20Plaza%20No%3A32%2F6%2C%2051100%20Ni%C4%9Fde%20Merkez%2FNi%C4%9Fde"
+    }
   },
   {
     "slug": "mardin-midyat-turu",
@@ -128,7 +131,11 @@
       "Niğde Merkez Ofis önü",
       "Nevşehir Valilik önü"
     ],
-    "weeklyDay": 5
+    "weeklyDay": 5,
+    "boardingLinks": {
+      "Niğde Merkez Ofis önü": "https://www.google.com/maps/search/?api=1&query=MERKEZ%2C%20Dr.%20Sami%20Ya%C4%9F%C4%B1z%20Cd.%20K%C3%BClt%C3%BCr%20Plaza%20No%3A32%2F6%2C%2051100%20Ni%C4%9Fde%20Merkez%2FNi%C4%9Fde",
+      "Nevşehir Valilik önü": "https://www.google.com/maps/search/?api=1&query=Nev%C5%9Fehir%20Valili%C4%9Fi%2C%20Nev%C5%9Fehir%20Merkez%2FNev%C5%9Fehir"
+    }
   },
   {
     "slug": "safranbolu-amasra-turu",
@@ -180,7 +187,11 @@
       "00.30 – Nevşehir İtfaiye önü"
     ],
     "weeklyDay": 5,
-    "programTitle": "Tur Programı"
+    "programTitle": "Tur Programı",
+    "boardingLinks": {
+      "Niğde Merkez Ofis önü": "https://www.google.com/maps/search/?api=1&query=MERKEZ%2C%20Dr.%20Sami%20Ya%C4%9F%C4%B1z%20Cd.%20K%C3%BClt%C3%BCr%20Plaza%20No%3A32%2F6%2C%2051100%20Ni%C4%9Fde%20Merkez%2FNi%C4%9Fde",
+      "Nevşehir İtfaiye önü": "https://www.google.com/maps/search/?api=1&query=Emek%2C%20%C3%9Cstad%20Necip%20Faz%C4%B1l%20Bulv.%2C%2050130%20Nev%C5%9Fehir%20Merkez%2FNev%C5%9Fehir"
+    }
   },
   {
     "slug": "batum-dogu-karadeniz-turu",
@@ -289,7 +300,12 @@
     },
     "extraCategories": [
       "karadeniz"
-    ]
+    ],
+    "boardingLinks": {
+      "Niğde Ofis önü": "https://www.google.com/maps/search/?api=1&query=MERKEZ%2C%20Dr.%20Sami%20Ya%C4%9F%C4%B1z%20Cd.%20K%C3%BClt%C3%BCr%20Plaza%20No%3A32%2F6%2C%2051100%20Ni%C4%9Fde%20Merkez%2FNi%C4%9Fde",
+      "Nevşehir Valilik önü": "https://www.google.com/maps/search/?api=1&query=Nev%C5%9Fehir%20Valili%C4%9Fi%2C%20Nev%C5%9Fehir%20Merkez%2FNev%C5%9Fehir",
+      "Kayseri Otogar karşısı": "https://www.google.com/maps/search/?api=1&query=Kayseri%20Otogar%20kar%C5%9F%C4%B1s%C4%B1%2C%2038070%20Melikgazi%2FKayseri"
+    }
   },
   {
     "slug": "bursa-canakkale-turu",
@@ -349,7 +365,11 @@
       "18.30 – Niğde Merkez Ofis önü",
       "19.30 – Nevşehir İtfaiye önü"
     ],
-    "highlightsTitle": "Gezilecek Şehirler"
+    "highlightsTitle": "Gezilecek Şehirler",
+    "boardingLinks": {
+      "Niğde Merkez Ofis önü": "https://www.google.com/maps/search/?api=1&query=MERKEZ%2C%20Dr.%20Sami%20Ya%C4%9F%C4%B1z%20Cd.%20K%C3%BClt%C3%BCr%20Plaza%20No%3A32%2F6%2C%2051100%20Ni%C4%9Fde%20Merkez%2FNi%C4%9Fde",
+      "Nevşehir İtfaiye önü": "https://www.google.com/maps/search/?api=1&query=Emek%2C%20%C3%9Cstad%20Necip%20Faz%C4%B1l%20Bulv.%2C%2050130%20Nev%C5%9Fehir%20Merkez%2FNev%C5%9Fehir"
+    }
   },
   {
     "slug": "eskisehir-turu",
@@ -537,7 +557,10 @@
       "00.00 – Aksaray",
       "03.00 – Konya"
     ],
-    "hideLodging": true
+    "hideLodging": true,
+    "boardingLinks": {
+      "Niğde Merkez Ofis önü": "https://www.google.com/maps/search/?api=1&query=MERKEZ%2C%20Dr.%20Sami%20Ya%C4%9F%C4%B1z%20Cd.%20K%C3%BClt%C3%BCr%20Plaza%20No%3A32%2F6%2C%2051100%20Ni%C4%9Fde%20Merkez%2FNi%C4%9Fde"
+    }
   },
   {
     "slug": "kuzey-ege-turu",
@@ -599,7 +622,10 @@
       "17.00 – Niğde Merkez Ofis önü",
       "18.30 – Aksaray",
       "20.30 – Konya"
-    ]
+    ],
+    "boardingLinks": {
+      "Niğde Merkez Ofis önü": "https://www.google.com/maps/search/?api=1&query=MERKEZ%2C%20Dr.%20Sami%20Ya%C4%9F%C4%B1z%20Cd.%20K%C3%BClt%C3%BCr%20Plaza%20No%3A32%2F6%2C%2051100%20Ni%C4%9Fde%20Merkez%2FNi%C4%9Fde"
+    }
   },
   {
     "slug": "istanbul-turu",
@@ -678,7 +704,10 @@
     "programTitle": "Tur Programı",
     "extraCategories": [
       "marmara"
-    ]
+    ],
+    "boardingLinks": {
+      "Nevşehir İtfaiye önü": "https://www.google.com/maps/search/?api=1&query=Emek%2C%20%C3%9Cstad%20Necip%20Faz%C4%B1l%20Bulv.%2C%2050130%20Nev%C5%9Fehir%20Merkez%2FNev%C5%9Fehir"
+    }
   },
   {
     "slug": "konya-mevlana-turu",
