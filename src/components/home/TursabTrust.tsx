@@ -14,7 +14,7 @@ export function TursabTrust() {
     <section aria-labelledby="guven" className="rounded-3xl bg-slate-50 p-6 sm:p-10">
       <div className="mb-8 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h2 id="guven" className="text-2xl font-extrabold text-navy">Neden Nigkoc Turizm?</h2>
+          <h2 id="guven" className="text-2xl font-extrabold text-navy">Neden Niğkoç Turizm?</h2>
           <p className="text-slate-600">Güvenli tatilin 4 temel taahhüdü.</p>
         </div>
         <p className="rounded-xl border border-navy/15 bg-white px-4 py-2 text-sm font-semibold text-navy">TÜRSAB Belge No: {company.tursabBelgeNo} · {company.tursabGrup} Grubu</p>
