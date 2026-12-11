@@ -29,14 +29,6 @@ const valueCls = "block h-6 w-full truncate bg-transparent text-[15px] font-semi
 const toIso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 const fromIso = (s: string) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
 const startOfToday = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
-/** Hızlı seçimler: bu hafta sonu (cumartesi), gelecek hafta sonu, bir ay sonra */
-function quickPicks() {
-  const t = startOfToday();
-  const sat = new Date(t); sat.setDate(t.getDate() + ((6 - t.getDay() + 7) % 7 || 7));
-  const next = new Date(sat); next.setDate(sat.getDate() + 7);
-  const month = new Date(t); month.setMonth(t.getMonth() + 1);
-  return [{ label: "Bu hafta sonu", d: sat }, { label: "Gelecek hafta sonu", d: next }, { label: "1 ay sonra", d: month }];
-}
 
 /** Öneri listesi için turun özeti (kalkış şehri ve grubuna göre sekmede süzülür). */
 export type SearchTour = { slug: string; title: string; destination: string; city: string; group: string };
@@ -166,11 +158,6 @@ export function SearchBar({ className, defaults, tours = [], departureDates = []
                   ))}
                 </div>
                 {calTab === "takvim" ? (<>
-                <div className="flex flex-wrap gap-1.5">
-                  {quickPicks().map((q) => (
-                    <button key={q.label} type="button" onClick={() => pick(q.d)} className="min-h-9 rounded-full border border-slate-200 px-3 text-xs font-semibold text-navy transition hover:border-navy/40 hover:bg-sky-50">{q.label}</button>
-                  ))}
-                </div>
                 <Calendar mode="single" locale={tr} weekStartsOn={1}
                   selected={date ? fromIso(date) : undefined}
                   onSelect={(d) => d && pick(d)}
