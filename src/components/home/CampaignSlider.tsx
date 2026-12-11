@@ -68,10 +68,13 @@ export function CampaignSlider({ campaigns }: { campaigns: Campaign[] }) {
             </Link>
           );
         })}
+        {n > 1 && (<>
+          <button type="button" aria-label="Önceki kampanya" onClick={() => go(-1)} className="absolute left-2 lg:left-3 top-1/2 z-30 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/25 text-white shadow-sm ring-1 ring-white/40 backdrop-blur-sm transition hover:bg-white/45 lg:size-12"><ChevronLeft className="size-6 drop-shadow" /></button>
+          <button type="button" aria-label="Sonraki kampanya" onClick={() => go(1)} className="absolute right-2 lg:right-3 top-1/2 z-30 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/25 text-white shadow-sm ring-1 ring-white/40 backdrop-blur-sm transition hover:bg-white/45 lg:size-12"><ChevronRight className="size-6 drop-shadow" /></button>
+        </>)}
       </div>
       {n > 1 && (
-        <div className="mt-3 flex items-center justify-center gap-3">
-          <button type="button" aria-label="Önceki kampanya" onClick={() => go(-1)} className="inline-flex size-11 items-center justify-center rounded-full border bg-white text-navy hover:bg-slate-50"><ChevronLeft /></button>
+        <div className="mt-3 flex items-center justify-center">
           <div className="flex items-center gap-1.5">
             {campaigns.map((c, i) => (
               <button key={i} type="button" aria-label={`${i + 1}. kampanya: ${c.title}`} aria-current={i === current}
@@ -81,7 +84,6 @@ export function CampaignSlider({ campaigns }: { campaigns: Campaign[] }) {
               </button>
             ))}
           </div>
-          <button type="button" aria-label="Sonraki kampanya" onClick={() => go(1)} className="inline-flex size-11 items-center justify-center rounded-full border bg-white text-navy hover:bg-slate-50"><ChevronRight /></button>
         </div>
       )}
     </section>
