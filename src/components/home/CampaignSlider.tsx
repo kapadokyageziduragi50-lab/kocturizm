@@ -63,6 +63,7 @@ export function CampaignSlider({ campaigns }: { campaigns: Campaign[] }) {
               <span className={cn("w-fit rounded-full px-3 py-1 text-xs font-extrabold uppercase", c.badgeGradient ? "bg-gradient-to-r from-amber-400 via-action to-rose-500 shadow-md ring-1 ring-white/30" : "bg-action")}>{c.badge}</span>
               <h2 className={cn(c.highlight ? "text-[1.7rem] font-black tracking-tight drop-shadow-md lg:text-[2.4rem] leading-[1.05] lg:leading-[1.05]" : "text-2xl font-extrabold lg:text-4xl leading-tight lg:leading-tight")}>{titleParts(c)}</h2>
               <p className="text-sm text-white/90 lg:text-base">{c.subtitle}</p>
+              {c.priceNote && <p className="w-fit rounded-lg bg-white/15 px-3 py-1.5 text-sm font-extrabold uppercase tracking-wide text-yellow-300 sm:text-base ring-1 ring-white/25 lg:text-lg">{c.priceNote}</p>}
               <span className="mt-1 w-fit text-sm font-bold underline-offset-4 group-hover:underline">{c.cta ?? "Fırsatı Gör →"}</span>
             </Link>
           );

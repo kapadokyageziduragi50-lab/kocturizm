@@ -10,18 +10,21 @@ function seedCamps() {
     seedCampaigns.forEach((c, i) => run("INSERT OR IGNORE INTO campaigns (slug, data, active, sort) VALUES (?,?,1,?)", c.slug, JSON.stringify(c), i));
     run("INSERT OR IGNORE INTO settings (key, value) VALUES ('campaigns_seeded', '1')");
   }
-  // Tek seferlik içerik güncellemesi (kampanyalar git ile taşınmadığından): Kapadokya kartının yeni metni, panelden değiştirilmemişse uygulanır
-  if (!one("SELECT 1 FROM settings WHERE key = 'campaign_kapadokya_v5'")) {
-    const row = one<{ data: string }>("SELECT data FROM campaigns WHERE slug = 'kapadokya-erken-rezervasyon'");
-    const seed = seedCampaigns.find((c) => c.slug === "kapadokya-erken-rezervasyon");
+  // Tek seferlik içerik güncellemeleri (kampanyalar git ile taşınmadığından): kartın yeni hazır metni, yalnızca kart hâlâ önceki hazır
+  // metinlerden birini taşıyorsa uygulanır; panelden yazılmış metne dokunulmaz.
+  const updates: { key: string; slug: string; previous: string[]; fields: (keyof Campaign)[] }[] = [
+    { key: "campaign_kapadokya_v5", slug: "kapadokya-erken-rezervasyon", previous: ["Kapadokya'da balon sezonu %11 indirimle başlıyor", "Kapadokya’da izlemek de senin, balona binmek de!", "Kapadokya’da gökyüzüne dokun!"], fields: ["title", "subtitle", "cta", "highlight", "badge", "badgeGradient"] },
+    { key: "campaign_karadeniz_v1", slug: "karadeniz-yayla-sezonu", previous: ["Doğu Karadeniz yaylaları: Ayder, Uzungöl, Sümela"], fields: ["title", "subtitle", "cta", "highlight", "badge", "badgeGradient", "priceNote", "href"] },
+  ];
+  for (const u of updates) {
+    if (one("SELECT 1 FROM settings WHERE key = ?", u.key)) continue;
+    const row = one<{ data: string }>("SELECT data FROM campaigns WHERE slug = ?", u.slug);
+    const seed = seedCampaigns.find((c) => c.slug === u.slug);
     if (row && seed) {
       const cur = JSON.parse(row.data) as Campaign;
-      // Yalnızca önceki hazır metinlerden biri duruyorsa güncellenir (panelden yazılmış metne dokunulmaz)
-      const previous = ["Kapadokya'da balon sezonu %11 indirimle başlıyor", "Kapadokya’da izlemek de senin, balona binmek de!"];
-      const upd = { title: seed.title, subtitle: seed.subtitle, cta: seed.cta, highlight: seed.highlight, ...(cur.badge === "Erken Rezervasyon" ? { badge: seed.badge, badgeGradient: seed.badgeGradient } : {}) };
-      if (previous.includes(cur.title) || cur.title === seed.title) run("UPDATE campaigns SET data = ? WHERE slug = ?", JSON.stringify({ ...cur, ...upd }), seed.slug);
+      if (u.previous.includes(cur.title)) run("UPDATE campaigns SET data = ? WHERE slug = ?", JSON.stringify({ ...cur, ...Object.fromEntries(u.fields.map((f) => [f, seed[f]])) }), u.slug);
     }
-    run("INSERT OR IGNORE INTO settings (key, value) VALUES ('campaign_kapadokya_v5', '1')");
+    run("INSERT OR IGNORE INTO settings (key, value) VALUES (?, '1')", u.key);
   }
   campSeeded = true;
 }
