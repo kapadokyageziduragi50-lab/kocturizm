@@ -11,14 +11,16 @@ function seedCamps() {
     run("INSERT OR IGNORE INTO settings (key, value) VALUES ('campaigns_seeded', '1')");
   }
   // Tek seferlik içerik güncellemesi (kampanyalar git ile taşınmadığından): Kapadokya kartının yeni metni, panelden değiştirilmemişse uygulanır
-  if (!one("SELECT 1 FROM settings WHERE key = 'campaign_kapadokya_v3'")) {
+  if (!one("SELECT 1 FROM settings WHERE key = 'campaign_kapadokya_v4'")) {
     const row = one<{ data: string }>("SELECT data FROM campaigns WHERE slug = 'kapadokya-erken-rezervasyon'");
     const seed = seedCampaigns.find((c) => c.slug === "kapadokya-erken-rezervasyon");
     if (row && seed) {
       const cur = JSON.parse(row.data) as Campaign;
-      if (cur.title === "Kapadokya'da balon sezonu %11 indirimle başlıyor" || (cur.title === seed.title && !cur.highlight)) run("UPDATE campaigns SET data = ? WHERE slug = ?", JSON.stringify({ ...cur, title: seed.title, subtitle: seed.subtitle, cta: seed.cta, highlight: seed.highlight }), seed.slug);
+      // Yalnızca önceki hazır metinlerden biri duruyorsa güncellenir (panelden yazılmış metne dokunulmaz)
+      const previous = ["Kapadokya'da balon sezonu %11 indirimle başlıyor", "Kapadokya’da izlemek de senin, balona binmek de!"];
+      if (previous.includes(cur.title)) run("UPDATE campaigns SET data = ? WHERE slug = ?", JSON.stringify({ ...cur, title: seed.title, subtitle: seed.subtitle, cta: seed.cta, highlight: seed.highlight }), seed.slug);
     }
-    run("INSERT OR IGNORE INTO settings (key, value) VALUES ('campaign_kapadokya_v3', '1')");
+    run("INSERT OR IGNORE INTO settings (key, value) VALUES ('campaign_kapadokya_v4', '1')");
   }
   campSeeded = true;
 }
