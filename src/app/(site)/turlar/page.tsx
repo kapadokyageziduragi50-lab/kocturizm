@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { BedDouble, ChevronRight, Flag, Globe2, Home, MapPin, Plane, ShieldCheck, Bus, Ticket, type LucideIcon } from "lucide-react";
 import { ToursExplorer } from "@/components/tours/ToursExplorer";
 import { ListingBanner } from "@/components/tours/ListingBanner";
+import { CategoryHero } from "@/components/tours/CategoryHero";
 import { TursabBadge } from "@/components/shared/TursabBadge";
 import { categories, groups } from "@/data/tours";
-import { heroPhoto } from "@/data/tour-images";
+import { categoryPhoto, heroPhoto } from "@/data/tour-images";
 import { getRates } from "@/lib/fx";
 import { getTours } from "@/lib/tour-store";
 import { getCompany, getGroupPhoto, waUrlOf } from "@/lib/site-settings";
@@ -46,20 +46,16 @@ export default async function ToursPage({ searchParams }: PageProps<"/turlar">) 
   const Icon = icons[grp?.id ?? ""] ?? MapPin;
   const eurRate = grp?.id === "yurtdisi" ? (await getRates()).EUR : undefined; // kur yalnızca yurt dışı fiyatları için gerekir
   const baked = !cat && (grp?.id === "yurtici" || grp?.id === "yurtdisi") ? grp.id : null;
-  const photo = (grp && getGroupPhoto(grp.id)) || (grp ? { src: `/img/${grp.id}.svg` } : heroPhoto);
+  const photo = (cat && categoryPhoto(cat.id)) || (grp && getGroupPhoto(grp.id)) || (grp ? { src: `/img/${grp.id}.svg` } : heroPhoto);
+  const catCount = cat ? getTours().filter((t) => t.category === cat.id || t.extraCategories?.includes(cat.id)).length : undefined;
   return (
     <>
       {baked ? (
         <ListingBanner variant={baked} icon={<Icon className="size-8 sm:size-9" aria-hidden />} title={baked === "yurtdisi" ? "Niğde Çıkışlı Yurt Dışı Turları" : grp!.name} text={bannerText[baked].text} tag={bannerText[baked].tag} />
       ) : (
-        <section className="relative isolate overflow-hidden bg-navy text-white">
-          <Image src={photo.src} alt="" fill priority unoptimized={photo.src.endsWith(".svg")} sizes="100vw" className="-z-10 object-cover" />
-          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy/80 via-navy/55 to-navy/80" />
-          <div className="mx-auto flex max-w-4xl flex-col items-center px-4 py-10 text-center sm:py-12">
-            <h1 className="flex items-center gap-3 text-3xl font-extrabold drop-shadow sm:text-5xl"><Icon className="size-8 sm:size-10" aria-hidden />{heading ? heading.name : "Tüm Turlar"}</h1>
-            <p className="mt-3 max-w-2xl text-white/90 sm:text-lg">{heading ? heading.tagline : "Uçaklı ve otobüslü turları, otobüs kiralama ve uçak biletlerini fiyat, tarih ve ulaşım tipine göre filtreleyin."}</p>
-          </div>
-        </section>
+        <CategoryHero photo={photo} icon={<Icon aria-hidden />} eyebrow={cat ? grp?.name : undefined} count={catCount}
+          title={heading ? heading.name : "Tüm Turlar"}
+          text={heading ? heading.tagline : "Uçaklı ve otobüslü turları, otobüs kiralama ve uçak biletlerini fiyat, tarih ve ulaşım tipine göre filtreleyin."} />
       )}
       <div className="mx-auto max-w-[1520px] px-4 pb-6 pt-4">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">

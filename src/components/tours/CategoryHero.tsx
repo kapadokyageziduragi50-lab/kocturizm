@@ -1,0 +1,42 @@
+import Image from "next/image";
+import type { ReactNode } from "react";
+import { ShieldCheck, Compass } from "lucide-react";
+
+/** Kategori / tüm turlar sayfasının üst alanı: tam genişlik fotoğraf, solda başlık bloğu, altta beyaz kavis. */
+export function CategoryHero({ photo, title, text, icon, eyebrow, count }: {
+  photo: { src: string; alt?: string }; title: string; text: string; icon: ReactNode; eyebrow?: string; count?: number;
+}) {
+  return (
+    <section className="relative isolate overflow-hidden bg-navy text-white">
+      <Image src={photo.src} alt="" fill priority unoptimized={photo.src.endsWith(".svg")} sizes="100vw" className="-z-10 object-cover" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-navy/90 via-navy/55 to-navy/5" />
+      <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-gradient-to-t from-navy/50 to-transparent" />
+
+      <div className="mx-auto max-w-[1520px] px-4 pb-20 pt-12 sm:pb-28 sm:pt-16 lg:pb-32 lg:pt-20">
+        <div className="max-w-2xl">
+          {eyebrow && (
+            <p className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider ring-1 ring-white/30 backdrop-blur-md">
+              <Compass className="size-4" aria-hidden /> {eyebrow}
+            </p>
+          )}
+          <h1 className="mt-4 flex items-center gap-3 text-4xl font-extrabold leading-tight drop-shadow-lg sm:text-6xl">
+            <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-2xl bg-white/15 ring-1 ring-white/30 backdrop-blur-md sm:size-16 [&_svg]:size-7 sm:[&_svg]:size-9">{icon}</span>
+            {title}
+          </h1>
+          <p className="mt-4 max-w-xl text-base text-white/90 drop-shadow sm:text-xl">{text}</p>
+          <ul className="mt-6 flex flex-wrap gap-2 text-sm font-semibold">
+            {count !== undefined && count > 0 && (
+              <li className="rounded-full bg-white px-4 py-2 text-navy shadow-md">{count} tur listeleniyor</li>
+            )}
+            <li className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-4 py-2 ring-1 ring-white/30 backdrop-blur-md"><ShieldCheck className="size-4" aria-hidden /> TÜRSAB güvencesi</li>
+          </ul>
+        </div>
+      </div>
+
+      {/* Alt kenar: ana sayfadaki gibi beyaz kavis */}
+      <svg aria-hidden viewBox="0 0 1440 120" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 -bottom-px h-10 w-full text-white sm:h-16 lg:h-20">
+        <path d="M0,20 Q720,190 1440,20 L1440,120 L0,120 Z" fill="currentColor" />
+      </svg>
+    </section>
+  );
+}

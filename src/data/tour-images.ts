@@ -157,6 +157,7 @@ const byCategory: Partial<Record<CategoryId, Photo>> = {
   ege: photos.pamukkale,
   antalya: photos.antalya,
   istanbul: photos.istanbul,
+  misir: p("misir-sharm-sahil", "Sharm El Sheikh’te turkuaz Kızıldeniz kıyısı, hasır şemsiyeli plaj ve mercan resifleri"),
   kiralama: p("kiralama-otobus", "Gün batımında karlı yolda ilerleyen Nigkoç Turizm otobüsü"),
   bilet: p("ucak-bileti", "Mavi gökyüzünde uçan yolcu uçağı"),
 };
@@ -175,6 +176,9 @@ export const groupPhotos: Partial<Record<string, Photo>> = {
 };
 
 export const heroPhoto = photos.kapadokya;
+
+/** Kategori sayfası üst alanı görseli (kategoriye özel fotoğraf varsa). */
+export const categoryPhoto = (category: CategoryId): Photo | undefined => byCategory[category];
 
 /** Ana sayfa üst alanında sırayla kayan fotoğraflar (ilki ilk yüklenen). */
 export const heroSlides: { photo: Photo; city: string }[] = [
