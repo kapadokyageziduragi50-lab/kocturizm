@@ -11,7 +11,7 @@ const items = [
 export function TursabTrust() {
   const company = getCompany();
   return (
-    <section aria-labelledby="guven" className="rounded-3xl bg-[#beccff] p-6 sm:p-10">
+    <section aria-labelledby="guven" className="rounded-3xl bg-slate-200/70 p-6 sm:p-10">
       <div className="mb-8 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h2 id="guven" className="text-2xl font-extrabold text-navy">Neden Niğkoç Turizm?</h2>
