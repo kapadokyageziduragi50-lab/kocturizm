@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Kampanyalar ve SSS", robots: { index: false, follow: false } };
 const lab = "mb-1 block text-xs font-bold uppercase tracking-wide text-slate-500";
 const inp = "h-11 w-full rounded-lg border bg-white px-3 text-sm";
-const gradNames: Record<string, string> = { "from-navy to-[#2a5cb8]": "lacivert", "from-emerald-700 to-teal-500": "yesil", "from-orange-700 to-amber-500": "turuncu", "from-violet-700 to-fuchsia-500": "mor" };
+const gradNames: Record<string, string> = { "from-navy to-[#2a5cb8]": "lacivert", "from-emerald-700 to-teal-500": "yesil", "from-orange-700 to-amber-500": "turuncu", "from-violet-700 to-fuchsia-500": "mor", "from-pink-600 to-rose-400": "pembe" };
 
 export default async function CampaignsAdminPage({ searchParams }: PageProps<"/yonetim/kampanyalar">) {
   await requirePerm("icerik");
@@ -42,10 +42,10 @@ export default async function CampaignsAdminPage({ searchParams }: PageProps<"/y
             {c && <input type="hidden" name="slug" value={c.slug} />}
             <div className="sm:col-span-2"><label htmlFor="ctitle" className={lab}>Başlık</label><input id="ctitle" name="title" required maxLength={140} defaultValue={c?.title} className={inp} /></div>
             <div className="sm:col-span-2"><label htmlFor="csub" className={lab}>Alt metin</label><input id="csub" name="subtitle" maxLength={240} defaultValue={c?.subtitle} className={inp} /></div>
-            <div><label htmlFor="cbadge" className={lab}>Rozet</label><input id="cbadge" name="badge" required maxLength={40} defaultValue={c?.badge} className={inp} /></div>
+            <div><label htmlFor="cbadge" className={lab}>Rozet</label><input id="cbadge" name="badge" required maxLength={60} defaultValue={c?.badge} className={inp} /></div>
             <div><label htmlFor="cuntil" className={lab}>Son geçerlilik</label><input id="cuntil" name="validUntil" type="date" required defaultValue={c?.validUntil} className={inp} /></div>
             <div><label htmlFor="chref" className={lab}>Bağlantı (örn. /turlar?kategori=ege)</label><input id="chref" name="href" maxLength={160} defaultValue={c?.href ?? "/turlar"} className={inp} /></div>
-            <div><label htmlFor="cgrad" className={lab}>Renk</label><select id="cgrad" name="grad" defaultValue={c ? gradNames[c.grad] ?? "lacivert" : "lacivert"} className={inp}><option value="lacivert">Lacivert</option><option value="yesil">Yeşil</option><option value="turuncu">Turuncu</option><option value="mor">Mor</option></select></div>
+            <div><label htmlFor="cgrad" className={lab}>Renk</label><select id="cgrad" name="grad" defaultValue={c ? gradNames[c.grad] ?? "lacivert" : "lacivert"} className={inp}><option value="lacivert">Lacivert</option><option value="yesil">Yeşil</option><option value="turuncu">Turuncu</option><option value="mor">Mor</option><option value="pembe">Pembe</option></select></div>
             <div className="sm:col-span-2"><label htmlFor="ccond" className={lab}>Koşullar (her satır bir madde)</label><textarea id="ccond" name="conditions" rows={4} defaultValue={c?.conditions.join("\n")} className="w-full rounded-lg border p-3 text-sm" /></div>
             <label className="flex items-center gap-2 text-sm sm:col-span-2"><input type="checkbox" name="active" defaultChecked={edit ? edit.active : true} className="size-4" /> Sitede yayında</label>
             <div className="flex gap-2 sm:col-span-2"><button className="h-11 rounded-xl bg-navy px-6 text-sm font-bold text-white">Kaydet</button>{c && <Link href="/yonetim/kampanyalar" className="inline-flex h-11 items-center rounded-xl border px-5 text-sm font-semibold">Yeni ekle</Link>}</div>

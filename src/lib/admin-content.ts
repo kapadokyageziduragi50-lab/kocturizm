@@ -9,7 +9,7 @@ import { saveCampaign, deleteCampaign, getCampaign, POST_KINDS, type PostKind } 
 import { one, run } from "./db";
 
 const t = (f: FormData, k: string, max: number) => String(f.get(k) ?? "").replace(/\r/g, "").trim().slice(0, max);
-const GRADS: Record<string, string> = { lacivert: "from-navy to-[#2a5cb8]", yesil: "from-emerald-700 to-teal-500", turuncu: "from-orange-700 to-amber-500", mor: "from-violet-700 to-fuchsia-500" };
+const GRADS: Record<string, string> = { lacivert: "from-navy to-[#2a5cb8]", yesil: "from-emerald-700 to-teal-500", turuncu: "from-orange-700 to-amber-500", mor: "from-violet-700 to-fuchsia-500", pembe: "from-pink-600 to-rose-400" };
 
 const TR: Record<string, string> = { ç: "c", ğ: "g", ı: "i", ö: "o", ş: "s", ü: "u", Ç: "c", Ğ: "g", İ: "i", I: "i", Ö: "o", Ş: "s", Ü: "u" };
 function slugOf(s: string) {
@@ -21,13 +21,13 @@ const bump = () => { revalidatePath("/", "layout"); };
 export async function saveCampaignAction(formData: FormData) {
   const a = await requirePerm("icerik");
   const back = (q: string) => redirect(`/yonetim/kampanyalar?${q}`);
-  const title = t(formData, "title", 140), subtitle = t(formData, "subtitle", 240), badge = t(formData, "badge", 40);
+  const title = t(formData, "title", 140), subtitle = t(formData, "subtitle", 240), badge = t(formData, "badge", 60);
   const href = t(formData, "href", 160) || "/turlar", validUntil = t(formData, "validUntil", 10);
   if (title.length < 5 || !badge) return back("hata=" + encodeURIComponent("Başlık ve rozet metni zorunludur."));
   if (!/^\d{4}-\d{2}-\d{2}$/.test(validUntil)) return back("hata=" + encodeURIComponent("Geçerlilik tarihi seçin."));
   if (!/^(\/|https?:\/\/)/.test(href)) return back("hata=" + encodeURIComponent("Bağlantı / veya https:// ile başlamalı."));
   const slug = (t(formData, "slug", 80) || (slugOf(title))) || "kampanya";
-  const c: Campaign = { slug, title, subtitle, badge, href, validUntil, grad: GRADS[t(formData, "grad", 20)] ?? GRADS.lacivert, conditions: t(formData, "conditions", 1500).split("\n").map((x) => x.trim()).filter(Boolean).slice(0, 10), ...(getCampaign(slug)?.campaign.cta ? { cta: getCampaign(slug)!.campaign.cta } : {}), ...(getCampaign(slug)?.campaign.highlight ? { highlight: getCampaign(slug)!.campaign.highlight } : {}), ...(getCampaign(slug)?.campaign.badgeGradient ? { badgeGradient: getCampaign(slug)!.campaign.badgeGradient } : {}), ...(getCampaign(slug)?.campaign.priceNote ? { priceNote: getCampaign(slug)!.campaign.priceNote } : {}), ...(getCampaign(slug)?.campaign.bigTitle ? { bigTitle: true } : {}), ...(getCampaign(slug)?.campaign.badgeIcon ? { badgeIcon: getCampaign(slug)!.campaign.badgeIcon } : {}) };
+  const c: Campaign = { slug, title, subtitle, badge, href, validUntil, grad: GRADS[t(formData, "grad", 20)] ?? GRADS.lacivert, conditions: t(formData, "conditions", 1500).split("\n").map((x) => x.trim()).filter(Boolean).slice(0, 10), ...(getCampaign(slug)?.campaign.cta ? { cta: getCampaign(slug)!.campaign.cta } : {}), ...(getCampaign(slug)?.campaign.highlight ? { highlight: getCampaign(slug)!.campaign.highlight } : {}), ...(getCampaign(slug)?.campaign.badgeGradient ? { badgeGradient: getCampaign(slug)!.campaign.badgeGradient } : {}), ...(getCampaign(slug)?.campaign.priceNote ? { priceNote: getCampaign(slug)!.campaign.priceNote } : {}), ...(getCampaign(slug)?.campaign.bigTitle ? { bigTitle: true } : {}), ...(getCampaign(slug)?.campaign.badgeIcon ? { badgeIcon: getCampaign(slug)!.campaign.badgeIcon } : {}), ...(getCampaign(slug)?.campaign.titleIcon ? { titleIcon: getCampaign(slug)!.campaign.titleIcon } : {}) };
   saveCampaign(c, formData.get("active") === "on");
   audit(a.username, "icerik.kampanya", slug, title.slice(0, 60));
   bump();

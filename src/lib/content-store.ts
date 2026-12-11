@@ -10,6 +10,13 @@ function seedCamps() {
     seedCampaigns.forEach((c, i) => run("INSERT OR IGNORE INTO campaigns (slug, data, active, sort) VALUES (?,?,1,?)", c.slug, JSON.stringify(c), i));
     run("INSERT OR IGNORE INTO settings (key, value) VALUES ('campaigns_seeded', '1')");
   }
+  // Sonradan eklenen hazır kampanyalar: her biri bir kez eklenir (panelden silinirse geri gelmez).
+  for (const k of [{ key: "campaign_ege_added", slug: "ege-yaz-sezonu" }]) {
+    if (one("SELECT 1 FROM settings WHERE key = ?", k.key)) continue;
+    const seed = seedCampaigns.find((c) => c.slug === k.slug);
+    if (seed) run("INSERT OR IGNORE INTO campaigns (slug, data, active, sort) VALUES (?,?,1,?)", seed.slug, JSON.stringify(seed), (one<{ m: number | null }>("SELECT MAX(sort) AS m FROM campaigns")?.m ?? 0) + 1);
+    run("INSERT OR IGNORE INTO settings (key, value) VALUES (?, '1')", k.key);
+  }
   // Tek seferlik içerik güncellemeleri (kampanyalar git ile taşınmadığından): kartın yeni hazır metni, yalnızca kart hâlâ önceki hazır
   // metinlerden birini taşıyorsa uygulanır; panelden yazılmış metne dokunulmaz.
   const updates: { key: string; slug: string; previous: string[]; fields: (keyof Campaign)[] }[] = [
