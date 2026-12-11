@@ -17,7 +17,7 @@ export function BrandStrip() {
               const inner = b.logo
                 ? <Image src={b.logo} alt={`${b.name} logosu`} fill sizes="128px" className="object-contain" />
                 : <span className="flex h-full items-center justify-center text-center text-sm font-extrabold text-slate-500">{b.name}</span>;
-              const box = "relative block h-11 w-[70px] transition-opacity hover:opacity-80 sm:h-14 sm:w-32";
+              const box = "relative block h-11 w-[70px] transition-opacity hover:opacity-80 sm:h-14 sm:w-32 xl:w-28";
               return (
                 <li key={b.name}>
                   {b.href ? <a href={b.href} target="_blank" rel="noopener noreferrer" className={box}>{inner}</a> : <span className={box}>{inner}</span>}
@@ -26,6 +26,7 @@ export function BrandStrip() {
             })}
           </ul>
         </div>
+        <Image src="/img/markalar/tursab-dds-9956.webp" alt={`TÜRSAB Dijital Doğrulama Sistemi, belge no ${company.tursabBelgeNo}`} width={233} height={105} className="h-16 w-auto shrink-0 xl:ml-2" />
       </div>
       <TursabBadge className="shrink-0" />
     </section>
