@@ -173,7 +173,7 @@ export const groupPhotos: Partial<Record<string, Photo>> = {
   yurtici: p("grup-yurtici", "Efes Celsus Kütüphanesi antik kenti, Türkiye"),
   yurtdisi: p("grup-yurtdisi", "Gün batımında Paris ve Eyfel Kulesi"),
   kiralama: p("grup-kiralama-nigkoc-otobus-3", "Yandan görünüşüyle beyaz Niğkoç Turizm logolu tur otobüsü"),
-  bilet: p("grup-ucak-bileti-2", "Mavi gökyüzünde bulutların üzerinde uçan beyaz yolcu uçağı"),
+  bilet: p("grup-ucak-bileti-3", "Mavi gökyüzü önünde Kapadokya–İstanbul uçak bileti (biniş kartı) çizimi"),
 };
 
 export const heroPhoto = photos.kapadokya;
