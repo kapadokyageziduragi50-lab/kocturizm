@@ -5,7 +5,7 @@ const items = [
   { Icon: ShieldCheck, title: "TÜRSAB Güvencesi", text: "Belgeli acenta olarak tüm turlarımız TÜRSAB mevzuatı ve güvencesi altındadır." },
   { Icon: Bus, title: "Lüks ve Konforlu Araçlar", text: "Modern, bakımlı ve konforlu araç filomuz, deneyimli kaptanlarımızla birleşiyor; her yolculuğunuzda güveni, konforu ve kaliteyi bir arada sunuyoruz." },
   { Icon: BadgeCheck, title: "Zorunlu Seyahat Sigortası", text: "Tüm paket turlarda zorunlu seyahat sağlık ve kaza sigortası fiyata dahildir." },
-  { Icon: Flag, title: "Profesyonel Rehberler Eşliğinde", text: "Turlarımız, bölgeyi yakından tanıyan profesyonel kokartlı rehberlerimiz eşliğinde gerçekleşir." },
+  { Icon: Flag, title: "Profesyonel Rehberler Eşliğinde", text: "Deneyimli ve kokartlı tur rehberlerimizle her rotada bilgi, her gezide unutulmaz keşifler!" },
 ];
 
 export function TursabTrust() {
