@@ -24,7 +24,7 @@ import { getTours } from "@/lib/tour-store";
 export default function Home() {
   return (
     <>
-      <Hero destinations={getTours().filter(isRegularTour).map((t) => t.destination)} departureDates={[...new Set(getTours().filter(isRegularTour).flatMap((t) => t.departures))]} />
+      <Hero tours={getTours().filter(isRegularTour).map((t) => ({ slug: t.slug, title: t.title, destination: t.destination, city: t.departureCity, group: categories.find((c) => c.id === t.category)?.group ?? "" }))} departureDates={[...new Set(getTours().filter(isRegularTour).flatMap((t) => t.departures))]} />
       <div className="relative z-10 -mt-12 sm:-mt-16"><CategoryCards /></div>
       <TrustFeatures />
       <FeaturedTours />

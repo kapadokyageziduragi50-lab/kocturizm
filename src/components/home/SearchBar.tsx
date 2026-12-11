@@ -1,10 +1,11 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useMemo, useState } from "react";
+import Link from "next/link";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { tr } from "react-day-picker/locale";
-import { CalendarDays, ChevronDown, Globe2, MapPin, MapPinned, Minus, Plus, Search, Users } from "lucide-react";
-import { categories } from "@/data/tours";
+import { ArrowRight, CalendarDays, ChevronDown, Globe2, MapPin, MapPinned, Minus, Plus, Search, Users } from "lucide-react";
 import { formatDate, formatDayMonthWeekday } from "@/lib/format";
 import { officialHolidayDates2027, specialDays2027 } from "@/data/special-days";
 import { actionButton } from "@/components/shared/styles";
@@ -37,7 +38,10 @@ function quickPicks() {
   return [{ label: "Bu hafta sonu", d: sat }, { label: "Gelecek hafta sonu", d: next }, { label: "1 ay sonra", d: month }];
 }
 
-export function SearchBar({ className, defaults, destinations = [], departureDates = [] }: { className?: string; destinations?: string[]; departureDates?: string[]; defaults?: { q?: string; tarih?: string; kisi?: string } }) {
+/** Öneri listesi için turun özeti (kalkış şehri ve grubuna göre sekmede süzülür). */
+export type SearchTour = { slug: string; title: string; destination: string; city: string; group: string };
+
+export function SearchBar({ className, defaults, tours = [], departureDates = [] }: { className?: string; tours?: SearchTour[]; departureDates?: string[]; defaults?: { q?: string; tarih?: string; kisi?: string } }) {
   const router = useRouter();
   const [tab, setTab] = useState<TabId>("nigde");
   const [q, setQ] = useState(defaults?.q ?? "");
@@ -49,7 +53,36 @@ export function SearchBar({ className, defaults, destinations = [], departureDat
   const tourDays = useMemo(() => departureDates.map(fromIso), [departureDates]);
   const pick = (d: Date) => { setDate(toIso(d)); setCalOpen(false); };
   const [people, setPeople] = useState(Math.min(10, Math.max(1, Number(defaults?.kisi) || 2)));
-  const suggestions = useMemo(() => [...new Set([...categories.map((c) => c.name.replace(" Turları", "")), ...destinations.flatMap((d) => d.split(" – "))])].sort((a, b) => a.localeCompare(b, "tr")), [destinations]);
+  // "Nereye" öneri listesi: yalnızca seçili sekmenin (kalkış şehri / yurt dışı) turları, yazılan metne göre süzülür
+  const activeTab = TABS.find((t) => t.id === tab)!;
+  const [sugOpen, setSugOpen] = useState(false);
+  const [pos, setPos] = useState<{ left: number; top: number; width: number } | null>(null);
+  const boxRef = useRef<HTMLLabelElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const tabTours = useMemo(() => {
+    const [k, v] = activeTab.param;
+    return tours.filter((t) => (k === "sehir" ? t.city === v : t.group === v)).sort((a, b) => a.title.localeCompare(b.title, "tr"));
+  }, [tours, activeTab]);
+  const shown = useMemo(() => {
+    const n = q.trim().toLocaleLowerCase("tr");
+    return n ? tabTours.filter((t) => `${t.title} ${t.destination}`.toLocaleLowerCase("tr").includes(n)) : tabTours;
+  }, [tabTours, q]);
+  const place = useCallback(() => {
+    const r = boxRef.current?.getBoundingClientRect();
+    if (!r) return;
+    const width = Math.min(Math.max(r.width, 340), window.innerWidth - 24);
+    setPos({ left: Math.min(r.left, window.innerWidth - width - 12) + window.scrollX, top: r.bottom + window.scrollY + 8, width });
+  }, []);
+  const openSug = () => { place(); setSugOpen(true); };
+  useEffect(() => {
+    if (!sugOpen) return;
+    const onDown = (e: PointerEvent) => { const t = e.target as Node; if (!boxRef.current?.contains(t) && !panelRef.current?.contains(t)) setSugOpen(false); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setSugOpen(false); };
+    window.addEventListener("pointerdown", onDown);
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("resize", place);
+    return () => { window.removeEventListener("pointerdown", onDown); window.removeEventListener("keydown", onKey); window.removeEventListener("resize", place); };
+  }, [sugOpen, place]);
 
   function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -85,12 +118,35 @@ export function SearchBar({ className, defaults, destinations = [], departureDat
 
       <form onSubmit={submit} aria-label="Tur arama" className={cn("grid gap-2.5",
         "md:grid-cols-[1.5fr_1fr_1fr_auto]")}>
-        <label className={box}>
+        <label ref={boxRef} className={box}>
           <MapPin className="size-5 shrink-0 text-navy" aria-hidden />
           <span className="min-w-0 flex-1"><span className={labelCls}>Nereye gitmek istersiniz?</span>
-          <input value={q} onChange={(e) => setQ(e.target.value)} list="nereye-onerileri" placeholder="Şehir, bölge veya tur adı" autoComplete="off" className={valueCls} /></span>
-          <datalist id="nereye-onerileri">{suggestions.map((s) => <option key={s} value={s} />)}</datalist>
+          <input value={q} onChange={(e) => { setQ(e.target.value); if (!sugOpen) openSug(); }} onFocus={openSug} onClick={openSug}
+            role="combobox" aria-expanded={sugOpen} aria-controls="nereye-listesi" aria-autocomplete="list"
+            placeholder="Şehir, bölge veya tur adı" autoComplete="off" className={valueCls} /></span>
         </label>
+        {sugOpen && pos && createPortal(
+          <div ref={panelRef} id="nereye-listesi" role="listbox" aria-label={`${activeTab.label}`}
+            style={{ position: "absolute", left: pos.left, top: pos.top, width: pos.width }}
+            className="z-50 overflow-hidden rounded-2xl bg-white text-left shadow-2xl ring-1 ring-black/5">
+            <p className="border-b border-slate-100 px-4 py-2.5 text-xs font-bold uppercase tracking-wide text-slate-500">{activeTab.label} <span className="font-semibold text-slate-400">({shown.length})</span></p>
+            {shown.length ? (
+              <ul className="max-h-80 overflow-y-auto p-1.5">
+                {shown.map((t) => (
+                  <li key={t.slug} role="option" aria-selected={false}>
+                    <Link href={`/turlar/${t.slug}`} onClick={() => setSugOpen(false)} className="flex min-h-12 items-center gap-3 rounded-xl px-2.5 py-2 transition hover:bg-sky-50 focus-visible:bg-sky-50 focus-visible:outline-none">
+                      <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-sky-50 text-navy"><MapPin className="size-4" aria-hidden /></span>
+                      <span className="min-w-0 flex-1"><span className="block truncate text-sm font-semibold text-navy">{t.title}</span><span className="block truncate text-xs text-slate-500">{t.destination}</span></span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            ) : <p className="px-4 py-6 text-center text-sm text-slate-500">Bu aramaya uygun tur bulunamadı.</p>}
+            <button type="button" onClick={() => { setSugOpen(false); const p = new URLSearchParams(); p.set(activeTab.param[0], activeTab.param[1]); if (q.trim()) p.set("q", q.trim()); router.push(`/turlar?${p.toString()}`); }}
+              className="flex min-h-11 w-full items-center justify-center gap-1.5 border-t border-slate-100 text-sm font-semibold text-navy hover:bg-slate-50">
+              Tüm {activeTab.label.replace(" Turlar", "")} turlarını gör <ArrowRight className="size-4" aria-hidden />
+            </button>
+          </div>, document.body)}
 
                     <Popover open={calOpen} onOpenChange={(o) => { setCalOpen(o); if (o) { setCalTab("takvim"); setMonth(date ? fromIso(date) : undefined); } }}>
               <PopoverTrigger render={<button type="button" aria-label={date ? `Gidiş tarihi: ${formatDate(date)}` : "Gidiş tarihi seçin"} className={cn(box, "w-full cursor-pointer", calOpen && "ring-2 ring-navy/40")} />}>
