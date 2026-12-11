@@ -25,10 +25,8 @@ export default function Home() {
   return (
     <>
       <Hero destinations={getTours().filter(isRegularTour).map((t) => t.destination)} />
-      <div className="relative z-10 mx-auto -mt-16 mb-6 max-w-7xl px-4 sm:-mt-24">
-        <div className="rounded-3xl bg-white shadow-xl ring-1 ring-black/5"><TrustFeatures /></div>
-      </div>
-      <CategoryCards />
+      <div className="relative z-10 -mt-12 sm:-mt-16"><CategoryCards /></div>
+      <TrustFeatures />
       <FeaturedTours />
       <div className="mx-auto max-w-7xl space-y-14 px-4 py-12">
         {getCampaigns().length > 0 && <CampaignSlider campaigns={getCampaigns()} />}
