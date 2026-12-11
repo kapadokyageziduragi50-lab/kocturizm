@@ -5,11 +5,11 @@ import { photos } from "@/data/tour-images";
 const tiles = [
   { name: "Kapadokya Turları", q: "Kapadokya", photo: photos.kapadokya },
   { name: "Mardin ve GAP Turları", q: "Mardin", photo: photos.mardin },
-  { name: "Bodrum Turları", q: "Bodrum", photo: photos.bodrum },
+  { name: "Batı Karadeniz Turları", q: "Amasra", photo: photos.amasra },
   { name: "Pamukkale ve Efes Turları", q: "Pamukkale", photo: photos.pamukkale },
-  { name: "Uzungöl ve Karadeniz Turları", q: "Trabzon", photo: photos.uzungol },
-  { name: "Antalya Turları", q: "Antalya", photo: photos.antalya },
-  { name: "İzmir Turları", q: "İzmir", photo: photos.izmir },
+  { name: "Karadeniz Turları", q: "Karadeniz", photo: photos.uzungol },
+  { name: "Bursa-Çanakkale Turları", q: "Çanakkale", photo: photos.canakkale },
+  { name: "Kayak Turları", q: "Kayak", photo: photos.kayak },
   { name: "İstanbul Turları", q: "İstanbul", photo: photos.istanbul },
 ];
 
