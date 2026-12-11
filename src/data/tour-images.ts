@@ -84,10 +84,13 @@ const bySlug: Record<string, Photo[]> = {
     p("canakkale-dur-yolcu", "Gelibolu Yarımadası'nda \"Dur Yolcu\" yazılı tepe ve Türk bayrağı", true),
   ],
   "batum-dogu-karadeniz-turu": [
-    p("batum-cay-terasi", "Doğu Karadeniz'de çay terasları ve geleneksel evler"),
-    p("batum-ali-nino", "Batum'un simgesi Ali ve Nino Heykeli", true),
-    p("batum-uzungol", "Uzungöl'de göl kenarı, cami ve ahşap evlerin sudaki yansıması"),
-    p("batum-sumela", "Altındere Vadisi'nde kayalıklara kurulu Sümela Manastırı"),
+    p("bt2-uzungol", "Uzungöl'de sisli dağlar, iki minareli cami ve ahşap evlerin göldeki yansıması"),
+    p("bt2-batum-sahil", "Gün batımında Batum sahil yolu, Alfabe Kulesi ve dönme dolap"),
+    p("bt2-cay-bahceleri", "Rize'de teraslı çay bahçeleri ve vadiye bakan taş yol"),
+    p("bt2-selale", "Doğu Karadeniz ormanlarında köpüklü şelale ve dere"),
+    p("bt2-zilkale", "Fırtına Vadisi'nde sisli ormanlar arasında Zilkale"),
+    p("bt2-yayla-evi", "Ahşap yayla evleri, dere ve ortanca çiçekli teras"),
+    p("bt2-sumela", "Altındere Vadisi'nde kayalıklara kurulu Sümela Manastırı"),
   ],
   "nevsehir-kalkisli-batum-dogu-karadeniz-turu": [
     p("nevsehir-batum-sumela-kapak", "Altındere Vadisi’nde sarp kayalıklara kurulu Sümela Manastırı ve yemyeşil ormanlar"),
