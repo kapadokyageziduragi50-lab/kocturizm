@@ -13,8 +13,8 @@ const label = "mb-1 block text-xs font-bold text-slate-700";
 const doc = "font-semibold text-navy underline";
 const EMAIL_KEY = "nk_remember_email";
 
-export function AuthSheet({ open, onOpenChange, onAuth, agencyName }: { open: boolean; onOpenChange: (o: boolean) => void; onAuth: (name: string) => void; agencyName: string }) {
-  const [mode, setMode] = useState<"giris" | "uye">("giris");
+export function AuthSheet({ open, onOpenChange, onAuth, agencyName, initialMode = "giris" }: { open: boolean; onOpenChange: (o: boolean) => void; onAuth: (name: string) => void; agencyName: string; initialMode?: "giris" | "uye" }) {
+  const [mode, setMode] = useState<"giris" | "uye">(initialMode);
   const [error, setError] = useState("");
   const [show, setShow] = useState(false);
   const [pending, start] = useTransition();

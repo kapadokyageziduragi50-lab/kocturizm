@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Suspense, useEffect, useState } from "react";
 import { NavLinks } from "./NavLinks";
 import { logoutUser } from "@/lib/actions";
-import { Heart, Menu, Phone, Search, ShieldCheck, ShoppingCart, UserCircle } from "lucide-react";
+import { Heart, Menu, Phone, ShieldCheck, ShoppingCart, UserCircle } from "lucide-react";
 import { favorites } from "@/lib/local-list";
 import { useCart } from "@/lib/cart";
 import { WhatsAppIcon } from "@/components/shared/WhatsAppIcon";
@@ -40,12 +40,13 @@ const links = [
   { href: "/turlar?sehir=Nev%C5%9Fehir", label: "Nevşehir Çıkışlı Turlar" },
   { href: "/turlar?sehir=Kayseri", label: "Kayseri Çıkışlı Turlar" },
   { href: "/turlar?grup=kiralama", label: "Otobüs Kiralama" },
-  { href: "/kampanyalar", label: "Kampanyalar" },
 ];
 
 export function Header({ info }: { info: SiteInfo }) {
   const [open, setOpen] = useState(false);
   const [authOpen, setAuthOpen] = useState(false);
+  const [authMode, setAuthMode] = useState<"giris" | "uye">("giris");
+  const openAuth = (m: "giris" | "uye") => { setAuthMode(m); setAuthOpen(true); };
   const favCount = favorites.useList().length;
   const cartCount = useCart().length;
   const [user, setUser] = useState<string | null>(null);
@@ -81,13 +82,12 @@ export function Header({ info }: { info: SiteInfo }) {
           </Link>
           <Suspense fallback={<div className="hidden min-[1440px]:block min-[1440px]:w-[560px]" />}><NavLinks /></Suspense>
           <div className="hidden items-center gap-2 min-[1440px]:flex">
-            <Link href="/turlar" aria-label="Tur ara" className="inline-flex size-11 items-center justify-center rounded-full bg-sky-50 text-navy hover:bg-sky-100"><Search className="size-5" aria-hidden /></Link>
             <Link href="/favoriler" aria-label={favCount > 0 ? `Favorilerim (${favCount})` : "Favorilerim"} className="relative inline-flex size-11 items-center justify-center rounded-full bg-sky-50 text-navy hover:bg-sky-100"><Heart className="size-5" aria-hidden />{favCount > 0 && <span className="absolute -right-1 -top-1 rounded-full bg-action px-1.5 text-[10px] font-bold text-white">{favCount}</span>}</Link>
             <Link href="/sepetim" aria-label={`Sepetim (${cartCount})`} className="relative inline-flex size-11 items-center justify-center rounded-full bg-sky-50 text-navy hover:bg-sky-100"><ShoppingCart className="size-5" aria-hidden />{cartCount > 0 && <span className="absolute -right-1 -top-1 rounded-full bg-action px-1.5 text-[10px] font-bold text-white">{cartCount}</span>}</Link>
             {user ? (
               <span className="inline-flex items-center gap-1 rounded-full bg-sky-50 py-1 pl-4 pr-1 text-sm font-medium text-navy"><UserCircle className="size-5 text-sky-500" aria-hidden /><Link href="/hesabim" className="hover:underline">{user.split(" ")[0]}</Link><button type="button" onClick={logout} className="ml-2 rounded-full bg-white px-3 py-1.5 text-xs font-semibold hover:bg-slate-100">Çıkış</button></span>
             ) : (
-              <button type="button" onClick={() => setAuthOpen(true)} className="inline-flex h-11 items-center gap-2 rounded-full bg-navy px-5 text-sm font-bold text-white hover:bg-navy-light"><UserCircle className="size-5" aria-hidden /> Giriş Yap / Üye Ol</button>
+              <span className="inline-flex shrink-0 items-center gap-1.5"><button type="button" onClick={() => openAuth("giris")} className="inline-flex h-11 items-center gap-1.5 whitespace-nowrap rounded-full border border-navy/20 bg-white px-3.5 text-sm font-bold text-navy hover:bg-sky-50"><UserCircle className="size-5" aria-hidden /> Giriş Yap</button><button type="button" onClick={() => openAuth("uye")} className="inline-flex h-11 items-center whitespace-nowrap rounded-full bg-navy px-4 text-sm font-bold text-white hover:bg-navy-light">Üye Ol</button></span>
             )}
           </div>
           <Link href="/sepetim" aria-label={`Sepetim (${cartCount})`} className="relative ml-auto inline-flex size-11 items-center justify-center rounded-lg text-navy hover:bg-slate-100 min-[1440px]:hidden"><ShoppingCart className="size-6" aria-hidden />{cartCount > 0 && <span className="absolute right-0 top-0 rounded-full bg-action px-1.5 text-[10px] font-bold text-white">{cartCount}</span>}</Link>
@@ -103,11 +103,11 @@ export function Header({ info }: { info: SiteInfo }) {
                   <a href={info.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram sayfamız" className="inline-flex size-11 items-center justify-center rounded-full bg-slate-50 ring-1 ring-slate-200"><InstagramIcon className="size-7" /></a>
                   <a href={info.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook sayfamız" className="inline-flex size-11 items-center justify-center rounded-full bg-slate-50 ring-1 ring-slate-200"><FacebookIcon className="size-7" /></a>
                 </div>
-                {user ? (<><Link href="/hesabim" onClick={() => setOpen(false)} className="rounded-lg px-3 py-3 text-base font-medium text-slate-800 hover:bg-slate-100">Hesabım ({user.split(" ")[0]})</Link><button type="button" onClick={() => { setOpen(false); logout(); }} className="rounded-lg px-3 py-3 text-left text-base font-medium text-slate-800 hover:bg-slate-100">Çıkış Yap</button></>) : (<button type="button" onClick={() => { setOpen(false); setAuthOpen(true); }} className="rounded-lg px-3 py-3 text-left text-base font-medium text-slate-800 hover:bg-slate-100">Giriş Yap | Üye Ol</button>)}
+                {user ? (<><Link href="/hesabim" onClick={() => setOpen(false)} className="rounded-lg px-3 py-3 text-base font-medium text-slate-800 hover:bg-slate-100">Hesabım ({user.split(" ")[0]})</Link><button type="button" onClick={() => { setOpen(false); logout(); }} className="rounded-lg px-3 py-3 text-left text-base font-medium text-slate-800 hover:bg-slate-100">Çıkış Yap</button></>) : (<><button type="button" onClick={() => { setOpen(false); openAuth("giris"); }} className="rounded-lg px-3 py-3 text-left text-base font-medium text-slate-800 hover:bg-slate-100">Giriş Yap</button><button type="button" onClick={() => { setOpen(false); openAuth("uye"); }} className="rounded-lg px-3 py-3 text-left text-base font-medium text-slate-800 hover:bg-slate-100">Üye Ol</button></>)}
               </nav>
             </SheetContent>
           </Sheet>
-          <AuthSheet open={authOpen} onOpenChange={setAuthOpen} onAuth={setUser} agencyName={company.agencyName} />
+          <AuthSheet key={authMode} initialMode={authMode} open={authOpen} onOpenChange={setAuthOpen} onAuth={setUser} agencyName={company.agencyName} />
         </div>
       </div>
     </header>

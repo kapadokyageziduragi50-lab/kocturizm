@@ -17,7 +17,6 @@ const menus: Item[] = [
   { href: "/turlar?sehir=Nev%C5%9Fehir", label: "Nevşehir Çıkışlı", match: "sehir:Nevşehir" },
   { href: "/turlar?sehir=Kayseri", label: "Kayseri Çıkışlı", match: "sehir:Kayseri" },
   { href: "/turlar?grup=kiralama", label: "Otobüs Kiralama", match: "kiralama" },
-  { href: "/kampanyalar", label: "Kampanyalar", match: "kampanya" },
 ];
 
 /** Üst menü; bulunulan bölüm turuncu çizgiyle işaretlenir. */
