@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, Flower2, Sun } from "lucide-react";
+import { BadgePercent, ChevronLeft, ChevronRight, Flower2, Sun } from "lucide-react";
 import type { Campaign } from "@/data/campaigns";
 import { cn } from "@/lib/utils";
 
@@ -60,7 +60,7 @@ export function CampaignSlider({ campaigns }: { campaigns: Campaign[] }) {
                 c.grad,
                 center ? "opacity-100 shadow-2xl" : visible ? "opacity-70 shadow-md hover:opacity-90" : "pointer-events-none opacity-0",
               )}>
-              <span className={cn("inline-flex w-fit items-center gap-1.5 rounded-full px-3 py-1 text-xs font-extrabold uppercase", c.badgeGradient === "yellow" ? "bg-gradient-to-r from-yellow-200 via-yellow-300 to-amber-400 text-amber-950 shadow-md ring-1 ring-white/50" : c.badgeGradient === "pink" ? "bg-gradient-to-r from-amber-400 via-orange-500 to-fuchsia-600 shadow-md ring-1 ring-white/30" : c.badgeGradient === "green" ? "bg-gradient-to-r from-lime-400 via-emerald-500 to-teal-600 shadow-md ring-1 ring-white/30" : c.badgeGradient ? "bg-gradient-to-r from-amber-400 via-action to-rose-500 shadow-md ring-1 ring-white/30" : "bg-action")}>{c.badgeIcon === "flower" && <Flower2 aria-hidden className="size-4 fill-lime-300 text-green-700" />}{c.badge}</span>
+              <span className={cn("inline-flex w-fit items-center gap-1.5 rounded-full px-3 py-1 text-xs font-extrabold uppercase", c.badgeGradient === "yellow" ? "bg-gradient-to-r from-yellow-200 via-yellow-300 to-amber-400 text-amber-950 shadow-md ring-1 ring-white/50" : c.badgeGradient === "pink" ? "bg-gradient-to-r from-amber-400 via-orange-500 to-fuchsia-600 shadow-md ring-1 ring-white/30" : c.badgeGradient === "green" ? "bg-gradient-to-r from-lime-400 via-emerald-500 to-teal-600 shadow-md ring-1 ring-white/30" : c.badgeGradient ? "bg-gradient-to-r from-amber-400 via-action to-rose-500 shadow-md ring-1 ring-white/30" : "bg-action")}>{c.badgeIcon === "flower" && <Flower2 aria-hidden className="size-4 fill-lime-300 text-green-700" />}{c.badgeIcon === "percent" && <BadgePercent aria-hidden className="size-4 fill-rose-500 text-white" />}{c.badge}</span>
               <h2 className={cn(c.highlight || c.bigTitle ? "text-[1.7rem] font-black tracking-tight drop-shadow-md lg:text-[2.4rem] leading-[1.05] lg:leading-[1.05]" : "text-2xl font-extrabold lg:text-4xl leading-tight lg:leading-tight")}>{titleParts(c)}{c.titleIcon === "sun" && <Sun aria-hidden className="ml-2 inline-block size-7 fill-yellow-300 align-[-0.1em] text-yellow-300 drop-shadow lg:size-9" />}</h2>
               <p className="text-sm text-white/90 lg:text-base">{c.subtitle}</p>
               {c.priceNote && <p className="w-fit rounded-lg bg-white px-3 py-1.5 text-sm font-extrabold uppercase tracking-wide text-emerald-700 shadow-md sm:text-base lg:text-lg">{c.priceNote}</p>}
