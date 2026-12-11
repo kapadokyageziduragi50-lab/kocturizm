@@ -6,7 +6,7 @@ const tiles = [
   { name: "Kapadokya Turları", q: "Kapadokya", photo: photos.kapadokya },
   { name: "Mardin ve GAP Turları", q: "Mardin", photo: photos.mardin },
   { name: "Batı Karadeniz Turları", q: "Amasra", photo: photos.amasra },
-  { name: "Pamukkale ve Efes Turları", q: "Pamukkale", photo: photos.pamukkale },
+  { name: "Ege Turları", q: "Ege", photo: photos.pamukkale },
   { name: "Karadeniz Turları", q: "Karadeniz", photo: photos.uzungol },
   { name: "Bursa-Çanakkale Turları", q: "Çanakkale", photo: photos.canakkale },
   { name: "Kayak Turları", q: "Kayak", photo: photos.kayak },
