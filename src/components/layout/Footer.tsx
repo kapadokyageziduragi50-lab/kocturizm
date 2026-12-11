@@ -5,7 +5,6 @@ import { legalDocs } from "@/data/legal";
 import { heroSlides } from "@/data/tour-images";
 import { getCompany, waUrlOf } from "@/lib/site-settings";
 import { TursabBadge } from "@/components/shared/TursabBadge";
-import { brands } from "@/data/brands";
 
 const link = "hover:text-white hover:underline";
 const suggestions = [
@@ -50,27 +49,11 @@ export function Footer() {
         </nav>
       </div>
       <div className="bg-black/25">
-        <div className="mx-auto max-w-7xl px-4 pt-5">
-          <div className="flex flex-col items-center gap-5 rounded-3xl bg-white px-6 py-5 text-navy shadow-sm md:flex-row md:justify-between">
-            <div className="flex flex-col items-center gap-5 sm:flex-row">
-              <Image src="/img/logo-15-yil.webp" alt={`${company.agencyName} logosu, 15. yıl`} width={1200} height={206} className="h-12 w-auto sm:h-14" />
-                <div className="flex flex-wrap items-center justify-center gap-x-7 gap-y-3 sm:border-l sm:border-slate-200 sm:pl-6">
-                  <p className="text-base font-semibold text-slate-700">Markalarımız</p>
-                  {brands.map((b) => {
-                    const inner = b.logo
-                      ? <Image src={b.logo} alt={`${b.name} logosu`} width={160} height={48} className="h-8 w-auto opacity-70 grayscale transition hover:opacity-100 hover:grayscale-0" />
-                      : <span className="text-lg font-extrabold tracking-tight text-slate-500 transition hover:text-navy">{b.name}</span>;
-                    return b.href
-                      ? <a key={b.name} href={b.href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center">{inner}</a>
-                      : <span key={b.name} className="inline-flex min-h-11 items-center">{inner}</span>;
-                  })}
-                </div>
-            </div>
-            <TursabBadge />
-          </div>
-          <p className="mt-3 text-center text-xs text-white/65">© {new Date().getFullYear()} {company.legalName}. Tüm hakları saklıdır.</p>
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-5">
+          <div><Image src="/img/logo-kis.webp" alt={`${company.agencyName} logosu`} width={900} height={300} className="mb-2 h-[96px] w-auto rounded-lg bg-white px-3 py-1.5" /><p className="sr-only">{company.agencyName}</p><p className="text-xs text-white/65">© {new Date().getFullYear()} {company.legalName}. Tüm hakları saklıdır.</p></div>
+          <TursabBadge dark />
         </div>
-        <p className="px-4 pb-4 pt-1 text-center text-xs text-white/50">TÜRSAB Belge No: {company.tursabBelgeNo} · Fiyatlar, görseller ve içerikler örnektir.</p>
+        <p className="px-4 pb-4 text-center text-xs text-white/50">TÜRSAB Belge No: {company.tursabBelgeNo} · Fiyatlar, görseller ve içerikler örnektir.</p>
       </div>
     </footer>
   );
