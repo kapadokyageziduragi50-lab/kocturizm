@@ -27,7 +27,7 @@ export async function saveCampaignAction(formData: FormData) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(validUntil)) return back("hata=" + encodeURIComponent("Geçerlilik tarihi seçin."));
   if (!/^(\/|https?:\/\/)/.test(href)) return back("hata=" + encodeURIComponent("Bağlantı / veya https:// ile başlamalı."));
   const slug = (t(formData, "slug", 80) || (slugOf(title))) || "kampanya";
-  const c: Campaign = { slug, title, subtitle, badge, href, validUntil, grad: GRADS[t(formData, "grad", 20)] ?? GRADS.lacivert, conditions: t(formData, "conditions", 1500).split("\n").map((x) => x.trim()).filter(Boolean).slice(0, 10), ...(getCampaign(slug)?.campaign.cta ? { cta: getCampaign(slug)!.campaign.cta } : {}), ...(getCampaign(slug)?.campaign.highlight ? { highlight: getCampaign(slug)!.campaign.highlight } : {}) };
+  const c: Campaign = { slug, title, subtitle, badge, href, validUntil, grad: GRADS[t(formData, "grad", 20)] ?? GRADS.lacivert, conditions: t(formData, "conditions", 1500).split("\n").map((x) => x.trim()).filter(Boolean).slice(0, 10), ...(getCampaign(slug)?.campaign.cta ? { cta: getCampaign(slug)!.campaign.cta } : {}), ...(getCampaign(slug)?.campaign.highlight ? { highlight: getCampaign(slug)!.campaign.highlight } : {}), ...(getCampaign(slug)?.campaign.badgeGradient ? { badgeGradient: true } : {}) };
   saveCampaign(c, formData.get("active") === "on");
   audit(a.username, "icerik.kampanya", slug, title.slice(0, 60));
   bump();
