@@ -131,7 +131,7 @@ export function SearchBar({ className, defaults, tours = [], departureDates = []
                   <li key={t.slug} role="option" aria-selected={false}>
                     <Link href={`/turlar/${t.slug}`} onClick={() => setSugOpen(false)} className="flex min-h-12 items-center gap-3 rounded-xl px-2.5 py-2 transition hover:bg-sky-50 focus-visible:bg-sky-50 focus-visible:outline-none">
                       <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-sky-50 text-navy"><MapPin className="size-4" aria-hidden /></span>
-                      <span className="min-w-0 flex-1"><span className="block truncate text-sm font-semibold text-navy">{t.title}</span><span className="block truncate text-xs text-slate-500">{t.destination}</span></span>
+                      <span className="min-w-0 flex-1"><span className="block truncate text-sm font-semibold text-action">{t.title}</span><span className="block truncate text-xs text-slate-500">{t.destination}</span></span>
                     </Link>
                   </li>
                 ))}
