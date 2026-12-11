@@ -27,7 +27,7 @@ export function BrandStrip() {
           </ul>
         </div>
         <figure className="flex w-[178px] shrink-0 flex-col items-center gap-1.5 xl:ml-2">
-          <Image src="/img/markalar/tursab-dds-9956.webp" alt={`TÜRSAB Dijital Doğrulama Sistemi, belge no ${company.tursabBelgeNo}`} width={233} height={105} className="h-20 w-auto" />
+          <a href="https://www.tursab.org.tr/tr/ddsv" target="_blank" rel="noopener noreferrer" title="TÜRSAB Dijital Doğrulama Sistemi: acentemizi sorgulayın" className="rounded-md transition hover:opacity-90 hover:shadow-md"><Image src="/img/markalar/tursab-dds-9956.webp" alt={`TÜRSAB Dijital Doğrulama Sistemi, belge no ${company.tursabBelgeNo}: TÜRSAB sitesinde sorgula (yeni sekmede açılır)`} width={233} height={105} className="h-20 w-auto" sizes="178px" /></a>
           <figcaption className="text-center leading-tight"><span className="inline-flex items-center gap-1 whitespace-nowrap text-[11px] font-semibold text-navy"><ShieldCheck className="size-3.5 shrink-0" aria-hidden />TÜRSAB Güvencesi · {company.tursabGrup} Grubu</span><span className="block whitespace-nowrap text-[10px] text-slate-500">Belge No: {company.tursabBelgeNo}</span></figcaption>
         </figure>
       </div>
