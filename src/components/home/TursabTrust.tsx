@@ -1,11 +1,11 @@
-import { BadgeCheck, Bus, Headset, ShieldCheck } from "lucide-react";
+import { BadgeCheck, Bus, Flag, ShieldCheck } from "lucide-react";
 import { getCompany } from "@/lib/site-settings";
 
 const items = [
   { Icon: ShieldCheck, title: "TÜRSAB Güvencesi", text: "Belgeli acenta olarak tüm turlarımız TÜRSAB mevzuatı ve güvencesi altındadır." },
   { Icon: Bus, title: "Lüks ve Konforlu Araçlar", text: "Modern, bakımlı ve konforlu araç filomuz, deneyimli kaptanlarımızla birleşiyor; her yolculuğunuzda güveni, konforu ve kaliteyi bir arada sunuyoruz." },
   { Icon: BadgeCheck, title: "Zorunlu Seyahat Sigortası", text: "Tüm paket turlarda zorunlu seyahat sağlık ve kaza sigortası fiyata dahildir." },
-  { Icon: Headset, title: "7/24 Destek", text: "Seyahat öncesi ve sırasında uzman müşteri temsilcilerimiz yanınızda." },
+  { Icon: Flag, title: "Profesyonel Rehberler Eşliğinde", text: "Turlarımız, bölgeyi yakından tanıyan profesyonel kokartlı rehberlerimiz eşliğinde gerçekleşir." },
 ];
 
 export function TursabTrust() {
