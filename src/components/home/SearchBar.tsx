@@ -166,10 +166,10 @@ export function SearchBar({ className, defaults, tours = [], departureDates = []
                   startMonth={startOfToday()}
                   disabled={{ before: startOfToday() }}
                   modifiers={{ hareket: tourDays, ozel: specials, tatil: holidays }}
-                  modifiersClassNames={{ ozel: "[&_button]:bg-violet-50 [&_button]:font-bold [&_button]:text-violet-700", tatil: "[&_button]:bg-rose-50 [&_button]:font-bold [&_button]:text-rose-600", hareket: "after:pointer-events-none after:absolute after:bottom-1 after:left-1/2 after:z-20 after:size-1.5 after:-translate-x-1/2 after:rounded-full after:bg-action" }}
+                  modifiersClassNames={{ ozel: "[&_button]:bg-violet-50 [&_button]:font-bold [&_button]:text-violet-700", tatil: "[&_button]:bg-violet-50 [&_button]:font-bold [&_button]:text-violet-700", hareket: "after:pointer-events-none after:absolute after:bottom-1 after:left-1/2 after:z-20 after:size-1.5 after:-translate-x-1/2 after:rounded-full after:bg-action" }}
                   className="p-0 [--cell-size:--spacing(10)]" />
                 <div className="flex items-center justify-between gap-3 border-t border-slate-100 pt-3 text-xs text-slate-500">
-                  <span className="flex flex-wrap gap-x-3 gap-y-1"><span className="inline-flex items-center gap-1.5"><span className="size-1.5 rounded-full bg-action" aria-hidden /> Tur hareketi</span><span className="inline-flex items-center gap-1.5"><span className="rounded bg-rose-50 px-1 font-bold text-rose-600">12</span> Resmi tatil</span><span className="inline-flex items-center gap-1.5"><span className="rounded bg-violet-50 px-1 font-bold text-violet-700">12</span> Özel gün</span></span>
+                  <span className="flex flex-wrap gap-x-3 gap-y-1"><span className="inline-flex items-center gap-1.5"><span className="size-1.5 rounded-full bg-action" aria-hidden /> Tur hareketi</span><span className="inline-flex items-center gap-1.5"><span className="rounded bg-violet-50 px-1 font-bold text-violet-700">12</span> Resmi ve özel günler</span></span>
                   {date && <button type="button" onClick={() => { setDate(""); setCalOpen(false); }} className="min-h-9 rounded-full px-3 font-semibold text-navy hover:bg-slate-100">Tarihi temizle</button>}
                 </div>
                 </>) : (
@@ -182,7 +182,7 @@ export function SearchBar({ className, defaults, tours = [], departureDates = []
                           <li key={d.date + d.name}>
                             <button type="button" disabled={past} onClick={() => { pick(fromIso(d.date)); }}
                               className="flex w-full items-start gap-3 rounded-xl px-2 py-2 text-left transition hover:bg-sky-50 disabled:opacity-50">
-                              <span className={cn("mt-0.5 inline-flex w-11 shrink-0 flex-col items-center rounded-lg py-1 text-[10px] font-semibold uppercase leading-tight", d.kind === "resmi" ? "bg-orange-50 text-orange-600" : "bg-violet-50 text-violet-700")}>
+                              <span className={cn("mt-0.5 inline-flex w-11 shrink-0 flex-col items-center rounded-lg py-1 text-[10px] font-semibold uppercase leading-tight", "bg-violet-50 text-violet-700")}>
                                 <span className="text-base leading-none">{Number(d.date.slice(8))}</span>{formatDayMonthWeekday(d.date).split(" ")[1].slice(0, 3)}
                               </span>
                               <span className="min-w-0 flex-1">
