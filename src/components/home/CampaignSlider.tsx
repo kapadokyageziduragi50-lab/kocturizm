@@ -1,46 +1,81 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { Campaign } from "@/data/campaigns";
 import { cn } from "@/lib/utils";
 
-/** Masaüstünde 3'lü şerit (ortadaki büyük); mobilde otomatik ilerleyen, kaydırılabilir slider. */
-export function CampaignSlider({ campaigns }: { campaigns: Campaign[] }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [paused, setPaused] = useState(false);
+const INTERVAL = 4500;
 
-  const step = (dir: 1 | -1) => {
-    const el = ref.current;
-    if (!el) return;
-    const next = el.scrollLeft + dir * el.clientWidth * 0.85;
-    el.scrollTo({ left: dir === 1 && next >= el.scrollWidth - el.clientWidth - 8 ? 0 : Math.max(0, next), behavior: "smooth" });
-  };
+/**
+ * Kayan kampanya şeridi: kartlar sırayla sola kayar, ortaya gelen kart büyür (yanlardakiler küçük ve soluk).
+ * Otomatik ilerler; fare üstündeyken/odaktayken durur. Oklar, noktalar ve parmakla kaydırma desteklenir.
+ * Kart sayısı azsa liste çoğaltılır, böylece başa dönen kart görünmeden (arkadan) yer değiştirir.
+ */
+export function CampaignSlider({ campaigns }: { campaigns: Campaign[] }) {
+  const n = campaigns.length;
+  const items = n > 0 && n < 5 ? [...campaigns, ...campaigns] : campaigns;
+  const m = items.length;
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const touchX = useRef<number | null>(null);
+
+  const go = useCallback((dir: 1 | -1) => setActive((a) => (a + dir + m) % m), [m]);
 
   useEffect(() => {
-    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const t = setInterval(() => { if (window.innerWidth < 1024) step(1); }, 5000);
+    if (paused || m < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = setInterval(() => go(1), INTERVAL);
     return () => clearInterval(t);
-  }, [paused]);
+  }, [paused, m, go]);
+
+  if (!n) return null;
+  // Kartın etkin karta göre konumu: 0 = orta, -1 = sol, 1 = sağ, diğerleri gizli
+  const offsetOf = (i: number) => { const x = (i - active + m) % m; return x > m / 2 ? x - m : x; };
+  const current = active % n;
 
   return (
     <section id="kampanyalar" aria-roledescription="carousel" aria-label="Kampanyalar" className="relative scroll-mt-32"
-      onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onTouchStart={() => setPaused(true)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
-      <div ref={ref} className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 [scrollbar-width:none] lg:mx-0 lg:grid lg:grid-cols-[1fr_1.5fr_1fr] lg:items-center lg:overflow-visible lg:px-0">
-        {campaigns.map((c, i) => (
-          <Link key={c.title} href={c.href} className={cn("group flex w-[85%] shrink-0 snap-center flex-col justify-center gap-3 rounded-2xl bg-gradient-to-br p-6 text-white shadow-md transition hover:shadow-xl sm:w-[60%] lg:w-auto", c.grad, i === 1 ? "lg:min-h-[380px] lg:p-10" : "lg:min-h-[300px]")}>
-            <span className="w-fit rounded-full bg-action px-3 py-1 text-xs font-extrabold uppercase">{c.badge}</span>
-            <h2 className={cn("font-extrabold leading-tight", i === 1 ? "text-3xl lg:text-4xl" : "text-2xl")}>{c.title}</h2>
-            <p className="text-sm text-white/90">{c.subtitle}</p>
-            <span className="mt-1 w-fit text-sm font-bold underline-offset-4 group-hover:underline">Fırsatı Gör →</span>
-          </Link>
-        ))}
+      onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}
+      onTouchStart={(e) => { setPaused(true); touchX.current = e.touches[0].clientX; }}
+      onTouchEnd={(e) => { const s = touchX.current; touchX.current = null; if (s === null) return; const dx = e.changedTouches[0].clientX - s; if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1); }}>
+      <div className="relative -mx-4 h-[340px] overflow-hidden sm:h-[360px] lg:mx-0 lg:h-[420px]">
+        {items.map((c, i) => {
+          const off = offsetOf(i);
+          const visible = Math.abs(off) <= 1;
+          const center = off === 0;
+          return (
+            <Link key={i} href={c.href} aria-hidden={!visible} tabIndex={visible ? undefined : -1}
+              aria-roledescription="slide" aria-label={`${(i % n) + 1} / ${n}: ${c.title}`}
+              style={{ transform: `translate(calc(-50% + ${off} * var(--step)), -50%) scale(${center ? 1 : 0.8})`, zIndex: center ? 20 : visible ? 10 : 0 }}
+              className={cn(
+                "group absolute left-1/2 top-1/2 flex min-h-[290px] [--step:92%] lg:[--step:84%] w-[80%] flex-col justify-center gap-3 rounded-2xl bg-gradient-to-br p-6 text-white transition-[transform,opacity,box-shadow] duration-700 ease-out sm:w-[60%] lg:min-h-[360px] lg:w-[40%] lg:p-10",
+                c.grad,
+                center ? "opacity-100 shadow-2xl" : visible ? "opacity-70 shadow-md hover:opacity-90" : "pointer-events-none opacity-0",
+              )}>
+              <span className="w-fit rounded-full bg-action px-3 py-1 text-xs font-extrabold uppercase">{c.badge}</span>
+              <h2 className="text-2xl font-extrabold leading-tight lg:text-4xl">{c.title}</h2>
+              <p className="text-sm text-white/90 lg:text-base">{c.subtitle}</p>
+              <span className="mt-1 w-fit text-sm font-bold underline-offset-4 group-hover:underline">Fırsatı Gör →</span>
+            </Link>
+          );
+        })}
       </div>
-      <div className="mt-3 flex justify-center gap-3 lg:hidden">
-        <button type="button" aria-label="Önceki kampanya" onClick={() => step(-1)} className="inline-flex size-11 items-center justify-center rounded-full border bg-white text-navy"><ChevronLeft /></button>
-        <button type="button" aria-label="Sonraki kampanya" onClick={() => step(1)} className="inline-flex size-11 items-center justify-center rounded-full border bg-white text-navy"><ChevronRight /></button>
-      </div>
+      {n > 1 && (
+        <div className="mt-3 flex items-center justify-center gap-3">
+          <button type="button" aria-label="Önceki kampanya" onClick={() => go(-1)} className="inline-flex size-11 items-center justify-center rounded-full border bg-white text-navy hover:bg-slate-50"><ChevronLeft /></button>
+          <div className="flex items-center gap-1.5">
+            {campaigns.map((c, i) => (
+              <button key={i} type="button" aria-label={`${i + 1}. kampanya: ${c.title}`} aria-current={i === current}
+                onClick={() => setActive((a) => a - (a % n) + i)}
+                className="inline-flex size-6 items-center justify-center">
+                <span className={cn("block h-2 rounded-full transition-all", i === current ? "w-6 bg-navy" : "w-2 bg-slate-300")} />
+              </button>
+            ))}
+          </div>
+          <button type="button" aria-label="Sonraki kampanya" onClick={() => go(1)} className="inline-flex size-11 items-center justify-center rounded-full border bg-white text-navy hover:bg-slate-50"><ChevronRight /></button>
+        </div>
+      )}
     </section>
   );
 }
