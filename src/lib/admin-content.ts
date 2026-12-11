@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import type { Campaign } from "@/data/campaigns";
 import { audit } from "./audit";
 import { requirePerm } from "./auth";
-import { saveCampaign, deleteCampaign, POST_KINDS, type PostKind } from "./content-store";
+import { saveCampaign, deleteCampaign, getCampaign, POST_KINDS, type PostKind } from "./content-store";
 import { one, run } from "./db";
 
 const t = (f: FormData, k: string, max: number) => String(f.get(k) ?? "").replace(/\r/g, "").trim().slice(0, max);
@@ -27,7 +27,7 @@ export async function saveCampaignAction(formData: FormData) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(validUntil)) return back("hata=" + encodeURIComponent("Geçerlilik tarihi seçin."));
   if (!/^(\/|https?:\/\/)/.test(href)) return back("hata=" + encodeURIComponent("Bağlantı / veya https:// ile başlamalı."));
   const slug = (t(formData, "slug", 80) || (slugOf(title))) || "kampanya";
-  const c: Campaign = { slug, title, subtitle, badge, href, validUntil, grad: GRADS[t(formData, "grad", 20)] ?? GRADS.lacivert, conditions: t(formData, "conditions", 1500).split("\n").map((x) => x.trim()).filter(Boolean).slice(0, 10) };
+  const c: Campaign = { slug, title, subtitle, badge, href, validUntil, grad: GRADS[t(formData, "grad", 20)] ?? GRADS.lacivert, conditions: t(formData, "conditions", 1500).split("\n").map((x) => x.trim()).filter(Boolean).slice(0, 10), ...(getCampaign(slug)?.campaign.cta ? { cta: getCampaign(slug)!.campaign.cta } : {}) };
   saveCampaign(c, formData.get("active") === "on");
   audit(a.username, "icerik.kampanya", slug, title.slice(0, 60));
   bump();

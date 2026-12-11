@@ -56,7 +56,7 @@ export function CampaignSlider({ campaigns }: { campaigns: Campaign[] }) {
               <span className="w-fit rounded-full bg-action px-3 py-1 text-xs font-extrabold uppercase">{c.badge}</span>
               <h2 className="text-2xl font-extrabold leading-tight lg:text-4xl">{c.title}</h2>
               <p className="text-sm text-white/90 lg:text-base">{c.subtitle}</p>
-              <span className="mt-1 w-fit text-sm font-bold underline-offset-4 group-hover:underline">Fırsatı Gör →</span>
+              <span className="mt-1 w-fit text-sm font-bold underline-offset-4 group-hover:underline">{c.cta ?? "Fırsatı Gör →"}</span>
             </Link>
           );
         })}

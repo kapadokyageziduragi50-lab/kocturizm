@@ -10,6 +10,16 @@ function seedCamps() {
     seedCampaigns.forEach((c, i) => run("INSERT OR IGNORE INTO campaigns (slug, data, active, sort) VALUES (?,?,1,?)", c.slug, JSON.stringify(c), i));
     run("INSERT OR IGNORE INTO settings (key, value) VALUES ('campaigns_seeded', '1')");
   }
+  // Tek seferlik içerik güncellemesi (kampanyalar git ile taşınmadığından): Kapadokya kartının yeni metni, panelden değiştirilmemişse uygulanır
+  if (!one("SELECT 1 FROM settings WHERE key = 'campaign_kapadokya_v2'")) {
+    const row = one<{ data: string }>("SELECT data FROM campaigns WHERE slug = 'kapadokya-erken-rezervasyon'");
+    const seed = seedCampaigns.find((c) => c.slug === "kapadokya-erken-rezervasyon");
+    if (row && seed) {
+      const cur = JSON.parse(row.data) as Campaign;
+      if (cur.title === "Kapadokya'da balon sezonu %11 indirimle başlıyor") run("UPDATE campaigns SET data = ? WHERE slug = ?", JSON.stringify({ ...cur, title: seed.title, subtitle: seed.subtitle, cta: seed.cta }), seed.slug);
+    }
+    run("INSERT OR IGNORE INTO settings (key, value) VALUES ('campaign_kapadokya_v2', '1')");
+  }
   campSeeded = true;
 }
 export interface AdminCampaign { campaign: Campaign; active: boolean }
