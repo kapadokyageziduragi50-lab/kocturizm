@@ -15,7 +15,7 @@ function seedCamps() {
   const updates: { key: string; slug: string; previous: string[]; fields: (keyof Campaign)[] }[] = [
     { key: "campaign_kapadokya_v5", slug: "kapadokya-erken-rezervasyon", previous: ["Kapadokya'da balon sezonu %11 indirimle başlıyor", "Kapadokya’da izlemek de senin, balona binmek de!", "Kapadokya’da gökyüzüne dokun!"], fields: ["title", "subtitle", "cta", "highlight", "badge", "badgeGradient"] },
     { key: "campaign_karadeniz_v3", slug: "karadeniz-yayla-sezonu", previous: ["Doğu Karadeniz yaylaları: Ayder, Uzungöl, Sümela", "Batum & Doğu Karadeniz Turu!"], fields: ["title", "subtitle", "cta", "highlight", "bigTitle", "badge", "badgeGradient", "priceNote", "href"] },
-    { key: "campaign_gap_v3", slug: "gap-kultur-rotasi", previous: ["GAP'ta Göbeklitepe'den Nemrut'a unutulmaz yolculuk", "Mezopotamya’nın büyüsünü keşfet!"], fields: ["title", "subtitle", "bigTitle", "badge"] },
+    { key: "campaign_gap_v4", slug: "gap-kultur-rotasi", previous: ["GAP'ta Göbeklitepe'den Nemrut'a unutulmaz yolculuk", "Mezopotamya’nın büyüsünü keşfet!"], fields: ["title", "subtitle", "bigTitle", "badge", "badgeIcon"] },
   ];
   for (const u of updates) {
     if (one("SELECT 1 FROM settings WHERE key = ?", u.key)) continue;
