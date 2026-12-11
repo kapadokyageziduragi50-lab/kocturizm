@@ -170,7 +170,7 @@ export function getTourPhotos(slug: string, category: CategoryId, uploaded?: str
 export const groupPhotos: Partial<Record<string, Photo>> = {
   yurtici: p("grup-yurtici", "Efes Celsus Kütüphanesi antik kenti, Türkiye"),
   yurtdisi: p("grup-yurtdisi", "Gün batımında Paris ve Eyfel Kulesi"),
-  kiralama: p("grup-kiralama-nigkoc-otobus", "Yandan görünüşüyle beyaz Niğkoç Turizm logolu tur otobüsü"),
+  kiralama: p("grup-kiralama-nigkoc-otobus-3", "Yandan görünüşüyle beyaz Niğkoç Turizm logolu tur otobüsü"),
   bilet: p("grup-ucak-bileti", "Bulutların üzerinde uçan yolcu uçağı"),
 };
 
