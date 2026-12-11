@@ -78,5 +78,7 @@ export const getPost = (slug: string, includeDraft = false) => one<Post>(`SELECT
 export interface Review { id: number; tour_slug: string; code: string; name: string; rating: number; body: string; status: "bekliyor" | "yayinda" | "red"; created_at: string }
 export const tourReviews = (slug: string) => all<Review>("SELECT * FROM reviews WHERE tour_slug = ? AND status = 'yayinda' ORDER BY id DESC LIMIT 50", slug);
 export const reviewStats = (slug: string) => { const r = one<{ n: number; avg: number | null }>("SELECT COUNT(*) AS n, AVG(rating) AS avg FROM reviews WHERE tour_slug = ? AND status = 'yayinda'", slug); return { count: r?.n ?? 0, avg: r?.avg ? Math.round(r.avg * 10) / 10 : 0 }; };
+/** Ana sayfa için en son onaylı (doğrulanmış) yorumlar. */
+export const latestReviews = (limit = 3) => all<Review>("SELECT * FROM reviews WHERE status = 'yayinda' ORDER BY id DESC LIMIT ?", limit);
 export const reviewFor = (code: string) => one<Review>("SELECT * FROM reviews WHERE code = ?", code);
 void db;
