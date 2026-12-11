@@ -30,3 +30,6 @@ export const specialDays2027: SpecialDay[] = [
 /** Takvimde işaretlenecek resmi tatil günleri (çok günlük bayramlar açılarak; arifeler dahil). */
 export const officialHolidayDates2027: string[] = specialDays2027.filter((d) => d.kind === "resmi").flatMap((d) =>
   Array.from({ length: d.days ?? 1 }, (_, i) => new Date(Date.parse(d.date + "T00:00:00Z") + i * 86_400_000).toISOString().slice(0, 10)));
+
+/** Takvimde ayrı renkle işaretlenecek özel günler (resmi tatille çakışanlar tatil rengiyle kalır). */
+export const specialOnlyDates2027: string[] = specialDays2027.filter((d) => d.kind === "ozel" && !officialHolidayDates2027.includes(d.date)).map((d) => d.date);
