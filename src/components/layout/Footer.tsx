@@ -53,7 +53,7 @@ export function Footer() {
           <div><Image src="/img/logo-kis.webp" alt={`${company.agencyName} logosu`} width={900} height={300} className="mb-2 h-[96px] w-auto rounded-lg bg-white px-3 py-1.5" /><p className="sr-only">{company.agencyName}</p><p className="text-xs text-white/65">© {new Date().getFullYear()} {company.legalName}. Tüm hakları saklıdır.</p></div>
           <TursabBadge dark />
         </div>
-        <p className="px-4 pb-4 text-center text-xs text-white/50">TÜRSAB Belge No: {company.tursabBelgeNo} · Fiyatlar, görseller ve içerikler örnektir.</p>
+        <p className="px-4 pb-4 text-center text-xs text-white/50">TÜRSAB Belge No: {company.tursabBelgeNo} · Fiyatlar, görseller ve içerikler örnektir. Ana sayfa videosu: <a href="https://commons.wikimedia.org/wiki/File:Cappadocia_4K_-_TURKEY.webm" target="_blank" rel="noopener noreferrer" className="underline-offset-2 hover:underline">Yasin İlcebay, CC BY 3.0</a>.</p>
       </div>
     </footer>
   );
