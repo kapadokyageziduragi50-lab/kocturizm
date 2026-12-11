@@ -33,7 +33,7 @@ export function TourCard({ tour, layout = "grid" }: { tour: Tour; layout?: "grid
               <p className="text-xl font-extrabold text-action">{tourPrice(tour)}</p>
               <p className="text-[11px] text-slate-500">{tour.priceUnit ?? "kişi başı"}, KDV dahil</p>
             </div>
-            <span className="rounded-lg bg-navy px-3 py-2 text-xs font-semibold text-white">{tour.category === "kiralama" ? "Kirala" : "İncele"}</span>
+            <span className="rounded-lg bg-gradient-to-r from-[#0066ff] to-[#00c0fa] px-3 py-2 text-xs font-semibold text-white shadow-sm transition group-hover:brightness-110">{tour.category === "kiralama" ? "Kirala" : "İncele"}</span>
           </div>
         </div>
       </Link>

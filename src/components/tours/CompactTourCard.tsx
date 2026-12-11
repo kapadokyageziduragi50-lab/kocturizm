@@ -29,7 +29,7 @@ export function CompactTourCard({ tour, popular, compare, eurRate }: { tour: Tou
           </p>}
           <div className="mt-auto flex items-center justify-between gap-2 pt-2">
             <div>{tour.oldPrice && <p className="text-xs text-slate-400 line-through">{money(tour.oldPrice)}</p>}<p className="text-2xl font-extrabold text-action">{tour.priceEur ? tourPrice(tour) : money(tour.price)}</p>{tour.priceUnit && <p className="text-[11px] text-slate-500">/ {tour.priceUnit}</p>}</div>
-            <span className="inline-flex h-10 shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-navy px-4 text-xs font-bold text-white">{tour.category === "kiralama" ? "Kirala" : "Turu İncele"} <ArrowRight className="size-3.5" aria-hidden /></span>
+            <span className="inline-flex h-10 shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-gradient-to-r from-[#0066ff] to-[#00c0fa] px-4 text-xs font-bold text-white shadow-sm transition group-hover:brightness-110">{tour.category === "kiralama" ? "Kirala" : "Turu İncele"} <ArrowRight className="size-3.5" aria-hidden /></span>
           </div>
         </div>
       </Link>
