@@ -157,6 +157,7 @@ const byCategory: Partial<Record<CategoryId, Photo>> = {
   ege: photos.pamukkale,
   antalya: photos.antalya,
   istanbul: photos.istanbul,
+  balkanlar: p("balkanlar-mostar", "Gün batımında Mostar Köprüsü, Neretva Nehri ve taş evler, Bosna-Hersek"),
   misir: p("misir-sharm-sahil", "Sharm El Sheikh’te turkuaz Kızıldeniz kıyısı, hasır şemsiyeli plaj ve mercan resifleri"),
   kiralama: p("kiralama-otobus", "Gün batımında karlı yolda ilerleyen Nigkoç Turizm otobüsü"),
   bilet: p("ucak-bileti", "Mavi gökyüzünde uçan yolcu uçağı"),
