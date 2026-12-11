@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 
-const WORDS = ["Tur", "Rota", "Tatil", "Gezi"];
+const WORDS = ["Tur", "Otel", "Tatil", "Gezi"];
 const INTERVAL = 2600;
 
 /**
@@ -19,7 +19,7 @@ export function RotatingHeadline() {
   }, []);
   return (
     <h1 className="text-center text-3xl font-extrabold text-white drop-shadow-lg sm:text-5xl">
-      <span className="sr-only">Avantajlı Tur, Rota, Tatil ve Gezi Seçenekleri</span>
+      <span className="sr-only">Avantajlı Tur, Otel, Tatil ve Gezi Seçenekleri</span>
       <span aria-hidden className="inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1 sm:gap-x-4">
         <span>Avantajlı</span>
         <span className="relative inline-grid overflow-hidden rounded-lg bg-white/20 px-3 pb-1.5 pt-0.5 shadow-sm ring-1 ring-white/25 backdrop-blur-[2px] sm:px-5">
