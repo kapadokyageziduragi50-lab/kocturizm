@@ -61,7 +61,9 @@ export function SearchBar({ className, defaults, tours = [], departureDates = []
   const panelRef = useRef<HTMLDivElement>(null);
   const tabTours = useMemo(() => {
     const [k, v] = activeTab.param;
-    return tours.filter((t) => (k === "sehir" ? t.city === v : t.group === v)).sort((a, b) => a.title.localeCompare(b.title, "tr"));
+    // Yurt dışı sekmesinde Batum/Gürcistan turları öneri listesinde gösterilmez
+    const hidden = (t: SearchTour) => k === "grup" && /batum|gürcistan/i.test(`${t.title} ${t.destination}`);
+    return tours.filter((t) => (k === "sehir" ? t.city === v : t.group === v) && !hidden(t)).sort((a, b) => a.title.localeCompare(b.title, "tr"));
   }, [tours, activeTab]);
   const shown = useMemo(() => {
     const n = q.trim().toLocaleLowerCase("tr");
