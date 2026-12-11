@@ -15,8 +15,9 @@ export const photos = {
   istanbul: p("istanbul", "İstanbul Boğazı, Ortaköy Camii ve vapur"),
   amasra: p("sa2-amasra-kale", "Amasra Kalesi, turkuaz koy ve renkli kıyı evleri"),
   canakkale: p("bursa-canakkale-kapak", "Gün batımında Çanakkale Şehitler Anıtı"),
-  /** Kamu malı fotoğraf (ABD Ulusal Arşivi, NARA 7718123, Wikimedia Commons) */
-  kayak: p("kayak-snowboard", "Karlı ormanda toz karda snowboard yapan kayakçı"),};
+  /** Kamu malı fotoğraf (ABD Hava Kuvvetleri, "Aviano snowboarder", Wikimedia Commons) */
+  kayak: p("kayak-snowboard-gunes", "Güneşli mavi gökyüzünde karlı dağlar önünde atlayış yapan snowboardcu"),
+};
 
 /** Tura özel fotoğraflar (ilki kapak). Burada olmayan turlar kategori görseline, o da yoksa çizime düşer. */
 const bySlug: Record<string, Photo[]> = {
