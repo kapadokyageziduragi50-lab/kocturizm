@@ -1,5 +1,6 @@
 import { SearchBar, type SearchTour } from "./SearchBar";
 import { HeroSlider } from "./HeroSlider";
+import { RotatingHeadline } from "./RotatingHeadline";
 import { HeroVideo } from "./HeroVideo";
 
 export function Hero({ tours, departureDates }: { tours: SearchTour[]; departureDates?: string[] }) {
@@ -7,9 +8,9 @@ export function Hero({ tours, departureDates }: { tours: SearchTour[]; departure
     <section className="relative isolate overflow-hidden">
       <HeroSlider />
       <HeroVideo />
-      <div className="mx-auto flex max-w-5xl flex-col items-center gap-6 px-4 pb-24 pt-16 sm:pb-32 sm:pt-24">
-        <h1 className="sr-only">Niğkoç Turizm: yurt içi ve yurt dışı turlar</h1>
-        <SearchBar className="w-full max-w-5xl" tours={tours} departureDates={departureDates} />
+      <div className="mx-auto flex max-w-5xl flex-col items-center gap-6 px-4 pb-24 pt-12 sm:pb-32 sm:pt-10">
+        <RotatingHeadline />
+        <SearchBar className="w-full max-w-4xl" tours={tours} departureDates={departureDates} />
       </div>
       {/* Alt kenar: kenarlarda yükselen, ortada inen beyaz kavis; altındaki kart bunun üzerine biner */}
       <svg aria-hidden viewBox="0 0 1440 120" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 bottom-0 h-12 w-full text-white sm:h-20 lg:h-24">
