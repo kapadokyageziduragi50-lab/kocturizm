@@ -54,8 +54,8 @@ export function SearchBar({ className, defaults, destinations = [] }: { classNam
           return (
             <button key={t.id} type="button" role="tab" aria-selected={on} onClick={() => setTab(t.id)}
               className={cn("flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-2xl px-1 text-xs font-semibold transition sm:min-h-11 sm:flex-row sm:gap-1.5 sm:rounded-full sm:px-4 sm:text-sm",
-                on ? "bg-white text-navy shadow-md" : "text-white hover:bg-white/15")}>
-              <t.icon className={cn("size-4", on && "text-[#0066ff]")} aria-hidden />
+                on ? "bg-white/25 text-white shadow-md ring-1 ring-inset ring-white/50 backdrop-blur-md" : "text-white/90 hover:bg-white/10")}>
+              <t.icon className="size-4" aria-hidden />
               <span className="sm:hidden">{t.short}</span><span className="hidden sm:inline">{t.label}</span>
             </button>
           );
