@@ -9,6 +9,8 @@ export function CategoryHero({ photo, title, text, icon, eyebrow, count }: {
   return (
     <section className="relative isolate overflow-hidden bg-navy text-white">
       <Image src={photo.src} alt="" fill priority unoptimized={photo.src.endsWith(".svg")} sizes="100vw" className="-z-10 object-cover" />
+      {/* Sol taraftaki yazı alanı bulanık: sağa doğru yumuşakça kaybolan buzlu cam katmanı */}
+      <div aria-hidden className="absolute inset-y-0 left-0 -z-10 w-full backdrop-blur-md [mask-image:linear-gradient(to_right,black_45%,transparent_80%)] sm:w-3/4" />
       <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-navy/90 via-navy/55 to-navy/5" />
       <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-gradient-to-t from-navy/50 to-transparent" />
 
