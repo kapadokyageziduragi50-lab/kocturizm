@@ -36,7 +36,7 @@ export const waUrlOf = (c: Pick<Company, "whatsapp">) => `https://wa.me/90${c.wh
 /** Tüm site kabuğunun ihtiyaç duyduğu, istemciye güvenle geçirilebilen özet. */
 export function getSiteInfo() {
   const c = getCompany();
-  return { agencyName: c.agencyName, telefon: c.telefon, whatsappUrl: waUrlOf(c), topbarCampaign: c.topbarCampaign, topbarHref: c.topbarHref, instagram: c.instagram, facebook: c.facebook };
+  return { agencyName: c.agencyName, tursabBelgeNo: c.tursabBelgeNo, telefon: c.telefon, whatsappUrl: waUrlOf(c), topbarCampaign: c.topbarCampaign, topbarHref: c.topbarHref, instagram: c.instagram, facebook: c.facebook };
 }
 /** Üst kampanya bandı: başlık yoksa veya süre dolmuşsa null. */
 export function getPromo() {
