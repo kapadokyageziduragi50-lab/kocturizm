@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { tr } from "react-day-picker/locale";
-import { ArrowRight, CalendarDays, ChevronDown, Globe2, MapPin, MapPinned, Minus, Plus, Search, Users } from "lucide-react";
+import { ArrowRight, CalendarDays, ChevronDown, MapPin, Minus, Plus, Search, Users } from "lucide-react";
 import { formatDate, formatDayMonthWeekday } from "@/lib/format";
 import { officialHolidayDates2027, specialDays2027, specialOnlyDates2027 } from "@/data/special-days";
 import { actionButton } from "@/components/shared/styles";
@@ -13,15 +13,7 @@ import { cn } from "@/lib/utils";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 
-/* Acenta sitelerindeki yaygın düzen: üstte kalkış şehri sekmeleri, altta beyaz kart içinde
-   çerçeveli alanlar ve sağda büyük turuncu arama düğmesi. */
-const TABS = [
-  { id: "nigde", param: ["sehir", "Niğde"], label: "Niğde Kalkışlı Turlar", short: "Niğde", icon: MapPinned },
-  { id: "nevsehir", param: ["sehir", "Nevşehir"], label: "Nevşehir Çıkışlı Turlar", short: "Nevşehir", icon: MapPinned },
-  { id: "kayseri", param: ["sehir", "Kayseri"], label: "Kayseri Çıkışlı Turlar", short: "Kayseri", icon: MapPinned },
-  { id: "yurtdisi", param: ["grup", "yurtdisi"], label: "Yurt Dışı Turlar", short: "Yurt Dışı", icon: Globe2 },
-] as const;
-type TabId = (typeof TABS)[number]["id"];
+/* Beyaz kart içinde çerçeveli alanlar ve sağda büyük turuncu arama düğmesi. Kalkış şehri sekmeleri yok; öneri listesi tüm turları gösterir. */
 
 const box = "relative flex h-16 min-w-0 items-center gap-3 rounded-2xl bg-white px-4 text-left shadow-sm ring-1 ring-black/5 transition hover:ring-navy/25 focus-within:ring-2 focus-within:ring-navy/40";
 const labelCls = "block text-xs font-medium text-slate-500";
@@ -35,7 +27,6 @@ export type SearchTour = { slug: string; title: string; destination: string; cit
 
 export function SearchBar({ className, defaults, tours = [], departureDates = [] }: { className?: string; tours?: SearchTour[]; departureDates?: string[]; defaults?: { q?: string; tarih?: string; kisi?: string } }) {
   const router = useRouter();
-  const [tab, setTab] = useState<TabId>("nigde");
   const [q, setQ] = useState(defaults?.q ?? "");
   const [date, setDate] = useState(defaults?.tarih ?? "");
   const [calOpen, setCalOpen] = useState(false);
@@ -46,21 +37,15 @@ export function SearchBar({ className, defaults, tours = [], departureDates = []
   const tourDays = useMemo(() => departureDates.map(fromIso), [departureDates]);
   const pick = (d: Date) => { setDate(toIso(d)); setCalOpen(false); };
   const [people, setPeople] = useState(Math.min(10, Math.max(1, Number(defaults?.kisi) || 2)));
-  // "Nereye" öneri listesi: yalnızca seçili sekmenin (kalkış şehri / yurt dışı) turları, yazılan metne göre süzülür
-  const activeTab = TABS.find((t) => t.id === tab)!;
+  // "Nereye" öneri listesi: tüm turlar, yazılan metne göre süzülür
   const [sugOpen, setSugOpen] = useState(false);
   const [pos, setPos] = useState<{ left: number; top: number; width: number } | null>(null);
   const boxRef = useRef<HTMLLabelElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
-  const tabTours = useMemo(() => {
-    const [k, v] = activeTab.param;
-    // Yurt dışı sekmesinde Batum/Gürcistan turları öneri listesinde gösterilmez
-    const hidden = (t: SearchTour) => k === "grup" && /batum|gürcistan/i.test(`${t.title} ${t.destination}`);
-    return tours.filter((t) => (k === "sehir" ? t.city === v : t.group === v) && !hidden(t)).sort((a, b) => a.title.localeCompare(b.title, "tr"));
-  }, [tours, activeTab]);
+  const tabTours = useMemo(() => [...tours].sort((a, b) => a.title.localeCompare(b.title, "tr")), [tours]);
   const shown = useMemo(() => {
     const n = q.trim().toLocaleLowerCase("tr");
-    return n ? tabTours.filter((t) => `${t.title} ${t.destination}`.toLocaleLowerCase("tr").includes(n)) : tabTours;
+    return n ? tabTours.filter((t) => `${t.title} ${t.destination} ${t.city}`.toLocaleLowerCase("tr").includes(n)) : tabTours;
   }, [tabTours, q]);
   const place = useCallback(() => {
     const r = boxRef.current?.getBoundingClientRect();
@@ -82,8 +67,6 @@ export function SearchBar({ className, defaults, tours = [], departureDates = []
   function submit(e: React.FormEvent) {
     e.preventDefault();
     const p = new URLSearchParams();
-    const [k, v] = TABS.find((t) => t.id === tab)!.param;
-    p.set(k, v);
     if (q.trim()) p.set("q", q.trim());
     if (date) p.set("tarih", date);
     p.set("kisi", String(people));
@@ -91,26 +74,7 @@ export function SearchBar({ className, defaults, tours = [], departureDates = []
   }
 
   return (
-    <div className={cn("rounded-3xl bg-white/20 px-3 pb-3 text-left shadow-2xl ring-1 ring-white/40 backdrop-blur-2xl backdrop-saturate-150 sm:px-5 sm:pb-5", className)}>
-      {/* Üstte ortalı yarı saydam mavi çentik: yanlardaki içbükey kıvrımlar kutuya yumuşakça bağlanır */}
-      <div className="relative mx-auto mb-3 w-full rounded-b-3xl bg-[rgba(11,42,91,0.6)] px-1.5 py-1.5 sm:mb-4 sm:w-fit sm:rounded-b-[28px] sm:px-3 sm:py-2">
-        <span aria-hidden className="absolute -left-7 top-0 hidden size-7 bg-[radial-gradient(circle_at_0_100%,transparent_27px,rgba(11,42,91,0.6)_28px)] sm:block" />
-        <span aria-hidden className="absolute -right-7 top-0 hidden size-7 bg-[radial-gradient(circle_at_100%_100%,transparent_27px,rgba(11,42,91,0.6)_28px)] sm:block" />
-      <div role="tablist" aria-label="Tur türü" className="grid grid-cols-4 gap-1 sm:flex sm:gap-1">
-        {TABS.map((t) => {
-          const on = tab === t.id;
-          return (
-            <button key={t.id} type="button" role="tab" aria-selected={on} onClick={() => setTab(t.id)}
-              className={cn("flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-2xl px-1 text-xs font-semibold transition sm:min-h-11 sm:flex-row sm:gap-1.5 sm:rounded-full sm:px-4 sm:text-sm",
-                on ? "bg-white/25 text-white shadow-md ring-1 ring-inset ring-white/50 backdrop-blur-md" : "text-white/90 hover:bg-white/10")}>
-              <t.icon className="size-4" aria-hidden />
-              <span className="sm:hidden">{t.short}</span><span className="hidden sm:inline">{t.label}</span>
-            </button>
-          );
-        })}
-      </div>
-      </div>
-
+    <div className={cn("rounded-3xl bg-white/20 p-3 text-left shadow-2xl ring-1 ring-white/40 backdrop-blur-2xl backdrop-saturate-150 sm:p-5", className)}>
       <form onSubmit={submit} aria-label="Tur arama" className={cn("grid gap-2.5",
         "md:grid-cols-[1.5fr_1fr_1fr_auto]")}>
         <label ref={boxRef} className={box}>
@@ -121,25 +85,25 @@ export function SearchBar({ className, defaults, tours = [], departureDates = []
             placeholder="Şehir, bölge veya tur adı" autoComplete="off" className={valueCls} /></span>
         </label>
         {sugOpen && pos && createPortal(
-          <div ref={panelRef} id="nereye-listesi" role="listbox" aria-label={`${activeTab.label}`}
+          <div ref={panelRef} id="nereye-listesi" role="listbox" aria-label="Turlar"
             style={{ position: "absolute", left: pos.left, top: pos.top, width: pos.width }}
             className="z-50 overflow-hidden rounded-2xl bg-white text-left shadow-2xl ring-1 ring-black/5">
-            <p className="border-b border-slate-100 px-4 py-2.5 text-xs font-bold uppercase tracking-wide text-slate-500">{activeTab.label} <span className="font-semibold text-slate-400">({shown.length})</span></p>
+            <p className="border-b border-slate-100 px-4 py-2.5 text-xs font-bold uppercase tracking-wide text-slate-500">Turlar <span className="font-semibold text-slate-400">({shown.length})</span></p>
             {shown.length ? (
               <ul className="max-h-80 overflow-y-auto p-1.5">
                 {shown.map((t) => (
                   <li key={t.slug} role="option" aria-selected={false}>
                     <Link href={`/turlar/${t.slug}`} onClick={() => setSugOpen(false)} className="flex min-h-12 items-center gap-3 rounded-xl px-2.5 py-2 transition hover:bg-sky-50 focus-visible:bg-sky-50 focus-visible:outline-none">
                       <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-sky-50 text-navy"><MapPin className="size-4" aria-hidden /></span>
-                      <span className="min-w-0 flex-1"><span className="block truncate text-sm font-semibold text-action">{t.title}</span><span className="block truncate text-xs text-slate-500">{t.destination}</span></span>
+                      <span className="min-w-0 flex-1"><span className="block truncate text-sm font-semibold text-action">{t.title}</span><span className="block truncate text-xs text-slate-500">{t.destination}{t.city ? ` · ${t.city} çıkışlı` : ""}</span></span>
                     </Link>
                   </li>
                 ))}
               </ul>
             ) : <p className="px-4 py-6 text-center text-sm text-slate-500">Bu aramaya uygun tur bulunamadı.</p>}
-            <button type="button" onClick={() => { setSugOpen(false); const p = new URLSearchParams(); p.set(activeTab.param[0], activeTab.param[1]); if (q.trim()) p.set("q", q.trim()); router.push(`/turlar?${p.toString()}`); }}
+            <button type="button" onClick={() => { setSugOpen(false); const p = new URLSearchParams(); if (q.trim()) p.set("q", q.trim()); router.push(`/turlar?${p.toString()}`); }}
               className="flex min-h-11 w-full items-center justify-center gap-1.5 border-t border-slate-100 text-sm font-semibold text-navy hover:bg-slate-50">
-              Tüm {activeTab.label.replace(" Turlar", "")} turlarını gör <ArrowRight className="size-4" aria-hidden />
+              Tüm turları gör <ArrowRight className="size-4" aria-hidden />
             </button>
           </div>, document.body)}
 
