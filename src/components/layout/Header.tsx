@@ -33,13 +33,12 @@ function FacebookIcon({ className }: { className?: string }) {
   );
 }
 
-const links = [
-  { href: "/turlar", label: "Turlar" },
+const links: { href: string; label: string; sub?: { href: string; label: string }[] }[] = [
   { href: "/turlar?grup=yurtici", label: "Yurt İçi" },
   { href: "/turlar?grup=yurtdisi", label: "Yurt Dışı" },
-  { href: "/turlar?sehir=Nev%C5%9Fehir", label: "Nevşehir Çıkışlı Turlar" },
-  { href: "/turlar?sehir=Kayseri", label: "Kayseri Çıkışlı Turlar" },
+  { href: "", label: "Çıkışlı Turlar", sub: [{ href: "/turlar?sehir=Nev%C5%9Fehir", label: "Nevşehir Çıkışlı Turlar" }, { href: "/turlar?sehir=Kayseri", label: "Kayseri Çıkışlı Turlar" }] },
   { href: "/turlar?grup=kiralama", label: "Otobüs Kiralama" },
+  { href: "/otellerimiz", label: "Otellerimiz" },
 ];
 
 export function Header({ info }: { info: SiteInfo }) {
@@ -96,7 +95,12 @@ export function Header({ info }: { info: SiteInfo }) {
             <SheetContent side="right">
               <SheetTitle className="px-5 pt-5 text-lg font-bold text-navy">Menü</SheetTitle>
               <nav className="flex flex-col px-3 pb-6">
-                {[...links, { href: "/favoriler", label: `Favorilerim${favCount ? ` (${favCount})` : ""}` }, { href: "/sepetim", label: `Sepetim${cartCount ? ` (${cartCount})` : ""}` }, { href: "/acentelerimiz", label: "Acentelerimiz" }].map((l) => (
+                {[...links, { href: "/favoriler", label: `Favorilerim${favCount ? ` (${favCount})` : ""}` }, { href: "/sepetim", label: `Sepetim${cartCount ? ` (${cartCount})` : ""}` }, { href: "/acentelerimiz", label: "Acentelerimiz" }].map((l: (typeof links)[number]) => l.sub ? (
+                  <div key={l.label} className="flex flex-col">
+                    <p className="px-3 pt-3 text-base font-bold text-navy">{l.label}</p>
+                    {l.sub.map((i) => <Link key={i.href} href={i.href} onClick={() => setOpen(false)} className="rounded-lg py-3 pl-6 pr-3 text-base font-medium text-slate-800 hover:bg-slate-100">{i.label}</Link>)}
+                  </div>
+                ) : (
                   <Link key={l.label} href={l.href} onClick={() => setOpen(false)} className="rounded-lg px-3 py-3 text-base font-medium text-slate-800 hover:bg-slate-100">{l.label}</Link>
                 ))}
                 <div className="mt-2 flex items-center gap-3 border-t px-3 pt-4">

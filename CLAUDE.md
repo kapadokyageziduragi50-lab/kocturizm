@@ -38,7 +38,7 @@ Dil: **Türkçe** (`<html lang="tr">`, tüm arayüz metinleri, TRY fiyatlar, `tr
 - Ek fotoğraflar `public/img/photos`a konup `src/data/tour-images.ts`e eşlenir (git ile gider). Rezervasyon/müşteri verisi git'e girmez, paylaşılmaz.
 
 ## Mimari Kuralları
-- `src/app` yalnızca rota/sayfa içindir: `/`, `/turlar`, `/turlar/[slug]`, `/kampanyalar`, `/acentelerimiz`, `/iletisim`, `/hakkimizda`, `/sss`, `/bilgilendirme/[slug]` (hukuki), `/rezervasyon/[kod]`, `/hesabim`, `/favoriler`, `/karsilastir`, `/yonetim`.
+- `src/app` yalnızca rota/sayfa içindir: `/`, `/turlar`, `/turlar/[slug]`, `/kampanyalar`, `/acentelerimiz`, `/iletisim`, `/hakkimizda`, `/sss`, `/otellerimiz`, `/bilgilendirme/[slug]` (hukuki), `/rezervasyon/[kod]`, `/hesabim`, `/favoriler`, `/karsilastir`, `/yonetim`.
 - `src/components/{layout,home,tours,shared,ui}`: alan bazlı bileşenler. `ui/` dosyaları Shadcn'den gelir, elle kirletilmez.
 - İş mantığı/format yardımcıları `src/lib` altında (`format.ts`: fiyat, tarih). Bileşenlerde inline format yazma.
 - Tüm tur verisi `Tour` tipi ile tanımlanır; sayfalar veri kaynağını `getTours()`/`getTourBySlug()` üzerinden okur.

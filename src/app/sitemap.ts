@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 const base = process.env.NEXT_PUBLIC_SITE_URL ?? "https://nigkoc-turizm.example";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages = ["", "/turlar", "/kampanyalar", "/acentelerimiz", "/iletisim", "/hakkimizda", "/sss", "/blog"];
+  const pages = ["", "/turlar", "/kampanyalar", "/acentelerimiz", "/iletisim", "/hakkimizda", "/sss", "/blog", "/otellerimiz"];
   return [
     ...pages.map((p) => ({ url: `${base}${p}` })),
     ...allSlugs().map((slug) => ({ url: `${base}/turlar/${slug}` })),
