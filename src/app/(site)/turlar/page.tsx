@@ -6,7 +6,7 @@ import { ListingBanner } from "@/components/tours/ListingBanner";
 import { CategoryHero } from "@/components/tours/CategoryHero";
 import { TursabBadge } from "@/components/shared/TursabBadge";
 import { categories, groups } from "@/data/tours";
-import { categoryPhoto, heroPhoto } from "@/data/tour-images";
+import { categoryPhoto, cityPhotos, heroPhoto } from "@/data/tour-images";
 import { getRates } from "@/lib/fx";
 import { getTours } from "@/lib/tour-store";
 import { getCompany, getGroupPhoto, waUrlOf } from "@/lib/site-settings";
@@ -46,16 +46,17 @@ export default async function ToursPage({ searchParams }: PageProps<"/turlar">) 
   const Icon = icons[grp?.id ?? ""] ?? MapPin;
   const eurRate = grp?.id === "yurtdisi" ? (await getRates()).EUR : undefined; // kur yalnızca yurt dışı fiyatları için gerekir
   const baked = !cat && (grp?.id === "yurtici" || grp?.id === "yurtdisi") ? grp.id : null;
-  const photo = (cat && categoryPhoto(cat.id)) || (grp && getGroupPhoto(grp.id)) || (grp ? { src: `/img/${grp.id}.svg` } : heroPhoto);
+  const city = !heading && initial.sehir && cityPhotos[initial.sehir] ? initial.sehir : undefined; // çıkış şehri sayfası
+  const photo = (city && cityPhotos[city]) || (cat && categoryPhoto(cat.id)) || (grp && getGroupPhoto(grp.id)) || (grp ? { src: `/img/${grp.id}.svg` } : heroPhoto);
   const catCount = cat ? getTours().filter((t) => t.category === cat.id || t.extraCategories?.includes(cat.id)).length : undefined;
   return (
     <>
       {baked ? (
         <ListingBanner variant={baked} icon={<Icon className="size-8 sm:size-9" aria-hidden />} title={baked === "yurtdisi" ? "Niğde Çıkışlı Yurt Dışı Turları" : grp!.name} text={bannerText[baked].text} tag={bannerText[baked].tag} />
       ) : (
-        <CategoryHero photo={photo} icon={<Icon aria-hidden />} eyebrow={cat ? grp?.name : undefined} count={catCount}
-          title={heading ? heading.name : "Tüm Turlar"}
-          text={heading ? heading.tagline : "Uçaklı ve otobüslü turları, otobüs kiralama ve uçak biletlerini fiyat, tarih ve ulaşım tipine göre filtreleyin."} />
+        <CategoryHero photo={photo} tall={Boolean(city)} icon={<Icon aria-hidden />} eyebrow={cat ? grp?.name : undefined} count={catCount}
+          title={heading ? heading.name : city ? `${city} Çıkışlı Turlar` : "Tüm Turlar"}
+          text={heading ? heading.tagline : city ? `${city} çıkışlı turları fiyat, tarih ve ulaşım tipine göre karşılaştırın.` : "Uçaklı ve otobüslü turları, otobüs kiralama ve uçak biletlerini fiyat, tarih ve ulaşım tipine göre filtreleyin."} />
       )}
       <div className="mx-auto max-w-[1520px] px-4 pb-6 pt-4">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">

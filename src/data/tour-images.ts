@@ -185,6 +185,11 @@ export const groupPhotos: Partial<Record<string, Photo>> = {
 
 export const heroPhoto = photos.kapadokya;
 
+/** Çıkış şehrine göre liste sayfası (`/turlar?sehir=…`) üst alanı görseli. */
+export const cityPhotos: Partial<Record<string, Photo>> = {
+  Kayseri: p("sehir-kayseri", "Kayseri şehir merkezi: kale, saat kulesi, cami ve karlı Erciyes Dağı"),
+};
+
 /** Kategori sayfası üst alanı görseli (kategoriye özel fotoğraf varsa). */
 export const categoryPhoto = (category: CategoryId): Photo | undefined => byCategory[category];
 
