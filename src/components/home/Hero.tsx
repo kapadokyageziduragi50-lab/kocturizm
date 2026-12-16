@@ -1,12 +1,10 @@
 import { SearchBar, type SearchTour } from "./SearchBar";
 import { HeroSlider } from "./HeroSlider";
-import { HeroVideo } from "./HeroVideo";
 
 export function Hero({ tours, departureDates }: { tours: SearchTour[]; departureDates?: string[] }) {
   return (
     <section className="relative isolate overflow-hidden">
       <HeroSlider />
-      <HeroVideo />
       <div className="mx-auto flex min-h-[26rem] max-w-5xl flex-col items-center justify-center gap-6 px-4 py-14 sm:min-h-[30rem]">
         <h1 className="sr-only">Niğkoç Turizm: yurt içi ve yurt dışı turlar</h1>
         <SearchBar className="w-full max-w-4xl" tours={tours} departureDates={departureDates} />
