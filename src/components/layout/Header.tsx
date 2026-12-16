@@ -3,9 +3,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Suspense, useEffect, useState } from "react";
-import { menus, NavLinks } from "./NavLinks";
+import { NavLinks } from "./NavLinks";
 import { logoutUser } from "@/lib/actions";
-import { Headset, Heart, MapPin, Menu, Phone, ShieldCheck, ShoppingCart, Ticket, UserCircle } from "lucide-react";
+import { Heart, Menu, Phone, ShieldCheck, ShoppingCart, UserCircle } from "lucide-react";
 import { favorites } from "@/lib/local-list";
 import { useCart } from "@/lib/cart";
 import { WhatsAppIcon } from "@/components/shared/WhatsAppIcon";
@@ -33,11 +33,14 @@ function FacebookIcon({ className }: { className?: string }) {
   );
 }
 
-/** Mobil menü: üst menüdeki başlıklar; açılır listesi olanlarda alt bağlantılar. */
-const links = menus.flatMap((m) => (m.items && m.menuOnly ? m.items : [{ href: m.href, label: m.label }]));
-const pill = "inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-full border border-slate-200 bg-white px-4 text-sm font-semibold text-navy shadow-sm transition hover:border-navy/30 hover:shadow";
-const round = "relative inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white text-navy shadow-sm transition hover:border-navy/30";
-const badge = "absolute -right-1 -top-1 rounded-full bg-action px-1.5 text-[10px] font-bold text-white";
+const links = [
+  { href: "/turlar", label: "Turlar" },
+  { href: "/turlar?grup=yurtici", label: "Yurt İçi" },
+  { href: "/turlar?grup=yurtdisi", label: "Yurt Dışı" },
+  { href: "/turlar?sehir=Nev%C5%9Fehir", label: "Nevşehir Çıkışlı Turlar" },
+  { href: "/turlar?sehir=Kayseri", label: "Kayseri Çıkışlı Turlar" },
+  { href: "/turlar?grup=kiralama", label: "Otobüs Kiralama" },
+];
 
 export function Header({ info }: { info: SiteInfo }) {
   const [open, setOpen] = useState(false);
@@ -54,9 +57,8 @@ export function Header({ info }: { info: SiteInfo }) {
   }, []);
   async function logout() { await logoutUser(); setUser(null); }
   const company = info; const tel = company.telefon.replace(/\s/g, "");
-  // Kaydırınca üstteki lacivert şerit yukarı kayar; logo ve menü ekranda kalır
   return (
-    <header className="sticky -top-11 z-40 sm:top-0 xl:-top-[52px]">
+    <header className="sticky -top-11 z-40 sm:top-0">
       <div className="bg-gradient-to-r from-[#003588] to-[#0050cf] text-white">
         <div className="mx-auto flex h-11 max-w-[1520px] items-center justify-between gap-3 px-4 text-xs sm:h-auto sm:justify-between sm:py-2">
           <div className="flex shrink-0 items-center gap-3">
@@ -73,47 +75,28 @@ export function Header({ info }: { info: SiteInfo }) {
           </div>
         </div>
       </div>
-      <div className="border-b border-slate-200/70 bg-slate-50">
-        <div className="mx-auto flex h-[72px] max-w-[1360px] items-center gap-3 px-4 xl:h-20">
+      <div className="border-b bg-white">
+        <div className="mx-auto flex h-[92px] max-w-[1520px] sm:h-[112px] items-center justify-between gap-4 px-4">
           <Link href="/" className="inline-flex shrink-0 items-center" aria-label={`${company.agencyName} ana sayfa`}>
-            <Image src="/img/logo-word.png" alt={`${company.agencyName} logosu`} width={1000} height={205} priority className="h-9 w-auto sm:h-11" />
+            <Image src="/img/logo-karli.webp" alt={`${company.agencyName} logosu`} width={900} height={300} priority className="h-[84px] w-auto sm:h-[104px]" />
           </Link>
-          <div className="hidden min-w-0 border-l border-slate-300 pl-4 leading-tight md:block">
-            <p className="truncate text-sm font-bold text-navy">{company.agencyName}</p>
-            <p className="truncate text-xs text-slate-500"><span className="hidden 2xl:inline">TÜRSAB </span>Belge No: {company.tursabBelgeNo}</p>
+          <Suspense fallback={<div className="hidden min-[1440px]:block min-[1440px]:w-[560px]" />}><NavLinks /></Suspense>
+          <div className="hidden items-center gap-2 min-[1440px]:mr-6 min-[1440px]:flex 2xl:mr-10">
+            <Link href="/favoriler" aria-label={favCount > 0 ? `Favorilerim (${favCount})` : "Favorilerim"} className="relative inline-flex size-11 items-center justify-center rounded-full bg-sky-50 text-navy hover:bg-sky-100"><Heart className="size-5" aria-hidden />{favCount > 0 && <span className="absolute -right-1 -top-1 rounded-full bg-action px-1.5 text-[10px] font-bold text-white">{favCount}</span>}</Link>
+            <Link href="/sepetim" aria-label={`Sepetim (${cartCount})`} className="relative inline-flex size-11 items-center justify-center rounded-full bg-sky-50 text-navy hover:bg-sky-100"><ShoppingCart className="size-5" aria-hidden />{cartCount > 0 && <span className="absolute -right-1 -top-1 rounded-full bg-action px-1.5 text-[10px] font-bold text-white">{cartCount}</span>}</Link>
+            {user ? (
+              <span className="inline-flex items-center gap-1 rounded-full bg-sky-50 py-1 pl-4 pr-1 text-sm font-medium text-navy"><UserCircle className="size-5 text-sky-500" aria-hidden /><Link href="/hesabim" className="hover:underline">{user.split(" ")[0]}</Link><button type="button" onClick={logout} className="ml-2 rounded-full bg-white px-3 py-1.5 text-xs font-semibold hover:bg-slate-100">Çıkış</button></span>
+            ) : (
+              <span className="inline-flex shrink-0 items-center gap-1.5"><button type="button" onClick={() => openAuth("giris")} className="inline-flex h-11 items-center gap-1.5 whitespace-nowrap rounded-full border border-navy/20 bg-white px-3.5 text-sm font-bold text-navy hover:bg-sky-50"><UserCircle className="size-5" aria-hidden /> Giriş Yap</button><button type="button" onClick={() => openAuth("uye")} className="inline-flex h-11 items-center whitespace-nowrap rounded-full bg-gradient-to-r from-[#0066ff] to-[#00c0fa] px-4 text-sm font-bold text-white shadow-sm transition hover:brightness-110">Üye Ol</button></span>
+            )}
           </div>
-
-          <div className="ml-auto hidden items-center gap-2 xl:flex">
-            <Link href="/acentelerimiz" className={pill}><MapPin className="size-[18px] text-action" aria-hidden /> Satış Ofislerimiz</Link>
-            <a href={`tel:${tel}`} className={pill}><Headset className="size-[18px] text-action" aria-hidden /> Çağrı Merkezi</a>
-            <Link href="/hesabim" className={pill}><Ticket className="size-[18px] text-action" aria-hidden /> Rezervasyonlar</Link>
-            <Link href="/favoriler" aria-label={favCount > 0 ? `Favorilerim (${favCount})` : "Favorilerim"} className={round}><Heart className="size-5" aria-hidden />{favCount > 0 && <span className={badge}>{favCount}</span>}</Link>
-            <Link href="/sepetim" aria-label={`Sepetim (${cartCount})`} className={round}><ShoppingCart className="size-5" aria-hidden />{cartCount > 0 && <span className={badge}>{cartCount}</span>}</Link>
-            <div className="flex h-14 items-center gap-2.5 rounded-full border border-slate-200 bg-white pl-2 pr-5 shadow-sm">
-              <span className="inline-flex size-10 items-center justify-center rounded-full bg-navy text-white"><UserCircle className="size-6" aria-hidden /></span>
-              {user ? (
-                <span className="flex flex-col items-start leading-tight"><Link href="/hesabim" className="max-w-28 truncate text-sm font-bold text-navy hover:underline">{user.split(" ")[0]}</Link><button type="button" onClick={logout} className="text-xs text-slate-500 hover:text-navy hover:underline">Çıkış Yap</button></span>
-              ) : (
-                <span className="flex flex-col items-start leading-tight"><button type="button" onClick={() => openAuth("giris")} className="whitespace-nowrap text-sm font-bold text-navy hover:underline">Giriş Yap</button><button type="button" onClick={() => openAuth("uye")} className="whitespace-nowrap text-xs text-slate-500 hover:text-navy hover:underline">veya Kayıt Ol</button></span>
-              )}
-            </div>
-          </div>
-          <Link href="/sepetim" aria-label={`Sepetim (${cartCount})`} className="relative ml-auto inline-flex size-11 items-center justify-center rounded-lg text-navy hover:bg-slate-100 xl:hidden"><ShoppingCart className="size-6" aria-hidden />{cartCount > 0 && <span className="absolute right-0 top-0 rounded-full bg-action px-1.5 text-[10px] font-bold text-white">{cartCount}</span>}</Link>
-          <button type="button" aria-label="Menüyü aç" onClick={() => setOpen(true)} className="inline-flex size-11 items-center justify-center rounded-lg text-navy hover:bg-slate-100 xl:hidden"><Menu className="size-6" /></button>
-        </div>
-      </div>
-      <div className="relative hidden bg-white shadow-sm xl:block">
-        <div className="mx-auto h-12 max-w-[1360px] px-2.5">
-          <Suspense fallback={null}><NavLinks /></Suspense>
-        </div>
-      </div>
-      {/* Menü altı ince marka çizgisi */}
-      <div aria-hidden className="h-[3px] bg-gradient-to-r from-navy via-[#0050cf] to-[#00c0fa]" />
+          <Link href="/sepetim" aria-label={`Sepetim (${cartCount})`} className="relative ml-auto inline-flex size-11 items-center justify-center rounded-lg text-navy hover:bg-slate-100 min-[1440px]:hidden"><ShoppingCart className="size-6" aria-hidden />{cartCount > 0 && <span className="absolute right-0 top-0 rounded-full bg-action px-1.5 text-[10px] font-bold text-white">{cartCount}</span>}</Link>
+          <button type="button" aria-label="Menüyü aç" onClick={() => setOpen(true)} className="inline-flex size-11 items-center justify-center rounded-lg text-navy hover:bg-slate-100 min-[1440px]:hidden"><Menu className="size-6" /></button>
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetContent side="right">
               <SheetTitle className="px-5 pt-5 text-lg font-bold text-navy">Menü</SheetTitle>
               <nav className="flex flex-col px-3 pb-6">
-                {[{ href: "/turlar", label: "Tüm Turlar" }, ...links, { href: "/favoriler", label: `Favorilerim${favCount ? ` (${favCount})` : ""}` }, { href: "/sepetim", label: `Sepetim${cartCount ? ` (${cartCount})` : ""}` }].map((l) => (
+                {[...links, { href: "/favoriler", label: `Favorilerim${favCount ? ` (${favCount})` : ""}` }, { href: "/sepetim", label: `Sepetim${cartCount ? ` (${cartCount})` : ""}` }, { href: "/acentelerimiz", label: "Acentelerimiz" }].map((l) => (
                   <Link key={l.label} href={l.href} onClick={() => setOpen(false)} className="rounded-lg px-3 py-3 text-base font-medium text-slate-800 hover:bg-slate-100">{l.label}</Link>
                 ))}
                 <div className="mt-2 flex items-center gap-3 border-t px-3 pt-4">
@@ -125,6 +108,8 @@ export function Header({ info }: { info: SiteInfo }) {
             </SheetContent>
           </Sheet>
           <AuthSheet key={authMode} initialMode={authMode} open={authOpen} onOpenChange={setAuthOpen} onAuth={setUser} agencyName={company.agencyName} />
+        </div>
+      </div>
     </header>
   );
 }

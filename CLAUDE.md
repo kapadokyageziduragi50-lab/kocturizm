@@ -81,7 +81,7 @@ Dil: **Türkçe** (`<html lang="tr">`, tüm arayüz metinleri, TRY fiyatlar, `tr
 
 ## Henüz yapılmayanlar (bilinçli)
 - Gerçek iyzico anahtarlarıyla sandbox testi ve API ile iade, SMS bildirimi, canlı sohbet, otel/uçak rezervasyonu, e-posta doğrulama, kısmi/ön ödeme, fatura/cari, uploads klasörü yedeği.
-- Gerçek fotoğraflar (`public/img/*.svg` örnek illüstrasyondur), gerçek TÜRSAB belge no. Logo: `public/img/logo-word.png` (header + footer; Noel Baba'lı kış logosu kaldırıldı), sekme ikonu `src/app/icon.png`.
+- Gerçek fotoğraflar (`public/img/*.svg` örnek illüstrasyondur), gerçek TÜRSAB belge no. Logo: `public/img/logo-karli.webp` (header + footer, karlı logo; Noel Baba kaldırıldı), sekme ikonu `src/app/icon.png`.
 
 ## Komutlar
 - `npm run dev` — geliştirme, `npm run build` — üretim derlemesi, `npm run lint`, `npm test` — birim testleri (vitest).
