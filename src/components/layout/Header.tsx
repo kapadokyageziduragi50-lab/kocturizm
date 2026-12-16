@@ -78,7 +78,7 @@ export function Header({ info }: { info: SiteInfo }) {
       <div className="border-b bg-white">
         <div className="mx-auto flex h-[92px] max-w-[1520px] sm:h-[112px] items-center justify-between gap-4 px-4">
           <Link href="/" className="inline-flex shrink-0 items-center" aria-label={`${company.agencyName} ana sayfa`}>
-            <Image src="/img/logo-karli.webp" alt={`${company.agencyName} logosu`} width={900} height={300} priority className="h-[84px] w-auto sm:h-[104px]" />
+            <Image src="/img/logo-word.png" alt={`${company.agencyName} logosu`} width={1000} height={205} priority className="h-11 w-auto sm:h-16" />
           </Link>
           <Suspense fallback={<div className="hidden min-[1440px]:block min-[1440px]:w-[560px]" />}><NavLinks /></Suspense>
           <div className="hidden items-center gap-2 min-[1440px]:mr-6 min-[1440px]:flex 2xl:mr-10">
@@ -87,7 +87,7 @@ export function Header({ info }: { info: SiteInfo }) {
             {user ? (
               <span className="inline-flex items-center gap-1 rounded-full bg-sky-50 py-1 pl-4 pr-1 text-sm font-medium text-navy"><UserCircle className="size-5 text-sky-500" aria-hidden /><Link href="/hesabim" className="hover:underline">{user.split(" ")[0]}</Link><button type="button" onClick={logout} className="ml-2 rounded-full bg-white px-3 py-1.5 text-xs font-semibold hover:bg-slate-100">Çıkış</button></span>
             ) : (
-              <span className="inline-flex shrink-0 items-center gap-1.5"><button type="button" onClick={() => openAuth("giris")} className="inline-flex h-11 items-center gap-1.5 whitespace-nowrap rounded-full border border-navy/20 bg-white px-3.5 text-sm font-bold text-navy hover:bg-sky-50"><UserCircle className="size-5" aria-hidden /> Giriş Yap</button><button type="button" onClick={() => openAuth("uye")} className="inline-flex h-11 items-center whitespace-nowrap rounded-full bg-gradient-to-r from-[#0066ff] to-[#00c0fa] px-4 text-sm font-bold text-white shadow-sm transition hover:brightness-110">Üye Ol</button></span>
+              <span className="inline-flex shrink-0 items-center gap-1.5"><button type="button" onClick={() => openAuth("giris")} className="inline-flex h-11 items-center gap-1.5 whitespace-nowrap rounded-full border border-navy/20 bg-white px-3.5 text-sm font-bold text-navy hover:bg-sky-50"><UserCircle className="size-5" aria-hidden /> Giriş Yap</button><button type="button" onClick={() => openAuth("uye")} className="inline-flex h-11 items-center whitespace-nowrap rounded-full bg-[#003588] px-4 text-sm font-bold text-white shadow-md shadow-navy/25 transition hover:bg-navy hover:shadow-lg hover:shadow-navy/30 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-navy/30">Üye Ol</button></span>
             )}
           </div>
           <Link href="/sepetim" aria-label={`Sepetim (${cartCount})`} className="relative ml-auto inline-flex size-11 items-center justify-center rounded-lg text-navy hover:bg-slate-100 min-[1440px]:hidden"><ShoppingCart className="size-6" aria-hidden />{cartCount > 0 && <span className="absolute right-0 top-0 rounded-full bg-action px-1.5 text-[10px] font-bold text-white">{cartCount}</span>}</Link>

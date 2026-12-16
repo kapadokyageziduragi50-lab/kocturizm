@@ -32,7 +32,7 @@ export function NavLinks() {
       {menus.map((m, idx) => {
         const on = current === m.match;
         const link = cn("relative inline-flex items-center gap-1 whitespace-nowrap rounded-lg px-2.5 xl:px-3 py-2 text-[15px] font-bold hover:bg-slate-100", on ? "text-action after:absolute after:inset-x-3 after:-bottom-[15px] after:h-0.5 after:bg-action" : "text-navy");
-        const sep = idx > 0 && <span aria-hidden className="h-5 w-px shrink-0 bg-navy/30" />;
+        const sep = idx > 0 && <span aria-hidden className="h-5 w-px shrink-0 bg-gray-200" />;
         return <Fragment key={m.label}>{sep}{m.items ? (
           <div className="group relative">
             {m.menuOnly
