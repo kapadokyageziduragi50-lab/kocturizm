@@ -25,7 +25,7 @@ export default function Home() {
   return (
     <>
       <Hero tours={getTours().filter(isRegularTour).map((t) => ({ slug: t.slug, title: t.title, destination: t.destination, city: t.departureCity, group: categories.find((c) => c.id === t.category)?.group ?? "" }))} departureDates={[...new Set(getTours().filter(isRegularTour).flatMap((t) => t.departures))]} />
-      <div className="relative z-10 -mt-12 sm:-mt-16"><CategoryCards /></div>
+      <div className="mt-6 sm:mt-8"><CategoryCards /></div>
       <TrustFeatures />
       <FeaturedTours />
       <div className="mx-auto max-w-7xl space-y-14 px-4 py-12">
