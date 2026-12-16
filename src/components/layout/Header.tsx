@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { Suspense, useEffect, useState } from "react";
 import { NavLinks } from "./NavLinks";
@@ -11,7 +12,6 @@ import { WhatsAppIcon } from "@/components/shared/WhatsAppIcon";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import type { SiteInfo } from "@/lib/site-settings";
 import { AuthSheet } from "./AuthSheet";
-import { AnimatedLogo } from "./AnimatedLogo";
 
 function InstagramIcon({ className }: { className?: string }) {
   return (
@@ -58,7 +58,7 @@ export function Header({ info }: { info: SiteInfo }) {
   async function logout() { await logoutUser(); setUser(null); }
   const company = info; const tel = company.telefon.replace(/\s/g, "");
   return (
-    <header className="sticky -top-11 z-40 overflow-x-clip sm:top-0">
+    <header className="sticky -top-11 z-40 sm:top-0">
       <div className="bg-gradient-to-r from-[#003588] to-[#0050cf] text-white">
         <div className="mx-auto flex h-11 max-w-[1520px] items-center justify-between gap-3 px-4 text-xs sm:h-auto sm:justify-between sm:py-2">
           <div className="flex shrink-0 items-center gap-3">
@@ -78,7 +78,7 @@ export function Header({ info }: { info: SiteInfo }) {
       <div className="border-b bg-white">
         <div className="mx-auto flex h-[92px] max-w-[1520px] sm:h-[112px] items-center justify-between gap-4 px-4">
           <Link href="/" className="inline-flex shrink-0 items-center" aria-label={`${company.agencyName} ana sayfa`}>
-            <AnimatedLogo label={`${company.agencyName} logosu`} className="aspect-[3/1] h-[84px] w-auto sm:h-[104px]" />
+            <Image src="/img/logo-karli.webp" alt={`${company.agencyName} logosu`} width={900} height={300} priority className="h-[84px] w-auto sm:h-[104px]" />
           </Link>
           <Suspense fallback={<div className="hidden min-[1440px]:block min-[1440px]:w-[560px]" />}><NavLinks /></Suspense>
           <div className="hidden items-center gap-2 min-[1440px]:mr-6 min-[1440px]:flex 2xl:mr-10">
