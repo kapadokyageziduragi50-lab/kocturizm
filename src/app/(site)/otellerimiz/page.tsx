@@ -1,21 +1,78 @@
 import type { Metadata } from "next";
-import { Hotel, Phone } from "lucide-react";
+import Image from "next/image";
+import { BedDouble, Hotel as HotelIcon, MapPin, Phone, Star, Utensils, Waves } from "lucide-react";
 import { PageHero } from "@/components/shared/PageHero";
 import { WhatsAppIcon } from "@/components/shared/WhatsAppIcon";
+import { hotelRegions } from "@/data/hotels";
+import { hotelPhotos } from "@/data/tour-images";
 import { getSiteInfo } from "@/lib/site-settings";
 
-export const metadata: Metadata = { title: "Otellerimiz", description: "Turlarımızda konakladığımız oteller ve konaklama bilgisi." };
+export const metadata: Metadata = {
+  title: "Otellerimiz | Alanya Otelleri",
+  description: "Niğkoç Turizm otel seçenekleri: Alanya otelleri, konaklama tipleri ve rezervasyon bilgisi.",
+};
 
 export default function HotelsPage() {
   const info = getSiteInfo();
+  const wa = (text: string) => `${info.whatsappUrl}${info.whatsappUrl.includes("?") ? "&" : "?"}text=${encodeURIComponent(text)}`;
   return (
     <>
-      <PageHero title="Otellerimiz" crumb="Otellerimiz" description="Konaklama seçeneklerimiz." />
-      <div className="mx-auto max-w-2xl px-4 py-12">
-        <div className="rounded-2xl border bg-white p-8 text-center shadow-sm">
-          <Hotel className="mx-auto size-10 text-navy" aria-hidden />
-          <h2 className="mt-4 text-xl font-bold text-navy">Otel listemiz hazırlanıyor</h2>
-          <p className="mt-2 text-sm text-slate-600">Otellerimiz yakında bu sayfada yer alacak. Konaklama hakkında bilgi almak için bize ulaşabilirsiniz.</p>
+      <PageHero title="Otellerimiz" crumb="Otellerimiz" description="Konaklama seçeneklerimiz: bölgelere göre otel önerilerimiz." />
+      <div className="mx-auto max-w-6xl space-y-14 px-4 py-10">
+        {hotelRegions.map((r) => {
+          const photo = hotelPhotos[r.id];
+          return (
+            <section key={r.id} id={r.id} aria-labelledby={`${r.id}-baslik`} className="scroll-mt-28">
+              <div className="relative isolate overflow-hidden rounded-3xl bg-navy text-white shadow-lg">
+                {photo && <Image src={photo.src} alt={photo.alt} fill sizes="(min-width:1152px) 1152px, 100vw" className="-z-10 object-cover" />}
+                <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-navy/90 via-navy/60 to-navy/10" />
+                <div className="max-w-2xl p-6 sm:p-10 lg:py-14">
+                  <p className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider ring-1 ring-white/30 backdrop-blur-md"><Waves className="size-4" aria-hidden /> Akdeniz</p>
+                  <h2 id={`${r.id}-baslik`} className="mt-3 text-3xl font-extrabold drop-shadow sm:text-4xl">{r.title}</h2>
+                  <p className="mt-3 text-base leading-relaxed text-white/90 sm:text-lg">{r.intro}</p>
+                </div>
+              </div>
+
+              <ul aria-label={`${r.title} gezilecek yerler`} className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                {r.highlights.map((h) => (
+                  <li key={h.title} className="flex gap-3 rounded-2xl bg-slate-50 p-4 ring-1 ring-black/5">
+                    <MapPin className="mt-0.5 size-5 shrink-0 text-sky-600" aria-hidden />
+                    <span><b className="block text-sm text-navy">{h.title}</b><span className="text-sm text-slate-600">{h.text}</span></span>
+                  </li>
+                ))}
+              </ul>
+
+              <h3 className="mt-10 text-xl font-bold text-navy">{r.title} Seçenekleri</h3>
+              <ul className="mt-4 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+                {r.hotels.map((h) => (
+                  <li key={h.name} className="flex flex-col rounded-2xl border bg-white p-5 shadow-sm">
+                    <div className="flex items-start justify-between gap-3">
+                      <span className="inline-flex size-11 items-center justify-center rounded-xl bg-navy/10 text-navy"><HotelIcon className="size-6" aria-hidden /></span>
+                      {h.sample && <span className="rounded-full bg-amber-100 px-2.5 py-1 text-xs font-bold text-amber-800">Örnek</span>}
+                    </div>
+                    <h4 className="mt-3 text-lg font-bold text-navy">{h.name}</h4>
+                    <p className="mt-1 flex items-center gap-1" aria-label={`${h.stars} yıldızlı`}>
+                      {Array.from({ length: h.stars }, (_, i) => <Star key={i} className="size-4 fill-amber-400 text-amber-400" aria-hidden />)}
+                    </p>
+                    <p className="mt-3 flex items-center gap-2 text-sm text-slate-600"><MapPin className="size-4 shrink-0" aria-hidden /> {h.area}</p>
+                    <p className="mt-1 flex items-center gap-2 text-sm text-slate-600"><Utensils className="size-4 shrink-0" aria-hidden /> {h.board}</p>
+                    <ul className="mt-3 flex flex-wrap gap-2">
+                      {h.features.map((f) => <li key={f} className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">{f}</li>)}
+                    </ul>
+                    <a href={wa(`Merhaba, ${r.title} bölümündeki "${h.name}" hakkında bilgi almak istiyorum.`)} target="_blank" rel="noopener noreferrer"
+                      className="mt-5 inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-action px-5 text-sm font-bold text-white hover:bg-action-dark"><WhatsAppIcon className="size-5" /> Bilgi ve Fiyat Al</a>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-4 text-sm text-slate-500">Oteller ve konaklama tipleri örnektir; fiyat ve müsaitlik için bizimle iletişime geçin.</p>
+            </section>
+          );
+        })}
+
+        <div className="mx-auto max-w-2xl rounded-2xl border bg-white p-8 text-center shadow-sm">
+          <BedDouble className="mx-auto size-10 text-navy" aria-hidden />
+          <h2 className="mt-4 text-xl font-bold text-navy">Başka bir bölgede otel mi arıyorsunuz?</h2>
+          <p className="mt-2 text-sm text-slate-600">Yeni bölgeler ve otellerimiz bu sayfaya eklenecek. Konaklama hakkında bilgi almak için bize ulaşabilirsiniz.</p>
           <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
             <a href={info.whatsappUrl} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-action px-6 text-sm font-bold text-white hover:bg-action-dark"><WhatsAppIcon className="size-5" /> WhatsApp ile Sorun</a>
             <a href={`tel:${info.telefon.replace(/\s/g, "")}`} className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border-2 border-navy px-6 text-sm font-bold text-navy hover:bg-navy hover:text-white"><Phone className="size-4" aria-hidden /> {info.telefon}</a>

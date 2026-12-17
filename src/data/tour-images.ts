@@ -185,6 +185,11 @@ export const groupPhotos: Partial<Record<string, Photo>> = {
 
 export const heroPhoto = photos.kapadokya;
 
+/** Otellerimiz sayfası bölge görselleri. */
+export const hotelPhotos: Record<string, Photo> = {
+  alanya: p("alanya-kleopatra", "Alanya Kalesi surlarından Kleopatra Plajı, turkuaz deniz ve sahil boyunca uzanan oteller"),
+};
+
 /** Çıkış şehrine göre liste sayfası (`/turlar?sehir=…`) üst alanı görseli. */
 export const cityPhotos: Partial<Record<string, Photo>> = {
   Kayseri: p("sehir-kayseri", "Kayseri şehir merkezi: kale, saat kulesi, cami ve karlı Erciyes Dağı"),
