@@ -11,7 +11,7 @@ import { DualRange } from "./DualRange";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 
-interface Initial { grup?: string; ulke?: string; bolge?: string; q?: string; tarih?: string; kategori?: string; ay?: string; kisi?: string; sehir?: string; sure?: string; indirim?: string; ulasim?: string; fiyat?: string; fmin?: string; sirala?: string }
+interface Initial { grup?: string; ulke?: string; bolge?: string; q?: string; tarih?: string; kategori?: string; ay?: string; kisi?: string; sehir?: string; sure?: string; ulasim?: string; fiyat?: string; fmin?: string; sirala?: string }
 type Sort = "onerilen" | "fiyat-artan" | "fiyat-azalan" | "puan";
 type Duration = "gunubirlik" | "kisa" | "orta" | "uzun";
 interface Dur { id: Duration; label: string; test: (t: Tour) => boolean }
@@ -71,13 +71,12 @@ export function ToursExplorer({ tours, initial, eurRate, heading, headingIcon, w
   const [hi, setHi] = useState(Math.min(MAX_PRICE, Math.max(STEP, Number(initial.fiyat) || MAX_PRICE)));
   const [city, setCity] = useState(cities.includes(initial.sehir ?? "") ? initial.sehir! : "");
   const [durs, setDurs] = useState<Duration[]>(csv(initial.sure).filter((d): d is Duration => durations.some((x) => x.id === d)));
-  const [deal, setDeal] = useState(initial.indirim === "1");
   const [sort, setSort] = useState<Sort>(sorts.some(([s]) => s === initial.sirala) ? (initial.sirala as Sort) : "onerilen");
   const [view, setView] = useState<"grid" | "list">("grid");
   const [allCountries, setAllCountries] = useState(false);
   const [open, setOpen] = useState(false);
   const people = Number(initial.kisi) || 0;
-  const sig = JSON.stringify([regions, countries, q, tarih, transports, month, lo, hi, city, durs, deal, sort]);
+  const sig = JSON.stringify([regions, countries, q, tarih, transports, month, lo, hi, city, durs, sort]);
   const [pg, setPg] = useState({ sig: "", n: 1 });
   const setPage = (n: number) => setPg({ sig, n });
 
@@ -93,14 +92,13 @@ export function ToursExplorer({ tours, initial, eurRate, heading, headingIcon, w
     if (people) p.set("kisi", String(people));
     if (city) p.set("sehir", city);
     if (durs.length) p.set("sure", durs.join(","));
-    if (deal) p.set("indirim", "1");
     if (transports.length) p.set("ulasim", transports.join(","));
     if (lo > 0) p.set("fmin", String(lo));
     if (hi < MAX_PRICE) p.set("fiyat", String(hi));
     if (sort !== "onerilen") p.set("sirala", sort);
     const qs = p.toString();
     window.history.replaceState(null, "", qs ? `?${qs}` : window.location.pathname);
-  }, [group, regions, countries, q, tarih, month, people, city, durs, deal, transports, lo, hi, sort, MAX_PRICE]);
+  }, [group, regions, countries, q, tarih, month, people, city, durs, transports, lo, hi, sort, MAX_PRICE]);
 
   const regionOf = (t: Tour) => (foreign ? continentOf(countryOf(t)) : geoRegionOf(t));
   const inGroup = useMemo(() => tours.filter((t) => { const cats = [t.category, ...(t.extraCategories ?? [])]; return (group ? true : isRegularTour(t)) && (!group || cats.some((c) => getGroupOfCategory(c) === group)) && (!initial.kategori || cats.some((c) => initial.kategori!.split(",").includes(c))); }), [tours, group, initial.kategori]);
@@ -111,14 +109,14 @@ export function ToursExplorer({ tours, initial, eurRate, heading, headingIcon, w
       (!regions.length || regions.includes(foreign ? continentOf(countryOf(t)) : geoRegionOf(t))) && (!countries.length || countries.includes(countryOf(t))) &&
       (!transports.length || transports.includes(t.transport)) &&
       (!month || t.departures.some((x) => x.startsWith(month))) &&
-      (!city || t.departureCity === city) && (!t.cityOnly || city === t.departureCity) && (!durs.length || durs.some((d) => durations.find((x) => x.id === d)?.test(t))) && (!deal || !!t.oldPrice) &&
+      (!city || t.departureCity === city) && (!t.cityOnly || city === t.departureCity) && (!durs.length || durs.some((d) => durations.find((x) => x.id === d)?.test(t))) &&
       t.price >= lo && (hi >= MAX_PRICE || t.price <= hi) && (!people || t.maxPeople >= people));
     const s = [...r];
     if (sort === "fiyat-artan") s.sort((a, b) => a.price - b.price);
     if (sort === "fiyat-azalan") s.sort((a, b) => b.price - a.price);
     if (sort === "puan") s.sort((a, b) => b.rating - a.rating);
     return s;
-  }, [inGroup, durations, foreign, regions, countries, q, tarih, transports, month, lo, hi, MAX_PRICE, city, durs, deal, sort, people]);
+  }, [inGroup, durations, foreign, regions, countries, q, tarih, transports, month, lo, hi, MAX_PRICE, city, durs, sort, people]);
 
   const pages = Math.max(1, Math.ceil(list.length / PAGE));
   const cur = Math.min(pg.sig === sig ? pg.n : 1, pages);
@@ -133,10 +131,9 @@ export function ToursExplorer({ tours, initial, eurRate, heading, headingIcon, w
     ...durs.map((d) => ({ label: durations.find((x) => x.id === d)?.label ?? d, clear: () => setDurs((x) => x.filter((y) => y !== d)) })),
     ...(month ? [{ label: monthLabel(month), clear: () => setMonth("") }] : []),
     ...(city ? [{ label: `${city} çıkışlı`, clear: () => setCity("") }] : []),
-    ...(deal ? [{ label: "İndirimli", clear: () => setDeal(false) }] : []),
     ...(lo > 0 || hi < MAX_PRICE ? [{ label: `${money(lo)} - ${money(hi)}${hi >= MAX_PRICE ? "+" : ""}`, clear: () => { setLo(0); setHi(MAX_PRICE); } }] : []),
   ];
-  const reset = () => { setRegions([]); setCountries([]); setQ(""); setTarih(""); setTransports([]); setMonth(""); setLo(0); setHi(MAX_PRICE); setCity(""); setDurs([]); setDeal(false); setPage(1); };
+  const reset = () => { setRegions([]); setCountries([]); setQ(""); setTarih(""); setTransports([]); setMonth(""); setLo(0); setHi(MAX_PRICE); setCity(""); setDurs([]); setPage(1); };
 
   const regionList = [...new Set(inGroup.map(regionOf))].sort((a, b) => a.localeCompare(b, "tr"));
   const nOf = (c: string) => inGroup.filter((t) => countryOf(t) === c).length;
@@ -173,7 +170,6 @@ export function ToursExplorer({ tours, initial, eurRate, heading, headingIcon, w
         </select>
         <label htmlFor="ay" className="block pt-2 text-xs font-bold text-slate-500">Hareket ayı</label>
         <input id="ay" type="month" value={month} min={new Date().toISOString().slice(0, 7)} onChange={(e) => setMonth(e.target.value)} className="h-11 w-full rounded-lg border border-slate-300 px-3 text-sm" />
-        <Check name="indirim" checked={deal} onChange={() => setDeal((d) => !d)} label="Sadece indirimli turlar" />
       </Section>
       {chips.length > 0 && <button type="button" onClick={reset} className="mt-3 text-sm font-semibold text-navy underline">Filtreleri temizle</button>}
     </div>

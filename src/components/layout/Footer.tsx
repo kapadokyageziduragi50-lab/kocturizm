@@ -8,7 +8,7 @@ import { TursabBadge } from "@/components/shared/TursabBadge";
 
 const link = "hover:text-white hover:underline";
 const suggestions = [
-  { href: "/turlar?indirim=1", label: "İndirimli Turlar" }, { href: "/kampanyalar", label: "Kampanyalar" }, { href: "/blog", label: "Blog ve Rehberler" }, { href: "/turlar?ulasim=ucak", label: "Uçaklı Turlar" },
+  { href: "/kampanyalar", label: "Kampanyalar" }, { href: "/blog", label: "Blog ve Rehberler" }, { href: "/turlar?ulasim=ucak", label: "Uçaklı Turlar" },
   { href: "/turlar?ulasim=otobus", label: "Otobüslü Turlar" }, { href: "/turlar?grup=kiralama", label: "Otobüs Kiralama" }, { href: "/turlar?grup=bilet", label: "Uçak Bileti" },
   { href: "/favoriler", label: "Favorilerim" }, { href: "/karsilastir", label: "Tur Karşılaştır" },
 ];
