@@ -13,12 +13,9 @@ function webhookUrl(): URL | null {
   } catch { return null; }
 }
 
-/** Kişisel veriyi loglamamak için TC/Pasaport ve telefon maskelenir. */
-const forLog = (p: Record<string, string | number>) => ({ ...p, "TC/Pasaport No": "***", Telefon: String(p["Telefon"]).replace(/\d(?=\d{3})/g, "•") });
-
 /**
  * Rezervasyonu Google Sheets web kancasına JSON olarak gönderir.
- * URL boşsa hata vermez, yalnızca (maskeli) konsola yazar. Sonuç rezervasyon satırına işlenir.
+ * URL boşsa hata vermez, konsola yalnızca rezervasyon kodunu yazar (kişisel veri loglanmaz). Sonuç rezervasyon satırına işlenir.
  */
 export async function syncReservation(code: string): Promise<SyncResult> {
   const r = one<ReservationRow>("SELECT * FROM reservations WHERE code = ?", code);
@@ -28,7 +25,7 @@ export async function syncReservation(code: string): Promise<SyncResult> {
 
   if (!url) {
     const why = process.env.GOOGLE_SHEETS_WEBHOOK_URL?.trim() ? "geçersiz (https gerekli)" : "tanımlı değil";
-    console.log(`[sheets] GOOGLE_SHEETS_WEBHOOK_URL ${why}; gönderim atlandı:`, JSON.stringify(forLog(payload)));
+    console.log(`[sheets] GOOGLE_SHEETS_WEBHOOK_URL ${why}; gönderim atlandı (rezervasyon ${r.code}).`);
     return { ok: false, skipped: true, error: `Web kancası URL'si ${why}` };
   }
 
