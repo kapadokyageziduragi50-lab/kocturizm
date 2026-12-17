@@ -75,6 +75,9 @@ CREATE TABLE IF NOT EXISTS cancel_log (
   id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT NOT NULL, requested_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, reason TEXT,
   status TEXT NOT NULL DEFAULT 'bekliyor', decided_at TEXT, decided_by TEXT, refund REAL, response TEXT);
 CREATE INDEX IF NOT EXISTS cancel_log_code ON cancel_log (code, status);
+CREATE TABLE IF NOT EXISTS payment_attempts (
+  token TEXT PRIMARY KEY, code TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'baslatildi', created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE INDEX IF NOT EXISTS payment_attempts_code ON payment_attempts (code);
 CREATE TABLE IF NOT EXISTS message_optout (phone TEXT PRIMARY KEY, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, note TEXT);
 `;
 

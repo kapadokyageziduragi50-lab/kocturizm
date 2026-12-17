@@ -1,10 +1,10 @@
 import { after } from "next/server";
 import { NextResponse, type NextRequest } from "next/server";
-import { one, run, type ReservationRow } from "@/lib/db";
+import { run } from "@/lib/db";
 import { retrieveCheckout } from "@/lib/iyzico";
-import { applyPaymentResult } from "@/lib/payments";
+import { applyPaymentResult, reservationByToken } from "@/lib/payments";
 import { syncReservation } from "@/lib/sheets";
-import { notifyReservation } from "@/lib/mail";
+import { notifyAdmin, notifyReservation } from "@/lib/mail";
 import { notifyPaymentSuccess } from "@/lib/notifications";
 
 export const dynamic = "force-dynamic";
@@ -16,15 +16,19 @@ export async function POST(req: NextRequest) {
   const form = await req.formData().catch(() => null);
   const token = String(form?.get("token") ?? "");
   if (!token || token.length > 200) return go("/");
-  const r = one<ReservationRow>("SELECT * FROM reservations WHERE payment_token = ?", token);
+  const r = reservationByToken(token);
   if (!r) return go("/");
   try {
     const result = await retrieveCheckout(token, r.code);
     const out = applyPaymentResult(token, result);
+    const alert = out.alert;
+    if (alert) after(() => notifyAdmin("Ödeme uyarısı", alert));
     if (out.ok) {
-      if (!out.already) after(async () => { await syncReservation(out.code); await notifyReservation(out.code); await notifyPaymentSuccess(out.code); });
+      // Yer ayrılamadıysa müşteriye "onaylandı" iletisi gitmez; yönetim uyarılır
+      if (!out.already) after(async () => { await syncReservation(out.code); if (!alert) { await notifyReservation(out.code); await notifyPaymentSuccess(out.code); } });
       return go(`/rezervasyon/${out.code}?odeme=basarili`);
     }
+    if (out.review) return go(`/rezervasyon/${r.code}`);
     return go(`/rezervasyon/${r.code}?odeme=hata&m=${encodeURIComponent(out.message.slice(0, 160))}`);
   } catch (e) {
     console.error("[iyzico] callback hatası:", e instanceof Error ? e.message : e);
