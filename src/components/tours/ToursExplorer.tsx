@@ -2,7 +2,7 @@
 
 import { WhatsAppIcon } from "@/components/shared/WhatsAppIcon";
 import { useEffect, useMemo, useState } from "react";
-import { Bus, ChevronDown, ChevronLeft, ChevronRight, LayoutGrid, List, Plane, Route, SlidersHorizontal, X, type LucideIcon } from "lucide-react";
+import { Bus, ChevronDown, ChevronLeft, ChevronRight, LayoutGrid, List, Plane, Route, SlidersHorizontal, type LucideIcon } from "lucide-react";
 import { getGroupOfCategory, isRegularTour, groups, transportLabels, type GroupId, type Tour, type Transport } from "@/data/tours";
 import { continentOf, geoRegionOf } from "@/lib/geo";
 import { TourCard } from "./TourCard";
@@ -202,14 +202,6 @@ export function ToursExplorer({ tours, initial, eurRate, heading, headingIcon, w
             </div>
           </div>
         </div>
-        {chips.length > 0 && (
-          <ul className="mb-5 flex flex-wrap items-center gap-2" aria-label="Seçili filtreler">
-            {chips.map((c) => (
-              <li key={c.label}><button type="button" onClick={c.clear} className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-navy/10 px-3 text-sm font-medium text-navy hover:bg-navy/15">{c.label}<X className="size-3.5" aria-label="Kaldır" /></button></li>
-            ))}
-            <li><button type="button" onClick={reset} className="px-2 text-sm font-semibold text-slate-600 underline">Temizle</button></li>
-          </ul>
-        )}
         {list.length ? (
           <>
             <div className={cn("grid gap-5", view === "grid" ? "sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4" : "sm:grid-cols-1")}>
