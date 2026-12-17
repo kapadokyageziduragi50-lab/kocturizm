@@ -13,8 +13,8 @@ type Item = { href: string; label: string; match: string; menuOnly?: boolean; it
 const hiddenInMenu = new Set(["gurcistan"]);
 const sub = (g: string) => categories.filter((c) => c.group === g && !hiddenInMenu.has(c.id)).map((c) => ({ href: `/turlar?kategori=${c.id}`, label: c.name }));
 const menus: Item[] = [
-  { href: "/turlar?grup=yurtici", label: "Yurt İçi", match: "yurtici", items: sub("yurtici") },
-  { href: "/turlar?grup=yurtdisi", label: "Yurt Dışı", match: "yurtdisi", menuOnly: true, items: sub("yurtdisi") },
+  { href: "/turlar?grup=yurtici", label: "Yurt İçi Turlar", match: "yurtici", items: sub("yurtici") },
+  { href: "/turlar?grup=yurtdisi", label: "Yurt Dışı Turlar", match: "yurtdisi", menuOnly: true, items: sub("yurtdisi") },
   { href: "/turlar", label: "Çıkışlı Turlar", match: "sehir", menuOnly: true, items: [{ href: "/turlar?sehir=Nev%C5%9Fehir", label: "Nevşehir Çıkışlı Turlar" }, { href: "/turlar?sehir=Kayseri", label: "Kayseri Çıkışlı Turlar" }] },
   { href: "/turlar?grup=kiralama", label: "Otobüs Kiralama", match: "kiralama" },
   { href: "/otellerimiz", label: "Otellerimiz", match: "otel" },
