@@ -4,7 +4,7 @@ import { listPosts } from "@/lib/content-store";
 import { legalDocs } from "@/data/legal";
 
 export const dynamic = "force-dynamic";
-const base = process.env.NEXT_PUBLIC_SITE_URL ?? "https://nigkoc-turizm.example";
+const base = process.env.NEXT_PUBLIC_SITE_URL || "https://nigkoc-turizm.example";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages = ["", "/turlar", "/kampanyalar", "/acentelerimiz", "/iletisim", "/hakkimizda", "/sss", "/blog", "/otellerimiz"];
