@@ -3,6 +3,7 @@ import { one, run, type ReservationRow } from "@/lib/db";
 import { decryptField } from "@/lib/crypto";
 import { initCheckout, iyzicoConfigured } from "@/lib/iyzico";
 import { rateLimit } from "@/lib/auth";
+import { clientIpFrom } from "@/lib/client-ip";
 import { recordAttempt, seatsStillAvailable, underReview } from "@/lib/payments";
 
 export const dynamic = "force-dynamic";
@@ -12,7 +13,8 @@ export async function POST(req: NextRequest) {
   const body = (await req.json().catch(() => null)) as { code?: unknown } | null;
   const code = String(body?.code ?? "");
   if (!/^NK[0-9A-F]{14}$/.test(code)) return NextResponse.json({ error: "Geçersiz rezervasyon kodu." }, { status: 400 });
-  const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim() || "127.0.0.1";
+  const forwarded = clientIpFrom(req.headers.get("x-forwarded-for"));
+  const ip = forwarded === "yerel" ? "127.0.0.1" : forwarded;
   if (!rateLimit(`pay:${ip}`, 12, 10 * 60_000)) return NextResponse.json({ error: "Çok fazla deneme, lütfen biraz bekleyin." }, { status: 429 });
   if (!iyzicoConfigured()) return NextResponse.json({ error: "Çevrimiçi ödeme şu an kullanılamıyor. Lütfen havale/EFT ile ödeyin veya bizi arayın." }, { status: 503 });
 

@@ -2,6 +2,7 @@
 
 import { headers } from "next/headers";
 import { rateLimit } from "./auth";
+import { clientIpFrom } from "./client-ip";
 import { looksLikeBot } from "./spam";
 import { normalizePhone } from "./notify-text";
 import { getTourBySlug } from "./tour-store";
@@ -17,7 +18,7 @@ export async function sendProgramToPhone(input: { slug: string; phone: string; h
   if (!tour) return { ok: false, error: "Tur bulunamadı." };
   const phone = normalizePhone(String(input.phone ?? "").slice(0, 25));
   if (!phone) return { ok: false, error: "Geçerli bir cep telefonu girin (05xx xxx xx xx)." };
-  const ip = (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim() ?? "yerel";
+  const ip = clientIpFrom((await headers()).get("x-forwarded-for"));
   if (!rateLimit(`program:${phone}`, 3, 60 * 60_000) || !rateLimit(`program-ip:${ip}`, 10, 60 * 60_000)) return { ok: false, error: "Çok fazla istek gönderildi, lütfen biraz sonra tekrar deneyin." };
   const { sent, blocked } = await sendTourProgram(phone, { slug: tour.slug, title: tour.title, filename: programFileName(tour) });
   if (blocked) return { ok: false, error: "Bu numara mesaj almak istemeyenler listesinde. Programı aşağıdaki bağlantıdan indirebilirsiniz." };

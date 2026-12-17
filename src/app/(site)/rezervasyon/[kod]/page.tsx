@@ -7,7 +7,7 @@ import { PrintButton } from "@/components/shared/PrintButton";
 import { getLegalDoc } from "@/data/legal";
 import { one, type ReservationRow } from "@/lib/db";
 import { getTourBySlug } from "@/lib/tour-store";
-import { seatsMap } from "@/lib/seats";
+import { holdExpired, seatsMap } from "@/lib/seats";
 import { formatMoney, roomLabel } from "@/lib/pricing";
 import { getRates } from "@/lib/fx";
 import { latestCancelDecision } from "@/lib/cancel-requests";
@@ -116,6 +116,7 @@ async function ReservationView({ code, sp }: { code: string; sp: SP }) {
                 <div className="flex gap-2"><dt className="w-32 font-semibold text-slate-500">Açıklama</dt><dd className="font-mono">{r.code}</dd></div>
               </dl>
             ) : <p>Ödeme bilgileri temsilcimiz tarafından size iletilecektir.</p>}
+            {!!r.hold_hours && r.status === "beklemede" && <p className="mt-2 font-semibold text-navy">{holdExpired(r.code) ? `Ödeme süresi (${r.hold_hours} saat) doldu; yeriniz artık ayrılmış değil. Ödemeden önce bizimle iletişime geçin.` : `Yeriniz rezervasyondan itibaren ${r.hold_hours} saat ayrılır. Bu süre içinde ödeme yapılmazsa yer garanti edilmez.`}</p>}
             <p className="mt-2 text-xs text-slate-500">Açıklama alanına rezervasyon kodunu yazmayı unutmayın. Ödemeniz kontrol edildikten sonra durumunuz &quot;Ödendi&quot; olarak güncellenir.</p>
           </section>
         )}

@@ -5,6 +5,8 @@ import { logCancelRequest } from "./cancel-requests";
 import { one, run } from "./db";
 import { audit } from "./audit";
 import { after } from "next/server";
+import { headers } from "next/headers";
+import { clientIpFrom } from "./client-ip";
 import { notifyAdmin } from "./mail";
 import { clearFailures, endUserSession, getUser, hashPassword, isBlocked, newSalt, rateLimit, recordFailure, safeEqual, startUserSession } from "./auth";
 import { looksLikeBot } from "./spam";
@@ -12,12 +14,13 @@ import { normalizePhoneTR } from "./validate";
 import { createReservationCore, fail, clean, type Fail, type ReservationInput } from "./reservation-core";
 
 const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const ip = async () => clientIpFrom((await headers()).get("x-forwarded-for"));
 
 export type { ReservationInput };
 
 export async function createReservation(input: ReservationInput): Promise<{ ok: true; code: string; mode: "online" | "havale" } | Fail> {
   const user = await getUser();
-  return createReservationCore(input, { userId: user?.id ?? null });
+  return createReservationCore(input, { userId: user?.id ?? null, ip: await ip() });
 }
 
 export async function sendMessage(input: { name: string; phone: string; email: string; body: string; hp?: string; ms?: number }): Promise<{ ok: true } | Fail> {
@@ -48,7 +51,7 @@ export async function registerUser(input: { firstName: string; lastName: string;
   if (!phone) return fail("Geçerli bir cep telefonu girin (örn. 0532 123 45 67).");
   if (!emailRe.test(email)) return fail("Geçerli bir e-posta girin.");
   if (password.length < 8 || password.length > 100) return fail("Şifre en az 8 karakter olmalıdır.");
-  if (!rateLimit(`reg:${email}`, 5, 15 * 60_000)) return fail("Çok fazla deneme, lütfen daha sonra tekrar deneyin.");
+  if (!rateLimit(`reg:${email}`, 5, 15 * 60_000) || !rateLimit(`reg-ip:${await ip()}`, 10, 60 * 60_000)) return fail("Çok fazla deneme, lütfen daha sonra tekrar deneyin.");
   if (one("SELECT id FROM users WHERE email = ?", email)) return fail("Bu e-posta ile kayıtlı bir hesap zaten var.");
   const name = `${first} ${last}`, marketing = input.marketing === true;
   const salt = newSalt();
@@ -61,11 +64,11 @@ export async function registerUser(input: { firstName: string; lastName: string;
 
 export async function loginUser(input: { email: string; password: string; remember?: boolean }): Promise<{ ok: true; name: string } | Fail> {
   const email = clean(input.email, 120).toLowerCase(), password = String(input.password ?? "");
-  const KEY = `login:${email}`;
-  if (isBlocked(KEY, 8, 15 * 60_000)) return fail("Çok fazla başarısız deneme. Lütfen 15 dakika sonra tekrar deneyin.");
+  const KEY = `login:${email}`, IPKEY = `login-ip:${await ip()}`;
+  if (isBlocked(KEY, 8, 15 * 60_000) || isBlocked(IPKEY, 30, 15 * 60_000)) return fail("Çok fazla başarısız deneme. Lütfen 15 dakika sonra tekrar deneyin.");
   const u = one<{ id: number; name: string; pass_hash: string; salt: string }>("SELECT id, name, pass_hash, salt FROM users WHERE email = ?", email);
   const ok = u ? safeEqual(hashPassword(password, u.salt), u.pass_hash) : (hashPassword(password, "x"), false);
-  if (!u || !ok) { recordFailure(KEY); return fail("E-posta veya şifre hatalı."); }
+  if (!u || !ok) { recordFailure(KEY); recordFailure(IPKEY); return fail("E-posta veya şifre hatalı."); }
   clearFailures(KEY);
   await startUserSession(u.id, input.remember === true);
   return { ok: true, name: u.name };
