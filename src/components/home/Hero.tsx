@@ -13,6 +13,17 @@ export function Hero({ tours, departureDates }: { tours: SearchTour[]; departure
       <svg aria-hidden viewBox="0 0 1440 120" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 bottom-0 h-12 w-full text-white sm:h-20 lg:h-24">
         <path d="M0,20 Q720,190 1440,20 L1440,120 L0,120 Z" fill="currentColor" />
       </svg>
+      {/* Kavis boyunca ince mavi kenarlık (çizgi kalınlığı ekran genişliğinden bağımsız) */}
+      <svg aria-hidden viewBox="0 0 1440 120" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 bottom-0 h-12 w-full overflow-visible sm:h-20 lg:h-24">
+        <defs>
+          <linearGradient id="hero-edge" x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0" stopColor="#004fc7" />
+            <stop offset="0.5" stopColor="#00a6e6" />
+            <stop offset="1" stopColor="#004fc7" />
+          </linearGradient>
+        </defs>
+        <path d="M0,20 Q720,190 1440,20" fill="none" stroke="url(#hero-edge)" strokeWidth="4" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+      </svg>
     </section>
   );
 }
