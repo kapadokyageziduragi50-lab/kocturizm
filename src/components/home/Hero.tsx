@@ -22,7 +22,7 @@ export function Hero({ tours, departureDates }: { tours: SearchTour[]; departure
             <stop offset="1" stopColor="#004fc7" />
           </linearGradient>
         </defs>
-        <path d="M0,20 Q720,190 1440,20" fill="none" stroke="url(#hero-edge)" strokeWidth="4" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+        <path d="M0,20 Q720,190 1440,20" fill="none" stroke="url(#hero-edge)" strokeWidth="2" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
       </svg>
     </section>
   );
