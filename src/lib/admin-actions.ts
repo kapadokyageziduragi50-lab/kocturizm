@@ -10,8 +10,7 @@ import { clearFailures, endAdminSession, envAdminName, getAdmin, hashPassword, i
 import { audit } from "./audit";
 import { one, run } from "./db";
 import { syncReservation } from "./sheets";
-import { getTotpSecret } from "./admin-2fa";
-import { totpVerify } from "./totp";
+import { consumeTotp, getTotpSecret } from "./admin-2fa";
 import { categories, standardCancellation, type CategoryId, type RawTour, type Transport } from "@/data/tours";
 import { deleteRawTour, getRawTour, saveRawTour, setTourActive } from "./tour-store";
 
@@ -31,7 +30,7 @@ export async function adminLogin(formData: FormData) {
   }
   if (!ok) { failed(); audit(user || "?", "giris.hatali"); redirect("/yonetim?hata=1"); }
   const secret = getTotpSecret(user);
-  if (secret && !totpVerify(secret, String(formData.get("code") ?? ""))) { failed(); audit(user, "giris.2fa-hatali"); redirect("/yonetim?hata=2"); }
+  if (secret && !consumeTotp(user, secret, String(formData.get("code") ?? ""))) { failed(); audit(user, "giris.2fa-hatali"); redirect("/yonetim?hata=1"); }
   clearFailures(KEY);
   clearFailures(USERKEY);
   await startAdminSession(user);

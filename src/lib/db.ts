@@ -79,6 +79,7 @@ CREATE INDEX IF NOT EXISTS cancel_log_code ON cancel_log (code, status);
 CREATE TABLE IF NOT EXISTS payment_attempts (
   token TEXT PRIMARY KEY, code TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'baslatildi', created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
 CREATE INDEX IF NOT EXISTS payment_attempts_code ON payment_attempts (code);
+CREATE TABLE IF NOT EXISTS revoked_tokens (hash TEXT PRIMARY KEY, expires INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS message_optout (phone TEXT PRIMARY KEY, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, note TEXT);
 `;
 
@@ -97,11 +98,12 @@ export function db(): DatabaseSync {
     const sh = new Set((d.prepare("PRAGMA table_info(subscribers)").all() as unknown as { name: string }[]).map((c) => c.name));
     const ah = new Set((d.prepare("PRAGMA table_info(admin_users)").all() as unknown as { name: string }[]).map((c) => c.name));
     if (!ah.has("totp_secret")) d.exec("ALTER TABLE admin_users ADD COLUMN totp_secret TEXT");
+    if (!ah.has("session_version")) d.exec("ALTER TABLE admin_users ADD COLUMN session_version INTEGER NOT NULL DEFAULT 0");
     const oh = new Set((d.prepare("PRAGMA table_info(message_optout)").all() as unknown as { name: string }[]).map((c) => c.name));
     if (!oh.has("source")) d.exec("ALTER TABLE message_optout ADD COLUMN source TEXT");
     if (!sh.has("token")) d.exec("ALTER TABLE subscribers ADD COLUMN token TEXT");
     const uh = new Set((d.prepare("PRAGMA table_info(users)").all() as unknown as { name: string }[]).map((c) => c.name));
-    for (const [name, type] of [["phone", "TEXT"], ["marketing_consent", "INTEGER NOT NULL DEFAULT 0"], ["marketing_consent_at", "TEXT"]]) if (!uh.has(name)) d.exec(`ALTER TABLE users ADD COLUMN ${name} ${type}`);
+    for (const [name, type] of [["session_version", "INTEGER NOT NULL DEFAULT 0"], ["phone", "TEXT"], ["marketing_consent", "INTEGER NOT NULL DEFAULT 0"], ["marketing_consent_at", "TEXT"]]) if (!uh.has(name)) d.exec(`ALTER TABLE users ADD COLUMN ${name} ${type}`);
     globalThis.__nigkocDb = d;
   }
   return globalThis.__nigkocDb;

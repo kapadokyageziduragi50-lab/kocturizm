@@ -30,7 +30,7 @@ function copyOffsite(name: string) {
   const status = copyStatus();
   if (!status.on) return;
   try {
-    const dir = path.resolve(status.text), target = path.join(dir, name + ".enc");
+    const dir = path.resolve(/*turbopackIgnore: true*/ status.text), target = path.join(dir, name + ".enc");
     mkdirSync(path.join(dir, "uploads"), { recursive: true });
     if (!existsSync(target)) writeFileSync(target, encrypt(readFileSync(path.join(BACKUP_DIR(), name)), process.env.BACKUP_PASSWORD!));
     const uploads = path.join(process.cwd(), ".data", "uploads");

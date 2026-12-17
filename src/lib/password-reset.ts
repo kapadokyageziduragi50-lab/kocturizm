@@ -34,7 +34,7 @@ export async function resetPassword(token: string, password: string): Promise<{ 
   const r = one<{ user_id: number; expires_at: number }>("SELECT user_id, expires_at FROM password_resets WHERE token_hash = ?", hash(token));
   if (!r || r.expires_at < Date.now()) return { ok: false, error: "Bağlantının süresi dolmuş veya geçersiz. Yeniden talep edin." };
   const salt = newSalt();
-  run("UPDATE users SET pass_hash = ?, salt = ? WHERE id = ?", hashPassword(pw, salt), salt, r.user_id);
+  run("UPDATE users SET pass_hash = ?, salt = ?, session_version = session_version + 1 WHERE id = ?", hashPassword(pw, salt), salt, r.user_id);
   run("DELETE FROM password_resets WHERE user_id = ?", r.user_id);
   audit("müşteri", "sifre-sifirla.tamam", String(r.user_id));
   return { ok: true };
