@@ -13,17 +13,21 @@ export function Hero({ tours, departureDates }: { tours: SearchTour[]; departure
       <svg aria-hidden viewBox="0 0 1440 120" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 bottom-0 h-12 w-full text-white sm:h-20 lg:h-24">
         <path d="M0,20 Q720,190 1440,20 L1440,120 L0,120 Z" fill="currentColor" />
       </svg>
-      {/* Kavis boyunca degradeli mavi kenarlık + ince beyaz parlama çizgisi (çizgi kalınlığı ekran genişliğinden bağımsız) */}
-      <svg aria-hidden viewBox="0 0 1440 120" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 bottom-0 h-12 w-full overflow-visible sm:h-20 lg:h-24">
+      {/* Kavis boyunca, ortası kalın uçları sivrilen altı renkli hilal şeklinde kenarlık */}
+      <svg aria-hidden viewBox="0 0 1440 120" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 bottom-0 h-12 w-full sm:h-20 lg:h-24">
         <defs>
-          <linearGradient id="hero-edge" x1="0" x2="1" y1="0" y2="0">
-            <stop offset="0" stopColor="#004fc7" />
-            <stop offset="0.5" stopColor="#00a6e6" />
-            <stop offset="1" stopColor="#004fc7" />
-          </linearGradient>
+          <clipPath id="hero-crescent">
+            <path d="M0,20 Q720,190 1440,20 Q720,142 0,20 Z" />
+          </clipPath>
         </defs>
-        <path d="M0,20 Q720,190 1440,20" fill="none" stroke="url(#hero-edge)" strokeWidth="6" strokeLinecap="round" vectorEffect="non-scaling-stroke" style={{ filter: "drop-shadow(0 2px 6px rgba(0,80,207,.45))" }} />
-        <path d="M0,20 Q720,190 1440,20" fill="none" stroke="#fff" strokeOpacity=".9" strokeWidth="1.5" strokeLinecap="round" vectorEffect="non-scaling-stroke" transform="translate(0,-2.2)" />
+        <g clipPath="url(#hero-crescent)">
+          <rect x="0" y="0" width="241" height="120" fill="#ff7f00" />
+          <rect x="240" y="0" width="241" height="120" fill="#00479b" />
+          <rect x="480" y="0" width="241" height="120" fill="#007ac2" />
+          <rect x="720" y="0" width="241" height="120" fill="#00b7e0" />
+          <rect x="960" y="0" width="241" height="120" fill="#5ecde0" />
+          <rect x="1200" y="0" width="241" height="120" fill="#0db8cf" />
+        </g>
       </svg>
     </section>
   );
