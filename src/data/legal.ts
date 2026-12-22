@@ -15,6 +15,20 @@ export const buildLegalDocs = (c: Company): LegalDoc[] => [
     ],
   },
   {
+    slug: "mesafeli-satis-sozlesmesi", title: "Mesafeli Satış Sözleşmesi",
+    sections: [
+      { h: "1. Taraflar", p: [`SATICI: ${c.legalName} · TÜRSAB Belge No: ${c.tursabBelgeNo} (${c.tursabGrup} Grubu) · Adres: ${c.adres} · Telefon: ${c.telefon} · E-posta: ${c.eposta}`, "ALICI: İnternet sitesi üzerinden rezervasyon formunda adı, iletişim ve kimlik bilgileri yer alan tüketici."] },
+      { h: "2. Sözleşmenin Konusu", p: ["İşbu sözleşme; ALICI'nın SATICI'ya ait internet sitesi üzerinden sipariş verdiği paket tur, otobüs kiralama veya diğer turizm hizmetinin satışı ve ifasına ilişkin olarak, 6502 sayılı Tüketicinin Korunması Hakkında Kanun ve Mesafeli Sözleşmeler Yönetmeliği hükümleri uyarınca tarafların hak ve yükümlülüklerini düzenler."] },
+      { h: "3. Hizmetin Nitelikleri ve Fiyat", p: ["Hizmetin türü, tarihi, güzergâhı, konaklama, ulaşım, öğünler, rehberlik ve programı; fiyata dahil ve hariç hizmetler ile asgari katılımcı sayısı ilgili tur sayfasında ve Ön Bilgilendirme Formu'nda yer alır.", "Fiyatlar KDV dahil olup rezervasyon sırasında seçilen para birimi cinsinden gösterilir. Toplam bedel, sipariş onayından önce ALICI'ya açıkça bildirilir."] },
+      { h: "4. Ödeme", p: ["Ödeme; kredi/banka kartı (taksit seçenekleri ödeme ekranında gösterilir) veya havale/EFT ile yapılır. Kartla ödemeler güvenli ödeme altyapısı üzerinden alınır; kart bilgileri SATICI tarafından saklanmaz.", "Havale/EFT ile yapılan rezervasyonlarda ödeme belirtilen süre içinde tamamlanmazsa kontenjan serbest bırakılabilir."] },
+      { h: "5. İfa ve Teslimat", p: ["Hizmet, rezervasyon onayında belirtilen tarihte ve yerde ifa edilir. Rezervasyon kodu ve bilgilendirme ALICI'nın bildirdiği e-posta ve telefona iletilir. Yanlış veya eksik bilgi verilmesinden doğan sorumluluk ALICI'ya aittir."] },
+      { h: "6. Cayma Hakkı", p: ["Konaklama, taşıma, araç kiralama ve eğlence veya dinlenme amacıyla boş zamanın değerlendirilmesine ilişkin olup belirli bir tarihte veya dönemde ifa edilmesi gereken sözleşmelerde, Mesafeli Sözleşmeler Yönetmeliği'nin 15. maddesi uyarınca 14 günlük cayma hakkı kullanılamaz.", "ALICI'nın rezervasyon iptali ve iade koşulları; Paket Tur Sözleşmeleri Yönetmeliği ve SATICI'nın “İptal ve İade Koşulları” sayfasında belirtilen kademeli iade oranlarına göre yürütülür. Asgari katılımcı sayısına ulaşılamaması gibi SATICI kaynaklı iptallerde ödenen bedelin tamamı iade edilir."] },
+      { h: "7. Temerrüt ve Mücbir Sebep", p: ["Doğal afet, savaş, salgın, resmî kısıtlamalar gibi tarafların kontrolü dışındaki mücbir sebep hâllerinde ifa mümkün olmazsa taraflar bu nedenle sorumlu tutulamaz; ödenen bedel mevzuat çerçevesinde iade veya alternatif hizmetle telafi edilir."] },
+      { h: "8. Uyuşmazlık Çözümü", p: ["İşbu sözleşmeden doğan uyuşmazlıklarda, her yıl Ticaret Bakanlığı tarafından ilan edilen parasal sınırlar dâhilinde ALICI'nın veya SATICI'nın yerleşim yerindeki Tüketici Hakem Heyetleri ve Tüketici Mahkemeleri yetkilidir."] },
+      { h: "9. Yürürlük", p: ["ALICI, rezervasyon sırasında işbu sözleşmeyi ve Ön Bilgilendirme Formu'nu okuyup kabul ettiğini elektronik ortamda onaylar. Sözleşme, onayın verildiği anda yürürlüğe girer."] },
+    ],
+  },
+  {
     slug: "on-bilgilendirme-formu", title: "Ön Bilgilendirme Formu",
     sections: [
       { h: "Satıcı Bilgileri", p: [`${c.legalName} · ${c.adres} · ${c.telefon} · ${c.eposta} · TÜRSAB Belge No: ${c.tursabBelgeNo} (${c.tursabGrup} Grubu)`] },
