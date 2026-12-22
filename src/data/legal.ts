@@ -213,6 +213,61 @@ export const buildLegalDocs = (c: Company): LegalDoc[] => [
     ],
   },
   {
+    slug: "cerez-politikasi", title: "Çerez Politikası",
+    sections: [
+      { h: "Giriş", p: [
+        "Bu Çerez Politikası, Niğkoç Turizm web sitesini ziyaret eden kullanıcıların deneyimini geliştirmek, hizmetlerimizi sunmak ve yasal yükümlülüklerimizi yerine getirmek amacıyla kullanılan çerezler hakkında bilgi vermektedir.",
+        "Web sitemizi kullanarak, işbu Çerez Politikası kapsamında açıklanan çerezlerin kullanılmasını kabul etmiş olursunuz.",
+      ] },
+      { h: "1. Çerez Nedir?", p: [
+        "Çerezler (cookies), ziyaret ettiğiniz internet siteleri tarafından tarayıcınız aracılığıyla cihazınıza kaydedilen küçük metin dosyalarıdır.",
+        "Çerezler sayesinde web sitesi tercihlerinizi hatırlayabilir, kullanıcı deneyiminizi geliştirebilir ve web sitesinin daha verimli çalışmasını sağlayabilir.",
+      ] },
+      { h: "2. Çerezleri Hangi Amaçlarla Kullanıyoruz?", p: [
+        "Niğkoç Turizm olarak çerezleri aşağıdaki amaçlarla kullanabiliriz:",
+        "Web sitesinin düzgün çalışmasını sağlamak",
+        "Kullanıcı tercihlerini hatırlamak",
+        "Oturum yönetimini gerçekleştirmek",
+        "Rezervasyon ve satın alma süreçlerini yürütmek",
+        "Site performansını ölçmek ve geliştirmek",
+        "Kullanıcı davranışlarını analiz etmek",
+        "Reklam ve pazarlama faaliyetlerini yürütmek",
+        "Güvenlik ve dolandırıcılık önleme işlemlerini gerçekleştirmek",
+        "Yasal yükümlülüklerin yerine getirilmesini sağlamak",
+      ] },
+      { h: "3. Kullanılan Çerez Türleri", p: [
+        "Zorunlu Çerezler: Bu çerezler web sitesinin çalışabilmesi için gereklidir. Bu çerezler olmadan web sitesi düzgün şekilde çalışamaz. Örnek kullanım amaçları: oturum açma işlemleri, güvenlik doğrulamaları, rezervasyon işlemlerinin yürütülmesi, formların çalıştırılması.",
+        "Performans ve Analitik Çerezleri: Bu çerezler ziyaretçilerin web sitesini nasıl kullandığını anlamamıza yardımcı olur. Örnek kullanım amaçları: sayfa görüntüleme istatistikleri, trafik kaynaklarının analizi, hata tespiti, performans iyileştirmeleri. Kullanılabilecek hizmetler: Google Analytics 4 (GA4), Google Tag Manager.",
+        "İşlevsel Çerezler: Bu çerezler kullanıcı tercihlerini hatırlayarak daha kişiselleştirilmiş bir deneyim sunar. Örnek kullanım amaçları: dil tercihleri, arama filtreleri, bölgesel ayarlar, kullanıcı tercihleri.",
+        "Reklam ve Pazarlama Çerezleri: Bu çerezler ilgi alanlarınıza uygun reklamlar sunulmasına yardımcı olur. Örnek kullanım amaçları: yeniden pazarlama (remarketing), dönüşüm takibi, reklam performans ölçümü, hedef kitle oluşturma. Kullanılabilecek hizmetler: Google Ads, Google Marketing Platform, Meta Pixel (Facebook ve Instagram), Meta Conversion API.",
+      ] },
+      { h: "4. Üçüncü Taraf Çerezler", p: [
+        "Web sitemizde üçüncü taraf hizmet sağlayıcılar tarafından yerleştirilen çerezler kullanılabilir.",
+        "Bunlar arasında Google Analytics, Google Ads, Google Tag Manager, Meta Pixel, YouTube, harita ve konum servisleri ile sosyal medya entegrasyonları yer alabilir. Bu hizmet sağlayıcıların çerez kullanımları kendi gizlilik politikalarına tabidir.",
+      ] },
+      { h: "5. Çerez Tercihlerinizi Nasıl Yönetebilirsiniz?", p: [
+        "Çerez tercihlerinizi dilediğiniz zaman değiştirebilir veya çerezleri tamamen engelleyebilirsiniz.",
+        "Tarayıcınızın ayarlarından çerezleri silebilir, çerez kullanımını engelleyebilir, belirli siteler için izin verebilir veya reddedebilirsiniz.",
+        "Google Chrome, Mozilla Firefox, Safari ve Microsoft Edge tarayıcılarına ilişkin çerez ayarları, ilgili tarayıcının ayarlar menüsü üzerinden yönetilebilir.",
+        "Çerezlerin devre dışı bırakılması durumunda web sitesinin bazı özellikleri düzgün çalışmayabilir.",
+      ] },
+      { h: "6. Kişisel Verilerin Korunması", p: [
+        "Çerezler aracılığıyla elde edilen kişisel veriler, 6698 Sayılı Kişisel Verilerin Korunması Kanunu (KVKK) ve ilgili mevzuata uygun şekilde işlenmektedir.",
+        "Kişisel verilerinizin işlenmesine ilişkin detaylı bilgiye Gizlilik Politikamız ve KVKK Aydınlatma Metnimiz üzerinden ulaşabilirsiniz.",
+      ] },
+      { h: "7. Çerez Politikasında Değişiklikler", p: [
+        "Niğkoç Turizm, işbu Çerez Politikası'nda yasal düzenlemeler veya hizmetlerindeki değişiklikler doğrultusunda güncelleme yapma hakkını saklı tutar.",
+        "Güncel politika her zaman web sitemizde yayımlanan son sürüm üzerinden takip edilebilir.",
+      ] },
+      { h: "İletişim", p: [
+        "Niğkoç Turizm · Resmî Acenta: NİĞTUR TRAVEL · TÜRSAB Belge No: 9956",
+        "Web Sitesi: www.nigkoc.com.tr",
+        "E-posta: nigkoc@hotmail.com",
+        "Bu Çerez Politikası, Niğkoç Turizm web sitesi ziyaretçilerinin çerez kullanımı hakkında bilgilendirilmesi amacıyla hazırlanmıştır.",
+      ] },
+    ],
+  },
+  {
     slug: "gizlilik-ve-cerez-politikasi", title: "Gizlilik ve Çerez Politikası",
     sections: [
       { h: "Çerezler", p: ["Sitemiz, çalışması için zorunlu çerezleri ve tercihinize bağlı olarak analiz çerezlerini kullanabilir. Tercihinizi çerez bandından belirleyebilirsiniz."] },
