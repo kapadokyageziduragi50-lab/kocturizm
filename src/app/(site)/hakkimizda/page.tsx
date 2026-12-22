@@ -25,7 +25,7 @@ const archive = [
 export default function AboutPage() {
   return (
     <>
-      <PageHero title="Hakkımızda" crumb="Hakkımızda" />
+      <PageHero title="Hakkımızda" crumb="Hakkımızda" image={{ src: "/img/photos/hakkimizda-nigde-seyahat-1980ler.webp", alt: "Türk bayrağı takılı eski model otobüs, Niğde şehir merkezinde, eski fotoğraf", position: "center 48%" }} />
       <div className="mx-auto max-w-3xl space-y-10 px-4 py-10">
         <section aria-labelledby="gecmis">
           <h2 id="gecmis" className="mb-4 text-center text-xl font-extrabold text-navy">Geçmişte Biz</h2>
