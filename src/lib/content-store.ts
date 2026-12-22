@@ -17,10 +17,15 @@ function seedCamps() {
     if (seed) run("INSERT OR IGNORE INTO campaigns (slug, data, active, sort) VALUES (?,?,1,?)", seed.slug, JSON.stringify(seed), (one<{ m: number | null }>("SELECT MAX(sort) AS m FROM campaigns")?.m ?? 0) + 1);
     run("INSERT OR IGNORE INTO settings (key, value) VALUES (?, '1')", k.key);
   }
+  // Kaldırılan kampanyalar: bir kez silinir (kampanyalar git ile taşınmadığından her iki bilgisayarda da uygulanır).
+  for (const r of [{ key: "campaign_kapadokya_removed", slug: "kapadokya-erken-rezervasyon" }]) {
+    if (one("SELECT 1 FROM settings WHERE key = ?", r.key)) continue;
+    run("DELETE FROM campaigns WHERE slug = ?", r.slug);
+    run("INSERT OR IGNORE INTO settings (key, value) VALUES (?, '1')", r.key);
+  }
   // Tek seferlik içerik güncellemeleri (kampanyalar git ile taşınmadığından): kartın yeni hazır metni, yalnızca kart hâlâ önceki hazır
   // metinlerden birini taşıyorsa uygulanır; panelden yazılmış metne dokunulmaz.
   const updates: { key: string; slug: string; previous: string[]; fields: (keyof Campaign)[] }[] = [
-    { key: "campaign_kapadokya_v5", slug: "kapadokya-erken-rezervasyon", previous: ["Kapadokya'da balon sezonu %11 indirimle başlıyor", "Kapadokya’da izlemek de senin, balona binmek de!", "Kapadokya’da gökyüzüne dokun!"], fields: ["title", "subtitle", "cta", "highlight", "badge", "badgeGradient"] },
     { key: "campaign_karadeniz_v3", slug: "karadeniz-yayla-sezonu", previous: ["Doğu Karadeniz yaylaları: Ayder, Uzungöl, Sümela", "Batum & Doğu Karadeniz Turu!"], fields: ["title", "subtitle", "cta", "highlight", "bigTitle", "badge", "badgeGradient", "priceNote", "href"] },
     { key: "campaign_ege_v4", slug: "ege-yaz-sezonu", previous: ["Ege’nin maviliğine unutulmaz bir yolculuk!"], fields: ["badge", "badgeGradient", "badgeIcon"] },
     { key: "campaign_gap_v4", slug: "gap-kultur-rotasi", previous: ["GAP'ta Göbeklitepe'den Nemrut'a unutulmaz yolculuk", "Mezopotamya’nın büyüsünü keşfet!"], fields: ["title", "subtitle", "bigTitle", "badge", "badgeIcon"] },
