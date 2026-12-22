@@ -28,6 +28,8 @@ function seedCamps() {
   const updates: { key: string; slug: string; previous: string[]; fields: (keyof Campaign)[] }[] = [
     { key: "campaign_karadeniz_v4", slug: "karadeniz-yayla-sezonu", previous: ["Batum & Doğu Karadeniz Turu!"], fields: ["conditions", "validUntil"] },
     { key: "campaign_karadeniz_v3", slug: "karadeniz-yayla-sezonu", previous: ["Doğu Karadeniz yaylaları: Ayder, Uzungöl, Sümela", "Batum & Doğu Karadeniz Turu!"], fields: ["title", "subtitle", "cta", "highlight", "bigTitle", "badge", "badgeGradient", "priceNote", "href"] },
+    { key: "campaign_ege_v6", slug: "ege-yaz-sezonu", previous: ["Ege’nin maviliğine unutulmaz bir yolculuk!"], fields: ["grad"] },
+    { key: "campaign_ege_v5", slug: "ege-yaz-sezonu", previous: ["Ege’nin maviliğine unutulmaz bir yolculuk!"], fields: ["conditions"] },
     { key: "campaign_ege_v4", slug: "ege-yaz-sezonu", previous: ["Ege’nin maviliğine unutulmaz bir yolculuk!"], fields: ["badge", "badgeGradient", "badgeIcon"] },
     { key: "campaign_gap_v5", slug: "gap-kultur-rotasi", previous: ["Mezopotamya’nın büyüsünü keşfet!"], fields: ["conditions"] },
     { key: "campaign_gap_v4", slug: "gap-kultur-rotasi", previous: ["GAP'ta Göbeklitepe'den Nemrut'a unutulmaz yolculuk", "Mezopotamya’nın büyüsünü keşfet!"], fields: ["title", "subtitle", "bigTitle", "badge", "badgeIcon"] },
