@@ -33,6 +33,7 @@ function seedCamps() {
     { key: "campaign_ege_v6", slug: "ege-yaz-sezonu", previous: ["Ege’nin maviliğine unutulmaz bir yolculuk!"], fields: ["grad"] },
     { key: "campaign_ege_v5", slug: "ege-yaz-sezonu", previous: ["Ege’nin maviliğine unutulmaz bir yolculuk!"], fields: ["conditions"] },
     { key: "campaign_ege_v4", slug: "ege-yaz-sezonu", previous: ["Ege’nin maviliğine unutulmaz bir yolculuk!"], fields: ["badge", "badgeGradient", "badgeIcon"] },
+    { key: "campaign_gap_v6", slug: "gap-kultur-rotasi", previous: ["Mezopotamya’nın büyüsünü keşfet!"], fields: ["href"] },
     { key: "campaign_gap_v5", slug: "gap-kultur-rotasi", previous: ["Mezopotamya’nın büyüsünü keşfet!"], fields: ["conditions"] },
     { key: "campaign_gap_v4", slug: "gap-kultur-rotasi", previous: ["GAP'ta Göbeklitepe'den Nemrut'a unutulmaz yolculuk", "Mezopotamya’nın büyüsünü keşfet!"], fields: ["title", "subtitle", "bigTitle", "badge", "badgeIcon"] },
   ];
