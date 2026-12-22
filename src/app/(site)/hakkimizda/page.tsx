@@ -54,6 +54,25 @@ export default function AboutPage() {
             </li>
           ))}
         </ul>
+        <section aria-labelledby="baskan" className="flex flex-col items-center gap-6 sm:flex-row sm:items-start">
+          <div className="text-center sm:w-48 sm:shrink-0">
+            <div className="relative mx-auto aspect-[4/5] w-40 overflow-hidden rounded-2xl ring-1 ring-slate-200 sm:w-48">
+              <Image src="/img/photos/harun-koc.webp" alt="Yönetim Kurulu Başkanı Harun Koç" fill sizes="192px" className="object-cover" />
+            </div>
+            <p className="mt-3 font-bold text-navy">Harun Koç</p>
+            <p className="text-sm text-slate-500">Yönetim Kurulu Başkanı</p>
+          </div>
+          <div className="space-y-4 leading-relaxed text-slate-700">
+            <h2 id="baskan" className="text-xl font-extrabold text-navy sm:text-2xl">Harun Koç Turizm Anlayışı: 10 Yıllık Birikim, Yılların Tecrübesi…</h2>
+            <p>Babamın yanında başladığım otobüsçülük hikâyesini, yılların tecrübesi ve ailemizden gelen taşımacılık kültürüyle bugünlere taşıdım.</p>
+            <p>Yaklaşık 1980&apos;li yıllara dayanan bu yolculuğu, 10 yıl önce kendi turizm anlayışımızla yeni bir boyuta taşıdık.</p>
+            <p>Geçmişten aldığımız tecrübeyi, geleceğin yenilikleriyle birleştirerek sürekli gelişmeyi, değişen seyahat alışkanlıklarına ayak uydurmayı ve misafirlerimize her zaman daha iyisini sunmayı ilke edindik.</p>
+            <p>Bizim için turizm yalnızca insanları bir yerden başka bir yere taşımak değil; güven oluşturmak, güzel anılar biriktirmek ve her yolculukta yeni hikâyelere ortak olmaktır.</p>
+            <p>10 yıldır aynı heyecanla, her geçen gün kendimizi yenileyerek ve kalitemizden ödün vermeden yolumuza devam ediyoruz.</p>
+            <p className="font-semibold text-navy">Bu hikâyenin en güzel tarafı ise henüz yazılacak çok sayıda yolculuğumuzun olması…</p>
+          </div>
+        </section>
+
         <TursabTrust />
       </div>
     </>
