@@ -18,10 +18,8 @@ const mission = [
 ];
 
 const archive = [
-  { label: "Geçmiş", src: "/img/photos/hakkimizda-nigde-seyahat-1980ler.webp", alt: "Türk bayrağı takılı eski model otobüs, Niğde şehir merkezinde, eski fotoğraf" },
-  { label: "Yıllar İçinde", src: "/img/photos/hakkimizda-nigde-seyahat-kaptan.webp", alt: "Yeşil Mercedes otobüsün arkasında duran üniformalı kaptan, eski fotoğraf" },
-  { label: "Yenilenen Filo", src: "/img/photos/grup-kiralama-nigkoc-yol.webp", alt: "Mavi gökyüzü altında yolda beyaz Niğkoç Turizm logolu tur otobüsü" },
-  { label: "Bugün", src: "/img/photos/hakkimizda-nigkoc-bugun.webp", alt: "Gece yolda ilerleyen beyaz Niğkoç Turizm tur otobüsü" },
+  { src: "/img/photos/hakkimizda-nigde-seyahat-1980ler.webp", alt: "Türk bayrağı takılı eski model otobüs, Niğde şehir merkezinde, eski fotoğraf" },
+  { src: "/img/photos/hakkimizda-nigde-seyahat-kaptan.webp", alt: "Yeşil Mercedes otobüsün arkasında duran üniformalı kaptan, eski fotoğraf" },
 ];
 
 export default function AboutPage() {
@@ -29,6 +27,17 @@ export default function AboutPage() {
     <>
       <PageHero title="Hakkımızda" crumb="Hakkımızda" />
       <div className="mx-auto max-w-3xl space-y-10 px-4 py-10">
+        <section aria-labelledby="gecmis">
+          <h2 id="gecmis" className="mb-4 text-center text-xl font-extrabold text-navy">Geçmişte Biz</h2>
+          <ul className="grid gap-4 sm:grid-cols-2">
+            {archive.map((p) => (
+              <li key={p.src} className="relative aspect-[3/2] overflow-hidden rounded-2xl shadow-sm ring-1 ring-slate-200">
+                <Image src={p.src} alt={p.alt} fill sizes="(min-width: 640px) 380px, 100vw" className="object-cover sepia-[.15]" />
+              </li>
+            ))}
+          </ul>
+        </section>
+
         <article className="space-y-4 leading-relaxed text-slate-700">
           <p className="text-sm font-bold uppercase tracking-wider text-action">Hikâyemiz</p>
           <h2 className="text-2xl font-extrabold text-navy sm:text-3xl">1980&apos;lerden Günümüze Uzanan Bir Yolculuk, Geleceğe Taşınan Bir Turizm Anlayışı</h2>
@@ -49,20 +58,6 @@ export default function AboutPage() {
           <p>Niğde&apos;nin turizm ve seyahat kültürünü geliştirmek, yeni rotalar keşfetmek ve misafirlerimize her yolculukta aynı güveni yaşatmak için çalışıyoruz.</p>
         </article>
 
-        <section aria-labelledby="zaman">
-          <h2 id="zaman" className="mb-5 text-center text-xl font-extrabold text-navy">Geçmişten Günümüze</h2>
-          <ol className="relative grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-4 sm:gap-4">
-            <span className="pointer-events-none absolute left-[12.5%] right-[12.5%] top-[14px] hidden h-0.5 bg-gradient-to-r from-slate-300 via-sky-400 to-navy sm:block" aria-hidden />
-            {archive.map((p, i) => (
-              <li key={p.src} className="relative flex flex-col items-center">
-                <span className={`relative z-10 mb-3 inline-flex items-center rounded-full px-4 py-1 text-xs font-bold ring-4 ring-white ${i === archive.length - 1 ? "bg-navy text-white" : "bg-slate-200 text-slate-700"}`}>{p.label}</span>
-                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl shadow-sm ring-1 ring-slate-200">
-                  <Image src={p.src} alt={p.alt} fill sizes="(min-width: 640px) 190px, 50vw" className={i >= 2 ? "object-cover" : "object-cover sepia-[.2] grayscale-[.25]"} />
-                </div>
-              </li>
-            ))}
-          </ol>
-        </section>
         <section aria-labelledby="baskan" className="flex flex-col items-center gap-6 sm:flex-row sm:items-start">
           <div className="text-center sm:w-48 sm:shrink-0">
             <div className="relative mx-auto aspect-[4/5] w-40 overflow-hidden rounded-2xl ring-1 ring-slate-200 sm:w-48">
