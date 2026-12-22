@@ -26,6 +26,7 @@ function seedCamps() {
   // Tek seferlik içerik güncellemeleri (kampanyalar git ile taşınmadığından): kartın yeni hazır metni, yalnızca kart hâlâ önceki hazır
   // metinlerden birini taşıyorsa uygulanır; panelden yazılmış metne dokunulmaz.
   const updates: { key: string; slug: string; previous: string[]; fields: (keyof Campaign)[] }[] = [
+    { key: "campaign_karadeniz_v5", slug: "karadeniz-yayla-sezonu", previous: ["Batum & Doğu Karadeniz Turu!"], fields: ["badgeGradient"] },
     { key: "campaign_karadeniz_v4", slug: "karadeniz-yayla-sezonu", previous: ["Batum & Doğu Karadeniz Turu!"], fields: ["conditions", "validUntil"] },
     { key: "campaign_karadeniz_v3", slug: "karadeniz-yayla-sezonu", previous: ["Doğu Karadeniz yaylaları: Ayder, Uzungöl, Sümela", "Batum & Doğu Karadeniz Turu!"], fields: ["title", "subtitle", "cta", "highlight", "bigTitle", "badge", "badgeGradient", "priceNote", "href"] },
     { key: "campaign_ege_v7", slug: "ege-yaz-sezonu", previous: ["Ege’nin maviliğine unutulmaz bir yolculuk!"], fields: ["grad"] },

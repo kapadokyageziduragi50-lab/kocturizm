@@ -17,7 +17,7 @@ export default function CampaignsPage() {
         {campaigns.map((c) => (
           <article key={c.slug} className="flex flex-col overflow-hidden rounded-2xl border bg-white shadow-sm">
             <div className={cn("flex min-h-52 flex-col justify-center gap-3 bg-gradient-to-br p-6 text-white", c.grad)}>
-              <span className="w-fit rounded-full bg-action px-3 py-1 text-xs font-extrabold uppercase">{c.badge}</span>
+              <span className={cn("w-fit rounded-full px-3 py-1 text-xs font-extrabold uppercase", c.badgeGradient === "yellow" ? "bg-gradient-to-r from-yellow-200 via-yellow-300 to-amber-400 text-amber-950 shadow-md" : "bg-action")}>{c.badge}</span>
               <h2 className="text-2xl font-extrabold leading-tight">{c.title}</h2>
             </div>
             <div className="flex flex-1 flex-col gap-3 p-5">
