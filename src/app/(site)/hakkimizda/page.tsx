@@ -73,6 +73,26 @@ export default function AboutPage() {
           </div>
         </section>
 
+        <section aria-labelledby="tahsin" className="flex flex-col items-center gap-6 sm:flex-row-reverse sm:items-start">
+          <div className="text-center sm:w-48 sm:shrink-0">
+            <div className="relative mx-auto aspect-[4/5] w-40 overflow-hidden rounded-2xl ring-1 ring-slate-200 sm:w-48">
+              <Image src="/img/photos/tahsin-koc.webp" alt="Niğkoç Turizm yönetimi: Tahsin Koç" fill sizes="192px" className="object-cover" />
+            </div>
+            <p className="mt-3 font-bold text-navy">Tahsin Koç</p>
+            <p className="text-sm text-slate-500">Niğkoç Turizm Yönetimi</p>
+          </div>
+          <div className="space-y-4 leading-relaxed text-slate-700">
+            <h2 id="tahsin" className="text-xl font-extrabold text-navy sm:text-2xl">Tahsin Koç – Geçmişimizden Aldığımız Güçle Geleceğe…</h2>
+            <p>Benim hikâyem, babamın yanında başladığım otobüsçülük yolculuğuyla şekillendi. Büyüklerimizden öğrendiğimiz meslek ahlakını, dürüstlüğü, güveni ve hizmet anlayışını koruyarak bugünlere geldik.</p>
+            <p>Geçmişimizden aldığımız değerlerden ödün vermeden, her zaman yeniliklere açık olmayı ve kendimizi geliştirmeyi ilke edindik. Değişen dünyaya, gelişen teknolojiye ve turizm sektöründeki yeniliklere ayak uydurarak daha iyi noktalara ulaşmak için yıllardır çalışıyoruz.</p>
+            <p>Bugün yılda yaklaşık 4.000 kişiye turizm hizmeti sunan bir marka hâline gelmiş olmanın gururunu yaşıyoruz. Bu başarı bizim için yalnızca bir rakam değil, misafirlerimizin bize duyduğu güvenin ve yıllardır verdiğimiz emeğin karşılığıdır.</p>
+            <p>Kişisel gelişimimi de bu yolculuğun önemli bir parçası olarak görüyorum. Grafik Tasarım ve Yazılım alanlarında üniversite eğitimimi tamamladım. Hâlihazırda Turist Rehberliği eğitimime devam ediyor, katıldığım özel eğitimlerle bilgi ve tecrübeme her gün yenilerini ekliyorum.</p>
+            <p>Bugün Niğkoç Turizm&apos;in yönetimini üstlenerek, ailemizden gelen bu köklü mesleği daha ileriye taşımak için çalışıyorum. Hedefimiz; hizmet kalitemizi sürekli yükseltmek, markamızı Türkiye genelinde daha güçlü bir konuma ulaştırmak ve ülkemizin birçok şehrinde yeni şubeler açarak büyümek.</p>
+            <p>Biz köklerimizi unutmadan büyümeyi, geçmişimizin değerlerini geleceğin yenilikleriyle birleştirmeyi hedefliyoruz. Çünkü Niğkoç Turizm bizim için yalnızca bir marka değil, nesilden nesile taşınan bir emek, bir tutku ve büyük bir hayaldir.</p>
+            <p className="font-semibold text-navy">Tahsin Koç<br /><span className="font-normal text-slate-500">Niğkoç Turizm Yönetimi</span></p>
+          </div>
+        </section>
+
         <TursabTrust />
       </div>
     </>
