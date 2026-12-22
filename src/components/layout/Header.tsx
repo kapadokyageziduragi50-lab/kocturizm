@@ -39,6 +39,7 @@ const links: { href: string; label: string; sub?: { href: string; label: string 
   { href: "", label: "Çıkışlı Turlar", sub: [{ href: "/turlar?sehir=Nev%C5%9Fehir", label: "Nevşehir Çıkışlı Turlar" }, { href: "/turlar?sehir=Kayseri", label: "Kayseri Çıkışlı Turlar" }] },
   { href: "/turlar?grup=kiralama", label: "Otobüs Kiralama" },
   { href: "/otellerimiz", label: "Otellerimiz" },
+  { href: "/hakkimizda", label: "Hakkımızda" },
 ];
 
 export function Header({ info }: { info: SiteInfo }) {
