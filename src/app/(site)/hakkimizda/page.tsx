@@ -22,8 +22,8 @@ const mission = [
 ];
 
 const archive = [
-  { src: "/img/photos/hakkimizda-nigde-seyahat-1980ler.webp", alt: "Türk bayrağı takılı eski model otobüs, Niğde şehir merkezinde, eski fotoğraf", caption: "1980'lerden bir kare" },
-  { src: "/img/photos/hakkimizda-nigde-seyahat-kaptan.webp", alt: "Yeşil Mercedes otobüsün arkasında duran üniformalı kaptan, eski fotoğraf", caption: "Otobüsçülük geleneğimizden" },
+  { src: "/img/photos/hakkimizda-nigde-seyahat-1980ler.webp", alt: "Türk bayrağı takılı eski model otobüs, Niğde şehir merkezinde, eski fotoğraf" },
+  { src: "/img/photos/hakkimizda-nigde-seyahat-kaptan.webp", alt: "Yeşil Mercedes otobüsün arkasında duran üniformalı kaptan, eski fotoğraf" },
 ];
 
 export default function AboutPage() {
@@ -58,7 +58,6 @@ export default function AboutPage() {
               <li key={p.src}>
                 <figure className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
                   <div className="relative aspect-[3/2]"><Image src={p.src} alt={p.alt} fill sizes="(min-width: 640px) 500px, 100vw" className="object-cover sepia-[.15]" /></div>
-                  <figcaption className="px-4 py-3 text-sm text-slate-600">{p.caption}</figcaption>
                 </figure>
               </li>
             ))}
