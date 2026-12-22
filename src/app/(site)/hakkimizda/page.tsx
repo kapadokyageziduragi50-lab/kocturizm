@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { Award, Bus, Camera, Hotel, MessageCircle, Phone, UserCheck, Users, Utensils } from "lucide-react";
 import { PageHero } from "@/components/shared/PageHero";
@@ -18,6 +19,11 @@ const mission = [
   { icon: UserCheck, title: "Profesyonel Rehberler", text: "Bölgeleri tanıyan, deneyimli ve alanında seçkin profesyonel turist rehberleriyle çalışıyoruz." },
   { icon: Users, title: "Eğitimli Tur Ekibi", text: "Misafir ilişkileri, iletişim, diksiyon ve fotoğrafçılık alanlarında eğitim almış tur görevlilerimizle misafirlerimize özel ilgi gösteriyoruz." },
   { icon: Camera, title: "Araç Bakım ve Hijyeni", text: "Araçlarımızın bakımını, temizliğini ve dezenfeksiyonunu düzenli olarak gerçekleştiriyor, filomuzu sürekli yenileme hedefiyle hareket ediyoruz." },
+];
+
+const archive = [
+  { src: "/img/photos/hakkimizda-nigde-seyahat-1980ler.webp", alt: "Niğde Seyahat yazılı, Türk bayrağı takılı eski model otobüs, Niğde şehir merkezinde, eski fotoğraf", caption: "Niğde Seyahat — 1980'lerden bir kare" },
+  { src: "/img/photos/hakkimizda-nigde-seyahat-kaptan.webp", alt: "Niğde Seyahat yazılı yeşil Mercedes otobüsün arkasında duran üniformalı kaptan, eski fotoğraf", caption: "Niğde Seyahat — otobüsçülük geleneğimizden" },
 ];
 
 export default function AboutPage() {
@@ -43,6 +49,20 @@ export default function AboutPage() {
               <a href={waUrlOf(company)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-emerald-600 px-4 text-sm font-semibold text-white"><MessageCircle className="size-4" aria-hidden /> WhatsApp</a>
             </div>
           </aside>
+        </section>
+
+        <section aria-labelledby="arsiv">
+          <h2 id="arsiv" className="mb-4 text-xl font-extrabold text-navy">Yolun Başından Kareler</h2>
+          <ul className="grid gap-4 sm:grid-cols-2">
+            {archive.map((p) => (
+              <li key={p.src}>
+                <figure className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+                  <div className="relative aspect-[3/2]"><Image src={p.src} alt={p.alt} fill sizes="(min-width: 640px) 500px, 100vw" className="object-cover sepia-[.15]" /></div>
+                  <figcaption className="px-4 py-3 text-sm text-slate-600">{p.caption}</figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section className="space-y-3 rounded-2xl bg-navy p-6 text-white sm:p-8">
