@@ -3,7 +3,7 @@ export const company = {
   legalName: "Nigkoc Turizm Seyahat Acentası Ltd. Şti.",
   tursabBelgeNo: "9956 NİĞTUR TRAVEL",
   tursabGrup: "A",
-  telefon: "0535 844 48 51", // 7/24 müşteri destek hattı
+  telefon: "0546 256 74 84", // 7/24 müşteri destek (arama) hattı
   whatsapp: "0535 844 48 51",
   kiralamaTelefon: "0546 256 74 84", // otobüs kiralama iletişim hattı
   eposta: "nigkoc@hotmail.com",
