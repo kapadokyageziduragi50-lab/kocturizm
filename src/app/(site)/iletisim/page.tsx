@@ -10,8 +10,8 @@ export const metadata: Metadata = { title: "İletişim" };
 export default function ContactPage() {
   const company = getCompany(); const whatsappUrl = waUrlOf(getCompany());
   const rows = [
-    { Icon: Phone, label: "Çağrı Merkezi", value: company.telefon, href: `tel:${company.telefon.replace(/\s/g, "")}` },
-    { Icon: WhatsAppIcon, label: "WhatsApp", value: company.whatsapp, href: whatsappUrl },
+    { Icon: WhatsAppIcon, label: "WhatsApp Hattı", value: company.whatsapp, href: whatsappUrl },
+    { Icon: Phone, label: "Telefon", value: company.kiralamaTelefon, href: `tel:${company.kiralamaTelefon.replace(/\s/g, "")}` },
     { Icon: Mail, label: "E-posta", value: company.eposta, href: `mailto:${company.eposta}` },
     { Icon: MapPin, label: "Adres", value: company.adres },
   ];

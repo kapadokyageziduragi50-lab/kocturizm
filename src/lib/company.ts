@@ -6,7 +6,7 @@ export const company = {
   telefon: "0535 844 48 51", // 7/24 müşteri destek hattı
   whatsapp: "0535 844 48 51",
   kiralamaTelefon: "0546 256 74 84", // otobüs kiralama iletişim hattı
-  eposta: "info@nigkoc-turizm.example",
+  eposta: "nigkoc@hotmail.com",
   adres: "Aşağı Kayabaşı Mah. Dr. Sami Yağız Cad. Kültür Plaza No: 42/6, Niğde Merkez / Niğde",
 } as const;
 
