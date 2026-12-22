@@ -22,8 +22,8 @@ const mission = [
 ];
 
 const archive = [
-  { src: "/img/photos/hakkimizda-nigde-seyahat-1980ler.webp", alt: "Niğde Seyahat yazılı, Türk bayrağı takılı eski model otobüs, Niğde şehir merkezinde, eski fotoğraf", caption: "Niğde Seyahat — 1980'lerden bir kare" },
-  { src: "/img/photos/hakkimizda-nigde-seyahat-kaptan.webp", alt: "Niğde Seyahat yazılı yeşil Mercedes otobüsün arkasında duran üniformalı kaptan, eski fotoğraf", caption: "Niğde Seyahat — otobüsçülük geleneğimizden" },
+  { src: "/img/photos/hakkimizda-nigde-seyahat-1980ler.webp", alt: "Türk bayrağı takılı eski model otobüs, Niğde şehir merkezinde, eski fotoğraf", caption: "1980'lerden bir kare" },
+  { src: "/img/photos/hakkimizda-nigde-seyahat-kaptan.webp", alt: "Yeşil Mercedes otobüsün arkasında duran üniformalı kaptan, eski fotoğraf", caption: "Otobüsçülük geleneğimizden" },
 ];
 
 export default function AboutPage() {
