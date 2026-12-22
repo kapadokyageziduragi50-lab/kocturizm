@@ -7,6 +7,8 @@ import { getCompany, waUrlOf } from "@/lib/site-settings";
 import { TursabBadge } from "@/components/shared/TursabBadge";
 
 const link = "hover:text-white hover:underline";
+/** Uçak Bileti şimdilik tıklanabilir değil: yazı görünür, hiçbir sayfaya gitmez. */
+const isTicket = (href: string) => href.includes("grup=bilet") || href.includes("kategori=bilet");
 const suggestions = [
   { href: "/turlar?indirim=1", label: "İndirimli Turlar" }, { href: "/kampanyalar", label: "Kampanyalar" }, { href: "/blog", label: "Blog ve Rehberler" }, { href: "/turlar?ulasim=ucak", label: "Uçaklı Turlar" },
   { href: "/turlar?ulasim=otobus", label: "Otobüslü Turlar" }, { href: "/turlar?grup=kiralama", label: "Otobüs Kiralama" }, { href: "/turlar?grup=bilet", label: "Uçak Bileti" },
@@ -21,11 +23,11 @@ export function Footer() {
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 md:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_1.1fr]">
         <nav aria-label="Kategoriler"><p className="mb-3 text-lg font-bold">Kategoriler</p>
           <ul className="space-y-2 text-sm text-white/80">
-            {groups.map((g) => <li key={g.id}><Link href={`/turlar?grup=${g.id}`} className={link}>{g.name}</Link></li>)}
-            {categories.map((c) => <li key={c.id}><Link href={`/turlar?kategori=${c.id}`} className={link}>{c.name}</Link></li>)}
+            {groups.map((g) => <li key={g.id}>{g.id === "bilet" ? <span>{g.name}</span> : <Link href={`/turlar?grup=${g.id}`} className={link}>{g.name}</Link>}</li>)}
+            {categories.map((c) => <li key={c.id}>{c.id === "bilet" ? <span>{c.name}</span> : <Link href={`/turlar?kategori=${c.id}`} className={link}>{c.name}</Link>}</li>)}
           </ul></nav>
         <nav aria-label="Önerilerimiz"><p className="mb-3 text-lg font-bold">Önerilerimiz</p>
-          <ul className="space-y-2 text-sm text-white/80">{suggestions.map((l) => <li key={l.href}><Link href={l.href} className={link}>{l.label}</Link></li>)}</ul></nav>
+          <ul className="space-y-2 text-sm text-white/80">{suggestions.map((l) => <li key={l.href}>{isTicket(l.href) ? <span>{l.label}</span> : <Link href={l.href} className={link}>{l.label}</Link>}</li>)}</ul></nav>
         <div className="space-y-2 text-sm text-white/80">
           <p className="mb-3 text-lg font-bold text-white">İletişim</p>
           <p>{company.telefon}</p><p>WhatsApp: {company.whatsapp}</p><p>{company.eposta}</p><p>{company.adres}</p>
