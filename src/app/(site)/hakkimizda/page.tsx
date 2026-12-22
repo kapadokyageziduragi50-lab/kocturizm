@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { PageHero } from "@/components/shared/PageHero";
 import { TursabTrust } from "@/components/home/TursabTrust";
-import { Awards } from "@/components/home/Awards";
 
 export const metadata: Metadata = {
   title: "Hakkımızda",
@@ -55,8 +54,6 @@ export default function AboutPage() {
             </li>
           ))}
         </ul>
-
-        <Awards />
         <TursabTrust />
       </div>
     </>
