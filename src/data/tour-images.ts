@@ -148,8 +148,8 @@ const bySlug: Record<string, Photo[]> = {
     p("k29b-on", "Isuzu Novolux midibüs, önden görünüm"),
   ],
   "kiralama-46-kisilik-luks-otobus": [
+    p("k46-v3-kapak", "Mercedes-Benz Travego 46+1 lüks otobüs, tam önden görünüm"),
     p("k46-v2-yan", "Mercedes-Benz Travego 46+1 lüks otobüs, önden ve yandan görünüm"),
-    p("k46-v2-on", "Mercedes-Benz Travego otobüs, tam önden görünüm"),
     p("k46-v2-koltuk", "Otobüs içi: kırmızı-siyah deri koltuklar, perdeler ve kol dayama"),
     p("k46-v2-kokpit", "Otobüs şoför kabini: direksiyon, ekranlar ve geri görüş kamerası"),
   ],
