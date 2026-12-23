@@ -138,6 +138,7 @@ const bySlug: Record<string, Photo[]> = {
     p("gap2-on-gozlu-kopru", "Diyarbakır'da Dicle Nehri üzerindeki On Gözlü Köprü ve surlar"),
   ],
   "kiralama-16-kisilik-vip-minibus": [
+    p("k16-kapak", "Niğkoç Turizm logolu siyah Mercedes-Benz Sprinter 16 kişilik VIP minibüs, tam önden görünüm"),
     p("k16-yan", "Mercedes-Benz Sprinter 16 kişilik VIP minibüs, yandan açık kapılı görünüm"),
     p("k16-ic", "VIP minibüs içi: turuncu deri koltuklar, ahşap masa ve LED aydınlatma"),
     p("k16-kapi", "VIP minibüs: krem deri koltuklar, ahşap masa ve ekran"),
