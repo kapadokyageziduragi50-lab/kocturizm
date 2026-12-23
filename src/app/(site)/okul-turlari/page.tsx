@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, BookOpen, Check, Bus, FileCheck, Map, MessageSquare, Phone, ShieldCheck, Smile, Users } from "lucide-react";
+import { ArrowRight, BadgeCheck, BookOpen, Check, Bus, FileCheck, Map, MessageSquare, Phone, ShieldCheck, Smile, Users } from "lucide-react";
 import { actionButton } from "@/components/shared/styles";
 import { SchoolQuickForm } from "@/components/shared/SchoolQuickForm";
 import { getCompany, waUrlOf } from "@/lib/site-settings";
@@ -68,6 +68,7 @@ export default function SchoolToursPage() {
               </li>
             ))}
           </ol>
+          <p className="mx-auto mt-8 flex max-w-xl items-center justify-center gap-2.5 rounded-xl bg-white px-4 py-3 text-center text-sm font-bold text-navy ring-1 ring-slate-200"><BadgeCheck className="size-5 shrink-0 text-emerald-600" aria-hidden />MEB yönetmeliğine uygun araç filosu ve evraklar</p>
         </div>
       </section>
 
