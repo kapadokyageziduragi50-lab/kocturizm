@@ -9,11 +9,13 @@ const INTERVAL = 5000;
 const SLIDE_MS = 900;
 
 interface State { i: number; seen: number; animate: boolean }
-type Action = { type: "next" } | { type: "jump"; to: number } | { type: "snap" } | { type: "resume" };
+type Action = { type: "next" } | { type: "step" } | { type: "jump"; to: number } | { type: "snap" } | { type: "resume" };
 
 function reducer(s: State, a: Action): State {
   switch (a.type) {
     case "next": return { ...s, i: Math.min(s.i + 1, N), seen: Math.max(s.seen, Math.min(s.i + 2, N - 1)), animate: true };
+    // "Hareketi azalt" açıkken: kayma yok, fotoğraf anında değişir (yine de her 5 sn'de bir döner)
+    case "step": { const i = (s.i % N + 1) % N; return { i, seen: Math.max(s.seen, Math.min(i + 1, N - 1)), animate: false }; }
     case "jump": return { i: a.to, seen: Math.max(s.seen, a.to + 1), animate: true };
     case "snap": return { ...s, i: 0, animate: false };
     case "resume": return { ...s, animate: true };
@@ -32,13 +34,11 @@ export function HeroSlider() {
   const reduced = useSyncExternalStore(subscribeReduced, () => window.matchMedia(reducedQuery).matches, () => true);
   const raf = useRef(0);
   const active = state.i % N;
-  const playing = !reduced;
 
   useEffect(() => {
-    if (!playing) return;
-    const t = setInterval(() => { if (document.visibilityState === "visible") dispatch({ type: "next" }); }, INTERVAL);
+    const t = setInterval(() => { if (document.visibilityState === "visible") dispatch({ type: reduced ? "step" : "next" }); }, INTERVAL);
     return () => clearInterval(t);
-  }, [playing]);
+  }, [reduced]);
 
   useEffect(() => () => cancelAnimationFrame(raf.current), []);
 
