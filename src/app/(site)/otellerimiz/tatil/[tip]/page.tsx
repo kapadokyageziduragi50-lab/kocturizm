@@ -33,7 +33,7 @@ export default async function HotelTypePage({ params }: PageProps<"/otellerimiz/
         <nav aria-label="Tatil seçenekleri"><HotelTypeCircles current={t.id} /></nav>
         <div>
           <HotelExplorer key={t.id} hotels={hotels} title={t.name} whatsappUrl={info.whatsappUrl} groupBy={hotels.length > 6 ? "region" : "none"} />
-          <p className="mt-4 text-sm text-slate-500">Olanaklar genel rezervasyon kaynaklarına göredir ve değişebilir; güncel bilgi, fiyat ve müsaitlik için WhatsApp üzerinden bize ulaşın. Fotoğraflar kırpılmıştır. <Link href="/otellerimiz" className="font-semibold text-navy underline">Bölgeye göre oteller</Link></p>
+          <p className="mt-4 text-sm text-slate-500">Olanaklar genel rezervasyon kaynaklarına göredir ve değişebilir; güncel bilgi, fiyat ve müsaitlik için WhatsApp üzerinden bize ulaşın. Fotoğraflar kırpılmıştır, çekildikleri tarihten sonra tesiste değişiklik yapılmış olabilir. <Link href="/otellerimiz" className="font-semibold text-navy underline">Bölgeye göre oteller</Link></p>
         </div>
         <HotelContact whatsappUrl={info.whatsappUrl} telefon={info.telefon} />
       </div>

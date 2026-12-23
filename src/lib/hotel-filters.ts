@@ -7,7 +7,7 @@ export const hotelAmenities: { id: string; label: string; test: RegExp }[] = [
   { id: "kapali-havuz", label: "Kapalı veya ısıtmalı havuz", test: /kapalı (tuzlu su )?havuz|ısıtmalı/i },
   { id: "termal", label: "Termal", test: /termal/i },
   { id: "spa", label: "Spa ve hamam", test: /spa|hamam|sauna/i },
-  { id: "aquapark", label: "Su parkı ve kaydırak", test: /su parkı|kaydırak/i },
+  { id: "aquapark", label: "Su parkı ve kaydırak", test: /su parkı|kaydıra[kğ]/i },
   { id: "cocuk", label: "Çocuklara uygun", test: /çocuk|mini kulüp|aile/i },
   { id: "restoran", label: "Restoran", test: /restoran/i },
   { id: "jakuzi", label: "Jakuzi", test: /jakuzi/i },
