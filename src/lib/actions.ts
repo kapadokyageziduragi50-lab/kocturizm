@@ -35,6 +35,26 @@ ${body}`));
   return { ok: true };
 }
 
+const GROUP_TYPES = ["Yurt içi tur", "Yurt dışı tur", "Günübirlik tur", "Otobüs / minibüs kiralama", "Uçak bileti", "Diğer"];
+const GROUP_SIZES = ["10-20 kişi", "21-30 kişi", "31-45 kişi", "46-100 kişi", "100 kişiden fazla"];
+const isoDate = /^\d{4}-\d{2}-\d{2}$/;
+
+/** Grup teklif formu: mesajlar listesine "GRUP TEKLİF TALEBİ" başlıklı bir mesaj olarak düşer. */
+export async function sendGroupRequest(input: { name: string; phone: string; email: string; type: string; destination: string; from: string; to: string; size: string; notes: string; hp?: string; ms?: number }): Promise<{ ok: true } | Fail> {
+  if (looksLikeBot(input.hp, input.ms)) return { ok: true };
+  const name = clean(input.name, 80), phone = clean(input.phone, 20), email = clean(input.email, 120), destination = clean(input.destination, 120), notes = clean(input.notes, 1500);
+  if (name.length < 3 || !name.includes(" ") || !emailRe.test(email) || phone.length < 7) return fail("Lütfen ad soyad, telefon ve e-posta alanlarını doğru doldurun.");
+  if (!GROUP_TYPES.includes(input.type)) return fail("Lütfen tur türünü seçin.");
+  const size = GROUP_SIZES.includes(input.size) ? input.size : "";
+  const from = isoDate.test(input.from) ? input.from : "", to = isoDate.test(input.to) ? input.to : "";
+  if (from && to && to < from) return fail("Dönüş tarihi gidiş tarihinden önce olamaz.");
+  if (!rateLimit(`msg:${email}`, 3, 15 * 60_000)) return fail("Çok fazla talep gönderdiniz, lütfen daha sonra tekrar deneyin.");
+  const body = ["GRUP TEKLİF TALEBİ", `Tur türü: ${input.type}`, destination && `Ana destinasyon: ${destination}`, (from || to) && `Tarih aralığı: ${from || "?"} – ${to || "?"}`, size && `Kişi sayısı: ${size}`, notes && `Notlar: ${notes}`].filter(Boolean).join("\n");
+  run("INSERT INTO messages (name, phone, email, body) VALUES (?,?,?,?)", name, phone, email, body);
+  after(() => notifyAdmin("Yeni grup teklif talebi", `${name} (${phone}, ${email})\n\n${body}`));
+  return { ok: true };
+}
+
 export async function subscribe(emailRaw: string, hp?: string, ms?: number): Promise<{ ok: true } | Fail> {
   if (looksLikeBot(hp, ms)) return { ok: true };
   const email = clean(emailRaw, 120).toLowerCase();
