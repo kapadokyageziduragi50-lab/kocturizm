@@ -78,7 +78,7 @@ export default function SchoolToursPage() {
 
       <section aria-labelledby="birlikte-b" className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 lg:grid-cols-2 lg:py-16">
         <div className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-lg">
-          <Image src="/img/photos/k46-v5-5.webp" alt="Otobüs içi: kırmızı-siyah deri koltuklar, perdeler ve kol dayama" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
+          <Image src="/img/photos/okul-turlari-otobus-maskot.webp" alt="Okul binasının önünde duran, Niğkoç logolu ve maskotlu beyaz tur otobüsü, yandan görünüm" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
         </div>
         <div>
           <p className="text-xs font-extrabold uppercase tracking-wider text-sky-700">Birlikte planlayalım</p>
