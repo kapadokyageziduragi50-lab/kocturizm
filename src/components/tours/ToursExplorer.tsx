@@ -39,13 +39,16 @@ const toggle = <T,>(arr: T[], v: T) => (arr.includes(v) ? arr.filter((x) => x !=
 const countryOf = (t: Tour) => t.country || t.region;
 const csv = (v?: string) => (v ? v.split(",").slice(0, 12) : []);
 
+/** "Çıkış şehri" filtresinde yalnızca acentenin hizmet verdiği çıkış şehirleri listelenir. */
+const EXIT_CITIES = ["Kayseri", "Nevşehir", "Niğde"];
+
 export function ToursExplorer({ tours, initial, eurRate, heading, headingIcon, whatsappUrl }: { tours: Tour[]; initial: Initial; eurRate?: number; heading?: string; headingIcon?: React.ReactNode; whatsappUrl: string }) {
   const foreign = initial.grup === "yurtdisi";
   const durations = foreign ? durationsForeign : durationsDomestic;
   const MAX_PRICE = foreign ? 150000 : 20000;
   const STEP = foreign ? 1000 : 500;
   const money = (v: number) => (foreign && eurRate ? `€${new Intl.NumberFormat("tr-TR").format(Math.round(v / eurRate))}` : `₺${new Intl.NumberFormat("tr-TR").format(v)}`);
-  const cities = useMemo(() => [...new Set([...tours.map((t) => t.departureCity), "Nevşehir", "Kayseri"])].sort((a, b) => a.localeCompare(b, "tr")), [tours]);
+  const cities = EXIT_CITIES;
   const [group] = useState<GroupId | "">(groups.some((g) => g.id === initial.grup) ? (initial.grup as GroupId) : "");
   const [regions, setRegions] = useState<string[]>(csv(initial.bolge));
   const [countries, setCountries] = useState<string[]>(csv(initial.ulke));
