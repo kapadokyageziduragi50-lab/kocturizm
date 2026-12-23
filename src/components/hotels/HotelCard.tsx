@@ -8,7 +8,7 @@ export function HotelCard({ hotel: h, contactUrl }: { hotel: Hotel; contactUrl: 
   const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${h.name} ${h.area}`)}`;
   return (
     <li className="overflow-hidden rounded-2xl border bg-white shadow-sm transition hover:shadow-md">
-      <div className="flex flex-col md:grid md:grid-cols-[18rem_1fr] lg:grid-cols-[18rem_1fr_14rem]">
+      <div className="flex flex-col md:grid md:grid-cols-[17rem_1fr] xl:grid-cols-[17rem_1fr_12.5rem]">
         <div className="p-3 md:p-4 md:pr-0">
           <div className="relative aspect-[3/2] w-full overflow-hidden rounded-xl bg-gradient-to-br from-navy to-sky-700 md:aspect-auto md:h-full md:min-h-52">
             {h.photo
@@ -42,7 +42,7 @@ export function HotelCard({ hotel: h, contactUrl }: { hotel: Hotel; contactUrl: 
             </p>
           )}
         </div>
-        <div className="flex flex-col justify-end gap-3 border-t p-4 text-center md:col-span-2 md:flex-row md:items-center lg:col-span-1 lg:flex-col lg:items-stretch lg:border-l lg:border-t-0">
+        <div className="flex flex-col justify-end gap-3 border-t p-4 text-center md:col-span-2 md:flex-row md:items-center xl:col-span-1 xl:flex-col xl:items-stretch xl:border-l xl:border-t-0">
           <p className="text-sm font-semibold text-slate-700">Fiyat ve müsaitlik için bize yazın</p>
           <a href={contactUrl} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-action px-4 text-sm font-bold text-white hover:bg-action-dark"><WhatsAppIcon className="size-5" /> Bilgi ve Fiyat Al</a>
         </div>

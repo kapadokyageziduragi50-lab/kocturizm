@@ -8,6 +8,7 @@ import { continentOf, geoRegionOf } from "@/lib/geo";
 import { TourCard } from "./TourCard";
 import { CompactTourCard } from "./CompactTourCard";
 import { DualRange } from "./DualRange";
+import { FilterCheck, FilterSection } from "@/components/shared/FilterControls";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 
@@ -35,23 +36,6 @@ const monthLabel = (m: string) => new Intl.DateTimeFormat("tr-TR", { month: "lon
 const toggle = <T,>(arr: T[], v: T) => (arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v]);
 const countryOf = (t: Tour) => t.country || t.region;
 const csv = (v?: string) => (v ? v.split(",").slice(0, 12) : []);
-
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <details open className="group border-b border-slate-100 py-3 last:border-0">
-      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between text-base font-bold text-navy [&::-webkit-details-marker]:hidden">{title}<ChevronDown className="size-5 transition-transform group-open:rotate-180" aria-hidden /></summary>
-      <div className="space-y-0.5 pt-1">{children}</div>
-    </details>
-  );
-}
-function Check({ checked, onChange, label, count, name }: { checked: boolean; onChange: () => void; label: React.ReactNode; count?: number; name: string }) {
-  return (
-    <label className="flex min-h-9 cursor-pointer items-center gap-2.5 text-sm text-slate-700">
-      <input type="checkbox" name={name} checked={checked} onChange={onChange} className="size-4 rounded accent-[#0b2a5b]" />
-      <span className="inline-flex items-center gap-1.5">{label}{count !== undefined && <span className="text-slate-500">({count})</span>}</span>
-    </label>
-  );
-}
 
 export function ToursExplorer({ tours, initial, eurRate, heading, headingIcon, whatsappUrl }: { tours: Tour[]; initial: Initial; eurRate?: number; heading?: string; headingIcon?: React.ReactNode; whatsappUrl: string }) {
   const foreign = initial.grup === "yurtdisi";
@@ -142,35 +126,35 @@ export function ToursExplorer({ tours, initial, eurRate, heading, headingIcon, w
 
   const filters = (
     <div>
-      <Section title={foreign ? "Kıta / Bölge" : "Bölge"}>
-        {regionList.map((r) => <Check key={r} name="bolge" checked={regions.includes(r)} onChange={() => setRegions((x) => toggle(x, r))} label={r} count={inGroup.filter((t) => regionOf(t) === r).length} />)}
-      </Section>
+      <FilterSection title={foreign ? "Kıta / Bölge" : "Bölge"}>
+        {regionList.map((r) => <FilterCheck key={r} name="bolge" checked={regions.includes(r)} onChange={() => setRegions((x) => toggle(x, r))} label={r} count={inGroup.filter((t) => regionOf(t) === r).length} />)}
+      </FilterSection>
       {foreign && (
-        <Section title="Ülke">
-          {shownCountries.map((c) => <Check key={c} name="ulke" checked={countries.includes(c)} onChange={() => setCountries((x) => toggle(x, c))} label={c} count={inGroup.filter((t) => countryOf(t) === c).length} />)}
+        <FilterSection title="Ülke">
+          {shownCountries.map((c) => <FilterCheck key={c} name="ulke" checked={countries.includes(c)} onChange={() => setCountries((x) => toggle(x, c))} label={c} count={inGroup.filter((t) => countryOf(t) === c).length} />)}
           {countryList.length > 5 && <button type="button" onClick={() => setAllCountries((v) => !v)} className="flex min-h-9 items-center gap-1 text-sm font-semibold text-navy">{allCountries ? "Daha Az Göster" : "Tümünü Göster"} <ChevronDown className={cn("size-4", allCountries && "rotate-180")} aria-hidden /></button>}
-        </Section>
+        </FilterSection>
       )}
-      <Section title="Süre">
-        {durations.map((d) => <Check key={d.id} name="sure" checked={durs.includes(d.id)} onChange={() => setDurs((x) => toggle(x, d.id))} label={d.label} count={inGroup.filter((t) => d.test(t)).length} />)}
-      </Section>
+      <FilterSection title="Süre">
+        {durations.map((d) => <FilterCheck key={d.id} name="sure" checked={durs.includes(d.id)} onChange={() => setDurs((x) => toggle(x, d.id))} label={d.label} count={inGroup.filter((t) => d.test(t)).length} />)}
+      </FilterSection>
       {!foreign && (
-        <Section title="Ulaşım">
-          {(Object.keys(transportLabels) as Transport[]).map((t) => { const { Icon, label } = transportIcons[t]; return <Check key={t} name="ulasim" checked={transports.includes(t)} onChange={() => setTransports((x) => toggle(x, t))} label={<><Icon className="size-4 text-navy" aria-hidden />{label}</>} count={inGroup.filter((x) => x.transport === t).length} />; })}
-        </Section>
+        <FilterSection title="Ulaşım">
+          {(Object.keys(transportLabels) as Transport[]).map((t) => { const { Icon, label } = transportIcons[t]; return <FilterCheck key={t} name="ulasim" checked={transports.includes(t)} onChange={() => setTransports((x) => toggle(x, t))} label={<><Icon className="size-4 text-navy" aria-hidden />{label}</>} count={inGroup.filter((x) => x.transport === t).length} />; })}
+        </FilterSection>
       )}
-      <Section title="Fiyat Aralığı">
+      <FilterSection title="Fiyat Aralığı">
         <DualRange min={0} max={MAX_PRICE} step={STEP} low={lo} high={hi} onChange={(a, b) => { setLo(a); setHi(b); }} labelLow="En düşük fiyat" labelHigh="En yüksek fiyat" />
         <div className="flex justify-between text-xs font-bold text-action"><span>{money(lo)}</span><span>{money(hi)}{hi >= MAX_PRICE ? "+" : ""}</span></div>
-      </Section>
-      <Section title="Diğer">
+      </FilterSection>
+      <FilterSection title="Diğer">
         <label htmlFor="sehir" className="block pt-1 text-xs font-bold text-slate-500">Çıkış şehri</label>
         <select id="sehir" value={city} onChange={(e) => setCity(e.target.value)} className="h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm">
           <option value="">Tüm şehirler</option>{cities.map((c) => <option key={c} value={c}>{c}</option>)}
         </select>
         <label htmlFor="ay" className="block pt-2 text-xs font-bold text-slate-500">Hareket ayı</label>
         <input id="ay" type="month" value={month} min={new Date().toISOString().slice(0, 7)} onChange={(e) => setMonth(e.target.value)} className="h-11 w-full rounded-lg border border-slate-300 px-3 text-sm" />
-      </Section>
+      </FilterSection>
       {chips.length > 0 && <button type="button" onClick={reset} className="mt-3 text-sm font-semibold text-navy underline">Filtreleri temizle</button>}
     </div>
   );
