@@ -14,7 +14,7 @@ export function RentalQuote({ tour, telefon, id = "teklif" }: { tour: Tour; tele
     <div id={id} className="space-y-4 rounded-2xl border bg-white p-5 shadow-lg">
       <div>
         <p className="text-sm text-slate-500">Başlangıç fiyatı</p>
-        <p className="text-3xl font-extrabold text-action">{formatPrice(tour.price)} <span className="text-sm font-medium text-slate-500">/ {tour.priceUnit ?? "araç / gün"}</span></p>
+        <p className="text-3xl font-extrabold text-action">{formatPrice(tour.price)}</p>
         <p className="mt-1 text-xs text-slate-500">Kesin fiyat güzergâh, gün sayısı ve kilometreye göre belirlenir. Detaylı fiyat bilgisi için iletişime geçiniz.</p>
       </div>
       <a href={`${waLink(telefon)}?text=${msg}`} target="_blank" rel="noopener noreferrer" className={cn(actionButton, "w-full gap-2")}><WhatsAppIcon className="size-4" variant="mono" /> WhatsApp&apos;tan Teklif Al</a>

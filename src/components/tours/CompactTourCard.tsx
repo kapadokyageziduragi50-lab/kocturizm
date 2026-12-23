@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, Bus, CalendarDays, Plane, Route } from "lucide-react";
-import type { Tour } from "@/data/tours";
+import { isRental, type Tour } from "@/data/tours";
 import { formatPrice, tourPrice } from "@/lib/format";
 import { formatMoney } from "@/lib/pricing";
 import { TourImage } from "@/components/shared/TourImage";
@@ -28,7 +28,7 @@ export function CompactTourCard({ tour, popular, compare, eurRate }: { tour: Tou
             <span className="inline-flex items-center gap-1.5"><T.Icon className="size-3.5" aria-hidden /> {T.label}</span>
           </p>}
           <div className="mt-auto flex items-center justify-between gap-2 pt-2">
-            <div>{tour.oldPrice && <p className="text-xs text-slate-400 line-through">{money(tour.oldPrice)}</p>}<p className="text-2xl font-extrabold text-action">{tour.priceEur ? tourPrice(tour) : money(tour.price)}</p>{tour.priceUnit && <p className="text-[11px] text-slate-500">/ {tour.priceUnit}</p>}</div>
+            <div>{tour.oldPrice && <p className="text-xs text-slate-400 line-through">{money(tour.oldPrice)}</p>}<p className="text-2xl font-extrabold text-action">{tour.priceEur ? tourPrice(tour) : money(tour.price)}</p>{tour.priceUnit && !isRental(tour) && <p className="text-[11px] text-slate-500">/ {tour.priceUnit}</p>}</div>
             <span className="inline-flex h-10 shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-gradient-to-r from-[#004fc7] to-[#0178cc] px-4 text-xs font-bold text-white shadow-sm transition group-hover:brightness-110">{tour.category === "kiralama" ? "Kirala" : "Turu İncele"} <ArrowRight className="size-3.5" aria-hidden /></span>
           </div>
         </div>
