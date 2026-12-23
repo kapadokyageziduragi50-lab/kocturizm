@@ -189,6 +189,14 @@ export const heroPhoto = photos.kapadokya;
 /** Otellerimiz sayfası bölge görselleri. */
 export const hotelPhotos: Record<string, Photo> = {
   alanya: p("alanya-kleopatra", "Alanya Kalesi surlarından Kleopatra Plajı, turkuaz deniz ve sahil boyunca uzanan oteller"),
+  belek: p("bolge-belek", "Belek'te kum plaj, hasır şemsiyeler ve Akdeniz"),
+  side: p("bolge-side", "Side'de deniz kıyısındaki Apollon Tapınağı sütunları"),
+  kemer: p("bolge-kemer", "Kemer sahili: çakıl plaj, iskele ve arkada Toros Dağları"),
+  "marmaris-fethiye": p("bolge-marmaris-fethiye", "Marmaris limanı: ahşap tekneler, sahil ve çamlı tepeler"),
+  kusadasi: p("bolge-kusadasi", "Kuşadası Güvercinada surlarından Ege Denizi ve sahil"),
+  cesme: p("bolge-cesme", "Çeşme Ilıca koyu: gün batımında sahil ve kırmızı çatılı evler"),
+  bodrum: photos.bodrum,
+  kapadokya: photos.kapadokya,
 };
 
 /** Çıkış şehrine göre liste sayfası (`/turlar?sehir=…`) üst alanı görseli. */
