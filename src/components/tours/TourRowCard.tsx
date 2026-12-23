@@ -49,7 +49,7 @@ export function TourRowCard({ tour, popular, compare }: { tour: Tour; popular?: 
               <p className={cn("font-extrabold leading-none text-navy", priced ? "text-2xl" : "text-lg")}>{tourPrice(tour)}</p>
               {priced && <p className="mt-1 text-xs text-slate-600">{tour.priceFrom ? "başlayan fiyatlarla" : `${tour.priceUnit ?? "kişi başı"}, KDV dahil`}</p>}
             </div>
-            <span className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-action px-5 text-sm font-bold text-white shadow-sm transition group-hover:bg-action-dark">Turu İncele <ArrowRight className="size-4 transition group-hover:translate-x-0.5" aria-hidden /></span>
+            <span className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-orange-400 via-action to-action-dark px-5 text-sm font-bold text-white shadow-sm transition group-hover:brightness-110">Turu İncele <ArrowRight className="size-4 transition group-hover:translate-x-0.5" aria-hidden /></span>
           </div>
         </Link>
 
