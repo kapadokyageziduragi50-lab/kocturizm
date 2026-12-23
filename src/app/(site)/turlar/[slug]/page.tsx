@@ -115,6 +115,12 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
               </div>
             </section>
   )) : null;
+  const highlightsBox = (tour.highlights.length > 0 && <section id="one-cikanlar" aria-labelledby="one-cikanlar-b" className="scroll-mt-44">
+            <h2 id="one-cikanlar-b" className={h2}>{tour.highlightsTitle ?? "Tur Öne Çıkanlar"}</h2>
+            <ul className="grid gap-2 sm:grid-cols-2">
+              {tour.highlights.map((h) => <li key={h} className="flex items-center gap-2 rounded-xl bg-slate-50 px-4 py-3 text-sm">{tour.highlightIcon === "pin" ? <MapPin className="size-4 shrink-0 text-navy" aria-hidden /> : <Check className="size-4 shrink-0 text-emerald-600" aria-hidden />} {h}</li>)}
+            </ul>
+          </section>);
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 pb-28 lg:pb-10">
       <TrackView slug={tour.slug} />
@@ -140,21 +146,16 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
             <p className="mt-3 text-slate-600">{tour.summary}</p>
             <div className="mt-4"><ShareButtons title={tour.title} whatsappUrl={rental ? waLink(getCompany().kiralamaTelefon) : waUrlOf(getCompany())} telefon={rental ? getCompany().kiralamaTelefon : getCompany().telefon} /></div>
           </div>
-          <SectionNav hide={[...(rental ? ["tarihler", "yorumlar", "sozlesme", "sss"] : []), ...(tour.highlights.length ? [] : ["one-cikanlar"])]} extra={tour.extraInfo && !tour.extraInfo.priceBox ? { id: "ozel-kurallar", label: tour.extraInfo.navLabel ?? "Önemli Kurallar" } : undefined} />
+          <SectionNav highlightsLate={tour.highlightsAfterProgram} hide={[...(rental ? ["tarihler", "yorumlar", "sozlesme", "sss"] : [...(tour.hideContract ? ["sozlesme"] : []), ...(tour.hideFaq ? ["sss"] : [])]), ...(tour.highlights.length ? [] : ["one-cikanlar"])]} extra={tour.extraInfo && !tour.extraInfo.priceBox ? { id: "ozel-kurallar", label: tour.extraInfo.navLabel ?? "Önemli Kurallar" } : undefined} />
 
-          {tour.highlights.length > 0 && <section id="one-cikanlar" aria-labelledby="one-cikanlar-b" className="scroll-mt-44">
-            <h2 id="one-cikanlar-b" className={h2}>{tour.highlightsTitle ?? "Tur Öne Çıkanlar"}</h2>
-            <ul className="grid gap-2 sm:grid-cols-2">
-              {tour.highlights.map((h) => <li key={h} className="flex items-center gap-2 rounded-xl bg-slate-50 px-4 py-3 text-sm">{tour.highlightIcon === "pin" ? <MapPin className="size-4 shrink-0 text-navy" aria-hidden /> : <Check className="size-4 shrink-0 text-emerald-600" aria-hidden />} {h}</li>)}
-            </ul>
-          </section>}
+          {!tour.highlightsAfterProgram && highlightsBox}
 
           {!tour.importantNoticeAfterDates && noticeBox}
           {timedPoints.length > 0 && (
             <section id="hareket-noktalari" aria-labelledby="hareket-b" className="scroll-mt-44">
               <h2 id="hareket-b" className={h2}>{tour.boardingTitle ?? "Tur Hareket Noktaları"}</h2>
               <div className="overflow-hidden rounded-2xl border border-navy/15 bg-gradient-to-br from-navy to-navy/90 p-5 text-white shadow-md sm:p-6">
-                <p className="mb-4 flex items-center gap-2 text-sm text-white/80"><Bus className="size-4" aria-hidden /> Aracımız aşağıdaki nokta ve saatlerde sizleri bekleyecektir.</p>
+                {!tour.hideBoardingIntro && <p className="mb-4 flex items-center gap-2 text-sm text-white/80"><Bus className="size-4" aria-hidden /> Aracımız aşağıdaki nokta ve saatlerde sizleri bekleyecektir.</p>}
                 <ol className="grid gap-3 sm:grid-cols-2">
                   {timedPoints.map((p, i) => (
                     <li key={p.place} className="flex items-center gap-4 rounded-xl bg-white/10 p-4 ring-1 ring-white/15">
@@ -207,6 +208,7 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
             )}
           </section>
 
+          {tour.highlightsAfterProgram && highlightsBox}
           {tour.extraPackage && <ExtraPackage pkg={tour.extraPackage} />}
           {!rental && <SendProgram slug={tour.slug} />}
 
@@ -223,7 +225,13 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
 
           {!rental && !tour.hideLodging && <section aria-labelledby="konaklama" className="rounded-2xl border bg-white p-5">
             <h2 id="konaklama" className="mb-2 flex items-center gap-2 text-lg font-extrabold text-navy"><Hotel className="size-5" aria-hidden /> {tour.lodgingTitle ?? "Konaklama"}</h2>
-            {!tour.hideHotelText && <p className="text-sm text-slate-700">{tour.hotel}</p>}
+            {!tour.hideHotelText && (tour.hotel.includes("\n") ? (
+              <div className="text-sm text-slate-700">
+                {tour.hotel.split("\n").filter(Boolean).map((l, i) => l.endsWith(":") ? <p key={i} className="mb-3 font-semibold">{l}</p> : (
+                  <p key={i} className="mb-2 flex items-center gap-3 rounded-xl bg-slate-50 px-4 py-3 font-bold text-navy"><Hotel className="size-4 shrink-0 text-navy/60" aria-hidden />{l}</p>
+                ))}
+              </div>
+            ) : <p className="text-sm text-slate-700">{tour.hotel}</p>)}
             {!tour.hideCapacity && <>
             <h3 className="mb-2 mt-5 flex items-center gap-2 font-bold text-navy"><Users className="size-4" aria-hidden /> Kontenjan</h3>
             <p className="text-sm text-slate-700">Asgari {tour.minPeople}, azami {tour.maxPeople} kişi.</p>
@@ -236,7 +244,7 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
           </section>}
           {tour.importantNoticeAfterDates && noticeBox}
 
-          {!rental && <section id="sozlesme" aria-labelledby="sozlesme-b" className="scroll-mt-44 rounded-2xl border-2 border-navy/15 bg-slate-50 p-5">
+          {!rental && !tour.hideContract && <section id="sozlesme" aria-labelledby="sozlesme-b" className="scroll-mt-44 rounded-2xl border-2 border-navy/15 bg-slate-50 p-5">
             <h2 id="sozlesme-b" className="mb-3 flex items-center gap-2 text-lg font-extrabold text-navy"><ShieldCheck className="size-5" aria-hidden /> Paket Tur Sözleşmesi ve Ön Bilgilendirme</h2>
             <p className="mb-3 text-sm text-slate-700">Bu tur, 6502 sayılı Tüketicinin Korunması Hakkında Kanun ve Paket Tur Sözleşmeleri Yönetmeliği kapsamında düzenlenir. Rezervasyon öncesinde sözleşme ve ön bilgilendirme formu onayınıza sunulur.</p>
             <h3 className="font-bold text-navy">İptal ve İade Koşulları</h3>

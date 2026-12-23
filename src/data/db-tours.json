@@ -1591,7 +1591,7 @@
       "Her türlü otel ekstraları ve kişisel harcamalar",
       "Şehir ve otel vergileri: City tax, check point ücretleri, yerel hizmet bedelleri, handling fee, otobüs giriş ücretleri ve operasyonel hizmet giderlerini kapsayan kişi başı 40 Euro tutarındaki zorunlu ödeme, turun ilk günü rehber tarafından nakit olarak toplanacaktır."
     ],
-    "hotel": "4* otel kategorisinde Tiran’da 1 gece, Ohrid’de 2 gece, Üsküp’te 2 gece, Belgrad’da 1 gece ve Saraybosna’da 1 gece olmak üzere toplam 7 gece konaklama",
+    "hotel": "4* otel kategorisinde toplam 7 gece konaklama:\nTiran – 1 gece\nOhrid – 2 gece\nÜsküp – 2 gece\nBelgrad – 1 gece\nSaraybosna – 1 gece",
     "cancellationPolicy": "Hareketten 30 gün ve öncesinde iptalde ücretin %90'ı, 29-15 gün arası %60'ı, 14-7 gün arası %30'u iade edilir; son 7 günde iade yapılmaz. Asgari katılımcı sayısına ulaşılamazsa tur, en geç 20 gün önce bildirilerek iptal edilir ve ücretin tamamı iade edilir.",
     "documents": "Umuma mahsus (bordo) pasaportla bu ülkelere turistik seyahatte vize gerekmez. Geçerli pasaport zorunludur; pasaport süresi ve giriş koşulları için hareketten önce temsilcimizden güncel bilgi alın.",
     "boardingPoints": [
@@ -1613,6 +1613,10 @@
       "Konaklama ve Hizmet Kalitesi: Turda yer alan oteller, bölgenin karakterini ve yerel kültürü yansıtan seçenekler arasından özenle seçilmiş olsa da, bazı küçük şehirlerdeki oteller Türkiye’deki lüks oteller kadar geniş olanaklar sunmayabilir. Ancak bu otellerde rahatlık ve temizliğe özen gösterilmektedir.",
       "Yemek ve Mutfak Deneyimi: Tur boyunca bölgenin kendine has yerel tatlarını deneme fırsatı sunuluyor. Balkan mutfağı, zengin ve lezzetli yemeklerle doludur, ancak bazı katılımcılar için alışık olunmayan tatlar olabilir. Bu, yerel kültürü ve mutfağı yakından tanımak için harika bir fırsattır, ancak farklı lezzetlerle karşılaşabileceğinizi göz önünde bulundurmanız faydalı olabilir."
     ],
-    "badge": "Vizesiz Tur"
+    "badge": "Vizesiz Tur",
+    "highlightsAfterProgram": true,
+    "hideBoardingIntro": true,
+    "hideContract": true,
+    "hideFaq": true
   }
 ]

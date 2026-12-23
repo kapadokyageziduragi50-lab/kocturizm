@@ -44,7 +44,7 @@ export function TourInfoAndFaq({ tour, hideInfo = false }: { tour: Tour; hideInf
           {tour.extraInfo.note && <p className="mt-3 text-sm font-semibold text-rose-800">{tour.extraInfo.note}</p>}
         </div>
       )}
-      {!rental && <section id="sss" aria-labelledby="sss-b" className="scroll-mt-44">
+      {!rental && !tour.hideFaq && <section id="sss" aria-labelledby="sss-b" className="scroll-mt-44">
         <h2 id="sss-b" className="mb-4 text-xl font-extrabold text-navy">Sık Sorulan Sorular</h2>
         <div className="space-y-3">
           {faqs.map((f) => (

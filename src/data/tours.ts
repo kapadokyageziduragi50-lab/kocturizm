@@ -94,6 +94,14 @@ export interface Tour {
   highlightIcon?: "pin";
   /** "Tur Öne Çıkanlar" başlığı yerine gösterilecek başlık */
   highlightsTitle?: string;
+  /** "Tur Öne Çıkanlar" bölümü sayfanın başında değil, tur programının altında gösterilir. */
+  highlightsAfterProgram?: boolean;
+  /** Hareket noktaları kutusundaki "Aracımız aşağıdaki nokta ve saatlerde…" satırını gizler (uçaklı turlar). */
+  hideBoardingIntro?: boolean;
+  /** Tur sayfasında "Paket Tur Sözleşmesi ve Ön Bilgilendirme" bölümünü gizler (satışa açılmadan önce geri açılmalıdır). */
+  hideContract?: boolean;
+  /** Tur sayfasında "Sık Sorulan Sorular" bölümünü gizler. */
+  hideFaq?: boolean;
   /** Turun ayrıca listelendiği ek kategoriler (örn. yurt dışı turun Karadeniz/yurt içi listesinde de görünmesi) */
   extraCategories?: CategoryId[];
   /** Tur programının sonunda mavi kutuda gösterilen kısa not (örn. dönüş saati) */

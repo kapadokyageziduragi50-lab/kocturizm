@@ -87,7 +87,7 @@ export function CompareTable({ tours }: { tours: Tour[] }) {
             {multi && t.departures[0] === soonest && <Best>En yakın hareket</Best>}
           </div>
         ) : <span className="text-slate-500">{isRental(t) ? "Tarihi siz belirleyin" : "Tarih için arayın"}</span> },
-        { label: "Konaklama", Icon: BedDouble, key: (t) => t.nights > 0 ? t.hotel : "", cell: (t) => t.nights > 0 ? t.hotel : <span className="text-slate-500">Konaklama yok</span> },
+        { label: "Konaklama", Icon: BedDouble, key: (t) => t.nights > 0 ? t.hotel : "", cell: (t) => t.nights > 0 ? <span className="whitespace-pre-line">{t.hotel}</span> : <span className="text-slate-500">Konaklama yok</span> },
         { label: "Grup", Icon: Users, key: (t) => String(t.minPeople), cell: (t) => isRental(t) ? <span className="text-slate-400">—</span> : `En az ${t.minPeople} kişi` },
         { label: "Puan", Icon: Star, key: (t) => t.reviewCount > 0 ? `${t.rating}|${t.reviewCount}` : "", cell: (t) => t.reviewCount > 0 ? (
           <div className="flex flex-col">
