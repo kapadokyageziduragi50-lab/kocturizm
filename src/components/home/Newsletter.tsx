@@ -14,8 +14,16 @@ export function Newsletter() {
   const spam = useAntiSpam();
   return (
     <section aria-labelledby="bulten" className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-navy to-navy-light p-5 text-white shadow-lg sm:px-10 sm:py-6">
-      <div className="pointer-events-none absolute -right-16 -top-20 size-64 rounded-full bg-white/5" aria-hidden />
-      <div className="pointer-events-none absolute -bottom-24 left-1/3 size-72 rounded-full bg-white/5" aria-hidden />
+      <div className="pointer-events-none absolute inset-0" aria-hidden>
+        <div className="absolute -left-20 -top-24 size-72 rounded-full bg-sky-400/10 blur-2xl" />
+        <div className="absolute -right-20 -top-28 size-80 rounded-full border border-white/10" />
+        <div className="absolute -right-8 -top-16 size-56 rounded-full border border-white/10" />
+        <div className="absolute -bottom-28 left-[38%] size-72 rounded-full bg-white/[0.04]" />
+        <div className="absolute -bottom-10 -right-10 size-40 rotate-12 rounded-3xl bg-white/[0.05]" />
+        <svg className="absolute inset-0 size-full text-white/15" preserveAspectRatio="none" viewBox="0 0 1000 200" fill="none">
+          <path d="M-20 38 C 200 2, 420 46, 650 18 S 900 -8, 1020 22" stroke="currentColor" strokeWidth="2" strokeDasharray="7 9" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+        </svg>
+      </div>
       <div className="relative mx-auto grid max-w-5xl items-center gap-5 lg:grid-cols-[1.35fr_1fr] lg:gap-12">
         <div className="flex items-start gap-4">
           <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-white/10 ring-1 ring-white/20"><Mail className="size-6" aria-hidden /></span>
