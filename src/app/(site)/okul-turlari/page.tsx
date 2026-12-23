@@ -26,9 +26,14 @@ const minibusPeek = [
   { src: "/img/photos/okul-minibus-dis.webp", label: "Dış görünüm", alt: "Niğkoç logolu siyah Mercedes-Benz Sprinter VIP minibüs, yandan ve önden görünüm" },
 ];
 
+const busPeek = [
+  { src: "/img/photos/okul-otobus-ic.webp", label: "İç görünüm", alt: "Otobüsün kırmızı-siyah deri, kol dayamalı ve emniyet kemerli koltukları, kırmızı perdeli pencere" },
+  { src: "/img/photos/okul-otobus-dis.webp", label: "Dış görünüm", alt: "Niğkoç logolu beyaz Mercedes-Benz Travego otobüs, önden görünüm" },
+];
+
 const fleet: { src: string; label: string; alt: string; big: boolean; peek?: { src: string; label: string; alt: string }[] }[] = [
   { src: "/img/photos/okul-filo-minibus.webp", label: "16 kişilik VIP minibüs", alt: "Niğkoç Turizm logolu siyah Mercedes-Benz Sprinter VIP minibüs, önden görünüm", big: false, peek: minibusPeek },
-  { src: "/img/photos/okul-filo-otobus.webp", label: "46+1 lüks otobüs", alt: "Niğkoç Turizm logolu beyaz Mercedes-Benz Travego otobüs, önden görünüm", big: true },
+  { src: "/img/photos/okul-filo-otobus.webp", label: "46+1 lüks otobüs", alt: "Niğkoç Turizm logolu beyaz Mercedes-Benz Travego otobüs, önden görünüm", big: true, peek: busPeek },
   { src: "/img/photos/okul-filo-midibus.webp", label: "29 kişilik midibüs", alt: "Niğkoç Turizm logolu beyaz Isuzu Novolux midibüs, önden görünüm", big: false },
 ];
 const chip = "inline-flex items-center gap-1.5 rounded-lg border bg-white px-3 py-2 text-xs font-semibold text-slate-700 shadow-sm";
@@ -122,7 +127,7 @@ export default function SchoolToursPage() {
                   <div className="pointer-events-none absolute inset-x-3 bottom-3 z-20 grid gap-3 rounded-2xl border bg-white p-3 opacity-0 shadow-2xl transition-opacity duration-200 group-hover/peek:opacity-100 group-focus-within/peek:opacity-100 sm:grid-cols-2">
                     {v.peek.map((p) => (
                       <div key={p.src}>
-                        <div className="relative aspect-video overflow-hidden rounded-xl bg-slate-100"><Image src={p.src} alt={p.alt} fill sizes="(min-width:1024px) 28vw, 90vw" className="object-cover" /></div>
+                        <div className="relative aspect-video overflow-hidden rounded-xl bg-white"><Image src={p.src} alt={p.alt} fill sizes="(min-width:1024px) 28vw, 90vw" className="object-contain" /></div>
                         <p className="mt-1.5 text-center text-xs font-bold text-navy">{p.label}</p>
                       </div>
                     ))}
