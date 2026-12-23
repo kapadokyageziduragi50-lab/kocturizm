@@ -8,7 +8,7 @@ export const geoRegionOf = (t: Tour) => GEO[t.category] ?? t.region;
 const CONTINENT: Record<string, string> = {
   "İtalya": "Avrupa", "Fransa": "Avrupa", "İspanya": "Avrupa", "Yunanistan": "Avrupa", "Portekiz": "Avrupa", "Almanya": "Avrupa", "Hollanda": "Avrupa", "Belçika": "Avrupa", "İsviçre": "Avrupa", "Avusturya": "Avrupa",
   "Çekya": "Avrupa", "Macaristan": "Avrupa", "Polonya": "Avrupa", "Hırvatistan": "Avrupa", "Bosna-Hersek": "Avrupa", "Sırbistan": "Avrupa", "Karadağ": "Avrupa", "Arnavutluk": "Avrupa", "Bulgaristan": "Avrupa", "Romanya": "Avrupa",
-  "Slovenya": "Avrupa", "Kuzey Makedonya": "Avrupa", "İngiltere": "Avrupa", "İrlanda": "Avrupa", "İsveç": "Avrupa", "Norveç": "Avrupa", "Finlandiya": "Avrupa", "Danimarka": "Avrupa", "Malta": "Avrupa", "İzlanda": "Avrupa",
+  "Slovenya": "Avrupa", "Kuzey Makedonya": "Avrupa", "Balkanlar": "Avrupa", "İngiltere": "Avrupa", "İrlanda": "Avrupa", "İsveç": "Avrupa", "Norveç": "Avrupa", "Finlandiya": "Avrupa", "Danimarka": "Avrupa", "Malta": "Avrupa", "İzlanda": "Avrupa",
   "Japonya": "Uzak Doğu", "Çin": "Uzak Doğu", "Güney Kore": "Uzak Doğu", "Tayland": "Uzak Doğu", "Vietnam": "Uzak Doğu", "Endonezya": "Uzak Doğu", "Malezya": "Uzak Doğu", "Singapur": "Uzak Doğu", "Maldivler": "Uzak Doğu",
   "Birleşik Arap Emirlikleri": "Orta Doğu", "Dubai": "Orta Doğu", "Ürdün": "Orta Doğu", "Mısır": "Orta Doğu", "Katar": "Orta Doğu", "Suudi Arabistan": "Orta Doğu", "İsrail": "Orta Doğu", "Umman": "Orta Doğu",
   "Gürcistan": "Asya", "Azerbaycan": "Asya", "Özbekistan": "Asya", "Kazakistan": "Asya", "Hindistan": "Asya",

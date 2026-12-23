@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { getBoardingPoints, isRental, type Tour } from "@/data/tours";
-import { durationLabel, formatDateRange, formatPrice, tourPrice } from "./format";
+import { durationLabel, formatDateRange, formatPrice, hasPrice, tourPrice } from "./format";
 import { buildDocx, type Para } from "./docx";
 import { getCompany } from "./site-settings";
 
@@ -14,7 +14,7 @@ export function tourProgramDocx(tour: Tour): Buffer {
   P.push({ kind: "small", text: `${c.agencyName} · TÜRSAB Belge No: ${c.tursabBelgeNo} · Tel: ${c.telefon}` });
   P.push({ kind: "title", text: tour.title });
   P.push({ kind: "p", text: [tour.tourCode && `Tur kodu: ${tour.tourCode}`, durationLabel(tour.nights, tour.days, tour.durationText), `${tour.departureCity} çıkışlı`].filter(Boolean).join(" · ") });
-  P.push({ kind: "p", bold: true, color: "C2410C", text: `Fiyat: ${tour.hotelOptions?.length ? "başlayan fiyatlarla " : ""}${tourPrice(tour)}${isRental(tour) ? "" : ` / ${tour.priceUnit ?? "kişi başı"}`}${tour.oldPrice ? ` (önceki fiyat ${formatPrice(tour.oldPrice)})` : ""}` });
+  P.push({ kind: "p", bold: true, color: "C2410C", text: `Fiyat: ${tour.hotelOptions?.length ? "başlayan fiyatlarla " : ""}${tourPrice(tour)}${isRental(tour) || !hasPrice(tour) ? "" : ` / ${tour.priceUnit ?? "kişi başı"}`}${tour.oldPrice ? ` (önceki fiyat ${formatPrice(tour.oldPrice)})` : ""}` });
   if (tour.summary) P.push({ kind: "p", text: tour.summary });
 
   if (!isRental(tour) && tour.departures.length) {

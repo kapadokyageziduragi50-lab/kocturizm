@@ -1,3 +1,4 @@
+import { hasPrice } from "./format";
 import crypto from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { after } from "next/server";
@@ -78,6 +79,7 @@ export async function createReservationCore(input: ReservationInput, opts: CoreO
   const boarding = clean(input.boarding, 120);
   if (!getBoardingPoints(tour).includes(boarding)) return fail("Lütfen listeden bir biniş noktası seçin.");
   if (!opts.admin && (!input.acceptedContract || !input.acceptedKvkk)) return fail("Paket Tur Sözleşmesi ve KVKK Aydınlatma Metni onayı gereklidir.");
+  if (!hasPrice(tour)) return fail("Bu turun fiyatı henüz açıklanmadı. Bilgi almak için bizi arayın.");
   if (!tour.departures.includes(input.date)) return fail("Seçilen hareket tarihi geçerli değil.");
   const mode = opts.admin || input.mode === "havale" ? "havale" : "online";
   if (!opts.admin && (!rateLimit(`res:${email}`, 5, 15 * 60_000) || !rateLimit(`res-ip:${opts.ip ?? "yerel"}`, 10, 60 * 60_000))) return fail("Çok fazla deneme yaptınız, lütfen biraz sonra tekrar deneyin.");

@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Bus, ChevronDown, ChevronLeft, ChevronRight, LayoutGrid, List, Plane, Route, SlidersHorizontal, type LucideIcon } from "lucide-react";
 import { getGroupOfCategory, isRegularTour, groups, transportLabels, type GroupId, type Tour, type Transport } from "@/data/tours";
 import { continentOf, geoRegionOf } from "@/lib/geo";
+import { hasPrice } from "@/lib/format";
 import { TourCard } from "./TourCard";
 import { CompactTourCard } from "./CompactTourCard";
 import { DualRange } from "./DualRange";
@@ -94,9 +95,9 @@ export function ToursExplorer({ tours, initial, eurRate, heading, headingIcon, w
       (!transports.length || transports.includes(t.transport)) &&
       (!month || t.departures.some((x) => x.startsWith(month))) &&
       (!city || t.departureCity === city) && (!t.cityOnly || city === t.departureCity) && (!durs.length || durs.some((d) => durations.find((x) => x.id === d)?.test(t))) &&
-      t.price >= lo && (hi >= MAX_PRICE || t.price <= hi) && (!people || t.maxPeople >= people));
+      (t.price >= lo || (!hasPrice(t) && lo === 0)) && (hi >= MAX_PRICE || t.price <= hi) && (!people || t.maxPeople >= people));
     const s = [...r];
-    if (sort === "fiyat-artan") s.sort((a, b) => a.price - b.price);
+    if (sort === "fiyat-artan") s.sort((a, b) => (a.price || Infinity) - (b.price || Infinity) || 0);
     if (sort === "fiyat-azalan") s.sort((a, b) => b.price - a.price);
     if (sort === "puan") s.sort((a, b) => b.rating - a.rating);
     return s;

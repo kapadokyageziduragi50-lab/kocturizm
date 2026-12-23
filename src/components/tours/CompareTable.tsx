@@ -5,7 +5,7 @@ import { useMemo, useState, type ReactNode } from "react";
 import { ArrowRight, BedDouble, Bus, CalendarDays, Check, Clock, FileText, GitCompareArrows, MapPin, Plane, Plus, Route, Search, Sparkles, Star, Trash2, Users, Wallet, X } from "lucide-react";
 import { isDayTrip, isRegularTour, isRental, transportLabels, type Tour } from "@/data/tours";
 import { compare } from "@/lib/local-list";
-import { durationLabel, formatDate, tourPrice } from "@/lib/format";
+import { durationLabel, formatDate, hasPrice, tourPrice } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { TourImage } from "@/components/shared/TourImage";
 import { TourBadge, tourBadgeLabel } from "./TourBadge";
@@ -53,7 +53,7 @@ export function CompareTable({ tours }: { tours: Tour[] }) {
 
   // Vurgular yalnızca birden fazla tur varken anlamlıdır
   const multi = list.length > 1;
-  const minPrice = Math.min(...list.map((t) => t.price));
+  const minPrice = Math.min(...list.filter(hasPrice).map((t) => t.price));
   const firstDates = list.map((t) => t.departures[0]).filter(Boolean).sort();
   const soonest = firstDates[0];
   const rated = list.filter((t) => t.reviewCount > 0);
@@ -67,7 +67,7 @@ export function CompareTable({ tours }: { tours: Tour[] }) {
           <div className="flex flex-col">
             {t.oldPrice && <span className="text-xs text-slate-400 line-through">{tourPrice({ price: t.oldPrice })}</span>}
             <span className="text-xl font-extrabold text-action">{tourPrice(t)}</span>
-            <span className="text-xs text-slate-500">{t.priceUnit ?? "kişi başı"}</span>
+            {hasPrice(t) && <span className="text-xs text-slate-500">{t.priceUnit ?? "kişi başı"}</span>}
             {multi && t.price === minPrice && <Best>En uygun fiyat</Best>}
           </div>
         ) },

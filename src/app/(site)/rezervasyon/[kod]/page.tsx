@@ -17,7 +17,7 @@ import { underReview } from "@/lib/payments";
 import { BookingForm } from "@/components/booking/BookingForm";
 import { PayButton } from "@/components/payment/PayButton";
 import { CheckCircle2, XCircle } from "lucide-react";
-import { formatDate } from "@/lib/format";
+import { formatDate, hasPrice } from "@/lib/format";
 import { getCompany } from "@/lib/site-settings";
 import { ReviewForm } from "@/components/tours/ReviewForm";
 import { reviewFor } from "@/lib/content-store";
@@ -36,7 +36,7 @@ export default async function ReservationRoute({ params, searchParams }: PagePro
   if (/^NK[0-9A-F]{14}$/i.test(key)) return <ReservationView code={key.toUpperCase()} sp={sp} />;
   const tour = getTourBySlug(key);
   if (!tour) notFound();
-  if (isRental(tour) || tour.departures.length === 0) redirect(`/turlar/${tour.slug}`);
+  if (isRental(tour) || !hasPrice(tour) || tour.departures.length === 0) redirect(`/turlar/${tour.slug}`);
   const pick = (k: string) => (typeof sp[k] === "string" ? (sp[k] as string) : undefined);
   const adults = Math.floor(Number(pick("kisi")));
   return (

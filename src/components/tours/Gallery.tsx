@@ -4,17 +4,17 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { Tour } from "@/data/tours";
-import { getTourPhotos } from "@/data/tour-images";
+import { getTourPhotos, type Photo } from "@/data/tour-images";
 import { cn } from "@/lib/utils";
 
-interface Slide { src: string; pos: string; caption: string; alt: string; contain?: boolean }
+interface Slide { src: string; pos: string; caption: string; alt: string; contain?: boolean; credit?: Photo["credit"] }
 
 /** Tura ait fotoğraf varsa onları, yoksa kategori çizimini farklı kadrajlarla (örnek görsel) gösterir. */
 export function Gallery({ tour }: { tour: Tour }) {
   const photos = getTourPhotos(tour.slug, tour.category, tour.photos, tour.title);
   const real = photos.length > 0;
   const slides: Slide[] = real
-    ? photos.map((ph) => ({ src: ph.src, pos: "center", caption: "", alt: ph.alt, contain: ph.contain }))
+    ? photos.map((ph) => ({ src: ph.src, pos: "center", caption: "", alt: ph.alt, contain: ph.contain, credit: ph.credit }))
     : [
         { src: `/img/${tour.category}.svg`, pos: "center", caption: tour.highlights[0] ?? tour.destination },
         { src: "/img/hero.svg", pos: "30% center", caption: tour.highlights[1] ?? tour.destination },
@@ -66,6 +66,7 @@ export function Gallery({ tour }: { tour: Tour }) {
           </>
         )}
       </div>
+      {cur.credit && <p className="mt-2 text-[11px] text-slate-500">Fotoğraf: <a href={cur.credit.url} target="_blank" rel="noopener noreferrer" className="underline">{cur.credit.author}, {cur.credit.license}</a></p>}
       {many && (
         <div className="relative mt-3">
           <div ref={strip} onScroll={onStrip} className={cn("gap-2", scrollable ? "flex snap-x snap-mandatory overflow-x-auto p-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" : cn("grid", slides.length >= 5 ? "grid-cols-5" : slides.length >= 4 ? "grid-cols-4" : "grid-cols-3 sm:grid-cols-4"))}>

@@ -14,11 +14,12 @@ import { DepartureTable } from "@/components/tours/DepartureTable";
 import { ShareButtons } from "@/components/tours/ShareButtons";
 import { RealReviews } from "@/components/tours/RealReviews";
 import { TourReviews, TourInfoAndFaq } from "@/components/tours/TourExtras";
-import { durationLabel, tourPrice } from "@/lib/format";
+import { durationLabel, hasPrice, tourPrice } from "@/lib/format";
 import { TransportBadge } from "@/components/shared/TransportBadge";
 import { TursabBadge } from "@/components/shared/TursabBadge";
 import { BookingPanel } from "@/components/tours/BookingPanel";
 import { RentalQuote } from "@/components/tours/RentalQuote";
+import { TourInquiry } from "@/components/tours/TourInquiry";
 import { isRental } from "@/data/tours";
 import { waLink } from "@/lib/wa";
 import { TourCard } from "@/components/tours/TourCard";
@@ -55,6 +56,7 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
   const tour = getTourBySlug((await params).slug);
   if (!tour) notFound();
   const rental = isRental(tour);
+  const ask = !rental && !hasPrice(tour); // fiyatı girilmemiş tur: rezervasyon yerine bilgi alma kutusu
   // "23.30 – Yer" biçiminde saatli biniş noktaları varsa ayrı bölüm gösterilir
   const timedPoints = (tour.boardingPoints ?? []).flatMap((b) => { const m = /^(\d{1,2}[.:]\d{2})\s*[–-]\s*(.+)$/.exec(b); return m ? [{ time: m[1], place: m[2] }] : []; });
   const cat = categories.find((c) => c.id === tour.category)!;
@@ -67,7 +69,7 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
     ...(getTourPhotos(tour.slug, tour.category, tour.photos)[0] ? { image: getTourPhotos(tour.slug, tour.category, tour.photos)[0].src } : {}),
     provider: { "@type": "TravelAgency", name: getCompany().agencyName },
     touristType: "Paket tur", itinerary: tour.itinerary.map((d) => ({ "@type": "TouristDestination", name: d.title })),
-    offers: { "@type": "Offer", priceCurrency: "TRY", price: tour.price, availability: "https://schema.org/InStock" },
+    ...(ask ? {} : { offers: { "@type": "Offer", priceCurrency: "TRY", price: tour.price, availability: "https://schema.org/InStock" } }),
     ...(!rental && tour.reviewCount > 0 ? { aggregateRating: { "@type": "AggregateRating", ratingValue: tour.rating, reviewCount: tour.reviewCount } } : {}),
   };
   const pink = tour.importantNoticeTone === "pink";
@@ -177,7 +179,7 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
                 <li key={d.day} className="relative rounded-xl border bg-white p-4 shadow-sm">
                   <span className="absolute -left-[39px] top-4 inline-flex size-7 items-center justify-center rounded-full bg-navy text-xs font-bold text-white">{d.day}</span>
                   <h3 className="font-bold text-navy">{d.day}. Gün: {d.title}</h3>
-                  <p className="mt-1 whitespace-pre-line text-sm text-slate-600">{d.description.split(/(^Ekstra Tur\b.*$|^\((?:Atv|Buggy|Dalış)\s.*\)$)/im).map((part, i) => {
+                  <p className="mt-1 whitespace-pre-line text-sm text-slate-600">{d.description.split(/(^Ekstra Tur\b.*$|^.*DAHİL!$|^\((?:Atv|Buggy|Dalış)\s.*\)$)/im).map((part, i) => {
                     if (i % 2 === 0) return part;
                     if (!part.startsWith("(")) return <strong key={i} className="font-semibold text-navy">{part}</strong>;
                     const Icon = /^\(buggy/i.test(part) ? CarFront : /^\(dalış/i.test(part) ? Fish : Motorbike;
@@ -230,7 +232,7 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
 
           {!rental && <section id="tarihler" aria-labelledby="tarihler-b" className="scroll-mt-44">
             <h2 id="tarihler-b" className={h2}>Hareket Tarihleri ve Kontenjan</h2>
-            <DepartureTable tour={tour} seats={seats} />
+            {tour.departures.length > 0 ? <DepartureTable tour={tour} seats={seats} /> : <p className="rounded-xl border bg-white p-4 text-sm text-slate-700">Hareket tarihleri için bizi arayın veya WhatsApp&apos;tan yazın.</p>}
           </section>}
           {tour.importantNoticeAfterDates && noticeBox}
 
@@ -254,7 +256,7 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
           <TourInfoAndFaq tour={tour} hideInfo={rental} />
         </div>
 
-        <aside className="lg:sticky lg:top-32 lg:h-fit"><div className="hidden lg:block">{rental ? <RentalQuote tour={tour} telefon={getCompany().kiralamaTelefon} id="teklif-masaustu" /> : <BookingPanel tour={tour} seats={seats} instagram={getCompany().instagram} facebook={getCompany().facebook} anchorId="rezervasyon-masaustu" />}</div></aside>
+        <aside className="lg:sticky lg:top-32 lg:h-fit"><div className="hidden lg:block">{rental ? <RentalQuote tour={tour} telefon={getCompany().kiralamaTelefon} id="teklif-masaustu" /> : ask ? <TourInquiry tour={tour} telefon={getCompany().telefon} whatsappUrl={waUrlOf(getCompany())} id="bilgi-masaustu" /> : <BookingPanel tour={tour} seats={seats} instagram={getCompany().instagram} facebook={getCompany().facebook} anchorId="rezervasyon-masaustu" />}</div></aside>
       </div>
 
       {related.length > 0 && (
@@ -265,10 +267,10 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
       )}
 
       {/* Mobil: rezervasyon formu + sabit alt çubuk */}
-      <div className="mt-10 lg:hidden">{rental ? <RentalQuote tour={tour} telefon={getCompany().kiralamaTelefon} /> : <BookingPanel tour={tour} seats={seats} instagram={getCompany().instagram} facebook={getCompany().facebook} />}</div>
+      <div className="mt-10 lg:hidden">{rental ? <RentalQuote tour={tour} telefon={getCompany().kiralamaTelefon} /> : ask ? <TourInquiry tour={tour} telefon={getCompany().telefon} whatsappUrl={waUrlOf(getCompany())} /> : <BookingPanel tour={tour} seats={seats} instagram={getCompany().instagram} facebook={getCompany().facebook} />}</div>
       <div className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-3 border-t bg-white px-4 py-3 shadow-[0_-4px_16px_rgba(0,0,0,.08)] lg:hidden">
-        <div>{!rental && <p className="text-[11px] text-slate-500">{tour.priceUnit ?? "kişi başı"}</p>}<p className="text-xl font-extrabold text-action">{tourPrice(tour)}</p></div>
-        <a href={rental ? "#teklif" : "#rezervasyon"} className={cn(actionButton, "px-8")}>{rental ? "Teklif Al" : "Rezervasyon Yap"}</a>
+        <div>{!rental && !ask && <p className="text-[11px] text-slate-500">{tour.priceUnit ?? "kişi başı"}</p>}<p className="text-xl font-extrabold text-action">{tourPrice(tour)}</p></div>
+        <a href={rental ? "#teklif" : ask ? "#bilgi" : "#rezervasyon"} className={cn(actionButton, "px-8")}>{rental ? "Teklif Al" : ask ? "Bilgi Al" : "Rezervasyon Yap"}</a>
       </div>
     </div>
   );

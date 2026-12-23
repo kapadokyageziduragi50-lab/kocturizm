@@ -1,6 +1,6 @@
 import type { CategoryId } from "./tours";
 
-export interface Photo { src: string; alt: string; /** Liste kartında kapak olarak gösterilecek (daha uzaktan çekilmiş) görsel yolu; yoksa src. */ card?: string; /** Kesilmeden, kenar boşluğuyla küçük gösterilir (kesik/beyaz zeminli araç görselleri). */ contain?: boolean; /** Kırpma konumu (object-position). */ position?: string; /** Sayfa üst alanında yalnızca sağ yarıyı kaplar (yüksek konu kesilmesin). */ half?: boolean }
+export interface Photo { src: string; alt: string; /** Liste kartında kapak olarak gösterilecek (daha uzaktan çekilmiş) görsel yolu; yoksa src. */ card?: string; /** Kesilmeden, kenar boşluğuyla küçük gösterilir (kesik/beyaz zeminli araç görselleri). */ contain?: boolean; /** Kırpma konumu (object-position). */ position?: string; /** Açık lisanslı fotoğrafın kaynağı (galerinin altında gösterilir). */ credit?: { author: string; license: string; url: string }; /** Sayfa üst alanında yalnızca sağ yarıyı kaplar (yüksek konu kesilmesin). */ half?: boolean }
 
 const p = (name: string, alt: string, contain = false, card?: string): Photo => ({ src: `/img/photos/${name}.webp`, alt, ...(contain ? { contain } : {}), ...(card ? { card: `/img/photos/${card}.webp` } : {}) });
 
@@ -39,6 +39,15 @@ const bySlug: Record<string, Photo[]> = {
   ],
   "cukurova-cikisli-sharm-el-sheikh-kahire-ramazan-bayrami-turu": [
     p("sharm-ramazan-kapak", "Kızıldeniz’de turuncu mercan balıkları ve renkli resifler arasında dalış yapan iki dalgıç"),
+  ],
+  "cukurova-cikisli-vizesiz-balkan-turu": [
+    p("balkanlar-mostar", "Gün batımında Mostar Köprüsü, Neretva Nehri ve taş evler, Bosna-Hersek"),
+    { ...p("balkan-ohrid", "Ohrid Gölü kıyısında yamaca kurulu eski şehir evleri, Kuzey Makedonya"), credit: { author: "fabulousfabs", license: "CC BY 2.0", url: "https://commons.wikimedia.org/wiki/File:Lake_Ohrid_(14691988660).jpg" } },
+    { ...p("balkan-uskup", "Üsküp’te Vardar Nehri üzerindeki Taş Köprü ve Arkeoloji Müzesi, Kuzey Makedonya"), credit: { author: "Antonija Stojcevska", license: "CC BY-SA 3.0", url: "https://commons.wikimedia.org/wiki/File:Kameni_Most.JPG" } },
+    { ...p("balkan-matka", "Matka Kanyonu’nda göl kıyısındaki manastır ve sarp kayalıklar, Kuzey Makedonya"), credit: { author: "Ilievski Vladimir", license: "CC BY-SA 3.0", url: "https://commons.wikimedia.org/wiki/File:Crkva_Sveti_Andrea_so_del_od_Kanjonot_Matka.jpg" } },
+    { ...p("balkan-prizren", "Prizren’de Taş Köprü ve Sinan Paşa Camii, Kosova"), credit: { author: "ShkelzenRexha", license: "CC BY-SA 3.0", url: "https://commons.wikimedia.org/wiki/File:37_Prizreni_-_Xhamia_e_Sinan_Pash%C3%ABs_-_The_Sinan_Pasha_Moscue.JPG" } },
+    { ...p("balkan-belgrad", "Belgrad Kalesi surları ve Zafer Anıtı, Sırbistan"), credit: { author: "Dekanski", license: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:2014-04-06_17-13-25_Kalemegdan.jpg" } },
+    { ...p("balkan-saraybosna", "Saraybosna Başçarşı meydanı ve ahşap Sebil, Bosna-Hersek"), credit: { author: "Daniel Wabyick from San Francisco", license: "CC BY 2.0", url: "https://commons.wikimedia.org/wiki/File:Day_in_Sarajevo.jpg" } },
   ],
   "nigde-cikisli-ankara-turu": [
     p("ankara-anitkabir-kapak", "Anıtkabir’in sütunlu Şeref Holü ve önündeki ıslak taş meydan, gün batımı bulutları altında"),

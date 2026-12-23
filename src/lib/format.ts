@@ -1,6 +1,9 @@
-/** Tur fiyatı etiketi: turda sabit Euro fiyatı (priceEur) varsa "€579", yoksa TL. n = kişi sayısı çarpanı. */
+/** Fiyatı henüz girilmemiş tur (price: 0): sayfada fiyat yerine "Fiyat sorunuz" ve bilgi alma kutusu çıkar, rezervasyon alınmaz. */
+export const hasPrice = (t: { price: number; priceEur?: number }) => t.price > 0;
+
+/** Tur fiyatı etiketi: turda sabit Euro fiyatı (priceEur) varsa "€579", yoksa TL; fiyat girilmemişse "Fiyat sorunuz". n = kişi sayısı çarpanı. */
 export const tourPrice = (t: { price: number; priceEur?: number }, n = 1) =>
-  t.priceEur ? `€${new Intl.NumberFormat("tr-TR").format(t.priceEur * n)}` : formatPrice(t.price * n);
+  !hasPrice(t) ? "Fiyat sorunuz" : t.priceEur ? `€${new Intl.NumberFormat("tr-TR").format(t.priceEur * n)}` : formatPrice(t.price * n);
 
 export const formatPrice = (n: number) =>
   `₺${new Intl.NumberFormat("tr-TR").format(n)}`;
