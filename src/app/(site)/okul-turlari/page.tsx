@@ -92,7 +92,6 @@ export default function SchoolToursPage() {
             {chips.slice(0, 2).map(({ Icon, label }) => <li key={label} className={chip}><Icon className="size-4 text-navy" aria-hidden />{label}</li>)}
           </ul>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link href={quote} className={cn(actionButton, "gap-2 px-7")}>Teklif Alın <ArrowRight className="size-4" aria-hidden /></Link>
             <a href={waUrlOf(company)} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center justify-center rounded-xl border-2 border-navy/20 bg-white px-6 text-sm font-bold text-navy hover:bg-navy/5">WhatsApp&apos;tan Yazın</a>
           </div>
         </div>
