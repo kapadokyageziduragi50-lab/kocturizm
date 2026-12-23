@@ -15,7 +15,9 @@ export function TourRowCard({ tour, popular, compare }: { tour: Tour; popular?: 
   const badge = tourBadgeLabel(tour, popular);
   const href = `/turlar/${tour.slug}`;
   const priced = hasPrice(tour);
-  const next = tour.departures[0];
+  // En yakın (bugün ve sonrası) hareket tarihi
+  const today = new Date().toISOString().slice(0, 10);
+  const next = [...tour.departures].sort().find((d) => d.slice(0, 10) >= today);
   return (
     <div className="relative">
       <article className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:shadow-lg">
