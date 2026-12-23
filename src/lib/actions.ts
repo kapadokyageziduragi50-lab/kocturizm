@@ -35,7 +35,7 @@ ${body}`));
   return { ok: true };
 }
 
-const GROUP_TYPES = ["Yurt içi tur", "Yurt dışı tur", "Günübirlik tur", "Otobüs / minibüs kiralama", "Uçak bileti", "Diğer"];
+const GROUP_TYPES = ["Yurt içi tur", "Yurt dışı tur", "Günübirlik tur", "Okul turu", "Otobüs / minibüs kiralama", "Uçak bileti", "Diğer"];
 const GROUP_SIZES = ["10-20 kişi", "21-30 kişi", "31-45 kişi", "46-100 kişi", "100 kişiden fazla"];
 const isoDate = /^\d{4}-\d{2}-\d{2}$/;
 

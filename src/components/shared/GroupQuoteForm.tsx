@@ -9,7 +9,7 @@ import { Honeypot, useAntiSpam } from "@/components/shared/Honeypot";
 
 const field = "h-12 w-full rounded-xl border border-slate-300 bg-white px-4 text-sm outline-none placeholder:text-slate-400 focus:border-navy focus:ring-4 focus:ring-navy/10";
 const label = "mb-1.5 block text-sm font-semibold text-navy";
-const types = ["Yurt içi tur", "Yurt dışı tur", "Günübirlik tur", "Otobüs / minibüs kiralama", "Uçak bileti", "Diğer"];
+const types = ["Yurt içi tur", "Yurt dışı tur", "Günübirlik tur", "Okul turu", "Otobüs / minibüs kiralama", "Uçak bileti", "Diğer"];
 const sizes = ["10-20 kişi", "21-30 kişi", "31-45 kişi", "46-100 kişi", "100 kişiden fazla"];
 const Req = () => <span className="text-rose-600" aria-hidden> *</span>;
 
