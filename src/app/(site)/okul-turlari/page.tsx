@@ -31,10 +31,15 @@ const busPeek = [
   { src: "/img/photos/okul-otobus-dis.webp", label: "Dış görünüm", alt: "Niğkoç logolu beyaz Mercedes-Benz Travego otobüs, önden görünüm" },
 ];
 
+const midibusPeek = [
+  { src: "/img/photos/okul-midibus-ic.webp", label: "İç görünüm", alt: "Midibüsün kırmızı-siyah deri koltukları, tavan aydınlatması ve perdeli geniş pencereleri" },
+  { src: "/img/photos/okul-midibus-dis.webp", label: "Dış görünüm", alt: "Niğkoç logolu beyaz Isuzu Novolux midibüs, önden ve yandan görünüm" },
+];
+
 const fleet: { src: string; label: string; alt: string; big: boolean; peek?: { src: string; label: string; alt: string }[] }[] = [
   { src: "/img/photos/okul-filo-minibus.webp", label: "16 kişilik VIP minibüs", alt: "Niğkoç Turizm logolu siyah Mercedes-Benz Sprinter VIP minibüs, önden görünüm", big: false, peek: minibusPeek },
   { src: "/img/photos/okul-filo-otobus.webp", label: "46+1 lüks otobüs", alt: "Niğkoç Turizm logolu beyaz Mercedes-Benz Travego otobüs, önden görünüm", big: true, peek: busPeek },
-  { src: "/img/photos/okul-filo-midibus.webp", label: "29 kişilik midibüs", alt: "Niğkoç Turizm logolu beyaz Isuzu Novolux midibüs, önden görünüm", big: false },
+  { src: "/img/photos/okul-filo-midibus.webp", label: "29 kişilik midibüs", alt: "Niğkoç Turizm logolu beyaz Isuzu Novolux midibüs, önden görünüm", big: false, peek: midibusPeek },
 ];
 const chip = "inline-flex items-center gap-1.5 rounded-lg border bg-white px-3 py-2 text-xs font-semibold text-slate-700 shadow-sm";
 
