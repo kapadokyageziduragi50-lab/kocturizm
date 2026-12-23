@@ -39,7 +39,7 @@ export function TourRowCard({ tour, popular, compare }: { tour: Tour; popular?: 
                 <span className="inline-flex items-center gap-1.5"><Moon className="size-4 text-sky-600" aria-hidden />{durationLabel(tour.nights, tour.days, tour.durationText)}</span>
                 <span className="inline-flex items-center gap-1.5"><T.Icon className="size-4 text-sky-600" aria-hidden />{T.label}</span>
               </li>
-              <li className="inline-flex items-center gap-1.5"><CalendarDays className="size-4 text-sky-600" aria-hidden />{next ? <>Sonraki hareket: <strong className="font-semibold text-navy">{formatNumericDate(next)}</strong></> : "Hareket tarihi için bize ulaşın"}</li>
+              <li className="inline-flex items-center gap-1.5"><CalendarDays className="size-4 text-sky-600" aria-hidden />{next ? <>En Yakın Tarih: <strong className="font-semibold text-navy">{formatNumericDate(next)}</strong></> : "Hareket tarihi için bize ulaşın"}</li>
             </ul>
           </div>
 
