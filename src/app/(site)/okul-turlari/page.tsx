@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, BookOpen, Check, Bus, CalendarCheck, Map, MessageSquare, Phone, ShieldCheck, Smile, Users } from "lucide-react";
+import { ArrowRight, BookOpen, Check, Bus, FileCheck, Map, MessageSquare, Phone, ShieldCheck, Smile, Users } from "lucide-react";
 import { actionButton } from "@/components/shared/styles";
 import { SchoolQuickForm } from "@/components/shared/SchoolQuickForm";
 import { getCompany, waUrlOf } from "@/lib/site-settings";
@@ -17,7 +17,7 @@ const chips = [{ Icon: ShieldCheck, label: "Güvenli Seyahat" }, { Icon: BookOpe
 const steps = [
   { Icon: MessageSquare, title: "Talebinizi İletin" },
   { Icon: Phone, title: "Sizinle İletişime Geçiyoruz" },
-  { Icon: CalendarCheck, title: "Onay ve Rezervasyon" },
+  { Icon: FileCheck, title: "Evrak Tamamlama Süreci" },
   { Icon: Bus, title: "Yola Çıkıyoruz" },
   { Icon: Smile, title: "Anılar Biriktirin" },
 ];
