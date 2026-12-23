@@ -43,7 +43,8 @@ export default function SchoolToursPage() {
         </div>
         <div className="relative">
           <div className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-xl">
-            <Image src="/img/photos/okul-turlari-otobus.webp" alt="Okul binasının önünde duran, Niğkoç logolu ve maskotlu beyaz tur otobüsü, yandan görünüm" fill priority sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
+            <Image src="/img/photos/okul-turlari-ogrenciler.webp" alt="Niğkoç otobüsünün önünde, Kapadokya peri bacaları manzarasında gülen öğrenciler ve rehber öğretmen" fill priority sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
+            <span className="absolute right-3 top-3 rounded-full bg-black/55 px-2.5 py-1 text-[11px] font-medium text-white">Görsel temsilidir</span>
           </div>
           <div className="absolute -bottom-5 left-4 flex max-w-[16rem] items-center gap-3 rounded-2xl bg-white p-3 shadow-lg ring-1 ring-black/5 sm:left-8">
             <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-navy/5 text-navy"><Map className="size-5" aria-hidden /></span>
