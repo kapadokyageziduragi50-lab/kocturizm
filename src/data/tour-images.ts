@@ -1,6 +1,6 @@
 import type { CategoryId } from "./tours";
 
-export interface Photo { src: string; alt: string; /** Liste kartında kapak olarak gösterilecek (daha uzaktan çekilmiş) görsel yolu; yoksa src. */ card?: string; /** Kesilmeden, kenar boşluğuyla küçük gösterilir (kesik/beyaz zeminli araç görselleri). */ contain?: boolean }
+export interface Photo { src: string; alt: string; /** Liste kartında kapak olarak gösterilecek (daha uzaktan çekilmiş) görsel yolu; yoksa src. */ card?: string; /** Kesilmeden, kenar boşluğuyla küçük gösterilir (kesik/beyaz zeminli araç görselleri). */ contain?: boolean; /** Kırpma konumu (object-position). */ position?: string; /** Sayfa üst alanında yalnızca sağ yarıyı kaplar (yüksek konu kesilmesin). */ half?: boolean }
 
 const p = (name: string, alt: string, contain = false, card?: string): Photo => ({ src: `/img/photos/${name}.webp`, alt, ...(contain ? { contain } : {}), ...(card ? { card: `/img/photos/${card}.webp` } : {}) });
 
@@ -200,7 +200,7 @@ export const hotelPhotos: Record<string, Photo> = {
   istanbul: photos.istanbul,
   karadeniz: photos.uzungol,
   mardin: photos.mardin,
-  sapanca: p("bolge-sapanca", "Sapanca Gölü'nde ahşap iskele, mavi kayık ve sazlıklar"),
+  sapanca: { ...p("bolge-sapanca-bungalov", "Akşam ışıklarında üçgen çatılı taş bungalov, havuz ve bahçe"), position: "center 18%", half: true },
 };
 
 /** Çıkış şehrine göre liste sayfası (`/turlar?sehir=…`) üst alanı görseli. */

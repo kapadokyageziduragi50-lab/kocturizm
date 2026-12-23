@@ -819,7 +819,6 @@ export const hotelRegions: HotelRegion[] = [
     title: "Sapanca Bungalovları",
     kind: "bungalov",
     intro: "Göl kıyısı, orman içi, havuzlu ve jakuzili bungalovlarıyla Sapanca. Hafta sonu kaçamağı, balayı ve aile tatili için sakin bir seçenek; İstanbul ve Ankara'dan ulaşımı da kolay.",
-    photoCredit: { author: "fatihset", license: "CC BY 3.0", url: "https://commons.wikimedia.org/wiki/File:Sapanca_-_panoramio_(2).jpg" },
     highlights: [
       { title: "Sapanca Gölü", text: "Kıyıda yürüyüş, deniz bisikleti ve gün batımı." },
       { title: "Kırkpınar", text: "Göl kenarında kafeler ve bisiklet yolu." },
