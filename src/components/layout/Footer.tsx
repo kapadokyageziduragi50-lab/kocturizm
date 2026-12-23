@@ -46,7 +46,7 @@ export function Footer() {
       </svg>
       <div className="relative mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr_1.1fr]">
         <div className="sm:col-span-2 lg:col-span-1">
-          <Image src="/img/logo-word.png" alt={`${company.agencyName} logosu`} width={1000} height={205} className="mb-4 h-14 w-auto rounded-lg bg-white px-3 py-2" />
+          <Image src="/img/logo-white.png" alt={`${company.agencyName} logosu`} width={900} height={186} className="mb-4 h-16 w-auto" />
           <p className="text-sm font-semibold">{company.agencyName} <span className="ml-2 font-normal text-white/75">TÜRSAB: {company.tursabBelgeNo}</span></p>
           <div className="mt-4 space-y-2.5 text-sm text-white/85">
             <p className={row}><Phone className={ic} aria-hidden /><a href={`tel:${company.telefon.replace(/\s/g, "")}`} className="hover:underline">{company.telefon}</a></p>
