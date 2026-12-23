@@ -66,7 +66,7 @@ export function Footer() {
 
         <nav aria-label="Hızlı erişim"><p className={head}>Hızlı Erişim</p>
           <ul className="text-sm text-white/80">
-            <Item href="/grup-teklif">Grup Teklifi</Item><Item href="/kampanyalar">Kampanyalar</Item><Item href="/blog">Blog ve Rehberler</Item><Item href="/turlar?ulasim=ucak">Uçaklı Turlar</Item><Item href="/turlar?ulasim=otobus">Otobüslü Turlar</Item>
+            <Item href="/grup-teklif">Grup Teklifi</Item><Item href="/okul-turlari">Okul Turları</Item><Item href="/kampanyalar">Kampanyalar</Item><Item href="/blog">Blog ve Rehberler</Item><Item href="/turlar?ulasim=ucak">Uçaklı Turlar</Item><Item href="/turlar?ulasim=otobus">Otobüslü Turlar</Item>
             <Item href="/favoriler">Favorilerim</Item><Item href="/karsilastir">Tur Karşılaştır</Item><Item href="/sepetim">Sepetim</Item><Item href="/hesabim">Hesabım</Item>
           </ul></nav>
 

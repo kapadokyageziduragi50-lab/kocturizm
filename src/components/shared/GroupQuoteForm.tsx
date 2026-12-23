@@ -13,7 +13,7 @@ const types = ["Yurt içi tur", "Yurt dışı tur", "Günübirlik tur", "Okul tu
 const sizes = ["10-20 kişi", "21-30 kişi", "31-45 kişi", "46-100 kişi", "100 kişiden fazla"];
 const Req = () => <span className="text-rose-600" aria-hidden> *</span>;
 
-export function GroupQuoteForm() {
+export function GroupQuoteForm({ defaultType = "" }: { defaultType?: string }) {
   const [sent, setSent] = useState(false);
   const [error, setError] = useState("");
   const [pending, start] = useTransition();
@@ -27,7 +27,7 @@ export function GroupQuoteForm() {
     </div>
   );
   return (
-    <form onSubmit={(e) => {
+    <form id="talep" onSubmit={(e) => {
       e.preventDefault();
       const f = new FormData(e.currentTarget);
       const g = (k: string) => String(f.get(k) ?? "");
@@ -36,7 +36,7 @@ export function GroupQuoteForm() {
         const r = await sendGroupRequest({ name: g("name"), phone: g("phone"), email: g("email"), type: g("type"), destination: g("destination"), from: g("from"), to: g("to"), size: g("size"), notes: g("notes"), hp: g("website"), ms: spam.elapsed() });
         if (r.ok) setSent(true); else setError(r.error);
       });
-    }} className="relative rounded-3xl border bg-white p-6 shadow-sm sm:p-8"><Honeypot />
+    }} className="relative scroll-mt-36 rounded-3xl border bg-white p-6 shadow-sm sm:p-8"><Honeypot />
       <div className="mb-6 flex items-center gap-4 border-b pb-5">
         <span className="inline-flex size-12 items-center justify-center rounded-xl bg-navy/5 text-navy"><FileText className="size-6" aria-hidden /></span>
         <div><h2 className="text-lg font-extrabold text-navy">Talep Bilgileriniz</h2><p className="text-xs text-slate-500">Yıldızlı alanların doldurulması zorunludur.</p></div>
@@ -48,7 +48,7 @@ export function GroupQuoteForm() {
       </div>
       <div className="mt-5 grid gap-5 sm:grid-cols-[1fr_1.4fr]">
         <div><label htmlFor="g-tur" className={label}>Tur Türü<Req /></label>
-          <select id="g-tur" name="type" required defaultValue="" className={field}><option value="" disabled>Seçiniz</option>{types.map((t) => <option key={t}>{t}</option>)}</select></div>
+          <select id="g-tur" name="type" required defaultValue={types.includes(defaultType) ? defaultType : ""} className={field}><option value="" disabled>Seçiniz</option>{types.map((t) => <option key={t}>{t}</option>)}</select></div>
         <div><label htmlFor="g-dest" className={label}>Ana Destinasyon</label><input id="g-dest" name="destination" placeholder="Gitmek istediğiniz şehir veya bölge" className={field} /></div>
       </div>
       <div className="mt-5 grid gap-5 sm:grid-cols-[1.4fr_1fr]">

@@ -1,0 +1,92 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, BookOpen, Bus, CalendarCheck, FileText, Map, MessageSquare, ShieldCheck, Smile, Users } from "lucide-react";
+import { actionButton } from "@/components/shared/styles";
+import { getCompany, waUrlOf } from "@/lib/site-settings";
+import { cn } from "@/lib/utils";
+
+export const metadata: Metadata = {
+  title: "Okul Turları ve Gezileri",
+  description: "Okullar için eğitici, güvenli ve konforlu gezi organizasyonları: size özel program, TÜRSAB belgeli acenta güvencesi ve profesyonel rehberlik.",
+  alternates: { canonical: "/okul-turlari" },
+};
+
+const chips = [{ Icon: ShieldCheck, label: "Güvenli Seyahat" }, { Icon: BookOpen, label: "Eğitici İçerik" }, { Icon: Users, label: "Rehberlik Hizmeti" }];
+const steps = [
+  { Icon: MessageSquare, title: "Talebinizi İletin" },
+  { Icon: FileText, title: "Size Özel Planlama" },
+  { Icon: CalendarCheck, title: "Onay ve Rezervasyon" },
+  { Icon: Bus, title: "Yola Çıkıyoruz" },
+  { Icon: Smile, title: "Anılar Biriktirin" },
+];
+const chip = "inline-flex items-center gap-1.5 rounded-lg border bg-white px-3 py-2 text-xs font-semibold text-slate-700 shadow-sm";
+
+export default function SchoolToursPage() {
+  const company = getCompany();
+  const quote = "/grup-teklif?tur=okul#talep";
+  return (
+    <>
+      <section className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-10 lg:grid-cols-2 lg:py-16">
+        <div>
+          <p className="inline-flex items-center gap-1.5 rounded-full border border-navy/15 bg-navy/5 px-3 py-1 text-xs font-extrabold uppercase tracking-wide text-navy"><BookOpen className="size-3.5" aria-hidden /> Okul Turları</p>
+          <h1 className="mt-4 text-4xl font-extrabold leading-tight text-navy sm:text-5xl">Okulunuzla Keşfetmenin <span className="text-sky-600">Tam Zamanı!</span></h1>
+          <p className="mt-4 max-w-md text-slate-600">Eğitici, eğlenceli ve güvenli gezilerle öğrencilerinize unutulmaz bir deneyim sunuyoruz.</p>
+          <ul className="mt-5 flex flex-wrap gap-2">
+            {chips.map(({ Icon, label }) => <li key={label} className={chip}><Icon className="size-4 text-navy" aria-hidden />{label}</li>)}
+          </ul>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link href={quote} className={cn(actionButton, "gap-2 px-7")}>Teklif Alın <ArrowRight className="size-4" aria-hidden /></Link>
+            <a href="#surec" className="inline-flex h-12 items-center justify-center rounded-xl border-2 border-navy/20 bg-white px-6 text-sm font-bold text-navy hover:bg-navy/5">Süreç Nasıl İşliyor?</a>
+          </div>
+        </div>
+        <div className="relative">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-xl">
+            <Image src="/img/photos/grup-kiralama-nigkoc-yol.webp" alt="Mavi gökyüzü altında asfalt yolda beyaz Niğkoç Turizm logolu tur otobüsü, yandan görünüm" fill priority sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
+          </div>
+          <div className="absolute -bottom-5 left-4 flex max-w-[16rem] items-center gap-3 rounded-2xl bg-white p-3 shadow-lg ring-1 ring-black/5 sm:left-8">
+            <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-navy/5 text-navy"><Map className="size-5" aria-hidden /></span>
+            <div><p className="text-sm font-extrabold text-navy">Okulunuza Özel Planlama</p><p className="text-xs text-slate-500">Size uygun gezi programını birlikte oluşturalım.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="surec" aria-labelledby="surec-b" className="mx-auto max-w-7xl scroll-mt-36 px-4 py-8">
+        <div className="rounded-3xl border bg-slate-50 px-4 py-10 sm:px-10">
+          <p className="text-center text-xs font-extrabold uppercase tracking-wider text-sky-700">Adım adım okul gezisi</p>
+          <h2 id="surec-b" className="mt-1 text-center text-2xl font-extrabold text-navy sm:text-3xl">Süreç Nasıl İşliyor?</h2>
+          <p className="mt-1 text-center text-sm text-slate-500">Talebinizden gezi gününe kadar birlikte ilerliyoruz.</p>
+          <ol className="mt-8 grid grid-cols-2 gap-y-8 sm:grid-cols-3 lg:grid-cols-5">
+            {steps.map(({ Icon, title }, i) => (
+              <li key={title} className="flex flex-col items-center gap-3 text-center">
+                <span className="relative inline-flex size-20 items-center justify-center rounded-full border-2 border-dashed border-slate-300 bg-white text-navy">
+                  <Icon className="size-7" aria-hidden />
+                  <span className="absolute -bottom-1 -right-1 inline-flex size-7 items-center justify-center rounded-full bg-navy text-xs font-extrabold text-white ring-2 ring-white" aria-hidden>{i + 1}</span>
+                </span>
+                <span className="max-w-[9rem] text-sm font-bold text-navy"><span className="sr-only">{i + 1}. adım: </span>{title}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section aria-labelledby="birlikte-b" className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 lg:grid-cols-2 lg:py-16">
+        <div className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-lg">
+          <Image src="/img/photos/k46-v5-5.webp" alt="Otobüs içi: kırmızı-siyah deri koltuklar, perdeler ve kol dayama" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
+        </div>
+        <div>
+          <p className="text-xs font-extrabold uppercase tracking-wider text-sky-700">Birlikte planlayalım</p>
+          <h2 id="birlikte-b" className="mt-2 text-3xl font-extrabold leading-tight text-navy">Eğitici, eğlenceli ve güvenli bir <span className="text-sky-600">gezi deneyimi.</span></h2>
+          <p className="mt-4 max-w-md text-slate-600">Okulunuzun ihtiyaçlarını dinliyor, öğrencileriniz için uygun gezi planını birlikte oluşturuyoruz. Ulaşım için kendi lüks otobüs ve minibüs filomuzdan yararlanıyoruz; seyahatlerimiz TÜRSAB belgeli acenta güvencesiyle yürütülür.</p>
+          <ul className="mt-5 flex flex-wrap gap-2">
+            {chips.slice(0, 2).map(({ Icon, label }) => <li key={label} className={chip}><Icon className="size-4 text-navy" aria-hidden />{label}</li>)}
+          </ul>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link href={quote} className={cn(actionButton, "gap-2 px-7")}>Teklif Alın <ArrowRight className="size-4" aria-hidden /></Link>
+            <a href={waUrlOf(company)} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center justify-center rounded-xl border-2 border-navy/20 bg-white px-6 text-sm font-bold text-navy hover:bg-navy/5">WhatsApp&apos;tan Yazın</a>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

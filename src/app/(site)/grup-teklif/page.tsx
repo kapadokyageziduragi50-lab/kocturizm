@@ -13,13 +13,14 @@ export const metadata: Metadata = {
 
 const perks = ["Grubunuza uygun tur seçenekleri", "Esnek tarih ve rota planlaması", "Otobüs / minibüs kiralama ve transfer", "Tercihlerinize özel fiyat teklifi"];
 
-export default function GroupQuotePage() {
+export default async function GroupQuotePage({ searchParams }: PageProps<"/grup-teklif">) {
+  const tur = (await searchParams).tur;
   const company = getCompany();
   return (
     <>
       <PageHero title="Grubunuz için teklif isteyin" crumb="Grup Teklifi" description="Seyahat planınızla ilgili bilgileri girin, size uygun seçenekleri birlikte değerlendirelim." />
       <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 lg:grid-cols-[1fr_360px]">
-        <GroupQuoteForm />
+        <GroupQuoteForm defaultType={tur === "okul" ? "Okul turu" : undefined} />
         <aside className="relative overflow-hidden rounded-3xl bg-gradient-to-b from-navy to-navy-light p-7 text-white shadow-sm lg:self-start">
           <span className="inline-flex size-14 items-center justify-center rounded-2xl bg-white/10"><Compass className="size-7" aria-hidden /></span>
           <p className="mt-6 text-xs font-bold uppercase tracking-wider text-sky-200">Niğkoç Taşımacılık Grup Seyahatleri</p>
