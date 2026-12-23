@@ -115,6 +115,27 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
               </div>
             </section>
   )) : null;
+  const boardingBox = timedPoints.length > 0 && (
+            <section id="hareket-noktalari" aria-labelledby="hareket-b" className="scroll-mt-44">
+              <h2 id="hareket-b" className={h2}>{tour.boardingTitle ?? "Tur Hareket Noktaları"}</h2>
+              <div className="overflow-hidden rounded-2xl border border-navy/15 bg-gradient-to-br from-navy to-navy/90 p-5 text-white shadow-md sm:p-6">
+                {!tour.hideBoardingIntro && <p className="mb-4 flex items-center gap-2 text-sm text-white/80"><Bus className="size-4" aria-hidden /> Aracımız aşağıdaki nokta ve saatlerde sizleri bekleyecektir.</p>}
+                <ol className="grid gap-3 sm:grid-cols-2">
+                  {timedPoints.map((p, i) => (
+                    <li key={p.place} className="flex items-center gap-4 rounded-xl bg-white/10 p-4 ring-1 ring-white/15">
+                      <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white text-sm font-extrabold text-navy">{i + 1}</span>
+                      <div className="min-w-0">
+                        <p className="flex items-center gap-1.5 text-2xl font-extrabold leading-none tabular-nums"><Clock className="size-5 text-white/70" aria-hidden />{p.time}</p>
+                        <p className="mt-1.5 flex items-center gap-1.5 text-sm font-semibold text-white/90"><MapPin className="size-4 shrink-0" aria-hidden />{p.place}</p>
+                        {tour.boardingLinks?.[p.place] && <a href={tour.boardingLinks[p.place]} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-white px-3 text-xs font-bold text-navy hover:bg-white/90">Konumu aç <ExternalLink className="size-3.5" aria-hidden /><span className="sr-only"> (yeni sekmede haritada açılır)</span></a>}
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+                {tour.boardingNote && <p className="mt-4 flex items-start gap-2 rounded-xl bg-amber-400 px-4 py-3 text-sm font-bold text-amber-950"><AlertTriangle className="mt-0.5 size-4 shrink-0" aria-hidden />{tour.boardingNote}</p>}
+              </div>
+            </section>
+          );
   const highlightsBox = (tour.highlights.length > 0 && <section id="one-cikanlar" aria-labelledby="one-cikanlar-b" className="scroll-mt-44">
             <h2 id="one-cikanlar-b" className={h2}>{tour.highlightsTitle ?? "Tur Öne Çıkanlar"}</h2>
             <ul className="grid gap-2 sm:grid-cols-2">
@@ -151,27 +172,7 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
           {!tour.highlightsAfterProgram && highlightsBox}
 
           {!tour.importantNoticeAfterDates && noticeBox}
-          {timedPoints.length > 0 && (
-            <section id="hareket-noktalari" aria-labelledby="hareket-b" className="scroll-mt-44">
-              <h2 id="hareket-b" className={h2}>{tour.boardingTitle ?? "Tur Hareket Noktaları"}</h2>
-              <div className="overflow-hidden rounded-2xl border border-navy/15 bg-gradient-to-br from-navy to-navy/90 p-5 text-white shadow-md sm:p-6">
-                {!tour.hideBoardingIntro && <p className="mb-4 flex items-center gap-2 text-sm text-white/80"><Bus className="size-4" aria-hidden /> Aracımız aşağıdaki nokta ve saatlerde sizleri bekleyecektir.</p>}
-                <ol className="grid gap-3 sm:grid-cols-2">
-                  {timedPoints.map((p, i) => (
-                    <li key={p.place} className="flex items-center gap-4 rounded-xl bg-white/10 p-4 ring-1 ring-white/15">
-                      <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white text-sm font-extrabold text-navy">{i + 1}</span>
-                      <div className="min-w-0">
-                        <p className="flex items-center gap-1.5 text-2xl font-extrabold leading-none tabular-nums"><Clock className="size-5 text-white/70" aria-hidden />{p.time}</p>
-                        <p className="mt-1.5 flex items-center gap-1.5 text-sm font-semibold text-white/90"><MapPin className="size-4 shrink-0" aria-hidden />{p.place}</p>
-                        {tour.boardingLinks?.[p.place] && <a href={tour.boardingLinks[p.place]} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-white px-3 text-xs font-bold text-navy hover:bg-white/90">Konumu aç <ExternalLink className="size-3.5" aria-hidden /><span className="sr-only"> (yeni sekmede haritada açılır)</span></a>}
-                      </div>
-                    </li>
-                  ))}
-                </ol>
-                {tour.boardingNote && <p className="mt-4 flex items-start gap-2 rounded-xl bg-amber-400 px-4 py-3 text-sm font-bold text-amber-950"><AlertTriangle className="mt-0.5 size-4 shrink-0" aria-hidden />{tour.boardingNote}</p>}
-              </div>
-            </section>
-          )}
+          {!tour.boardingAfterProgram && boardingBox}
 
           <section id="program" aria-labelledby="program-b" className="scroll-mt-44">
             <h2 id="program-b" className={h2}>{tour.programTitle ?? "Gün Gün Tur Programı"}</h2>
@@ -209,6 +210,7 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
           </section>
 
           {tour.highlightsAfterProgram && highlightsBox}
+          {tour.boardingAfterProgram && boardingBox}
           {tour.extraPackage && <ExtraPackage pkg={tour.extraPackage} />}
           {!rental && <SendProgram slug={tour.slug} />}
 

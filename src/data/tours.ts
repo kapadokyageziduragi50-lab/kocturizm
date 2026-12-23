@@ -104,6 +104,8 @@ export interface Tour {
   hideFaq?: boolean;
   /** Fiyat "başlayan fiyatlarla" (en düşük kişi başı fiyat) olarak gösterilir. */
   priceFrom?: boolean;
+  /** Hareket / buluşma noktası kutusu programın başında değil, programdan sonra gösterilir. */
+  boardingAfterProgram?: boolean;
   /** Turun ayrıca listelendiği ek kategoriler (örn. yurt dışı turun Karadeniz/yurt içi listesinde de görünmesi) */
   extraCategories?: CategoryId[];
   /** Tur programının sonunda mavi kutuda gösterilen kısa not (örn. dönüş saati) */

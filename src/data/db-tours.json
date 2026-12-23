@@ -1619,6 +1619,7 @@
     "hideContract": true,
     "hideFaq": true,
     "priceEur": 750,
-    "priceFrom": true
+    "priceFrom": true,
+    "boardingAfterProgram": true
   }
 ]
