@@ -12,6 +12,7 @@ import { clearFailures, endUserSession, getUser, hashPassword, isBlocked, newSal
 import { looksLikeBot } from "./spam";
 import { normalizePhoneTR } from "./validate";
 import { createReservationCore, fail, clean, type Fail, type ReservationInput } from "./reservation-core";
+import { SCHOOL_SIZES } from "./school-sizes";
 
 const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const ip = async () => clientIpFrom((await headers()).get("x-forwarded-for"));
@@ -54,8 +55,6 @@ export async function sendGroupRequest(input: { name: string; phone: string; ema
   after(() => notifyAdmin("Yeni grup teklif talebi", `${name} (${phone}, ${email})\n\n${body}`));
   return { ok: true };
 }
-
-const SCHOOL_SIZES = ["20-40 öğrenci", "41-80 öğrenci", "81-150 öğrenci", "150'den fazla öğrenci"];
 
 /** Okul turları sayfasındaki hızlı form: yalnızca telefon ve öğrenci sayısı; mesajlara "OKUL TURU HIZLI TALEP" olarak düşer, müşteri aranır. */
 export async function sendSchoolQuickRequest(input: { phone: string; size: string; hp?: string; ms?: number }): Promise<{ ok: true } | Fail> {
