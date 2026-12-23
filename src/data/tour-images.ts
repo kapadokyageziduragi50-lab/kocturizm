@@ -144,6 +144,7 @@ const bySlug: Record<string, Photo[]> = {
     p("k16-kokpit", "Mercedes-Benz Sprinter şoför kabini: direksiyon ve gösterge paneli"),
   ],
   "kiralama-29-kisilik-midibus": [
+    p("k29-kapak", "Niğkoç Turizm logolu Isuzu Novolux 29 kişilik midibüs, tam önden görünüm"),
     p("k29b-yan", "Isuzu Novolux 29 kişilik midibüs, önden ve yandan görünüm"),
     p("k29b-on", "Isuzu Novolux midibüs, önden görünüm"),
   ],
