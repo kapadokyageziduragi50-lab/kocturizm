@@ -12,8 +12,21 @@ const arrow = "size-4 text-slate-400 transition group-hover:translate-x-0.5 grou
 export function MoreForYou() {
   const whatsappUrl = waUrlOf(getCompany());
   return (
-    <section aria-labelledby="daha-fazla" className="border-y bg-slate-50 py-14 text-slate-800">
-      <div className="mx-auto max-w-4xl px-4 text-center">
+    <section aria-labelledby="daha-fazla" className="relative overflow-hidden border-y bg-slate-50 py-14 text-slate-800">
+      <div className="pointer-events-none absolute inset-0" aria-hidden>
+        <div className="absolute -left-24 -top-28 size-80 rounded-full bg-sky-300/20 blur-3xl" />
+        <div className="absolute -right-24 -bottom-32 size-96 rounded-full bg-navy/[0.06] blur-2xl" />
+        <div className="absolute -left-16 top-1/2 size-64 -translate-y-1/2 rounded-full border border-navy/10" />
+        <div className="absolute -left-4 top-1/2 size-40 -translate-y-1/2 rounded-full border border-navy/10" />
+        <div className="absolute -right-20 -top-24 size-72 rounded-full border border-navy/10" />
+        <div className="absolute -right-6 -top-10 size-44 rounded-full border border-navy/10" />
+        <div className="absolute -bottom-12 left-[12%] size-36 rotate-12 rounded-3xl bg-navy/[0.04]" />
+        <div className="absolute right-[10%] top-1/3 size-24 -rotate-12 rounded-2xl bg-sky-400/10" />
+        <svg className="absolute inset-0 size-full text-navy/15" preserveAspectRatio="none" viewBox="0 0 1000 300" fill="none">
+          <path d="M-20 270 C 200 180, 380 300, 560 240 S 860 120, 1020 190" stroke="currentColor" strokeWidth="2" strokeDasharray="7 9" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+        </svg>
+      </div>
+      <div className="relative mx-auto max-w-4xl px-4 text-center">
         <h2 id="daha-fazla" className="text-2xl font-extrabold text-navy sm:text-3xl">Farklı İhtiyaçlar İçin Daha Fazlası</h2>
         <p className="mt-4 text-slate-700">Niğkoç Turizm ile hayalinizdeki rotalara güvenle yolculuk yapın! Deneyimli ve profesyonel kokartlı turist rehberlerimiz eşliğinde Türkiye&rsquo;nin eşsiz güzelliklerini keşfedin. Kültür, doğa ve deniz tutkunlarına özel olarak hazırlanan zengin tur programlarımız arasından rotanızı seçin, keşfetmenin keyfini yaşayın.</p>
         <details className="group mt-3">
@@ -26,7 +39,7 @@ export function MoreForYou() {
           </div>
         </details>
       </div>
-      <ul className="mx-auto mt-8 flex max-w-4xl flex-wrap justify-center gap-3 px-4 sm:gap-4">
+      <ul className="relative mx-auto mt-8 flex max-w-4xl flex-wrap justify-center gap-3 px-4 sm:gap-4">
         <li><Link href="/grup-teklif" className={pill}><span className={chip}><Users className="size-5" aria-hidden /></span>Grup Teklifi<ArrowRight className={arrow} aria-hidden /></Link></li>
         <li><Link href="/okul-turlari" className={pill}><span className={chip}><GraduationCap className="size-5" aria-hidden /></span>Okul Turları<ArrowRight className={arrow} aria-hidden /></Link></li>
         <li><a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className={cn(pill, "hover:border-emerald-600 hover:bg-emerald-600")}><span className={cn(chip, "bg-emerald-50 text-emerald-600")}><WhatsAppIcon variant="mono" className="size-5" /></span>WhatsApp<ArrowRight className={arrow} aria-hidden /></a></li>
