@@ -1,8 +1,8 @@
 import type { CategoryId } from "./tours";
 
-export interface Photo { src: string; alt: string; /** Kesilmeden, kenar boşluğuyla küçük gösterilir (kesik/beyaz zeminli araç görselleri). */ contain?: boolean }
+export interface Photo { src: string; alt: string; /** Liste kartında kapak olarak gösterilecek (daha uzaktan çekilmiş) görsel yolu; yoksa src. */ card?: string; /** Kesilmeden, kenar boşluğuyla küçük gösterilir (kesik/beyaz zeminli araç görselleri). */ contain?: boolean }
 
-const p = (name: string, alt: string, contain = false): Photo => ({ src: `/img/photos/${name}.webp`, alt, ...(contain ? { contain } : {}) });
+const p = (name: string, alt: string, contain = false, card?: string): Photo => ({ src: `/img/photos/${name}.webp`, alt, ...(contain ? { contain } : {}), ...(card ? { card: `/img/photos/${card}.webp` } : {}) });
 
 export const photos = {
   mardin: p("mardin", "Gün batimında Mardin'in taş evleri, kubbeler ve minareler"),
@@ -148,10 +148,11 @@ const bySlug: Record<string, Photo[]> = {
     p("k29b-on", "Isuzu Novolux midibüs, önden görünüm"),
   ],
   "kiralama-46-kisilik-luks-otobus": [
-    p("k46-v4-kapak", "Niğkoç Turizm logolu Mercedes-Benz Travego 46+1 lüks otobüs, tam önden görünüm"),
-    p("k46-v2-yan", "Mercedes-Benz Travego 46+1 lüks otobüs, önden ve yandan görünüm"),
-    p("k46-v2-koltuk", "Otobüs içi: kırmızı-siyah deri koltuklar, perdeler ve kol dayama"),
-    p("k46-v2-kokpit", "Otobüs şoför kabini: direksiyon, ekranlar ve geri görüş kamerası"),
+    p("k46-v5-1", "Niğkoç Turizm logolu Mercedes-Benz Travego 46+1 lüks otobüs, tam önden görünüm", false, "k46-v4-kapak"),
+    p("k46-v5-2", "Niğkoç Turizm logolu Mercedes-Benz Travego otobüs, önden ve soldan görünüm"),
+    p("k46-v5-3", "Niğkoç Turizm logolu Mercedes-Benz Travego otobüs, önden ve sağdan görünüm"),
+    p("k46-v5-4", "Otobüs şoför kabini: direksiyon, ekranlar ve geri görüş kamerası"),
+    p("k46-v5-5", "Otobüs içi: kırmızı-siyah deri koltuklar, perdeler ve kol dayama"),
   ],
 };
 

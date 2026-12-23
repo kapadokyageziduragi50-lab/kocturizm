@@ -38,10 +38,9 @@ export function Gallery({ tour }: { tour: Tour }) {
     if (!el || !b || !scrollable) return;
     if (b.offsetLeft < el.scrollLeft || b.offsetLeft + b.offsetWidth > el.scrollLeft + el.clientWidth) el.scrollTo({ left: b.offsetLeft - (el.clientWidth - b.offsetWidth) / 2, behavior: "smooth" });
   }, [i, scrollable]);
-  // Birden çok gerçek fotoğraf varsa otomatik kayar (fareyle/dokunuşla durur; hareket azaltma tercihine uyar).
+  // Birden çok gerçek fotoğraf varsa otomatik kayar (fareyle/dokunuşla durur; "hareketi azalt" açıkken kayma efekti olmadan değişir).
   useEffect(() => {
     if (!real || !many || paused) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const t = setInterval(() => setI((n) => (n + 1) % slides.length), 4000);
     return () => clearInterval(t);
   }, [real, many, paused, slides.length]);
@@ -51,8 +50,14 @@ export function Gallery({ tour }: { tour: Tour }) {
         onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}
         onTouchStart={(e) => { touchX.current = e.touches[0].clientX; }}
         onTouchEnd={(e) => { if (touchX.current == null) return; const dx = e.changedTouches[0].clientX - touchX.current; touchX.current = null; if (Math.abs(dx) > 40) go(i + (dx < 0 ? 1 : -1)); }}>
-        {cur.contain && <Image src={cur.src} alt="" aria-hidden fill sizes="30vw" className="scale-110 object-cover blur-2xl" />}
-        <Image src={cur.src} alt={cur.alt} fill priority unoptimized={!real} sizes="(min-width:1024px) 60vw, 100vw" className={cur.contain ? "object-contain p-6 sm:p-12" : "object-cover"} style={{ objectPosition: cur.pos }} />
+        <div className="flex h-full transition-transform duration-500 ease-out motion-reduce:transition-none" style={{ transform: `translateX(-${i * 100}%)` }}>
+          {slides.map((s, idx) => (
+            <div key={idx} className="relative h-full w-full shrink-0" aria-hidden={idx !== i}>
+              {s.contain && <Image src={s.src} alt="" aria-hidden fill sizes="30vw" className="scale-110 object-cover blur-2xl" />}
+              <Image src={s.src} alt={idx === i ? s.alt : ""} fill priority={idx === 0} loading={real || idx === 0 ? "eager" : undefined} unoptimized={!real} sizes="(min-width:1024px) 60vw, 100vw" className={s.contain ? "object-contain p-6 sm:p-12" : "object-cover"} style={{ objectPosition: s.pos }} />
+            </div>
+          ))}
+        </div>
         {!real && <p className="absolute bottom-3 left-3 rounded-full bg-black/55 px-3 py-1 text-xs font-medium text-white">{cur.caption} · örnek görsel</p>}
         {many && (
           <>

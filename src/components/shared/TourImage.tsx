@@ -26,7 +26,7 @@ export function TourImage({ category, label, slug, uploaded, className, sizes = 
   if (photo)
     return (
       <div className={cn("relative overflow-hidden bg-slate-200", className)}>
-        <Image src={photo.src} alt={photo.alt} fill sizes={sizes} priority={priority} className="object-cover" />
+        <Image src={photo.card ?? photo.src} alt={photo.alt} fill sizes={sizes} priority={priority} className="object-cover" />
       </div>
     );
   const { grad, Icon } = art[category];
