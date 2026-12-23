@@ -89,7 +89,7 @@ export function Footer() {
             </div>
           )}
           <TursabBadge dark />
-          <Image src="/img/mascot-nigkoc.webp" alt="Niğkoç maskotu: mavi şapkalı, güneş gözlüklü, el sallayan turuncu karakter" width={560} height={578} className="mx-auto mt-6 h-auto w-40 drop-shadow-xl lg:ml-6 lg:w-44" />
+          <Image src="/img/mascot-nigkoc.webp" alt="Niğkoç maskotu: mavi şapkalı, güneş gözlüklü, el sallayan turuncu karakter" width={560} height={578} className="mx-auto mt-6 h-auto w-52 drop-shadow-xl lg:ml-0 lg:w-60" />
         </div>
       </div>
 
