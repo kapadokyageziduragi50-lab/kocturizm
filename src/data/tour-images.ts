@@ -41,12 +41,12 @@ const bySlug: Record<string, Photo[]> = {
     p("sharm-ramazan-kapak", "Kızıldeniz’de turuncu mercan balıkları ve renkli resifler arasında dalış yapan iki dalgıç"),
   ],
   "cukurova-cikisli-vizesiz-balkan-turu": [
-    p("balkanlar-mostar", "Gün batımında Mostar Köprüsü, Neretva Nehri ve taş evler, Bosna-Hersek"),
-    { ...p("balkan-ohrid", "Ohrid Gölü kıyısında yamaca kurulu eski şehir evleri, Kuzey Makedonya"), credit: { author: "fabulousfabs", license: "CC BY 2.0", url: "https://commons.wikimedia.org/wiki/File:Lake_Ohrid_(14691988660).jpg" } },
+    p("balkan-mostar-kapak", "Akşam ışıklarında Mostar Köprüsü, Neretva Nehri ve taş evler, Bosna-Hersek"),
+    p("balkan-ohrid-kapak", "Gün batımında Ohrid Gölü kıyısında Aziz Yuhanna Kilisesi ve eski şehir evleri, Kuzey Makedonya"),
+    p("balkan-belgrad-kapak", "Akşam Belgrad: Tuna kıyısı, Zafer Anıtı ve Belgrad Kalesi surları, Sırbistan"),
     { ...p("balkan-uskup", "Üsküp’te Vardar Nehri üzerindeki Taş Köprü ve Arkeoloji Müzesi, Kuzey Makedonya"), credit: { author: "Antonija Stojcevska", license: "CC BY-SA 3.0", url: "https://commons.wikimedia.org/wiki/File:Kameni_Most.JPG" } },
     { ...p("balkan-matka", "Matka Kanyonu’nda göl kıyısındaki manastır ve sarp kayalıklar, Kuzey Makedonya"), credit: { author: "Ilievski Vladimir", license: "CC BY-SA 3.0", url: "https://commons.wikimedia.org/wiki/File:Crkva_Sveti_Andrea_so_del_od_Kanjonot_Matka.jpg" } },
     { ...p("balkan-prizren", "Prizren’de Taş Köprü ve Sinan Paşa Camii, Kosova"), credit: { author: "ShkelzenRexha", license: "CC BY-SA 3.0", url: "https://commons.wikimedia.org/wiki/File:37_Prizreni_-_Xhamia_e_Sinan_Pash%C3%ABs_-_The_Sinan_Pasha_Moscue.JPG" } },
-    { ...p("balkan-belgrad", "Belgrad Kalesi surları ve Zafer Anıtı, Sırbistan"), credit: { author: "Dekanski", license: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:2014-04-06_17-13-25_Kalemegdan.jpg" } },
     { ...p("balkan-saraybosna", "Saraybosna Başçarşı meydanı ve ahşap Sebil, Bosna-Hersek"), credit: { author: "Daniel Wabyick from San Francisco", license: "CC BY 2.0", url: "https://commons.wikimedia.org/wiki/File:Day_in_Sarajevo.jpg" } },
   ],
   "nigde-cikisli-ankara-turu": [
