@@ -59,10 +59,10 @@ export default function SchoolToursPage() {
           <p className="mt-1 text-center text-sm text-slate-500">Talebinizden gezi gününe kadar birlikte ilerliyoruz.</p>
           <ol className="mt-8 grid grid-cols-2 gap-y-8 sm:grid-cols-3 lg:grid-cols-5">
             {steps.map(({ Icon, title }, i) => (
-              <li key={title} className="flex flex-col items-center gap-3 text-center">
-                <span className="relative inline-flex size-20 items-center justify-center rounded-full border-2 border-dashed border-slate-300 bg-white text-navy">
-                  <Icon className="size-7" aria-hidden />
-                  <span className="absolute -bottom-1 -right-1 inline-flex size-7 items-center justify-center rounded-full bg-navy text-xs font-extrabold text-white ring-2 ring-white" aria-hidden>{i + 1}</span>
+              <li key={title} className="group flex flex-col items-center gap-3 text-center">
+                <span className="relative inline-flex size-20 items-center justify-center rounded-full border-2 border-dashed border-slate-300 bg-white text-navy transition duration-300 group-hover:border-navy group-hover:shadow-lg motion-safe:group-hover:-translate-y-2">
+                  <Icon className="size-7 transition duration-300 motion-safe:group-hover:scale-125 motion-safe:group-hover:-rotate-12" aria-hidden />
+                  <span className="absolute -bottom-1 -right-1 inline-flex size-7 items-center justify-center rounded-full bg-navy text-xs font-extrabold text-white ring-2 ring-white transition duration-300 motion-safe:group-hover:scale-110" aria-hidden>{i + 1}</span>
                 </span>
                 <span className="max-w-[9rem] text-sm font-bold text-navy"><span className="sr-only">{i + 1}. adım: </span>{title}</span>
               </li>
