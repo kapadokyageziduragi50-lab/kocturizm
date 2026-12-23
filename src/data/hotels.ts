@@ -22,7 +22,8 @@ export interface Hotel {
   types?: Exclude<HotelTypeId, "deluxe">[];
   /** Ek açıklama (ör. işletme adı değişikliği). */
   note?: string;
-  photo?: { src: string; alt: string; credit: PhotoCredit };
+  /** `place`: fotoğraf otelin kendisi değil, bulunduğu yerdir; kartta açıkça yazılır. */
+  photo?: { src: string; alt: string; place?: string; credit?: PhotoCredit };
   sample?: boolean;
 }
 
