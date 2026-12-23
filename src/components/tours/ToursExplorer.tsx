@@ -40,7 +40,7 @@ const countryOf = (t: Tour) => t.country || t.region;
 const csv = (v?: string) => (v ? v.split(",").slice(0, 12) : []);
 
 /** "Çıkış şehri" filtresinde yalnızca acentenin hizmet verdiği çıkış şehirleri listelenir. */
-const EXIT_CITIES = ["Kayseri", "Nevşehir", "Niğde"];
+const EXIT_CITIES = ["Niğde", "Nevşehir", "Kayseri"];
 
 export function ToursExplorer({ tours, initial, eurRate, heading, headingIcon, whatsappUrl }: { tours: Tour[]; initial: Initial; eurRate?: number; heading?: string; headingIcon?: React.ReactNode; whatsappUrl: string }) {
   const foreign = initial.grup === "yurtdisi";
