@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, BookOpen, Check, Bus, CalendarCheck, FileText, Map, MessageSquare, ShieldCheck, Smile, Users } from "lucide-react";
+import { ArrowRight, BookOpen, Check, Bus, CalendarCheck, Map, MessageSquare, Phone, ShieldCheck, Smile, Users } from "lucide-react";
 import { actionButton } from "@/components/shared/styles";
 import { SchoolQuickForm } from "@/components/shared/SchoolQuickForm";
 import { getCompany, waUrlOf } from "@/lib/site-settings";
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 const chips = [{ Icon: ShieldCheck, label: "Güvenli Seyahat" }, { Icon: BookOpen, label: "Eğitici İçerik" }, { Icon: Users, label: "Rehberlik Hizmeti" }];
 const steps = [
   { Icon: MessageSquare, title: "Talebinizi İletin" },
-  { Icon: FileText, title: "Size Özel Planlama" },
+  { Icon: Phone, title: "Sizinle İletişime Geçiyoruz" },
   { Icon: CalendarCheck, title: "Onay ve Rezervasyon" },
   { Icon: Bus, title: "Yola Çıkıyoruz" },
   { Icon: Smile, title: "Anılar Biriktirin" },
