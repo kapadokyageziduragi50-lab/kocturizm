@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, BookOpen, Bus, CalendarCheck, FileText, Map, MessageSquare, ShieldCheck, Smile, Users } from "lucide-react";
+import { ArrowRight, BookOpen, Check, Bus, CalendarCheck, FileText, Map, MessageSquare, ShieldCheck, Smile, Users } from "lucide-react";
 import { actionButton } from "@/components/shared/styles";
+import { SchoolQuickForm } from "@/components/shared/SchoolQuickForm";
 import { getCompany, waUrlOf } from "@/lib/site-settings";
 import { cn } from "@/lib/utils";
 
@@ -84,6 +85,23 @@ export default function SchoolToursPage() {
           <div className="mt-6 flex flex-wrap gap-3">
             <Link href={quote} className={cn(actionButton, "gap-2 px-7")}>Teklif Alın <ArrowRight className="size-4" aria-hidden /></Link>
             <a href={waUrlOf(company)} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center justify-center rounded-xl border-2 border-navy/20 bg-white px-6 text-sm font-bold text-navy hover:bg-navy/5">WhatsApp&apos;tan Yazın</a>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="ozel-b" className="mx-auto max-w-7xl px-4 pb-14">
+        <div className="grid overflow-hidden rounded-3xl border bg-slate-50 lg:grid-cols-[1.2fr_1fr]">
+          <div className="p-6 sm:p-10">
+            <p className="text-xs font-extrabold uppercase tracking-wider text-sky-700">Okulunuza özel</p>
+            <h2 id="ozel-b" className="mt-2 text-2xl font-extrabold text-navy sm:text-3xl">Okulunuz için özel bir gezi planlayalım!</h2>
+            <p className="mt-2 text-sm text-slate-600">Bize ulaşın, size en uygun turu birlikte oluşturalım.</p>
+            <div className="mt-6"><SchoolQuickForm /></div>
+            <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-xs font-bold text-slate-700">
+              {["Ücretsiz Teklif", "Esnek Planlama", "Güvenli Seyahat"].map((t) => <li key={t} className="flex items-center gap-1.5"><Check className="size-4 text-emerald-600" aria-hidden />{t}</li>)}
+            </ul>
+          </div>
+          <div className="relative min-h-56 lg:min-h-0">
+            <Image src="/img/photos/k46-v5-1.webp" alt="Niğkoç Turizm logolu Mercedes-Benz Travego 46+1 lüks otobüs, tam önden görünüm" fill sizes="(min-width:1024px) 40vw, 100vw" className="object-cover" />
           </div>
         </div>
       </section>

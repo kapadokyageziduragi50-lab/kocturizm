@@ -55,6 +55,21 @@ export async function sendGroupRequest(input: { name: string; phone: string; ema
   return { ok: true };
 }
 
+const SCHOOL_SIZES = ["20-40 öğrenci", "41-80 öğrenci", "81-150 öğrenci", "150'den fazla öğrenci"];
+
+/** Okul turları sayfasındaki hızlı form: yalnızca telefon ve öğrenci sayısı; mesajlara "OKUL TURU HIZLI TALEP" olarak düşer, müşteri aranır. */
+export async function sendSchoolQuickRequest(input: { phone: string; size: string; hp?: string; ms?: number }): Promise<{ ok: true } | Fail> {
+  if (looksLikeBot(input.hp, input.ms)) return { ok: true };
+  const phone = clean(input.phone, 20), digits = phone.replace(/\D/g, "");
+  if (digits.length < 10 || digits.length > 13) return fail("Lütfen geçerli bir telefon numarası girin.");
+  const size = SCHOOL_SIZES.includes(input.size) ? input.size : "";
+  if (!rateLimit(`msg:${digits}`, 3, 15 * 60_000)) return fail("Çok fazla talep gönderdiniz, lütfen daha sonra tekrar deneyin.");
+  const body = ["OKUL TURU HIZLI TALEP (yalnızca telefon bırakıldı, aranmak istiyor)", size && `Öğrenci sayısı: ${size}`].filter(Boolean).join("\n");
+  run("INSERT INTO messages (name, phone, email, body) VALUES (?,?,?,?)", "Okul turu hızlı talep", phone, "belirtilmedi", body);
+  after(() => notifyAdmin("Yeni okul turu hızlı talebi", `Telefon: ${phone}\n\n${body}`));
+  return { ok: true };
+}
+
 export async function subscribe(emailRaw: string, hp?: string, ms?: number): Promise<{ ok: true } | Fail> {
   if (looksLikeBot(hp, ms)) return { ok: true };
   const email = clean(emailRaw, 120).toLowerCase();
