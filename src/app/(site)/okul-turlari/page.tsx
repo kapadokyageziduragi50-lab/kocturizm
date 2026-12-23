@@ -68,7 +68,10 @@ export default function SchoolToursPage() {
               </li>
             ))}
           </ol>
-          <p className="mx-auto mt-8 flex max-w-xl items-center justify-center gap-2.5 rounded-xl bg-white px-4 py-3 text-center text-sm font-bold text-navy ring-1 ring-slate-200"><BadgeCheck className="size-5 shrink-0 text-emerald-600" aria-hidden />MEB yönetmeliğine uygun araç filosu ve evraklar</p>
+          <div className="mx-auto mt-10 flex max-w-2xl items-center gap-4 rounded-2xl bg-gradient-to-r from-navy to-navy-light p-4 text-white shadow-md sm:p-5">
+            <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-white text-emerald-600 shadow-inner"><BadgeCheck className="size-7" aria-hidden /></span>
+            <div><p className="text-xs font-bold uppercase tracking-wider text-sky-200">Güvenli ve yönetmeliğe uygun</p><p className="mt-0.5 text-base font-extrabold leading-snug sm:text-lg">MEB yönetmeliğine uygun araç filosu ve evraklar</p></div>
+          </div>
         </div>
       </section>
 
