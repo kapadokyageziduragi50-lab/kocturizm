@@ -22,7 +22,7 @@ const steps = [
   { Icon: Smile, title: "Anılar Biriktirin" },
 ];
 const minibusPeek = [
-  { src: "/img/photos/okul-minibus-ic.webp", label: "İç görünüm", alt: "Mercedes-Benz Sprinter VIP minibüsün lacivert-krem deri koltuklu, led aydınlatmalı iç mekânı" },
+  { src: "/img/photos/okul-minibus-ic-2.webp", label: "İç görünüm", alt: "Mercedes-Benz Sprinter VIP minibüsün turuncu deri koltuklu, ahşap masalı, led aydınlatmalı iç mekânı" },
   { src: "/img/photos/okul-minibus-dis.webp", label: "Dış görünüm", alt: "Niğkoç logolu siyah Mercedes-Benz Sprinter VIP minibüs, yandan ve önden görünüm" },
 ];
 
