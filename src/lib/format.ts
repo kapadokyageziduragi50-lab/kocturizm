@@ -32,3 +32,7 @@ export const durationLabel = (nights: number, days: number, text?: string) =>
 
 /** Bugünden verilen ISO tarihe kalan gün (geçmişse negatif). */
 export const daysUntil = (iso: string) => Math.ceil((new Date(iso).getTime() - Date.now()) / 86_400_000);
+
+/** "30.12.2026": gün.ay.yıl (liste kartlarındaki "sonraki hareket" için). */
+export const formatNumericDate = (iso: string) =>
+  new Intl.DateTimeFormat("tr-TR", { day: "2-digit", month: "2-digit", year: "numeric", timeZone: "UTC" }).format(new Date(iso.slice(0, 10) + "T00:00:00Z"));

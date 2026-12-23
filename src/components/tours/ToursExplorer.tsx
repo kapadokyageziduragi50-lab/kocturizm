@@ -8,6 +8,7 @@ import { continentOf, geoRegionOf } from "@/lib/geo";
 import { hasPrice } from "@/lib/format";
 import { TourCard } from "./TourCard";
 import { CompactTourCard } from "./CompactTourCard";
+import { TourRowCard } from "./TourRowCard";
 import { DualRange } from "./DualRange";
 import { FilterCheck, FilterSection } from "@/components/shared/FilterControls";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
@@ -57,7 +58,7 @@ export function ToursExplorer({ tours, initial, eurRate, heading, headingIcon, w
   const [city, setCity] = useState(cities.includes(initial.sehir ?? "") ? initial.sehir! : "");
   const [durs, setDurs] = useState<Duration[]>(csv(initial.sure).filter((d): d is Duration => durations.some((x) => x.id === d)));
   const [sort, setSort] = useState<Sort>(sorts.some(([s]) => s === initial.sirala) ? (initial.sirala as Sort) : "onerilen");
-  const [view, setView] = useState<"grid" | "list">("grid");
+  const [view, setView] = useState<"grid" | "list">(initial.grup === "yurtici" ? "list" : "grid");
   const [allCountries, setAllCountries] = useState(false);
   const [open, setOpen] = useState(false);
   const people = Number(initial.kisi) || 0;
@@ -190,7 +191,7 @@ export function ToursExplorer({ tours, initial, eurRate, heading, headingIcon, w
         {list.length ? (
           <>
             <div className={cn("grid gap-5", view === "grid" ? "sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4" : "sm:grid-cols-1")}>
-              {list.slice((cur - 1) * PAGE, cur * PAGE).map((t) => view === "grid" ? <CompactTourCard key={t.slug} tour={t} popular={t.slug === popularSlug && !t.badge} compare eurRate={foreign ? eurRate : undefined} /> : <TourCard key={t.slug} tour={t} layout="list" />)}
+              {list.slice((cur - 1) * PAGE, cur * PAGE).map((t) => view === "grid" ? <CompactTourCard key={t.slug} tour={t} popular={t.slug === popularSlug && !t.badge} compare eurRate={foreign ? eurRate : undefined} /> : (group === "yurtici" ? <TourRowCard key={t.slug} tour={t} popular={t.slug === popularSlug && !t.badge} compare /> : <TourCard key={t.slug} tour={t} layout="list" />))}
             </div>
             {pages > 1 && (
               <nav aria-label="Sayfalar" className="mt-8 flex flex-wrap items-center justify-center gap-2">
