@@ -94,6 +94,11 @@ export function Footer() {
         </div>
       </div>
 
+      <div className="mx-auto max-w-7xl px-4" aria-hidden>
+        <div className="flex h-[3px] overflow-hidden rounded-full">
+          <span className="w-[22%] bg-orange-300" /><span className="w-[26%] bg-orange-600" /><span className="flex-1 bg-action" />
+        </div>
+      </div>
       <div className="relative bg-black/25">
         <div className="mx-auto max-w-7xl px-4 py-5 text-center sm:text-left">
           <p className="text-xs text-white/70">© {Math.max(2027, new Date().getFullYear())} Niğkoç Turizm Seyahat Acentası Ltd. Şti. Tüm hakları saklıdır.</p>
