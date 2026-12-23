@@ -186,6 +186,9 @@ export const groupPhotos: Partial<Record<string, Photo>> = {
 
 export const heroPhoto = photos.kapadokya;
 
+/** Otellerimiz sayfasının üst alanı. */
+export const hotelsHeroPhoto: Photo = { ...p("oteller-plaj", "Kumsalda yan yana iki şezlong, palmiyeler ve turkuaz deniz"), position: "center 74%", half: true };
+
 /** Otellerimiz sayfası bölge görselleri. */
 export const hotelPhotos: Record<string, Photo> = {
   alanya: p("alanya-kleopatra", "Alanya Kalesi surlarından Kleopatra Plajı, turkuaz deniz ve sahil boyunca uzanan oteller"),

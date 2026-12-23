@@ -7,7 +7,7 @@ import { HotelTypeCircles } from "@/components/hotels/HotelTypeCircles";
 import { PageHero } from "@/components/shared/PageHero";
 import { hotelRegionLabel, hotelRegionMenu } from "@/data/hotel-regions";
 import { getHotelRegion } from "@/data/hotels";
-import { hotelPhotos } from "@/data/tour-images";
+import { hotelPhotos, hotelsHeroPhoto } from "@/data/tour-images";
 import { cn } from "@/lib/utils";
 import { getSiteInfo } from "@/lib/site-settings";
 
@@ -21,7 +21,7 @@ export default function HotelsPage() {
   const credits = hotelRegionMenu.flatMap((m) => { const c = getHotelRegion(m.id)?.photoCredit; return c ? [{ ...c, name: m.name }] : []; });
   return (
     <>
-      <PageHero title="Otellerimiz" crumb="Otellerimiz" description="Tatil yapmak istediğiniz bölgeyi seçin; otelleri kendi fotoğraflarıyla görün." />
+      <PageHero title="Otellerimiz" crumb="Otellerimiz" description="Tatil yapmak istediğiniz bölgeyi seçin; otelleri kendi fotoğraflarıyla görün." image={hotelsHeroPhoto} />
       <div className="mx-auto max-w-6xl space-y-14 px-4 py-10">
         <section aria-labelledby="secenekler">
           <h2 id="secenekler" className="mb-6 text-2xl font-extrabold text-navy">Her İhtiyaca Uygun Tatil Seçenekleri</h2>
