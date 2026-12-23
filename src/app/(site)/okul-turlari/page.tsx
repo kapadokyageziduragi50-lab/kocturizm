@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, BadgeCheck, BookOpen, Check, Bus, FileCheck, Map, MessageSquare, Phone, ShieldCheck, Smile, Users } from "lucide-react";
 import { actionButton } from "@/components/shared/styles";
+import { FleetShowcase, type FleetVehicle } from "@/components/shared/FleetShowcase";
 import { SchoolQuickForm } from "@/components/shared/SchoolQuickForm";
 import { getCompany, waUrlOf } from "@/lib/site-settings";
 import { cn } from "@/lib/utils";
@@ -36,10 +37,10 @@ const midibusPeek = [
   { src: "/img/photos/okul-midibus-dis.webp", label: "Dış görünüm", alt: "Niğkoç logolu beyaz Isuzu Novolux midibüs, önden ve yandan görünüm" },
 ];
 
-const fleet: { src: string; label: string; alt: string; big: boolean; peek?: { src: string; label: string; alt: string }[] }[] = [
-  { src: "/img/photos/okul-filo-minibus.webp", label: "16 kişilik VIP minibüs", alt: "Niğkoç Turizm logolu siyah Mercedes-Benz Sprinter VIP minibüs, önden görünüm", big: false, peek: minibusPeek },
-  { src: "/img/photos/okul-filo-otobus.webp", label: "46+1 lüks otobüs", alt: "Niğkoç Turizm logolu beyaz Mercedes-Benz Travego otobüs, önden görünüm", big: true, peek: busPeek },
-  { src: "/img/photos/okul-filo-midibus.webp", label: "29 kişilik midibüs", alt: "Niğkoç Turizm logolu beyaz Isuzu Novolux midibüs, önden görünüm", big: false, peek: midibusPeek },
+const fleet: FleetVehicle[] = [
+  { src: "/img/photos/okul-filo-minibus.webp", label: "16 kişilik VIP minibüs", alt: "Niğkoç Turizm logolu siyah Mercedes-Benz Sprinter VIP minibüs, önden görünüm", big: false, peek: minibusPeek, seats: "16", kind: "Minibüs", model: "Mercedes-Benz Sprinter", features: ["16 yolcu kapasitesi", "VIP deri koltuk"] },
+  { src: "/img/photos/okul-filo-otobus.webp", label: "46+1 lüks otobüs", alt: "Niğkoç Turizm logolu beyaz Mercedes-Benz Travego otobüs, önden görünüm", big: true, peek: busPeek, seats: "46+1", kind: "Otobüs", model: "Mercedes-Benz Travego", features: ["46 yolcu kapasitesi", "Klima, TV ve USB şarj", "Deneyimli şoför"] },
+  { src: "/img/photos/okul-filo-midibus.webp", label: "29 kişilik midibüs", alt: "Niğkoç Turizm logolu beyaz Isuzu Novolux midibüs, önden görünüm", big: false, peek: midibusPeek, seats: "29", kind: "Midibüs", model: "Isuzu Novolux", features: ["29 yolcu kapasitesi", "Klima ve müzik sistemi", "Rahat bagaj alanı"] },
 ];
 const chip = "inline-flex items-center gap-1.5 rounded-lg border bg-white px-3 py-2 text-xs font-semibold text-slate-700 shadow-sm";
 
@@ -123,21 +124,20 @@ export default function SchoolToursPage() {
               {["Ücretsiz Teklif", "Esnek Planlama", "Güvenli Seyahat"].map((t) => <li key={t} className="flex items-center gap-1.5"><Check className="size-4 text-emerald-600" aria-hidden />{t}</li>)}
             </ul>
           </div>
-          <div className="relative flex items-end justify-center gap-3 border-t bg-white p-5 max-lg:rounded-b-3xl sm:gap-5 sm:p-6 lg:rounded-r-3xl lg:border-l lg:border-t-0">
+          <div className="min-w-0 rounded-b-3xl border-t bg-white lg:hidden"><FleetShowcase fleet={fleet} /></div>
+          <div className="relative hidden items-end justify-center gap-5 rounded-r-3xl border-l bg-white p-6 lg:flex">
             {fleet.map((v) => (
-              <figure key={v.src} tabIndex={v.peek ? 0 : undefined} className={cn("flex min-w-0 flex-col items-center gap-2 rounded-xl outline-none", v.big ? "flex-[1.7]" : "flex-1", v.peek && "group/peek cursor-zoom-in focus-visible:ring-2 focus-visible:ring-navy")}>
-                <div className={cn("relative w-full", v.big ? "h-36 sm:h-52" : "h-24 sm:h-32")}><Image src={v.src} alt={v.alt} fill sizes="(min-width:1024px) 14vw, 30vw" className="object-contain object-bottom" /></div>
+              <figure key={v.src} tabIndex={0} className={cn("group/peek flex min-w-0 cursor-zoom-in flex-col items-center gap-2 rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-navy", v.big ? "flex-[1.7]" : "flex-1")}>
+                <div className={cn("relative w-full", v.big ? "h-52" : "h-32")}><Image src={v.src} alt={v.alt} fill sizes="(min-width:1024px) 14vw, 30vw" className="object-contain object-bottom" /></div>
                 <figcaption className={cn("text-center font-bold text-navy", v.big ? "text-sm" : "text-xs")}>{v.label}</figcaption>
-                {v.peek && (
-                  <div className="pointer-events-none absolute inset-x-3 bottom-3 z-20 grid gap-3 rounded-2xl border bg-white p-3 opacity-0 shadow-2xl transition-opacity duration-200 group-hover/peek:opacity-100 group-focus-within/peek:opacity-100 sm:grid-cols-2">
-                    {v.peek.map((p) => (
-                      <div key={p.src}>
-                        <div className="relative aspect-video overflow-hidden rounded-xl bg-white"><Image src={p.src} alt={p.alt} fill sizes="(min-width:1024px) 28vw, 90vw" className="object-contain" /></div>
-                        <p className="mt-1.5 text-center text-xs font-bold text-navy">{p.label}</p>
-                      </div>
-                    ))}
-                  </div>
-                )}
+                <div className="pointer-events-none absolute inset-x-3 bottom-3 z-20 grid gap-3 rounded-2xl border bg-white p-3 opacity-0 shadow-2xl transition-opacity duration-200 group-hover/peek:opacity-100 group-focus-within/peek:opacity-100 grid-cols-2">
+                  {v.peek.map((p) => (
+                    <div key={p.src}>
+                      <div className="relative aspect-video overflow-hidden rounded-xl bg-white"><Image src={p.src} alt={p.alt} fill sizes="(min-width:1024px) 28vw, 90vw" className="object-contain" /></div>
+                      <p className="mt-1.5 text-center text-xs font-bold text-navy">{p.label}</p>
+                    </div>
+                  ))}
+                </div>
               </figure>
             ))}
           </div>
