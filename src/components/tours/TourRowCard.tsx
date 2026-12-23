@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Bus, CalendarDays, Hash, MapPin, Moon, Plane, Route } from "lucide-react";
+import { ArrowRight, Bus, CalendarDays, MapPin, Moon, Plane, Route } from "lucide-react";
 import { type Tour } from "@/data/tours";
 import { durationLabel, formatNumericDate, formatPrice, hasPrice, tourPrice } from "@/lib/format";
 import { TourImage } from "@/components/shared/TourImage";
@@ -31,7 +31,6 @@ export function TourRowCard({ tour, popular, compare }: { tour: Tour; popular?: 
             <h3 className="line-clamp-2 text-lg font-bold leading-snug text-navy">{tour.title}</h3>
             <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-600">
               <span className="inline-flex items-center gap-1.5"><MapPin className="size-4 text-sky-600" aria-hidden />{tour.departureCity} kalkışlı</span>
-              {tour.tourCode && <span className="inline-flex items-center gap-1.5"><Hash className="size-4 text-sky-600" aria-hidden />Tur Kodu: {tour.tourCode}</span>}
             </p>
             <p className="line-clamp-2 text-sm text-slate-600">{tour.summary}</p>
             <ul className="mt-auto flex flex-col gap-1.5 text-sm text-slate-700">
