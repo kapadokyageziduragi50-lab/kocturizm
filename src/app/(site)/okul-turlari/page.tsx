@@ -21,6 +21,11 @@ const steps = [
   { Icon: Bus, title: "Yola Çıkıyoruz" },
   { Icon: Smile, title: "Anılar Biriktirin" },
 ];
+const fleet = [
+  { src: "/img/photos/okul-filo-minibus.webp", label: "16 kişilik VIP minibüs", alt: "Niğkoç Turizm logolu siyah Mercedes-Benz Sprinter VIP minibüs, önden görünüm", big: false },
+  { src: "/img/photos/okul-filo-otobus.webp", label: "46+1 lüks otobüs", alt: "Niğkoç Turizm logolu beyaz Mercedes-Benz Travego otobüs, önden görünüm", big: true },
+  { src: "/img/photos/okul-filo-midibus.webp", label: "29 kişilik midibüs", alt: "Niğkoç Turizm logolu beyaz Isuzu Novolux midibüs, önden görünüm", big: false },
+];
 const chip = "inline-flex items-center gap-1.5 rounded-lg border bg-white px-3 py-2 text-xs font-semibold text-slate-700 shadow-sm";
 
 export default function SchoolToursPage() {
@@ -44,7 +49,6 @@ export default function SchoolToursPage() {
         <div className="relative">
           <div className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-xl">
             <Image src="/img/photos/okul-turlari-ogrenciler.webp" alt="Niğkoç otobüsünün önünde, Kapadokya peri bacaları manzarasında gülen öğrenciler ve rehber öğretmen" fill priority sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
-            <span className="absolute right-3 top-3 rounded-full bg-black/55 px-2.5 py-1 text-[11px] font-medium text-white">Görsel temsilidir</span>
           </div>
           <div className="absolute -bottom-5 left-4 flex max-w-[16rem] items-center gap-3 rounded-2xl bg-white p-3 shadow-lg ring-1 ring-black/5 sm:left-8">
             <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-navy/5 text-navy"><Map className="size-5" aria-hidden /></span>
@@ -95,7 +99,7 @@ export default function SchoolToursPage() {
       </section>
 
       <section aria-labelledby="ozel-b" className="mx-auto max-w-7xl px-4 pb-14">
-        <div className="grid overflow-hidden rounded-3xl border bg-slate-50 lg:grid-cols-[1.2fr_1fr]">
+        <div className="grid overflow-hidden rounded-3xl border bg-slate-50 lg:grid-cols-[1fr_1fr]">
           <div className="p-6 sm:p-10">
             <p className="text-xs font-extrabold uppercase tracking-wider text-sky-700">Okulunuza özel</p>
             <h2 id="ozel-b" className="mt-2 text-2xl font-extrabold text-navy sm:text-3xl">Okulunuz için özel bir gezi planlayalım!</h2>
@@ -105,8 +109,13 @@ export default function SchoolToursPage() {
               {["Ücretsiz Teklif", "Esnek Planlama", "Güvenli Seyahat"].map((t) => <li key={t} className="flex items-center gap-1.5"><Check className="size-4 text-emerald-600" aria-hidden />{t}</li>)}
             </ul>
           </div>
-          <div className="relative min-h-56 lg:min-h-0">
-            <Image src="/img/photos/k46-v5-1.webp" alt="Niğkoç Turizm logolu Mercedes-Benz Travego 46+1 lüks otobüs, tam önden görünüm" fill sizes="(min-width:1024px) 40vw, 100vw" className="object-cover" />
+          <div className="flex items-end justify-center gap-3 border-t bg-white p-5 sm:gap-5 sm:p-6 lg:border-l lg:border-t-0">
+            {fleet.map((v) => (
+              <figure key={v.src} className={cn("flex min-w-0 flex-col items-center gap-2", v.big ? "flex-[1.7]" : "flex-1")}>
+                <div className={cn("relative w-full", v.big ? "h-36 sm:h-52" : "h-24 sm:h-32")}><Image src={v.src} alt={v.alt} fill sizes="(min-width:1024px) 14vw, 30vw" className="object-contain object-bottom" /></div>
+                <figcaption className={cn("text-center font-bold text-navy", v.big ? "text-sm" : "text-xs")}>{v.label}</figcaption>
+              </figure>
+            ))}
           </div>
         </div>
       </section>
