@@ -18,7 +18,7 @@ export const dynamicParams = false;
 export async function generateMetadata({ params }: PageProps<"/otellerimiz/[bolge]">): Promise<Metadata> {
   const r = getHotelRegion((await params).bolge);
   if (!r) return {};
-  return { title: r.title, description: `${r.title}: 3, 4 ve 5 yıldızlı ${r.hotels.length} otel. ${r.hotels.slice(0, 3).map((h) => h.name).join(", ")} ve diğerleri; konum, konaklama tipi ve olanaklar.`, alternates: { canonical: `/otellerimiz/${r.id}` } };
+  return { title: r.title, description: `${r.title}: ${r.kind ? `${r.hotels.length} bungalov tesisi` : `3, 4 ve 5 yıldızlı ${r.hotels.length} otel`}. ${r.hotels.slice(0, 3).map((h) => h.name).join(", ")} ve diğerleri; konum, konaklama tipi ve olanaklar.`, alternates: { canonical: `/otellerimiz/${r.id}` } };
 }
 
 export default async function HotelRegionPage({ params }: PageProps<"/otellerimiz/[bolge]">) {
@@ -27,7 +27,7 @@ export default async function HotelRegionPage({ params }: PageProps<"/otellerimi
   const info = getSiteInfo();
   // Yıldıza göre bölümler; sınıfı olmayanlar sonda.
   const groups = [5, 4, 3, undefined]
-    .map((s) => ({ id: s ? `yildiz-${s}` : "diger", label: s ? `${s} Yıldızlı Oteller` : "Yıldız Sınıfı Belirtilmeyen Oteller", hotels: r.hotels.filter((h) => h.stars === s) }))
+    .map((s) => ({ id: s ? `yildiz-${s}` : "diger", label: s ? `${s} Yıldızlı Oteller` : r.kind ? "Bungalov Tesisleri" : "Yıldız Sınıfı Belirtilmeyen Oteller", hotels: r.hotels.filter((h) => h.stars === s) }))
     .filter((g) => g.hotels.length > 0);
   const chip = "inline-flex min-h-11 items-center rounded-full border px-4 text-sm font-semibold";
   return (
@@ -45,11 +45,11 @@ export default async function HotelRegionPage({ params }: PageProps<"/otellerimi
 
         <section aria-labelledby="oteller">
           <h2 id="oteller" className="text-2xl font-extrabold text-navy">{r.title}</h2>
-          <ul className="mt-4 flex flex-wrap gap-2" aria-label="Yıldız sayısına göre oteller">
+          {groups.length > 1 && <ul className="mt-4 flex flex-wrap gap-2" aria-label="Yıldız sayısına göre oteller">
             {groups.map((g) => <li key={g.id}><a href={`#${g.id}`} className={cn(chip, "gap-1.5 border-amber-300 bg-amber-50 text-navy hover:bg-amber-100")}><Star className="size-4 fill-amber-400 text-amber-400" aria-hidden /> {g.label.replace(" Oteller", "")} ({g.hotels.length})</a></li>)}
-          </ul>
+          </ul>}
           <HotelGroups groups={groups} whatsappUrl={info.whatsappUrl} />
-          <p className="mt-4 text-sm text-slate-500">Yıldız sınıfları Kültür ve Turizm Bakanlığı belgeli tesis listesine (Aralık 2026), olanaklar genel rezervasyon kaynaklarına göredir ve değişebilir; güncel bilgi, fiyat ve müsaitlik için WhatsApp üzerinden bize ulaşın.{r.photoCredit && <> Bölge fotoğrafı: <a href={r.photoCredit.url} target="_blank" rel="noopener noreferrer" className="underline">{r.photoCredit.author}, {r.photoCredit.license}</a>.</>} Fotoğraflar kırpılmıştır.</p>
+          <p className="mt-4 text-sm text-slate-500">{r.kind ? "Olanaklar" : "Yıldız sınıfları Kültür ve Turizm Bakanlığı belgeli tesis listesine (Aralık 2026), olanaklar"} genel rezervasyon kaynaklarına göredir ve değişebilir; güncel bilgi, fiyat ve müsaitlik için WhatsApp üzerinden bize ulaşın.{r.photoCredit && <> Bölge fotoğrafı: <a href={r.photoCredit.url} target="_blank" rel="noopener noreferrer" className="underline">{r.photoCredit.author}, {r.photoCredit.license}</a>.</>} Fotoğraflar kırpılmıştır.</p>
         </section>
 
         <section aria-labelledby="gezilecek">

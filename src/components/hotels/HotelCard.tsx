@@ -8,8 +8,8 @@ export function HotelCard({ hotel: h, contactUrl }: { hotel: Hotel; contactUrl: 
   const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${h.name} ${h.area}`)}`;
   return (
     <li className="overflow-hidden rounded-2xl border bg-white shadow-sm transition hover:shadow-md">
-      <div className="flex flex-col md:flex-row">
-        <div className="p-3 md:w-72 md:shrink-0 md:p-4 md:pr-0">
+      <div className="flex flex-col md:grid md:grid-cols-[18rem_1fr] lg:grid-cols-[18rem_1fr_14rem]">
+        <div className="p-3 md:p-4 md:pr-0">
           <div className="relative aspect-[3/2] w-full overflow-hidden rounded-xl bg-gradient-to-br from-navy to-sky-700 md:aspect-auto md:h-full md:min-h-52">
             {h.photo
               ? <Image src={h.photo.src} alt={h.photo.alt} fill sizes="(min-width:768px) 272px, 100vw" className="object-cover" />
@@ -17,7 +17,7 @@ export function HotelCard({ hotel: h, contactUrl }: { hotel: Hotel; contactUrl: 
             {h.photo?.place && <span className="absolute bottom-3 left-3 right-3 w-fit rounded-md bg-white/90 px-2 py-1 text-xs font-semibold text-navy">Bölgeden: {h.photo.place}</span>}
           </div>
         </div>
-        <div className="min-w-0 flex-1 px-4 pb-4 md:p-5">
+        <div className="min-w-0 px-4 pb-4 md:p-5">
           {h.sample && <span className="mb-2 inline-block rounded-full bg-amber-100 px-2.5 py-1 text-xs font-bold text-amber-800">Örnek</span>}
           <h4 className="text-xl font-bold leading-snug text-navy">{h.name}</h4>
           {h.stars && (
@@ -37,12 +37,12 @@ export function HotelCard({ hotel: h, contactUrl }: { hotel: Hotel; contactUrl: 
           {h.note && <p className="mt-3 text-xs text-slate-500">{h.note}</p>}
           {h.photo && (h.photo.place || h.photo.credit) && (
             <p className="mt-3 text-[11px] text-slate-500">
-              {h.photo.place && "Görsel otele ait değildir, bölgeyi gösterir. "}
+              {h.photo.place && "Görsel tesise ait değildir, bölgeyi gösterir. "}
               {h.photo.credit && <>Fotoğraf: <a href={h.photo.credit.url} target="_blank" rel="noopener noreferrer" className="underline">{h.photo.credit.author}, {h.photo.credit.license}</a></>}
             </p>
           )}
         </div>
-        <div className="flex flex-col justify-end gap-3 border-t p-4 text-center md:w-56 md:shrink-0 md:border-l md:border-t-0">
+        <div className="flex flex-col justify-end gap-3 border-t p-4 text-center md:col-span-2 md:flex-row md:items-center lg:col-span-1 lg:flex-col lg:items-stretch lg:border-l lg:border-t-0">
           <p className="text-sm font-semibold text-slate-700">Fiyat ve müsaitlik için bize yazın</p>
           <a href={contactUrl} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-action px-4 text-sm font-bold text-white hover:bg-action-dark"><WhatsAppIcon className="size-5" /> Bilgi ve Fiyat Al</a>
         </div>

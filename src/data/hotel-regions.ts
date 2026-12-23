@@ -12,7 +12,9 @@ export const hotelRegionMenu = [
   { id: "istanbul", name: "İstanbul" },
   { id: "karadeniz", name: "Karadeniz" },
   { id: "mardin", name: "Mardin" },
+  { id: "sapanca", name: "Sapanca" },
 ] as const;
 
 export type HotelRegionId = (typeof hotelRegionMenu)[number]["id"];
-export const hotelRegionLinks = hotelRegionMenu.map((r) => ({ href: `/otellerimiz/${r.id}`, label: `${r.name} Otelleri` }));
+export const hotelRegionLabel = (r: { id: HotelRegionId; name: string }) => (r.id === "sapanca" ? "Sapanca Bungalovları" : `${r.name} Otelleri`);
+export const hotelRegionLinks = hotelRegionMenu.map((r) => ({ href: `/otellerimiz/${r.id}`, label: hotelRegionLabel(r) }));

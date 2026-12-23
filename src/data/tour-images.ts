@@ -200,6 +200,7 @@ export const hotelPhotos: Record<string, Photo> = {
   istanbul: photos.istanbul,
   karadeniz: photos.uzungol,
   mardin: photos.mardin,
+  sapanca: p("bolge-sapanca", "Sapanca Gölü'nde ahşap iskele, mavi kayık ve sazlıklar"),
 };
 
 /** Çıkış şehrine göre liste sayfası (`/turlar?sehir=…`) üst alanı görseli. */
