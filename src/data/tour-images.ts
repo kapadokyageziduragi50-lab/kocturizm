@@ -145,8 +145,8 @@ const bySlug: Record<string, Photo[]> = {
   ],
   "kiralama-29-kisilik-midibus": [
     p("k29-kapak", "Niğkoç Turizm logolu Isuzu Novolux 29 kişilik midibüs, tam önden görünüm"),
-    p("k29b-yan", "Isuzu Novolux 29 kişilik midibüs, önden ve yandan görünüm"),
-    p("k29b-on", "Isuzu Novolux midibüs, önden görünüm"),
+    p("k29-v2-2", "Niğkoç Turizm logolu Isuzu Novolux midibüs, önden ve soldan görünüm"),
+    p("k29-v2-3", "Niğkoç Turizm logolu Isuzu Novolux midibüs, önden ve sağdan görünüm"),
   ],
   "kiralama-46-kisilik-luks-otobus": [
     p("k46-v5-1", "Niğkoç Turizm logolu Mercedes-Benz Travego 46+1 lüks otobüs, tam önden görünüm", false, "k46-v4-kapak"),
