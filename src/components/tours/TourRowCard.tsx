@@ -28,7 +28,7 @@ export function TourRowCard({ tour, popular, compare }: { tour: Tour; popular?: 
           </div>
 
           <div className="flex flex-col gap-2.5 p-4 sm:py-4 sm:pl-1 sm:pr-4 lg:pr-2">
-            <h3 className="line-clamp-2 text-lg font-bold leading-snug text-navy">{tour.title}</h3>
+            <h3 className="line-clamp-2 text-xl font-extrabold leading-snug text-navy sm:text-2xl">{tour.title}</h3>
             <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-600">
               <span className="inline-flex items-center gap-1.5"><MapPin className="size-4 text-sky-600" aria-hidden />{tour.departureCity} kalkışlı</span>
             </p>
