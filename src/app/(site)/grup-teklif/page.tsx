@@ -22,7 +22,7 @@ export default function GroupQuotePage() {
         <GroupQuoteForm />
         <aside className="relative overflow-hidden rounded-3xl bg-gradient-to-b from-navy to-navy-light p-7 text-white shadow-sm lg:self-start">
           <span className="inline-flex size-14 items-center justify-center rounded-2xl bg-white/10"><Compass className="size-7" aria-hidden /></span>
-          <p className="mt-6 text-xs font-bold uppercase tracking-wider text-sky-200">{company.agencyName} Grup Seyahatleri</p>
+          <p className="mt-6 text-xs font-bold uppercase tracking-wider text-sky-200">Niğkoç Taşımacılık Grup Seyahatleri</p>
           <h2 className="mt-2 text-2xl font-extrabold leading-snug">Grubunuz için en uygun teklifi hazırlayalım.</h2>
           <p className="mt-3 text-sm text-white/80">Yurt içi, yurt dışı, günübirlik turlar ve otobüs kiralama için grup taleplerinizi bize iletebilirsiniz.</p>
           <ul className="mt-6 space-y-3 border-t border-white/15 pt-6 text-sm font-semibold">
