@@ -246,7 +246,7 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
 
       {related.length > 0 && (
         <section className="mt-14" aria-labelledby="benzer">
-          <h2 id="benzer" className={h2}>Benzer Turlar</h2>
+          <h2 id="benzer" className={h2}>{rental ? "Diğer Otobüsler" : "Benzer Turlar"}</h2>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{related.map((t) => <TourCard key={t.slug} tour={t} />)}</div>
         </section>
       )}
