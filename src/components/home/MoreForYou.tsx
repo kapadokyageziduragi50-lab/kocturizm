@@ -4,7 +4,9 @@ import { ArrowRight, ChevronDown, GraduationCap, Users } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { getCompany, waUrlOf } from "@/lib/site-settings";
 
-const pill = "group inline-flex min-h-14 items-center gap-3 rounded-full border border-slate-200 bg-white py-2 pl-2 pr-5 text-sm font-bold text-navy shadow-sm outline-none transition hover:-translate-y-0.5 hover:border-navy hover:bg-navy hover:text-white hover:shadow-lg focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2 motion-reduce:transition-none motion-reduce:hover:translate-y-0";
+const pill = "group inline-flex min-h-14 items-center gap-3 rounded-full border border-slate-200 bg-white py-2 pl-2 pr-5 text-sm font-bold text-navy shadow-sm outline-none transition hover:-translate-y-0.5 hover:text-white hover:shadow-lg focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2 motion-reduce:transition-none motion-reduce:hover:translate-y-0";
+const hoverOrange = "hover:border-transparent hover:bg-gradient-to-r hover:from-orange-400 hover:to-action-dark";
+const hoverGreen = "hover:border-emerald-600 hover:bg-emerald-600";
 const chip = "flex size-10 shrink-0 items-center justify-center rounded-full bg-navy/5 text-navy transition-colors group-hover:bg-white/15 group-hover:text-white";
 const arrow = "size-4 text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-white motion-reduce:transition-none";
 
@@ -40,9 +42,9 @@ export function MoreForYou() {
         </details>
       </div>
       <ul className="relative mx-auto mt-8 flex max-w-4xl flex-wrap justify-center gap-3 px-4 sm:gap-4">
-        <li><Link href="/grup-teklif" className={pill}><span className={chip}><Users className="size-5" aria-hidden /></span>Grup Teklifi<ArrowRight className={arrow} aria-hidden /></Link></li>
-        <li><Link href="/okul-turlari" className={pill}><span className={chip}><GraduationCap className="size-5" aria-hidden /></span>Okul Turları<ArrowRight className={arrow} aria-hidden /></Link></li>
-        <li><a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className={cn(pill, "hover:border-emerald-600 hover:bg-emerald-600")}><span className={cn(chip, "bg-emerald-50 text-emerald-600")}><WhatsAppIcon variant="mono" className="size-5" /></span>WhatsApp<ArrowRight className={arrow} aria-hidden /></a></li>
+        <li><Link href="/grup-teklif" className={cn(pill, hoverOrange)}><span className={chip}><Users className="size-5" aria-hidden /></span>Grup Teklifi<ArrowRight className={arrow} aria-hidden /></Link></li>
+        <li><Link href="/okul-turlari" className={cn(pill, hoverOrange)}><span className={chip}><GraduationCap className="size-5" aria-hidden /></span>Okul Turları<ArrowRight className={arrow} aria-hidden /></Link></li>
+        <li><a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className={cn(pill, hoverGreen)}><span className={cn(chip, "bg-emerald-50 text-emerald-600")}><WhatsAppIcon variant="mono" className="size-5" /></span>WhatsApp<ArrowRight className={arrow} aria-hidden /></a></li>
       </ul>
     </section>
   );
