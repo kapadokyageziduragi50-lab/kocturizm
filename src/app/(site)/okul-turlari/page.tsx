@@ -21,8 +21,13 @@ const steps = [
   { Icon: Bus, title: "Yola Çıkıyoruz" },
   { Icon: Smile, title: "Anılar Biriktirin" },
 ];
-const fleet = [
-  { src: "/img/photos/okul-filo-minibus.webp", label: "16 kişilik VIP minibüs", alt: "Niğkoç Turizm logolu siyah Mercedes-Benz Sprinter VIP minibüs, önden görünüm", big: false },
+const minibusPeek = [
+  { src: "/img/photos/okul-minibus-ic.webp", label: "İç görünüm", alt: "Mercedes-Benz Sprinter VIP minibüsün lacivert-krem deri koltuklu, led aydınlatmalı iç mekânı" },
+  { src: "/img/photos/okul-minibus-dis.webp", label: "Dış görünüm", alt: "Niğkoç logolu siyah Mercedes-Benz Sprinter VIP minibüs, yandan ve önden görünüm" },
+];
+
+const fleet: { src: string; label: string; alt: string; big: boolean; peek?: { src: string; label: string; alt: string }[] }[] = [
+  { src: "/img/photos/okul-filo-minibus.webp", label: "16 kişilik VIP minibüs", alt: "Niğkoç Turizm logolu siyah Mercedes-Benz Sprinter VIP minibüs, önden görünüm", big: false, peek: minibusPeek },
   { src: "/img/photos/okul-filo-otobus.webp", label: "46+1 lüks otobüs", alt: "Niğkoç Turizm logolu beyaz Mercedes-Benz Travego otobüs, önden görünüm", big: true },
   { src: "/img/photos/okul-filo-midibus.webp", label: "29 kişilik midibüs", alt: "Niğkoç Turizm logolu beyaz Isuzu Novolux midibüs, önden görünüm", big: false },
 ];
@@ -98,7 +103,7 @@ export default function SchoolToursPage() {
       </section>
 
       <section aria-labelledby="ozel-b" className="mx-auto max-w-7xl px-4 pb-14">
-        <div className="grid overflow-hidden rounded-3xl border bg-slate-50 lg:grid-cols-[1fr_1fr]">
+        <div className="grid rounded-3xl border bg-slate-50 lg:grid-cols-[1fr_1fr]">
           <div className="p-6 sm:p-10">
             <p className="text-xs font-extrabold uppercase tracking-wider text-sky-700">Okulunuza özel</p>
             <h2 id="ozel-b" className="mt-2 text-2xl font-extrabold text-navy sm:text-3xl">Okulunuz için özel bir gezi planlayalım!</h2>
@@ -108,11 +113,21 @@ export default function SchoolToursPage() {
               {["Ücretsiz Teklif", "Esnek Planlama", "Güvenli Seyahat"].map((t) => <li key={t} className="flex items-center gap-1.5"><Check className="size-4 text-emerald-600" aria-hidden />{t}</li>)}
             </ul>
           </div>
-          <div className="flex items-end justify-center gap-3 border-t bg-white p-5 sm:gap-5 sm:p-6 lg:border-l lg:border-t-0">
+          <div className="relative flex items-end justify-center gap-3 border-t bg-white p-5 max-lg:rounded-b-3xl sm:gap-5 sm:p-6 lg:rounded-r-3xl lg:border-l lg:border-t-0">
             {fleet.map((v) => (
-              <figure key={v.src} className={cn("flex min-w-0 flex-col items-center gap-2", v.big ? "flex-[1.7]" : "flex-1")}>
+              <figure key={v.src} tabIndex={v.peek ? 0 : undefined} className={cn("flex min-w-0 flex-col items-center gap-2 rounded-xl outline-none", v.big ? "flex-[1.7]" : "flex-1", v.peek && "group/peek cursor-zoom-in focus-visible:ring-2 focus-visible:ring-navy")}>
                 <div className={cn("relative w-full", v.big ? "h-36 sm:h-52" : "h-24 sm:h-32")}><Image src={v.src} alt={v.alt} fill sizes="(min-width:1024px) 14vw, 30vw" className="object-contain object-bottom" /></div>
                 <figcaption className={cn("text-center font-bold text-navy", v.big ? "text-sm" : "text-xs")}>{v.label}</figcaption>
+                {v.peek && (
+                  <div className="pointer-events-none absolute inset-x-3 bottom-3 z-20 grid gap-3 rounded-2xl border bg-white p-3 opacity-0 shadow-2xl transition-opacity duration-200 group-hover/peek:opacity-100 group-focus-within/peek:opacity-100 sm:grid-cols-2">
+                    {v.peek.map((p) => (
+                      <div key={p.src}>
+                        <div className="relative aspect-video overflow-hidden rounded-xl bg-slate-100"><Image src={p.src} alt={p.alt} fill sizes="(min-width:1024px) 28vw, 90vw" className="object-cover" /></div>
+                        <p className="mt-1.5 text-center text-xs font-bold text-navy">{p.label}</p>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </figure>
             ))}
           </div>
