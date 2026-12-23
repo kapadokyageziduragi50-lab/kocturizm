@@ -11,7 +11,7 @@ import { getSiteInfo } from "@/lib/site-settings";
 
 export const metadata: Metadata = {
   title: "Otellerimiz | Türkiye'nin Gözde Tatil Bölgeleri",
-  description: "Alanya, Belek, Side, Kemer, Bodrum, Marmaris, Fethiye, Kuşadası, Çeşme ve Kapadokya otelleri: konum, konaklama tipi ve olanaklar.",
+  description: "Alanya, Belek, Side, Kemer, Bodrum, Marmaris, Fethiye, Kuşadası, Çeşme, Kapadokya, İstanbul, Karadeniz ve Mardin'de 3, 4 ve 5 yıldızlı oteller: konum, konaklama tipi ve olanaklar.",
 };
 
 export default function HotelsPage() {
@@ -19,7 +19,7 @@ export default function HotelsPage() {
   const credits = hotelRegionMenu.flatMap((m) => { const c = getHotelRegion(m.id)?.photoCredit; return c ? [{ ...c, name: m.name }] : []; });
   return (
     <>
-      <PageHero title="Otellerimiz" crumb="Otellerimiz" description="Tatil yapmak istediğiniz bölgeyi seçin, otelleri görün." />
+      <PageHero title="Otellerimiz" crumb="Otellerimiz" description="Tatil yapmak istediğiniz bölgeyi seçin; 3, 4 ve 5 yıldızlı otelleri görün." />
       <div className="mx-auto max-w-6xl space-y-14 px-4 py-10">
         <section aria-labelledby="bolgeler">
           <h2 id="bolgeler" className="text-2xl font-extrabold text-navy">Hangi bölgede tatil yapmak istersiniz?</h2>

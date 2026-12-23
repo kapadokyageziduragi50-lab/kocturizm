@@ -12,11 +12,11 @@ export function HotelCard({ hotel: h, contactUrl }: { hotel: Hotel; contactUrl: 
           <Image src={h.photo.src} alt={h.photo.alt} fill sizes="(min-width:1024px) 360px, (min-width:768px) 50vw, 100vw" className="object-cover" />
         </div>
       ) : (
-        <div className="flex aspect-[3/2] items-center justify-center bg-slate-100 text-navy/40"><HotelIcon className="size-12" aria-hidden /></div>
+        <div className="flex h-20 items-center justify-center bg-gradient-to-r from-navy to-sky-700 text-white/80"><HotelIcon className="size-9" aria-hidden /></div>
       )}
       <div className="flex flex-1 flex-col p-5">
         {h.sample && <span className="mb-2 w-fit rounded-full bg-amber-100 px-2.5 py-1 text-xs font-bold text-amber-800">Örnek</span>}
-        <h3 className="text-lg font-bold text-navy">{h.name}</h3>
+        <h4 className="text-lg font-bold text-navy">{h.name}</h4>
         {h.stars && (
           <p className="mt-1 flex items-center gap-1" role="img" aria-label={`${h.stars} yıldızlı`}>
             {Array.from({ length: h.stars }, (_, i) => <Star key={i} className="size-4 fill-amber-400 text-amber-400" aria-hidden />)}

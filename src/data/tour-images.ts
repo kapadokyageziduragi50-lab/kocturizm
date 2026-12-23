@@ -197,6 +197,9 @@ export const hotelPhotos: Record<string, Photo> = {
   cesme: p("bolge-cesme", "Çeşme Ilıca koyu: gün batımında sahil ve kırmızı çatılı evler"),
   bodrum: photos.bodrum,
   kapadokya: photos.kapadokya,
+  istanbul: photos.istanbul,
+  karadeniz: photos.uzungol,
+  mardin: photos.mardin,
 };
 
 /** Çıkış şehrine göre liste sayfası (`/turlar?sehir=…`) üst alanı görseli. */

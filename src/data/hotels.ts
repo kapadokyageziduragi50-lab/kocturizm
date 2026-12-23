@@ -1,6 +1,7 @@
 /**
- * Otellerimiz sayfası verisi. Yıldız, konum ve olanaklar genel rezervasyon kaynaklarına göredir (resmî doğrulama ve güncel fiyat için
- * otel/tedarikçi ile teyit edin); sayfada fiyat yazılmaz, müşteri WhatsApp ile bilgi ve fiyat ister.
+ * Otellerimiz sayfası verisi. Yıldızlar Kültür ve Turizm Bakanlığı belgeli tesis listesindendir (23.12.2026,
+ * https://www.ktb.gov.tr/genel/searchhotelgenel.aspx); listede sınıfı olmayan otelde `stars` boş kalır. Konum ve olanaklar genel
+ * rezervasyon kaynaklarına göredir, otel/tedarikçi ile teyit edin. Sayfada fiyat yazılmaz, müşteri WhatsApp ile bilgi ve fiyat ister.
  * Fotoğraflar Wikimedia Commons'tan lisanslıdır; lisans gereği yazar bilgisi kartta gösterilir.
  */
 import type { HotelRegionId } from "./hotel-regions";
@@ -9,7 +10,7 @@ export interface PhotoCredit { author: string; license: string; url: string }
 
 export interface Hotel {
   name: string;
-  /** Kaynaklar yıldızda anlaşamıyorsa boş bırakılır; kartta yıldız gösterilmez. */
+  /** Bakanlık listesinde yıldız sınıfı yoksa boş bırakılır (özel konaklama, basit konaklama); kartta yıldız gösterilmez. */
   stars?: 3 | 4 | 5;
   area: string;
   board?: string;
@@ -64,6 +65,21 @@ export const hotelRegions: HotelRegion[] = [
         photo: { src: "/img/photos/otel-water-planet.webp", alt: "Water Planet Hotel, Okurcalar: havuz ve şezlonglar önünde otel binası",
           credit: { author: "Falk2", license: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:J22_320_Hotel_%C2%BBWater_Planet%C2%AB.jpg" } },
       },
+      {
+        name: "Kleopatra Beach Hotel", stars: 4, area: "Kleopatra Plajı, Alanya", board: "Her Şey Dahil",
+        description: "Kleopatra Plajı'na birkaç dakika yürüme mesafesinde, kendi kum plajı olan otel.",
+        features: ["Plaja yakın", "Özel kum plaj", "Şehir merkezine yakın"],
+      },
+      {
+        name: "Elysee Beach Hotel", stars: 3, area: "Kleopatra Plajı, Alanya", board: "Konaklama tipi için bilgi alın",
+        description: "Kleopatra Plajı kıyısında, denize sıfır, orta ölçekli bir otel. Denizi ve merkezi bir arada isteyenler için.",
+        features: ["Denize sıfır", "Açık havuz", "Çocuk havuzu", "Hamam ve sauna"],
+      },
+      {
+        name: "Time Beach Hotel", stars: 3, area: "Damlataş, Alanya", board: "Konaklama tipi için bilgi alın",
+        description: "Damlataş Plajı'na yaklaşık 3 dakika yürüme mesafesinde sade bir şehir oteli. Misafirler halk plajını kullanıyor.",
+        features: ["Plaja yürüme mesafesi", "Merkeze yakın", "Deniz manzaralı oda seçeneği"],
+      },
     ],
   },
   {
@@ -98,6 +114,26 @@ export const hotelRegions: HotelRegion[] = [
         features: ["Denize sıfır", "Özel kum plaj", "Su parkı", "Tenis kortu"],
         photo: { src: "/img/photos/otel-belconti.webp", alt: "Belconti Resort Hotel, Belek: ağaçlar arasında havuz, su kaydırakları ve deniz",
           credit: { author: "Хомелка", license: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Belconti_Resort_Hotel,_Belek_07.jpg" } },
+      },
+      {
+        name: "Papillon Belvil", stars: 4, area: "Belek, Serik", board: "Her Şey Dahil",
+        description: "Denize sıfır, geniş kumsalı olan aile oteli. Büyükler ve çocuklar için su kaydırakları var.",
+        features: ["Denize sıfır", "Özel kum plaj", "Su kaydırakları", "Spa ve kapalı havuz"],
+      },
+      {
+        name: "Mercure Antalya Belek", stars: 4, area: "Belek, Serik", board: "Konaklama tipi için bilgi alın",
+        description: "The Land of Legends'a yaklaşık 10 dakika araç mesafesinde modern otel. Plaja otelin servisiyle gidiliyor.",
+        features: ["Açık ve kapalı havuz", "Çocuk havuzu", "Spa", "Plaj servisi"],
+      },
+      {
+        name: "Prenses Sealine Beach Hotel", stars: 3, area: "Boğazkent, Serik", board: "Her Şey Dahil",
+        description: "Boğazkent sahiline yaklaşık 200 metre mesafede, uygun ölçekli bir otel. Misafirler halk plajını kullanıyor.",
+        features: ["Sahile yakın (yaklaşık 200 m)", "Açık havuz", "Çocuk havuzu", "Sauna ve hamam"],
+      },
+      {
+        name: "Black Royal Belek", stars: 3, area: "Boğazkent, Serik", board: "Konaklama tipi için bilgi alın",
+        description: "48 odalı, üç katlı küçük otel. Sakin bir konaklama arayanlara uygun.",
+        features: ["Mevsimlik açık havuz", "Restoran", "24 saat resepsiyon"],
       },
     ],
   },
@@ -135,6 +171,27 @@ export const hotelRegions: HotelRegion[] = [
         photo: { src: "/img/photos/otel-ali-bey-sorgun.webp", alt: "Ali Bey Resort Sorgun: yeşil bahçe ve kırmızı çatılı otel binaları",
           credit: { author: "edykbo", license: "CC BY 3.0", url: "https://commons.wikimedia.org/wiki/File:Alibey_Resort_Side_5_-_panoramio_(1).jpg" } },
       },
+      {
+        name: "Can Garden Beach", stars: 4, area: "Çolaklı, Manavgat", board: "Konaklama tipi için bilgi alın",
+        description: "Side'nin batısındaki Çolaklı sahilinde, bahçe içinde deniz kenarı otel.",
+        features: ["Özel plaj", "Açık havuzlar", "Fitness", "Sauna"],
+      },
+      {
+        name: "TUI Blue Palm Garden", stars: 4, area: "Kızılağaç, Manavgat", board: "Her Şey Dahil",
+        description: "Bahçeye yayılan 15 villa tipi binada 363 oda. Kendi plajı ve geniş spor alanlarıyla ailelere uygun.",
+        features: ["Özel plaj", "Su kaydırakları", "Çocuk kulübü", "Tenis ve mini golf"],
+        note: "Eski adı Iberotel Palm Garden.",
+      },
+      {
+        name: "Side Bay Hotel", stars: 3, area: "Side, Manavgat", board: "Konaklama tipi için bilgi alın",
+        description: "Side merkeze yaklaşık 1,5 km, plaja kısa yürüme mesafesinde bir aile oteli.",
+        features: ["Plaja yürüme mesafesi", "Açık havuz", "Çocuk havuzu", "Türk hamamı ve sauna"],
+      },
+      {
+        name: "Nomad Hotel Side", stars: 3, area: "Side Antik Kent çevresi", board: "Konaklama tipi için bilgi alın",
+        description: "Antik kente ve plaja birkaç dakika yürüme mesafesinde, yalnızca yetişkin misafir kabul eden küçük otel.",
+        features: ["Yetişkin oteli", "Plaja yürüme mesafesi", "Teras ve bahçe", "Restoran"],
+      },
     ],
   },
   {
@@ -165,6 +222,26 @@ export const hotelRegions: HotelRegion[] = [
         name: "Rixos Premium Tekirova", stars: 5, area: "Tekirova, Kemer", board: "Konaklama tipi için bilgi alın",
         description: "Tekirova sahilinin sakin ucunda, yeşillikler içinde. Çocuk ve genç kulüpleriyle ailelere uygun.",
         features: ["Plaj", "Su parkı", "Spa", "Çocuk kulübü"],
+      },
+      {
+        name: "Martı Myra", stars: 4, area: "Tekirova, Kemer", board: "Her Şey Dahil",
+        description: "Çam ağaçlarıyla çevrili bahçe içinde, kendi plajı olan tatil oteli.",
+        features: ["Özel plaj", "Su parkı", "Tenis kortları", "Mini kulüp"],
+      },
+      {
+        name: "Ambassador Plaza", stars: 4, area: "Kemer merkez", board: "Her Şey Dahil",
+        description: "Kemer merkezinde, sahilde kendi iskelesi ve plaj barı olan otel.",
+        features: ["Plaj ve iskele", "Açık havuzlar", "Fitness", "Türk hamamı"],
+      },
+      {
+        name: "Olympos Lodge", stars: 3, area: "Çıralı, Kemer", board: "Konaklama tipi için bilgi alın",
+        description: "Çıralı sahilinin yanında, yemyeşil bir bahçe içinde küçük ve sakin otel.",
+        features: ["Plaja çok yakın", "Büyük bahçe", "Sauna", "Restoran"],
+      },
+      {
+        name: "Fame Beach Hotel", stars: 3, area: "Kemer merkez", board: "Konaklama tipi için bilgi alın",
+        description: "Kemer merkezine yürüme mesafesinde, önünde kum ve çakıl karışık plajı olan otel.",
+        features: ["Plaj önünde", "Mevsimlik açık havuz", "Çocuk havuzu", "Bahçe"],
       },
     ],
   },
@@ -200,6 +277,26 @@ export const hotelRegions: HotelRegion[] = [
         photo: { src: "/img/photos/otel-blue-dreams.webp", alt: "Blue Dreams Resort, Torba: yukarıdan koy, iskele ve havuz manzarası",
           credit: { author: "Lee Vilenski", license: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Blue_Dreams_Resort_%26_Spa,_Bodrum,_Turkey.jpg" } },
       },
+      {
+        name: "DoubleTree by Hilton Bodrum Marina Vista", stars: 4, area: "Bodrum Marina", board: "Konaklama tipi için bilgi alın",
+        description: "Bodrum Marina'ya bakan merkezi otel. Çarşıya ve sahil yürüyüşüne yakın olmak isteyenler için.",
+        features: ["Marina manzarası", "Açık havuz", "Çocuk havuzu", "Spa"],
+      },
+      {
+        name: "Hotel Karia Princess", stars: 4, area: "Eskiçeşme, Bodrum merkez", board: "Konaklama tipi için bilgi alın",
+        description: "Myndos Kapısı'na yaklaşık 300 metre, marinaya yaklaşık 600 metre mesafede şehir oteli. Mevsimlik hizmet veriyor.",
+        features: ["Merkeze yakın", "Açık havuz", "Türk hamamı", "Sauna"],
+      },
+      {
+        name: "Bitez Garden Life Hotel & Suites", stars: 3, area: "Bitez, Bodrum", board: "Her Şey Dahil",
+        description: "Bitez Plajı'na yaklaşık 5 dakika yürüme mesafesinde aile oteli. Yaz sezonunda açık.",
+        features: ["3 açık havuz", "Çocuk havuzu", "Türk hamamı", "Plaja yürüme mesafesi"],
+      },
+      {
+        name: "Tropicana Beach Hotel", stars: 3, area: "Gümbet, Bodrum", board: "Konaklama tipi için bilgi alın",
+        description: "Gümbet'te, plajı yolun hemen karşısında olan aile işletmesi. Stüdyo ve apart daire seçenekleri var.",
+        features: ["Plaj yolun karşısında", "Açık havuz", "Çocuk havuzu", "Apart daire seçeneği"],
+      },
     ],
   },
   {
@@ -230,11 +327,31 @@ export const hotelRegions: HotelRegion[] = [
           credit: { author: "geoka.ru", license: "CC BY 3.0", url: "https://commons.wikimedia.org/wiki/File:Hotel_Casa_De_Maris_Spa_%5E_Resort_-_panoramio.jpg" } },
       },
       {
-        name: "Ölüdeniz Beach Resort by Z Hotels", stars: 4, area: "Ölüdeniz, Fethiye", board: "Her Şey Dahil",
+        name: "Ölüdeniz Beach Resort by Z Hotels", area: "Ölüdeniz, Fethiye", board: "Her Şey Dahil",
         description: "Begonvilli bahçe içinde renkli, alçak katlı yapılar. Ölüdeniz sahiline yürüme mesafesinde.",
         features: ["Sahile yürüme mesafesi", "Açık ve kapalı havuz", "Türk hamamı", "Çocuk kulübü"],
         photo: { src: "/img/photos/otel-oludeniz-resort.webp", alt: "Ölüdeniz Beach Resort: begonviller ve bahçe içindeki alçak binalar",
           credit: { author: "Andrzej Szkopiński", license: "CC BY 3.0", url: "https://commons.wikimedia.org/wiki/File:Hotel_oludeniz_resort_-_panoramio_(2).jpg" } },
+      },
+      {
+        name: "Sundia by Liberty Ölüdeniz", stars: 4, area: "Belcekız, Ölüdeniz, Fethiye", board: "Her Şey Dahil",
+        description: "Belcekız sahiline yaklaşık 150 metre mesafede aile oteli.",
+        features: ["Sahile yakın (yaklaşık 150 m)", "Açık havuzlar", "Çocuk kulübü", "Spa"],
+      },
+      {
+        name: "Elite World Marmaris", stars: 4, area: "İçmeler, Marmaris", board: "Her Şey Dahil",
+        description: "İçmeler sahiline yakın, 16 yaş ve üzeri misafir kabul eden yetişkin oteli.",
+        features: ["Yetişkin oteli (16+)", "Özel plaj", "Açık havuz", "Spa"],
+      },
+      {
+        name: "Karbel Sun Hotel", stars: 3, area: "Ölüdeniz, Fethiye", board: "Konaklama tipi için bilgi alın",
+        description: "Ölüdeniz sahiline yaklaşık beş dakika yürüme mesafesinde, bahçeli küçük otel.",
+        features: ["Sahile yürüme mesafesi", "Mevsimlik açık havuz", "Bahçe", "Havuz barı"],
+      },
+      {
+        name: "Marmaris Beach Hotel", stars: 3, area: "Siteler, Marmaris", board: "Konaklama tipi için bilgi alın",
+        description: "Uzunyalı sahilinde, plajın hemen önünde. Odalar deniz veya havuz manzaralı.",
+        features: ["Plaj önünde", "Açık havuz", "Misafirlere ayrılmış plaj alanı"],
       },
     ],
   },
@@ -272,6 +389,26 @@ export const hotelRegions: HotelRegion[] = [
         photo: { src: "/img/photos/otel-richmond-ephesus.webp", alt: "Richmond Ephesus Resort, Pamucak: palmiyeli bahçe ve otel binası",
           credit: { author: "Dguendel", license: "CC BY 3.0", url: "https://commons.wikimedia.org/wiki/File:Ephesus_Strand,_Hotel_Richmond_Ephesus_Resort.jpg" } },
       },
+      {
+        name: "Ephesia Holiday Beach Club", stars: 4, area: "Kuşadası", board: "Konaklama tipi için bilgi alın",
+        description: "Kendi kum plajı ve kaydıraklı havuzları olan geniş tatil tesisi. Çocuklu ailelere uygun.",
+        features: ["Özel kum plaj", "Su kaydırakları", "Çocuk kulübü", "Spa"],
+      },
+      {
+        name: "Faustina Hotel & Spa", stars: 4, area: "Kuşadası (Dilek Yarımadası yönü)", board: "Konaklama tipi için bilgi alın",
+        description: "Dilek Yarımadası Milli Parkı ve Zeus Mağarası'na yakın deniz kenarı oteli.",
+        features: ["Deniz kenarı", "Açık havuz", "Sauna", "Fitness"],
+      },
+      {
+        name: "Atlantique Holiday Club", stars: 3, area: "Long Beach, Kuşadası", board: "Her Şey Dahil",
+        description: "Long Beach sahilinde, su parkı olan aile oteli.",
+        features: ["Plaja yakın", "Su parkı", "Çocuk havuzu", "Türk hamamı"],
+      },
+      {
+        name: "Rest & More by Dedeman Kuşadası Marina", stars: 3, area: "Atatürk Bulvarı, Kuşadası", board: "Konaklama tipi için bilgi alın",
+        description: "Yat limanının karşısında şehir oteli. Marina ve sahil yürüme mesafesinde.",
+        features: ["Marina karşısı", "Mevsimlik açık havuz", "Bahçe ve bar"],
+      },
     ],
   },
   {
@@ -287,10 +424,11 @@ export const hotelRegions: HotelRegion[] = [
     ],
     hotels: [
       {
-        name: "Sheraton Çeşme Hotel, Resort & Spa", stars: 5, area: "Ilıca, Çeşme", board: "Konaklama tipi için bilgi alın",
+        name: "Swissôtel Resort & Spa Çeşme", area: "Ilıca, Çeşme", board: "Konaklama tipi için bilgi alın",
         description: "Ilıca sahilinde, kendi kum plajı olan büyük otel. Çeşme merkeze yaklaşık 3 km.",
         features: ["Denize sıfır", "Kum plaj", "Spa", "Havuz"],
-        photo: { src: "/img/photos/otel-sheraton-cesme.webp", alt: "Sheraton Çeşme: palmiyeler arkasında otel binası",
+        note: "Eski adı Sheraton Çeşme. Fotoğraf Sheraton dönemine aittir.",
+        photo: { src: "/img/photos/otel-sheraton-cesme.webp", alt: "Swissôtel Çeşme (eski Sheraton): palmiyeler arkasında otel binası",
           credit: { author: "Nihat1988", license: "CC BY 3.0", url: "https://commons.wikimedia.org/wiki/File:SHERATON_HOTEL_(CESME_ILICA)_-_panoramio.jpg" } },
       },
       {
@@ -306,6 +444,21 @@ export const hotelRegions: HotelRegion[] = [
         features: ["Marinaya yakın", "Açık havuz", "Çocuk havuzu", "Plaj kulübü"],
         photo: { src: "/img/photos/otel-sisus.webp", alt: "Sisus Hotel, Çeşme Dalyan: beyaz otel binası",
           credit: { author: "Bir_Ege_Hikayesi ©", license: "CC BY 3.0", url: "https://commons.wikimedia.org/wiki/File:Sisus_Hotel_-_Dalyan-CESME_-_panoramio.jpg" } },
+      },
+      {
+        name: "La Quinta by Wyndham Çeşme", stars: 4, area: "Üniversite Mahallesi, Çeşme", board: "Konaklama tipi için bilgi alın",
+        description: "Çeşme merkeze yaklaşık 5 km, havuzlu modern otel.",
+        features: ["Açık havuz", "Çocuk havuzu", "Fitness"],
+      },
+      {
+        name: "Ramada by Wyndham Çeşme", stars: 3, area: "Dalyan, Çeşme", board: "Konaklama tipi için bilgi alın",
+        description: "Dalyan tarafında, bazı odaları deniz veya bahçe manzaralı otel.",
+        features: ["Açık havuz", "Restoran", "Toplantı salonları"],
+      },
+      {
+        name: "Kalinda Inn Ilıca", stars: 3, area: "Ilıca, Çeşme", board: "Konaklama tipi için bilgi alın",
+        description: "Ilıca Plajı'na yaklaşık 50 metre mesafede 48 odalı küçük otel. Havuzu yok, deniz hemen yanında.",
+        features: ["Plaja çok yakın", "Sauna", "Restoran"],
       },
     ],
   },
@@ -333,6 +486,160 @@ export const hotelRegions: HotelRegion[] = [
         features: ["Açık ve kapalı havuz", "Spa ve Türk hamamı", "Sauna", "Restoran"],
         photo: { src: "/img/photos/otel-dinler-urgup.webp", alt: "Dinler Hotels Ürgüp: açık büfede meyve ve tatlılar",
           credit: { author: "János Korom Dr.", license: "CC BY-SA 2.0", url: "https://commons.wikimedia.org/wiki/File:Hotel_Dinler_400IMG_20190316_185117_(48031024942).jpg" } },
+      },
+      {
+        name: "Perissia Hotel & Convention Center", stars: 5, area: "Ürgüp, Nevşehir", board: "Konaklama tipi için bilgi alın",
+        description: "Geniş arazi üzerinde büyük otel ve kongre merkezi. Kalabalık gruplar ve toplantılar için uygun.",
+        features: ["Büyük gruplara uygun", "Kongre salonları", "Restoran ve bar", "Çocuk oyun alanı"],
+      },
+      {
+        name: "Burcu Kaya Hotel", stars: 4, area: "Ortahisar, Ürgüp", board: "Konaklama tipi için bilgi alın",
+        description: "Ortahisar tarafında, bahçe içinde 82 odalı otel. Havuzu yaz sezonunda açık.",
+        features: ["Mevsimlik açık havuz", "Çocuk havuzu", "Bahçe", "2 restoran"],
+      },
+      {
+        name: "Suhan Cappadocia Hotel & Spa", stars: 4, area: "Avanos, Nevşehir", board: "Konaklama tipi için bilgi alın",
+        description: "Yaklaşık 450 odalı büyük tesis. Tur grupları ve ailelerin rahatça konaklayabileceği genişlikte.",
+        features: ["Açık ve kapalı havuz", "Spa ve Türk hamamı", "Çocuk havuzu", "Restoran"],
+      },
+      {
+        name: "Royal Stone Houses", stars: 3, area: "Göreme, Nevşehir", board: "Konaklama tipi için bilgi alın",
+        description: "Göreme merkezine yaklaşık beş dakika yürüme mesafesinde küçük taş otel.",
+        features: ["Taş mimari", "Teras", "Bahçe", "Merkeze yürüme mesafesi"],
+      },
+      {
+        name: "Alp Hotel Cappadocia", stars: 3, area: "Avanos, Nevşehir", board: "Konaklama tipi için bilgi alın",
+        description: "Avanos merkezine yaklaşık 1,5 km mesafede, havuzlu ve bahçeli otel.",
+        features: ["Açık havuz", "Çocuk havuzu", "Bahçe", "Restoran ve bar"],
+      },
+    ],
+  },
+  {
+    id: "istanbul",
+    title: "İstanbul Otelleri",
+    intro: "İki kıtanın buluştuğu şehir: Sultanahmet'in tarihi, Taksim'in hareketi ve Boğaz'ın manzarası. Kısa şehir kaçamağı için de, uzun bir gezi için de her bütçeye uygun otel var.",
+    highlights: [
+      { title: "Ayasofya ve Sultanahmet Camii", text: "Tarihi yarımadanın kalbi." },
+      { title: "Topkapı Sarayı", text: "Osmanlı sarayı ve Boğaz manzarası." },
+      { title: "Kapalıçarşı", text: "Yüzyıllık çarşıda alışveriş." },
+      { title: "Boğaz turu", text: "İstanbul'u denizden görmek için." },
+    ],
+    hotels: [
+      {
+        name: "The Marmara Taksim", stars: 5, area: "Taksim Meydanı, Beyoğlu", board: "Konaklama tipi için bilgi alın",
+        description: "Taksim Meydanı'nda, metroya ve İstiklal Caddesi'ne birkaç adım mesafede köklü bir otel.",
+        features: ["Meydanda", "Mevsimlik açık havuz", "Türk hamamı ve sauna", "Fitness"],
+      },
+      {
+        name: "Eresin Hotels Topkapı", stars: 5, area: "Millet Caddesi, Fatih", board: "Konaklama tipi için bilgi alın",
+        description: "Tarihi surlara yakın, Millet Caddesi üzerinde büyük şehir oteli.",
+        features: ["Kapalı havuz", "Çocuk havuzu", "Spa", "Sauna"],
+      },
+      {
+        name: "Armada Istanbul Old City Hotel", stars: 4, area: "Ahırkapı, Sultanahmet", board: "Konaklama tipi için bilgi alın",
+        description: "Ayasofya'ya yaklaşık 10 dakika yürüme mesafesinde. Çatı terasından Sultanahmet ve Marmara Denizi görünüyor.",
+        features: ["Teras restoran", "Tarihi yarımada manzarası", "Sultanahmet'e yürüme mesafesi"],
+      },
+      {
+        name: "Kalyon Hotel Istanbul", stars: 4, area: "Sahil yolu, Sultanahmet", board: "Konaklama tipi için bilgi alın",
+        description: "Marmara sahilinde, Sultanahmet Meydanı'na yürüme mesafesinde. Deniz veya eski şehir manzaralı odaları var.",
+        features: ["Deniz manzaralı oda seçeneği", "Teras ve bahçe", "Restoran"],
+      },
+      {
+        name: "Hampton by Hilton Istanbul Old City", stars: 3, area: "Aksaray, Fatih", board: "Oda ve Kahvaltı",
+        description: "Tramvay ve metroya yakın 73 odalı şehir oteli. Kapalıçarşı yürüyerek yaklaşık 18 dakika.",
+        features: ["Toplu taşımaya yakın", "Fitness", "Restoran"],
+      },
+      {
+        name: "Taksim Star Hotel", stars: 3, area: "Sıraselviler, Beyoğlu", board: "Konaklama tipi için bilgi alın",
+        description: "Sıraselviler Caddesi'nde, Taksim Meydanı'na ve İstiklal Caddesi'ne yürüme mesafesinde.",
+        features: ["Taksim'e yürüme mesafesi", "Restoran ve bar", "24 saat resepsiyon"],
+      },
+    ],
+  },
+  {
+    id: "karadeniz",
+    title: "Karadeniz Otelleri",
+    intro: "Yemyeşil yaylalar, sisli dağlar ve Uzungöl. Trabzon'dan Rize'ye ve Ayder'e uzanan bölge, yaz sıcağından kaçıp doğayla baş başa kalmak isteyenler için.",
+    highlights: [
+      { title: "Uzungöl", text: "Dağların arasında göl ve ahşap evler." },
+      { title: "Sümela Manastırı", text: "Kayalıklara kurulu tarihi manastır." },
+      { title: "Ayder Yaylası", text: "Şelale, kaplıca ve yayla havası." },
+      { title: "Boztepe", text: "Trabzon'a ve denize tepeden bakış." },
+    ],
+    hotels: [
+      {
+        name: "Radisson Blu Hotel Trabzon", stars: 5, area: "Boztepe, Trabzon", board: "Konaklama tipi için bilgi alın",
+        description: "Boztepe'de, şehre ve Karadeniz'e yüksekten bakan otel. Deniz manzaralı oda seçeneği var.",
+        features: ["Deniz manzaralı oda seçeneği", "Kapalı havuz", "Spa ve Türk hamamı", "Fitness"],
+      },
+      {
+        name: "Ramada Plaza by Wyndham Rize", stars: 5, area: "Engindere, Rize merkez", board: "Konaklama tipi için bilgi alın",
+        description: "Rize merkezinde, Karadeniz manzaralı otel. Yayla gezileri için şehirde konaklamak isteyenlere uygun.",
+        features: ["Kapalı havuz", "Çocuk havuzu", "Spa ve Türk hamamı", "Fitness"],
+      },
+      {
+        name: "Royal Uzungöl Hotel & Spa", stars: 4, area: "Uzungöl, Çaykara", board: "Konaklama tipi için bilgi alın",
+        description: "Uzungöl'e yaklaşık 1 km mesafede, dağların arasında otel.",
+        features: ["Göle yürüme mesafesi", "Kapalı havuz", "Türk hamamı", "Sauna"],
+      },
+      {
+        name: "Usta Park Hotel", stars: 4, area: "İskenderpaşa, Trabzon merkez", board: "Konaklama tipi için bilgi alın",
+        description: "Trabzon Meydan Parkı'na birkaç dakika yürüme mesafesinde şehir oteli.",
+        features: ["Meydana yürüme mesafesi", "Spa", "Fitness", "Restoran"],
+      },
+      {
+        name: "Ayder Doğa Resort", stars: 3, area: "Ayder Yaylası, Çamlıhemşin", board: "Konaklama tipi için bilgi alın",
+        description: "Ayder'de, Gelintülü Şelalesi'nin karşısında 40 odalı yayla oteli.",
+        features: ["Şelale manzarası", "Manzaralı restoran", "Seyir terası", "Sauna"],
+      },
+      {
+        name: "Horon Hotel", stars: 3, area: "İskenderpaşa, Trabzon merkez", board: "Konaklama tipi için bilgi alın",
+        description: "Trabzon Meydan Parkı'na yaklaşık 200 metre mesafede sade şehir oteli.",
+        features: ["Meydana yürüme mesafesi", "Türk mutfağı restoranı"],
+      },
+    ],
+  },
+  {
+    id: "mardin",
+    title: "Mardin Otelleri",
+    intro: "Taş konakları, dar sokakları ve Mezopotamya ovasına açılan manzarasıyla Mardin. Eski şehirde konak havası da, yeni şehirde havuzlu büyük oteller de var; Midyat ayrı bir güzellik.",
+    highlights: [
+      { title: "Eski Mardin sokakları", text: "Taş evler, abbaralar ve çarşı." },
+      { title: "Deyrulzafaran Manastırı", text: "Süryani mirasının önemli yapısı." },
+      { title: "Kasımiye Medresesi", text: "Avlulu medrese ve ova manzarası." },
+      { title: "Midyat", text: "Telkâri ustaları ve taş konaklar." },
+    ],
+    hotels: [
+      {
+        name: "Hilton Garden Inn Mardin", stars: 5, area: "Yenişehir, Artuklu", board: "Konaklama tipi için bilgi alın",
+        description: "Yeni şehirde, alışveriş merkezine yürüme mesafesinde. Kasımiye Medresesi'ne yaklaşık 1 km.",
+        features: ["Kapalı havuz", "Spa", "Restoran", "Ücretsiz otopark"],
+      },
+      {
+        name: "Ramada Plaza by Wyndham Mardin", stars: 5, area: "Yalım, Artuklu", board: "Konaklama tipi için bilgi alın",
+        description: "Şehrin girişinde, geniş havuz alanı olan büyük otel.",
+        features: ["Açık ve kapalı havuz", "Çocuk havuzu", "Spa ve Türk hamamı", "Çocuk parkı"],
+      },
+      {
+        name: "Yay Grand Hotel", stars: 4, area: "Yenişehir, Artuklu", board: "Konaklama tipi için bilgi alın",
+        description: "Diyarbakır yolu üzerinde 288 odalı büyük otel. Aileler ve tur grupları için uygun.",
+        features: ["Açık ve kapalı havuz", "Çocuk havuzları", "Spa", "Otopark"],
+      },
+      {
+        name: "Ramada Encore by Wyndham Midyat", stars: 4, area: "Midyat", board: "Konaklama tipi için bilgi alın",
+        description: "Eski Midyat'ı gezmek isteyenler için 47 odalı otel.",
+        features: ["Isıtmalı kapalı havuz", "Türk hamamı ve sauna", "Çatı terası", "Fitness"],
+      },
+      {
+        name: "Fairouz Konak Otel", stars: 3, area: "Gül Mahallesi, Eski Mardin", board: "Oda ve Kahvaltı",
+        description: "Eski şehirde 16 odalı konak otel. Mardin Müzesi, Ulu Cami ve Zinciriye Medresesi çevresinde.",
+        features: ["Konak otel", "Eski şehrin içinde", "Teras ve bahçe"],
+      },
+      {
+        name: "The Green Park Mardin", stars: 3, area: "Savurkapı, Artuklu", board: "Konaklama tipi için bilgi alın",
+        description: "Şehir merkezine yakın, bahçesi ve yazın açılan havuzu olan otel.",
+        features: ["Mevsimlik açık havuz", "Bahçe", "Ücretsiz otopark"],
       },
     ],
   },

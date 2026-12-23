@@ -9,6 +9,9 @@ export const hotelRegionMenu = [
   { id: "kusadasi", name: "Kuşadası" },
   { id: "cesme", name: "Çeşme" },
   { id: "kapadokya", name: "Kapadokya" },
+  { id: "istanbul", name: "İstanbul" },
+  { id: "karadeniz", name: "Karadeniz" },
+  { id: "mardin", name: "Mardin" },
 ] as const;
 
 export type HotelRegionId = (typeof hotelRegionMenu)[number]["id"];
