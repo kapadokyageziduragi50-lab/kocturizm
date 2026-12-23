@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { HotelContact } from "@/components/hotels/HotelContact";
+import { HotelTypeCircles } from "@/components/hotels/HotelTypeCircles";
 import { PageHero } from "@/components/shared/PageHero";
 import { hotelRegionMenu } from "@/data/hotel-regions";
 import { getHotelRegion } from "@/data/hotels";
@@ -21,6 +22,10 @@ export default function HotelsPage() {
     <>
       <PageHero title="Otellerimiz" crumb="Otellerimiz" description="Tatil yapmak istediğiniz bölgeyi seçin; 3, 4 ve 5 yıldızlı otelleri görün." />
       <div className="mx-auto max-w-6xl space-y-14 px-4 py-10">
+        <section aria-labelledby="secenekler">
+          <h2 id="secenekler" className="mb-6 text-2xl font-extrabold text-navy">Her İhtiyaca Uygun Tatil Seçenekleri</h2>
+          <HotelTypeCircles />
+        </section>
         <section aria-labelledby="bolgeler">
           <h2 id="bolgeler" className="text-2xl font-extrabold text-navy">Hangi bölgede tatil yapmak istersiniz?</h2>
           <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

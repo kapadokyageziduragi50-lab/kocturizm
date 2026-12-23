@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MapPin, Star } from "lucide-react";
-import { HotelCard } from "@/components/hotels/HotelCard";
 import { HotelContact } from "@/components/hotels/HotelContact";
+import { HotelGroups } from "@/components/hotels/HotelGroups";
 import { PageHero } from "@/components/shared/PageHero";
 import { hotelRegionMenu } from "@/data/hotel-regions";
 import { getHotelRegion } from "@/data/hotels";
@@ -25,10 +25,9 @@ export default async function HotelRegionPage({ params }: PageProps<"/otellerimi
   const r = getHotelRegion((await params).bolge);
   if (!r) notFound();
   const info = getSiteInfo();
-  const wa = (text: string) => `${info.whatsappUrl}${info.whatsappUrl.includes("?") ? "&" : "?"}text=${encodeURIComponent(text)}`;
-  // Yıldıza göre bölümler; sınıfı olmayanlar sonda, fotoğraflı oteller önce.
+  // Yıldıza göre bölümler; sınıfı olmayanlar sonda.
   const groups = [5, 4, 3, undefined]
-    .map((s) => ({ id: s ? `yildiz-${s}` : "diger", label: s ? `${s} Yıldızlı Oteller` : "Yıldız Sınıfı Belirtilmeyen Oteller", hotels: r.hotels.filter((h) => h.stars === s).sort((a, b) => Number(!!b.photo) - Number(!!a.photo)) }))
+    .map((s) => ({ id: s ? `yildiz-${s}` : "diger", label: s ? `${s} Yıldızlı Oteller` : "Yıldız Sınıfı Belirtilmeyen Oteller", hotels: r.hotels.filter((h) => h.stars === s) }))
     .filter((g) => g.hotels.length > 0);
   const chip = "inline-flex min-h-11 items-center rounded-full border px-4 text-sm font-semibold";
   return (
@@ -49,14 +48,7 @@ export default async function HotelRegionPage({ params }: PageProps<"/otellerimi
           <ul className="mt-4 flex flex-wrap gap-2" aria-label="Yıldız sayısına göre oteller">
             {groups.map((g) => <li key={g.id}><a href={`#${g.id}`} className={cn(chip, "gap-1.5 border-amber-300 bg-amber-50 text-navy hover:bg-amber-100")}><Star className="size-4 fill-amber-400 text-amber-400" aria-hidden /> {g.label.replace(" Oteller", "")} ({g.hotels.length})</a></li>)}
           </ul>
-          {groups.map((g) => (
-            <div key={g.id} id={g.id} className="scroll-mt-28 pt-8">
-              <h3 className="text-xl font-bold text-navy">{g.label}</h3>
-              <ul className="mt-4 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-                {g.hotels.map((h) => <HotelCard key={h.name} hotel={h} contactUrl={wa(`Merhaba, ${r.title} bölümündeki "${h.name}" hakkında bilgi ve fiyat almak istiyorum.`)} />)}
-              </ul>
-            </div>
-          ))}
+          <HotelGroups groups={groups} whatsappUrl={info.whatsappUrl} />
           <p className="mt-4 text-sm text-slate-500">Yıldız sınıfları Kültür ve Turizm Bakanlığı belgeli tesis listesine (Aralık 2026), olanaklar genel rezervasyon kaynaklarına göredir ve değişebilir; güncel bilgi, fiyat ve müsaitlik için WhatsApp üzerinden bize ulaşın.{r.photoCredit && <> Bölge fotoğrafı: <a href={r.photoCredit.url} target="_blank" rel="noopener noreferrer" className="underline">{r.photoCredit.author}, {r.photoCredit.license}</a>.</>} Fotoğraflar kırpılmıştır.</p>
         </section>
 

@@ -5,6 +5,7 @@
  * Fotoğraflar Wikimedia Commons'tan lisanslıdır; lisans gereği yazar bilgisi kartta gösterilir.
  */
 import type { HotelRegionId } from "./hotel-regions";
+import type { HotelTypeId } from "./hotel-types";
 
 export interface PhotoCredit { author: string; license: string; url: string }
 
@@ -17,6 +18,8 @@ export interface Hotel {
   /** Bir iki cümlelik tanıtım. */
   description?: string;
   features: string[];
+  /** Tatil seçeneği sayfalarında (`/otellerimiz/tatil/…`) hangi başlıklarda çıkacağı; 5 yıldızlılar "deluxe"te kendiliğinden yer alır. */
+  types?: Exclude<HotelTypeId, "deluxe">[];
   /** Ek açıklama (ör. işletme adı değişikliği). */
   note?: string;
   photo?: { src: string; alt: string; credit: PhotoCredit };
@@ -49,18 +52,21 @@ export const hotelRegions: HotelRegion[] = [
       {
         name: "Mukarnas Spa & Resort", stars: 5, area: "Okurcalar (Alara)", board: "Her Şey Dahil",
         features: ["Denize sıfır", "Spa", "Su parkı", "Çocuk kulübü"],
+        types: ["aquapark"],
         photo: { src: "/img/photos/otel-mukarnas.webp", alt: "Mukarnas Spa & Resort, Okurcalar: balkonlu otel binası ve palmiyeli bahçe",
           credit: { author: "edykbo", license: "CC BY 3.0", url: "https://commons.wikimedia.org/wiki/File:MUKARNAS_HOTEL_5_(2015)_-_panoramio_(6).jpg" } },
       },
       {
         name: "Meryan Hotel", stars: 5, area: "Okurcalar (Alara)", board: "Ultra Her Şey Dahil",
         features: ["Özel plaj (yaklaşık 50 m)", "Kaydıraklı havuz", "Çocuk oyun parkı", "337 oda"],
+        types: ["aquapark"],
         photo: { src: "/img/photos/otel-meryan.webp", alt: "Meryan Hotel, Okurcalar: bahçe ve otel binası",
           credit: { author: "edykbo", license: "CC BY 3.0", url: "https://commons.wikimedia.org/wiki/File:MERYAN_HOTEL_5_(2015)_-_panoramio_(5).jpg" } },
       },
       {
         name: "Water Planet Hotel & Aqua Park", stars: 4, area: "Okurcalar", board: "Konaklama tipi için bilgi alın",
         features: ["Su parkı", "Özel plaj", "Büyük havuz alanı"],
+        types: ["aquapark"],
         note: "Rezervasyon sitelerinde “A Good Life Utopia Family Resort” (eski adı Water Planet) adıyla da yer alır.",
         photo: { src: "/img/photos/otel-water-planet.webp", alt: "Water Planet Hotel, Okurcalar: havuz ve şezlonglar önünde otel binası",
           credit: { author: "Falk2", license: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:J22_320_Hotel_%C2%BBWater_Planet%C2%AB.jpg" } },
@@ -98,6 +104,7 @@ export const hotelRegions: HotelRegion[] = [
         name: "Rixos Premium Belek", stars: 5, area: "Belek, Serik", board: "Konaklama tipi için bilgi alın",
         description: "Çam ormanı içinde, uzun bir kum plajın önünde yer alan büyük tatil köyü. Çocuk kulübü ve spa merkezi var.",
         features: ["Kum plaj", "Spa", "Çocuk kulübü", "The Land of Legends erişimi"],
+        types: ["villa"],
         photo: { src: "/img/photos/otel-rixos-belek.webp", alt: "Rixos Premium Belek: kule biçimli villalar, havuz ve çam ormanı",
           credit: { author: "edykbo", license: "CC BY 3.0", url: "https://commons.wikimedia.org/wiki/File:RIXOS_PREMIUM_BELEK_5_(2015)_-_panoramio.jpg" } },
       },
@@ -105,6 +112,7 @@ export const hotelRegions: HotelRegion[] = [
         name: "Kaya Belek", stars: 5, area: "Kadriye, Serik", board: "Ultra Her Şey Dahil",
         description: "Belek'in Kadriye tarafında, denize yakın aile oteli. Kaydıraklı havuzları ve kapalı ısıtmalı havuzu bulunuyor.",
         features: ["Su kaydırakları", "Kapalı havuz", "Spa ve Türk hamamı", "Mini kulüp"],
+        types: ["aquapark"],
         photo: { src: "/img/photos/otel-kaya-belek.webp", alt: "Kaya Belek: balkondan havuz, palmiyeler ve deniz manzarası",
           credit: { author: "Lee Vilenski", license: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Hotel_Kaya_Belek,_2014_(30404).jpg" } },
       },
@@ -112,6 +120,7 @@ export const hotelRegions: HotelRegion[] = [
         name: "Belconti Resort Hotel", stars: 5, area: "İskele Mevkii, Belek", board: "Ultra Her Şey Dahil",
         description: "Denize sıfır, bahçe içinde geniş bir tatil köyü. Kendi kum plajı, su parkı ve spor alanları var.",
         features: ["Denize sıfır", "Özel kum plaj", "Su parkı", "Tenis kortu"],
+        types: ["aquapark"],
         photo: { src: "/img/photos/otel-belconti.webp", alt: "Belconti Resort Hotel, Belek: ağaçlar arasında havuz, su kaydırakları ve deniz",
           credit: { author: "Хомелка", license: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Belconti_Resort_Hotel,_Belek_07.jpg" } },
       },
@@ -119,6 +128,7 @@ export const hotelRegions: HotelRegion[] = [
         name: "Papillon Belvil", stars: 4, area: "Belek, Serik", board: "Her Şey Dahil",
         description: "Denize sıfır, geniş kumsalı olan aile oteli. Büyükler ve çocuklar için su kaydırakları var.",
         features: ["Denize sıfır", "Özel kum plaj", "Su kaydırakları", "Spa ve kapalı havuz"],
+        types: ["aquapark"],
       },
       {
         name: "Mercure Antalya Belek", stars: 4, area: "Belek, Serik", board: "Konaklama tipi için bilgi alın",
@@ -153,6 +163,7 @@ export const hotelRegions: HotelRegion[] = [
         name: "Side Prenses Resort Hotel & Spa", stars: 5, area: "Side, Manavgat", board: "Her Şey Dahil",
         description: "Side merkezine yakın, özel plajına yaklaşık 300 metre mesafede. Kapalı ve açık havuzları ile spa merkezi var.",
         features: ["Özel plaj (yaklaşık 300 m)", "Açık ve kapalı havuz", "Su parkı", "Spa"],
+        types: ["aquapark"],
         photo: { src: "/img/photos/otel-side-prenses.webp", alt: "Side Prenses Resort Hotel: kemerli cam cephe ve palmiyeler",
           credit: { author: "Dosseman", license: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Side_Side_Prenses_in_2015_6394.jpg" } },
       },
@@ -168,6 +179,7 @@ export const hotelRegions: HotelRegion[] = [
         name: "Ali Bey Resort Sorgun", stars: 5, area: "Sorgun, Manavgat", board: "Her Şey Dahil",
         description: "Geniş yeşil alan içinde, plajı misafirlerine ait tatil köyü. Tenis olanakları ve su parkıyla biliniyor.",
         features: ["Özel kum plaj", "Su parkı", "Tenis kortları", "Çocuk havuzu"],
+        types: ["aquapark"],
         photo: { src: "/img/photos/otel-ali-bey-sorgun.webp", alt: "Ali Bey Resort Sorgun: yeşil bahçe ve kırmızı çatılı otel binaları",
           credit: { author: "edykbo", license: "CC BY 3.0", url: "https://commons.wikimedia.org/wiki/File:Alibey_Resort_Side_5_-_panoramio_(1).jpg" } },
       },
@@ -180,6 +192,7 @@ export const hotelRegions: HotelRegion[] = [
         name: "TUI Blue Palm Garden", stars: 4, area: "Kızılağaç, Manavgat", board: "Her Şey Dahil",
         description: "Bahçeye yayılan 15 villa tipi binada 363 oda. Kendi plajı ve geniş spor alanlarıyla ailelere uygun.",
         features: ["Özel plaj", "Su kaydırakları", "Çocuk kulübü", "Tenis ve mini golf"],
+        types: ["aquapark"],
         note: "Eski adı Iberotel Palm Garden.",
       },
       {
@@ -191,6 +204,7 @@ export const hotelRegions: HotelRegion[] = [
         name: "Nomad Hotel Side", stars: 3, area: "Side Antik Kent çevresi", board: "Konaklama tipi için bilgi alın",
         description: "Antik kente ve plaja birkaç dakika yürüme mesafesinde, yalnızca yetişkin misafir kabul eden küçük otel.",
         features: ["Yetişkin oteli", "Plaja yürüme mesafesi", "Teras ve bahçe", "Restoran"],
+        types: ["yetiskin"],
       },
     ],
   },
@@ -210,6 +224,7 @@ export const hotelRegions: HotelRegion[] = [
         name: "Güral Premier Tekirova", stars: 5, area: "Tekirova, Kemer", board: "Ultra Her Şey Dahil",
         description: "Phaselis Antik Kenti'ne yakın, denize sıfır büyük tatil köyü. Çok sayıda havuzu ve restoranı var.",
         features: ["Denize sıfır", "Özel plaj", "Su parkı", "Spa"],
+        types: ["aquapark", "tatil-koyu"],
         photo: { src: "/img/photos/otel-gural-tekirova.webp", alt: "Güral Premier Tekirova: gün batımında sahil, palmiye ve şezlonglar",
           credit: { author: "Saken Kenzhebayev", license: "CC BY 3.0", url: "https://commons.wikimedia.org/wiki/File:GURAL_Premier_-_panoramio.jpg" } },
       },
@@ -217,16 +232,19 @@ export const hotelRegions: HotelRegion[] = [
         name: "Rixos Sungate", stars: 5, area: "Beldibi, Kemer", board: "Ultra Her Şey Dahil",
         description: "Dağ ve deniz arasında, uzun bir özel sahili ve iskeleleri olan tatil köyü. Çocuklar için ince kumlu plaj alanı ayrılmış.",
         features: ["Denize sıfır", "Özel plaj ve iskele", "Su parkı", "Spa"],
+        types: ["aquapark"],
       },
       {
         name: "Rixos Premium Tekirova", stars: 5, area: "Tekirova, Kemer", board: "Konaklama tipi için bilgi alın",
         description: "Tekirova sahilinin sakin ucunda, yeşillikler içinde. Çocuk ve genç kulüpleriyle ailelere uygun.",
         features: ["Plaj", "Su parkı", "Spa", "Çocuk kulübü"],
+        types: ["aquapark", "villa"],
       },
       {
         name: "Martı Myra", stars: 4, area: "Tekirova, Kemer", board: "Her Şey Dahil",
         description: "Çam ağaçlarıyla çevrili bahçe içinde, kendi plajı olan tatil oteli.",
         features: ["Özel plaj", "Su parkı", "Tenis kortları", "Mini kulüp"],
+        types: ["aquapark"],
       },
       {
         name: "Ambassador Plaza", stars: 4, area: "Kemer merkez", board: "Her Şey Dahil",
@@ -260,6 +278,7 @@ export const hotelRegions: HotelRegion[] = [
         name: "Voyage Torba", stars: 5, area: "Torba, Bodrum", board: "Her Şey Dahil",
         description: "Torba koyunda, bahçe içinde alçak katlı yapılardan oluşan tatil köyü. Bodrum merkeze yaklaşık 6 km.",
         features: ["Özel plaj", "5 açık havuz", "Su kaydırakları", "Spa"],
+        types: ["aquapark", "tatil-koyu"],
         photo: { src: "/img/photos/otel-voyage-torba.webp", alt: "Voyage Torba, Bodrum: büyük havuz ve beyaz alçak katlı binalar",
           credit: { author: "BSRF", license: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Voyage_Torba_09.jpg" } },
       },
@@ -267,6 +286,7 @@ export const hotelRegions: HotelRegion[] = [
         name: "Lujo Hotel Bodrum", stars: 5, area: "Güvercinlik, Bodrum", board: "Her Şey Dahil",
         description: "Kendi yarımadasına yayılan denize sıfır otel. Farklı beklentilere göre ayrılmış plaj alanları var.",
         features: ["Denize sıfır", "Özel kum plajlar", "Alakart restoranlar", "Spa"],
+        types: ["villa"],
         photo: { src: "/img/photos/otel-lujo.webp", alt: "Lujo Hotel Bodrum: Güvercinlik koyunda plaj, marina ve yamaçtaki otel binaları",
           credit: { author: "Lujo Hotel", license: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Lujo_Hotel_in_Guvercinlik_Bay.jpg" } },
       },
@@ -274,6 +294,7 @@ export const hotelRegions: HotelRegion[] = [
         name: "Blue Dreams Resort", stars: 5, area: "Torba, Bodrum", board: "Ultra Her Şey Dahil",
         description: "Yamaca kurulu, koy manzaralı otel. Denize inen özel plajı ve çocuklara yönelik etkinlikleri var.",
         features: ["Özel plaj", "Açık ve kapalı havuz", "Su parkı", "Mini kulüp"],
+        types: ["aquapark", "tatil-koyu"],
         photo: { src: "/img/photos/otel-blue-dreams.webp", alt: "Blue Dreams Resort, Torba: yukarıdan koy, iskele ve havuz manzarası",
           credit: { author: "Lee Vilenski", license: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Blue_Dreams_Resort_%26_Spa,_Bodrum,_Turkey.jpg" } },
       },
@@ -323,6 +344,7 @@ export const hotelRegions: HotelRegion[] = [
         name: "Casa De Maris Spa & Resort Hotel", stars: 5, area: "Marmaris", board: "Her Şey Dahil",
         description: "Plajın hemen önünde, 16 yaş ve üzeri misafir kabul eden yetişkin oteli.",
         features: ["Yetişkin oteli (16+)", "Özel plaj", "Açık havuz", "Spa"],
+        types: ["yetiskin"],
         photo: { src: "/img/photos/otel-casa-de-maris.webp", alt: "Casa De Maris, Marmaris: sahilde şemsiyeler ve otel cephesi",
           credit: { author: "geoka.ru", license: "CC BY 3.0", url: "https://commons.wikimedia.org/wiki/File:Hotel_Casa_De_Maris_Spa_%5E_Resort_-_panoramio.jpg" } },
       },
@@ -342,6 +364,7 @@ export const hotelRegions: HotelRegion[] = [
         name: "Elite World Marmaris", stars: 4, area: "İçmeler, Marmaris", board: "Her Şey Dahil",
         description: "İçmeler sahiline yakın, 16 yaş ve üzeri misafir kabul eden yetişkin oteli.",
         features: ["Yetişkin oteli (16+)", "Özel plaj", "Açık havuz", "Spa"],
+        types: ["yetiskin"],
       },
       {
         name: "Karbel Sun Hotel", stars: 3, area: "Ölüdeniz, Fethiye", board: "Konaklama tipi için bilgi alın",
@@ -386,6 +409,7 @@ export const hotelRegions: HotelRegion[] = [
         name: "Richmond Ephesus Resort", stars: 5, area: "Pamucak, Selçuk", board: "Her Şey Dahil",
         description: "Efes'e ve Selçuk'a yakın, Pamucak sahilinde aile oteli. Tarih gezisi ile deniz tatilini birleştirmek isteyenlere uygun.",
         features: ["Denize sıfır", "Özel plaj", "Su parkı", "Spa"],
+        types: ["aquapark"],
         photo: { src: "/img/photos/otel-richmond-ephesus.webp", alt: "Richmond Ephesus Resort, Pamucak: palmiyeli bahçe ve otel binası",
           credit: { author: "Dguendel", license: "CC BY 3.0", url: "https://commons.wikimedia.org/wiki/File:Ephesus_Strand,_Hotel_Richmond_Ephesus_Resort.jpg" } },
       },
@@ -393,6 +417,7 @@ export const hotelRegions: HotelRegion[] = [
         name: "Ephesia Holiday Beach Club", stars: 4, area: "Kuşadası", board: "Konaklama tipi için bilgi alın",
         description: "Kendi kum plajı ve kaydıraklı havuzları olan geniş tatil tesisi. Çocuklu ailelere uygun.",
         features: ["Özel kum plaj", "Su kaydırakları", "Çocuk kulübü", "Spa"],
+        types: ["aquapark"],
       },
       {
         name: "Faustina Hotel & Spa", stars: 4, area: "Kuşadası (Dilek Yarımadası yönü)", board: "Konaklama tipi için bilgi alın",
@@ -403,6 +428,7 @@ export const hotelRegions: HotelRegion[] = [
         name: "Atlantique Holiday Club", stars: 3, area: "Long Beach, Kuşadası", board: "Her Şey Dahil",
         description: "Long Beach sahilinde, su parkı olan aile oteli.",
         features: ["Plaja yakın", "Su parkı", "Çocuk havuzu", "Türk hamamı"],
+        types: ["aquapark"],
       },
       {
         name: "Rest & More by Dedeman Kuşadası Marina", stars: 3, area: "Atatürk Bulvarı, Kuşadası", board: "Konaklama tipi için bilgi alın",
@@ -460,6 +486,18 @@ export const hotelRegions: HotelRegion[] = [
         description: "Ilıca Plajı'na yaklaşık 50 metre mesafede 48 odalı küçük otel. Havuzu yok, deniz hemen yanında.",
         features: ["Plaja çok yakın", "Sauna", "Restoran"],
       },
+      {
+        name: "Ilıca Hotel Spa & Wellness Thermal Resort", stars: 5, area: "Ilıca, Çeşme", board: "Konaklama tipi için bilgi alın",
+        description: "Kendi kum plajı ve termal havuzu olan büyük sahil oteli. Kapalı termal havuz yaz aylarında kapalı olabiliyor.",
+        features: ["Termal havuz", "Kum plaj", "Açık ve kapalı havuz", "Spa"],
+        types: ["termal"],
+      },
+      {
+        name: "Boyalık Beach Hotel & Spa Thermal Resort", stars: 5, area: "Boyalık, Çeşme", board: "Konaklama tipi için bilgi alın",
+        description: "Denize sıfır, yaklaşık 120 metrelik ince kumlu plajı ve iskelesi olan otel. Açık ve kapalı termal havuzu var.",
+        features: ["Termal havuz", "Denize sıfır", "İnce kum plaj", "Spa ve Türk hamamı"],
+        types: ["termal"],
+      },
     ],
   },
   {
@@ -511,6 +549,12 @@ export const hotelRegions: HotelRegion[] = [
         name: "Alp Hotel Cappadocia", stars: 3, area: "Avanos, Nevşehir", board: "Konaklama tipi için bilgi alın",
         description: "Avanos merkezine yaklaşık 1,5 km mesafede, havuzlu ve bahçeli otel.",
         features: ["Açık havuz", "Çocuk havuzu", "Bahçe", "Restoran ve bar"],
+      },
+      {
+        name: "Roza Resort Thermal Hotel", stars: 4, area: "Kozaklı, Nevşehir", board: "Yarım Pansiyon",
+        description: "Kaplıcalarıyla bilinen Kozaklı'da termal otel. Kadın ve erkek için ayrı termal havuzları bulunuyor.",
+        features: ["Termal havuz", "Ayrı kadın ve erkek havuzu", "Çocuk havuzu", "Aile banyosu"],
+        types: ["termal"],
       },
     ],
   },
@@ -598,6 +642,12 @@ export const hotelRegions: HotelRegion[] = [
         description: "Trabzon Meydan Parkı'na yaklaşık 200 metre mesafede sade şehir oteli.",
         features: ["Meydana yürüme mesafesi", "Türk mutfağı restoranı"],
       },
+      {
+        name: "Ridos Thermal Hotel & Spa", stars: 4, area: "Ilıcaköy, İkizdere, Rize", board: "Konaklama tipi için bilgi alın",
+        description: "İkizdere vadisinde, dağların arasında termal otel. Kadınlara özel kapalı termal havuzu da var.",
+        features: ["Termal havuz", "Aile banyosu", "Türk hamamı", "Fitness"],
+        types: ["termal"],
+      },
     ],
   },
   {
@@ -646,3 +696,9 @@ export const hotelRegions: HotelRegion[] = [
 ];
 
 export const getHotelRegion = (id: string) => hotelRegions.find((r) => r.id === id);
+
+/** Bir tatil seçeneğine uyan oteller, bölge bölge (oteli olmayan bölge gelmez). */
+export const getHotelsByType = (type: HotelTypeId) =>
+  hotelRegions
+    .map((r) => ({ id: r.id, label: r.title, hotels: r.hotels.filter((h) => (type === "deluxe" ? h.stars === 5 : h.types?.includes(type))) }))
+    .filter((g) => g.hotels.length > 0);
