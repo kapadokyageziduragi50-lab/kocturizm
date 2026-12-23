@@ -16,6 +16,7 @@ function ensureSeeded() {
   }
   migrateRentalTicket();
   syncSeedTours();
+  migrateRentalCodes();
   assignCodes();
   seeded = true;
 }
@@ -95,17 +96,29 @@ export function listAdminTours(): AdminTour[] {
 export const getRawTour = (slug: string) => { ensureSeeded(); const r = one<Row>("SELECT * FROM tours WHERE slug = ?", slug); return r ? { raw: JSON.parse(r.data) as RawTour, active: !!r.active } : undefined; };
 
 /** Tur kodu öneki ve ilk numara çıkış şehrine göre: Nevşehir çıkışlılar Nev-50…, Kayseri çıkışlılar Kay-50…; diğerleri Niğkoç-101… */
-const codeSeries = (city?: string): [string, number] => (city === "Nevşehir" ? ["Nev-", 50] : city === "Kayseri" ? ["Kay-", 50] : ["Niğkoç-", 101]);
+const codeSeries = (city?: string, category?: string): [string, number] => category === "kiralama" ? ["Niğde Bus ", 50] : (city === "Nevşehir" ? ["Nev-", 50] : city === "Kayseri" ? ["Kay-", 50] : ["Niğkoç-", 101]);
 const codeNum = (c?: string) => { const m = /(\d+)\s*$/.exec(c ?? ""); return m ? Number(m[1]) : 0; };
 /** Sıradaki boş tur kodu: aynı önekteki en büyük sayının bir fazlası (serinin ilk numarasından az olmaz). */
-function nextTourCode(city?: string): string {
-  const [prefix, first] = codeSeries(city);
+function nextTourCode(city?: string, category?: string): string {
+  const [prefix, first] = codeSeries(city, category);
   let max = first - 1;
   for (const r of all<Row>("SELECT data FROM tours")) {
     const c = (JSON.parse(r.data) as RawTour).tourCode;
     if (c?.toLowerCase().startsWith(prefix.toLowerCase())) max = Math.max(max, codeNum(c));
   }
   return prefix + (max + 1);
+}
+/** Otobüs kiralama turlarının kodunu bir kereye mahsus "Niğde Bus 50, 51…" serisine alır. */
+function migrateRentalCodes() {
+  if (one("SELECT 1 FROM settings WHERE key = 'migr_kiralama_kod'")) return;
+  let n = 50;
+  for (const r of all<Row>("SELECT * FROM tours ORDER BY sort, rowid")) {
+    const raw = JSON.parse(r.data) as RawTour;
+    if (raw.category !== "kiralama") continue;
+    raw.tourCode = "Niğde Bus " + n++;
+    run("UPDATE tours SET data = ? WHERE slug = ?", JSON.stringify(raw), r.slug);
+  }
+  run("INSERT OR IGNORE INTO settings (key, value) VALUES ('migr_kiralama_kod', '1')");
 }
 /** Kodu olmayan (veya başka bir turla çakışan) turlara kod verir. */
 function assignCodes() {
@@ -114,7 +127,7 @@ function assignCodes() {
     const raw = JSON.parse(r.data) as RawTour;
     const key = raw.tourCode?.toLowerCase();
     if (raw.tourCode && !seen.has(key!)) { seen.add(key!); continue; }
-    raw.tourCode = nextTourCode(raw.departureCity);
+    raw.tourCode = nextTourCode(raw.departureCity, raw.category);
     seen.add(raw.tourCode.toLowerCase());
     run("UPDATE tours SET data = ? WHERE slug = ?", JSON.stringify(raw), r.slug);
   }
@@ -124,7 +137,7 @@ export function saveRawTour(raw: RawTour, active: boolean) {
   ensureSeeded();
   // Kod boşsa veya başka bir turda varsa (örn. kopyalama) yenisi verilir
   const clash = raw.tourCode ? all<Row>("SELECT data FROM tours WHERE slug != ?", raw.slug).some((r) => (JSON.parse(r.data) as RawTour).tourCode?.toLowerCase() === raw.tourCode!.toLowerCase()) : false;
-  if (!raw.tourCode || clash) raw = { ...raw, tourCode: nextTourCode(raw.departureCity) };
+  if (!raw.tourCode || clash) raw = { ...raw, tourCode: nextTourCode(raw.departureCity, raw.category) };
   const exists = one("SELECT slug FROM tours WHERE slug = ?", raw.slug);
   if (exists) run("UPDATE tours SET data = ?, active = ? WHERE slug = ?", JSON.stringify(raw), active ? 1 : 0, raw.slug);
   else run("INSERT INTO tours (slug, data, active, sort) VALUES (?,?,?,?)", raw.slug, JSON.stringify(raw), active ? 1 : 0, (one<{ m: number | null }>("SELECT MAX(sort) AS m FROM tours")?.m ?? 0) + 1);
