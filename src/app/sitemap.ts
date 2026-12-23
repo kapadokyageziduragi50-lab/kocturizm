@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { allSlugs } from "@/lib/tour-store";
 import { listPosts } from "@/lib/content-store";
+import { hotelRegionLinks } from "@/data/hotel-regions";
 import { legalDocs } from "@/data/legal";
 
 export const dynamic = "force-dynamic";
@@ -10,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const pages = ["", "/turlar", "/kampanyalar", "/acentelerimiz", "/iletisim", "/hakkimizda", "/sss", "/blog", "/otellerimiz"];
   return [
     ...pages.map((p) => ({ url: `${base}${p}` })),
+    ...hotelRegionLinks.map((r) => ({ url: `${base}${r.href}` })),
     ...allSlugs().map((slug) => ({ url: `${base}/turlar/${slug}` })),
     ...listPosts().map((p) => ({ url: `${base}/blog/${p.slug}` })),
     ...legalDocs.map((d) => ({ url: `${base}/bilgilendirme/${d.slug}` })),

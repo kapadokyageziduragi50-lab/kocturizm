@@ -6,6 +6,7 @@ import { Suspense, useEffect, useState } from "react";
 import { NavLinks } from "./NavLinks";
 import { logoutUser } from "@/lib/actions";
 import { Heart, Menu, Phone, ShieldCheck, ShoppingCart, UserCircle } from "lucide-react";
+import { hotelRegionLinks } from "@/data/hotel-regions";
 import { favorites } from "@/lib/local-list";
 import { useCart } from "@/lib/cart";
 import { WhatsAppIcon } from "@/components/shared/WhatsAppIcon";
@@ -38,7 +39,7 @@ const links: { href: string; label: string; sub?: { href: string; label: string 
   { href: "/turlar?grup=yurtdisi", label: "Yurt Dışı Turlar" },
   { href: "", label: "Çıkışlı Turlar", sub: [{ href: "/turlar?sehir=Nev%C5%9Fehir", label: "Nevşehir Çıkışlı Turlar" }, { href: "/turlar?sehir=Kayseri", label: "Kayseri Çıkışlı Turlar" }] },
   { href: "/turlar?grup=kiralama", label: "Otobüs Kiralama" },
-  { href: "/otellerimiz", label: "Otellerimiz" },
+  { href: "", label: "Otellerimiz", sub: [{ href: "/otellerimiz", label: "Tüm Bölgeler" }, ...hotelRegionLinks] },
   { href: "/hakkimizda", label: "Hakkımızda" },
 ];
 

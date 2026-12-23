@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { ChevronDown } from "lucide-react";
 import { categories } from "@/data/tours";
+import { hotelRegionLinks } from "@/data/hotel-regions";
 import { cn } from "@/lib/utils";
 
 /** menuOnly: başlık bir sayfaya gitmez, yalnızca açılır listeyi açar (yönlendirme listedeki bağlantılardan yapılır). */
@@ -17,7 +18,7 @@ const menus: Item[] = [
   { href: "/turlar?grup=yurtdisi", label: "Yurt Dışı Turlar", match: "yurtdisi", menuOnly: true, items: sub("yurtdisi") },
   { href: "/turlar", label: "Çıkışlı Turlar", match: "sehir", menuOnly: true, items: [{ href: "/turlar?sehir=Nev%C5%9Fehir", label: "Nevşehir Çıkışlı Turlar" }, { href: "/turlar?sehir=Kayseri", label: "Kayseri Çıkışlı Turlar" }] },
   { href: "/turlar?grup=kiralama", label: "Otobüs Kiralama", match: "kiralama" },
-  { href: "/otellerimiz", label: "Otellerimiz", match: "otel" },
+  { href: "/otellerimiz", label: "Otellerimiz", match: "otel", items: hotelRegionLinks },
 ];
 
 /** Üst menü; bulunulan bölüm turuncu çizgiyle işaretlenir. */
@@ -25,7 +26,7 @@ export function NavLinks() {
   const path = usePathname();
   const sp = useSearchParams();
   const grup = sp.get("grup") ?? categories.find((c) => c.id === sp.get("kategori"))?.group ?? "";
-  const current = path === "/otellerimiz" ? "otel" : path === "/kampanyalar" ? "kampanya" : path.startsWith("/blog") ? "blog" : path === "/turlar" ? (sp.get("sehir") ? `sehir:${sp.get("sehir")}` : grup || "all") : "";
+  const current = path.startsWith("/otellerimiz") ? "otel" : path === "/kampanyalar" ? "kampanya" : path.startsWith("/blog") ? "blog" : path === "/turlar" ? (sp.get("sehir") ? `sehir:${sp.get("sehir")}` : grup || "all") : "";
   return (
     <nav aria-label="Ana menü" className="hidden items-center gap-1.5 min-[1440px]:flex">
       {menus.map((m, idx) => {
@@ -38,7 +39,7 @@ export function NavLinks() {
               ? <button type="button" aria-haspopup="true" className={link}>{m.label} <ChevronDown className="size-4" aria-hidden /></button>
               : <Link href={m.href} aria-current={on ? "page" : undefined} className={link}>{m.label} <ChevronDown className="size-4" aria-hidden /></Link>}
             <div className="invisible absolute left-0 top-full z-50 min-w-56 rounded-xl bg-white p-2 opacity-0 shadow-xl ring-1 ring-black/10 transition group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
-              {m.items.map((i) => <Link key={i.href} href={i.href} className="block rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-navy">{i.label}</Link>)}
+              {m.items.map((i) => <Link key={i.href} href={i.href} onClick={(e) => e.currentTarget.blur()} className="block rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-navy">{i.label}</Link>)}
             </div>
           </div>
         ) : <Link href={m.href} aria-current={on ? "page" : undefined} className={link}>{m.label}</Link>}</Fragment>;

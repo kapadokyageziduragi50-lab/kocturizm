@@ -3,6 +3,8 @@
  * otel/tedarikçi ile teyit edin); sayfada fiyat yazılmaz, müşteri WhatsApp ile bilgi ve fiyat ister.
  * Fotoğraflar Wikimedia Commons'tan lisanslıdır; lisans gereği yazar bilgisi kartta gösterilir.
  */
+import type { HotelRegionId } from "./hotel-regions";
+
 export interface PhotoCredit { author: string; license: string; url: string }
 
 export interface Hotel {
@@ -21,9 +23,7 @@ export interface Hotel {
 }
 
 export interface HotelRegion {
-  id: string;
-  /** Başlığın üstündeki etiket (deniz/bölge adı). */
-  tag: string;
+  id: HotelRegionId;
   title: string;
   intro: string;
   /** Bölge fotoğrafı lisanslıysa yazar bilgisi. */
@@ -35,7 +35,6 @@ export interface HotelRegion {
 export const hotelRegions: HotelRegion[] = [
   {
     id: "alanya",
-    tag: "Akdeniz",
     title: "Alanya Otelleri",
     intro:
       "Akdeniz'in turkuaz kıyısında, Alanya Kalesi'nin eteğinde uzanan Alanya; uzun kumsalları, tarihi dokusu ve canlı sahil hayatıyla yaz tatilinin en sevilen adreslerinden biri. Niğkoç Turizm ile Alanya'da konaklamanızı bütçenize ve beklentinize göre birlikte planlayalım.",
@@ -69,7 +68,6 @@ export const hotelRegions: HotelRegion[] = [
   },
   {
     id: "belek",
-    tag: "Akdeniz",
     title: "Belek Otelleri",
     intro: "Uzun kum plajları, çam ormanları ve golf sahalarıyla Belek, Antalya'nın büyük tatil köyleri bölgesi. Aile tatili ve her şey dahil konaklama arayanların ilk duraklarından.",
     photoCredit: { author: "Lee Vilenski", license: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Hotel_Kaya_Belek,_2014_(54142).jpg" },
@@ -105,7 +103,6 @@ export const hotelRegions: HotelRegion[] = [
   },
   {
     id: "side",
-    tag: "Akdeniz",
     title: "Side Otelleri",
     intro: "Antik kentin içinde deniz tatili: Side, sığ ve kumlu plajlarıyla çocuklu ailelerin, tarihi dokusuyla gezmeyi sevenlerin tercihi.",
     photoCredit: { author: "Saffron Blaze", license: "CC BY-SA 3.0", url: "https://commons.wikimedia.org/wiki/File:Antalya_Side_Apollo.jpg" },
@@ -142,7 +139,6 @@ export const hotelRegions: HotelRegion[] = [
   },
   {
     id: "kemer",
-    tag: "Akdeniz",
     title: "Kemer Otelleri",
     intro: "Toros Dağları'nın denize indiği yerde, çam ormanları ve berrak koylarla çevrili. Beldibi'den Tekirova'ya uzanan sahil doğa ile denizi bir arada isteyenler için.",
     photoCredit: { author: "Dosseman", license: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Kemer_town_beach_and_sea_9713_panorama.jpg" },
@@ -174,7 +170,6 @@ export const hotelRegions: HotelRegion[] = [
   },
   {
     id: "bodrum",
-    tag: "Ege",
     title: "Bodrum Otelleri",
     intro: "Beyaz evleri, begonvilli sokakları ve birbirinden güzel koylarıyla Bodrum; sakin koy tatili de, canlı akşamlar da isteyenlere uygun.",
     highlights: [
@@ -209,7 +204,6 @@ export const hotelRegions: HotelRegion[] = [
   },
   {
     id: "marmaris-fethiye",
-    tag: "Ege ve Akdeniz",
     title: "Marmaris ve Fethiye Otelleri",
     intro: "Yeşille mavinin buluştuğu koylar: Marmaris'in uzun sahili ve İçmeler, Fethiye'nin dünyaca tanınan Ölüdeniz'i aynı ilin iki ayrı güzelliği.",
     photoCredit: { author: "Mstyslav Chernov", license: "CC BY-SA 3.0", url: "https://commons.wikimedia.org/wiki/File:Marmaris_harbor_(aerial_view),_Mu%C4%9Fla_Province,_southwest_Turkey,_Mediterranean_(cropped).jpg" },
@@ -246,7 +240,6 @@ export const hotelRegions: HotelRegion[] = [
   },
   {
     id: "kusadasi",
-    tag: "Ege",
     title: "Kuşadası Otelleri",
     intro: "Hem deniz hem tarih: Efes Antik Kenti'ne yakınlığı, plajları ve hareketli çarşısıyla Kuşadası kısa tatiller için de çok uygun.",
     photoCredit: { author: "Özlem Demiir", license: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:G%C3%BCvercin_Ada.jpg" },
@@ -283,7 +276,6 @@ export const hotelRegions: HotelRegion[] = [
   },
   {
     id: "cesme",
-    tag: "Ege",
     title: "Çeşme Otelleri",
     intro: "Rüzgârı, ince kumlu Ilıca plajı ve taş evli Alaçatı'sıyla Çeşme, İzmir'in en gözde sahil ilçesi.",
     photoCredit: { author: "David Broad", license: "CC BY 3.0", url: "https://commons.wikimedia.org/wiki/File:Cesme_Turkey_from_Sheraton_-_panoramio.jpg" },
@@ -319,7 +311,6 @@ export const hotelRegions: HotelRegion[] = [
   },
   {
     id: "kapadokya",
-    tag: "İç Anadolu",
     title: "Kapadokya Otelleri",
     intro: "Deniz yerine peri bacaları, vadiler ve gün doğumunda balonlar. Kapadokya her mevsim gidilebilen, Niğde'ye en yakın tatil bölgesi.",
     highlights: [
@@ -346,3 +337,5 @@ export const hotelRegions: HotelRegion[] = [
     ],
   },
 ];
+
+export const getHotelRegion = (id: string) => hotelRegions.find((r) => r.id === id);
