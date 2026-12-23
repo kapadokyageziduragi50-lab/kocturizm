@@ -157,7 +157,9 @@ const extraTours: RawTour[] = [
   {
     slug: "kiralama-46-kisilik-luks-otobus", title: "46+1 Lüks Otobüs Kiralama (Şoförlü)",
     category: "kiralama", destination: "Türkiye geneli", region: "Türkiye geneli",
-    summary: "Okul, düğün, kurumsal gezi ve şehirlerarası grup seyahatleri için klimalı, geniş bagajlı 46+1 lüks otobüs. Şoför ve yakıt dahil.",
+    summary: "Niğde otobüs kiralama hizmetinde güvenilir, konforlu ve ekonomik çözümler Niğkoç Turizm'de! Okul gezileri, üniversite gezileri, personel taşımacılığı, şirket organizasyonları, özel turlar, şehir içi ve şehirler arası otobüs kiralama ihtiyaçlarınız için profesyonel hizmet sunuyoruz. Niğde merkezli firmamız, Nevşehir ve Kayseri başta olmak üzere Türkiye genelinde deneyimli ekibi ve konforlu araç seçenekleriyle hizmetinizdedir. Günlük, haftalık ve özel organizasyonlara yönelik otobüs ve araç kiralama hizmetleri için Niğkoç Turizm ile iletişime geçin. Niğde otobüs kiralama, Niğde otobüs tutma ve şehirler arası otobüs kiralama ihtiyaçlarınızda doğru adres Niğkoç Turizm!",
+    seoTitle: "Niğde Otobüs Kiralama | Niğkoç Turizm", seoDescription: "Niğde otobüs kiralama hizmeti! Okul gezisi, personel taşımacılığı, tur ve organizasyonlar için Niğkoç Turizm. Niğde, Nevşehir ve Kayseri.",
+    seoKeywords: ["Niğde otobüs kiralama","Niğde otobüs tutma","Niğde araç kiralama","Niğde tur otobüsü kiralama","Niğde otobüs kiralama fiyatları","Niğde şehirler arası otobüs kiralama","Niğde okul gezisi otobüsü","Niğde personel servisi ve taşımacılığı"],
     transport: "otobus", departureCity: "Niğde", nights: 0, days: 1, price: 20000, priceUnit: "araç / gün",
     departureDays: ["01-12","01-19","01-26","02-02","02-09","02-16","02-23","03-02","03-09","03-16","04-06","04-20","05-04","05-18"], minPeople: 1, maxPeople: 4, capacity: 4, rating: 0, reviewCount: 0,
     highlights: ["46 yolcu kapasitesi","Klima, TV ve USB şarj","Deneyimli profesyonel şoför","Günlük ve çok günlük kiralama"],
@@ -171,7 +173,9 @@ const extraTours: RawTour[] = [
   {
     slug: "kiralama-29-kisilik-midibus", title: "29 Kişilik Midibüs Kiralama (Şoförlü)",
     category: "kiralama", destination: "Türkiye geneli", region: "Türkiye geneli",
-    summary: "Orta ölçekli gruplar için konforlu midibüs; şehir içi transfer, tur ve organizasyonlar için uygundur.",
+    summary: "Niğde otobüs kiralama hizmetinde güvenilir, konforlu ve ekonomik çözümler Niğkoç Turizm'de! Okul gezileri, üniversite gezileri, personel taşımacılığı, şirket organizasyonları, özel turlar, şehir içi ve şehirler arası otobüs kiralama ihtiyaçlarınız için profesyonel hizmet sunuyoruz. Niğde merkezli firmamız, Nevşehir ve Kayseri başta olmak üzere Türkiye genelinde deneyimli ekibi ve konforlu araç seçenekleriyle hizmetinizdedir. Günlük, haftalık ve özel organizasyonlara yönelik otobüs ve araç kiralama hizmetleri için Niğkoç Turizm ile iletişime geçin. Niğde otobüs kiralama, Niğde otobüs tutma ve şehirler arası otobüs kiralama ihtiyaçlarınızda doğru adres Niğkoç Turizm!",
+    seoTitle: "Niğde Otobüs Kiralama | Niğkoç Turizm", seoDescription: "Niğde otobüs kiralama hizmeti! Okul gezisi, personel taşımacılığı, tur ve organizasyonlar için Niğkoç Turizm. Niğde, Nevşehir ve Kayseri.",
+    seoKeywords: ["Niğde otobüs kiralama","Niğde otobüs tutma","Niğde araç kiralama","Niğde tur otobüsü kiralama","Niğde otobüs kiralama fiyatları","Niğde şehirler arası otobüs kiralama","Niğde okul gezisi otobüsü","Niğde personel servisi ve taşımacılığı"],
     transport: "otobus", departureCity: "Niğde", nights: 0, days: 1, price: 15000, priceUnit: "araç / gün",
     departureDays: ["01-12","01-19","01-26","02-02","02-09","02-16","02-23","03-02","03-09","03-16","04-06","04-20","05-04","05-18"], minPeople: 1, maxPeople: 4, capacity: 4, rating: 0, reviewCount: 0,
     highlights: ["29 yolcu kapasitesi","Rahat bagaj alanı","Klima ve müzik sistemi","Şehir içi ve şehirlerarası"],
@@ -185,7 +189,9 @@ const extraTours: RawTour[] = [
   {
     slug: "kiralama-16-kisilik-vip-minibus", title: "16/18 Kişilik Minibüs Kiralama / Transfer",
     category: "kiralama", destination: "Türkiye geneli", region: "Türkiye geneli",
-    summary: "Havalimanı transferi, küçük gruplar ve VIP karşılama için deri koltuklu minibüs.",
+    summary: "Niğde otobüs kiralama hizmetinde güvenilir, konforlu ve ekonomik çözümler Niğkoç Turizm'de! Okul gezileri, üniversite gezileri, personel taşımacılığı, şirket organizasyonları, özel turlar, şehir içi ve şehirler arası otobüs kiralama ihtiyaçlarınız için profesyonel hizmet sunuyoruz. Niğde merkezli firmamız, Nevşehir ve Kayseri başta olmak üzere Türkiye genelinde deneyimli ekibi ve konforlu araç seçenekleriyle hizmetinizdedir. Günlük, haftalık ve özel organizasyonlara yönelik otobüs ve araç kiralama hizmetleri için Niğkoç Turizm ile iletişime geçin. Niğde otobüs kiralama, Niğde otobüs tutma ve şehirler arası otobüs kiralama ihtiyaçlarınızda doğru adres Niğkoç Turizm!",
+    seoTitle: "Niğde Otobüs Kiralama | Niğkoç Turizm", seoDescription: "Niğde otobüs kiralama hizmeti! Okul gezisi, personel taşımacılığı, tur ve organizasyonlar için Niğkoç Turizm. Niğde, Nevşehir ve Kayseri.",
+    seoKeywords: ["Niğde otobüs kiralama","Niğde otobüs tutma","Niğde araç kiralama","Niğde tur otobüsü kiralama","Niğde otobüs kiralama fiyatları","Niğde şehirler arası otobüs kiralama","Niğde okul gezisi otobüsü","Niğde personel servisi ve taşımacılığı"],
     transport: "otobus", departureCity: "Niğde", nights: 0, days: 1, price: 10000, priceUnit: "araç / gün",
     departureDays: ["01-12","01-19","01-26","02-02","02-09","02-16","02-23","03-02","03-09","03-16","04-06","04-20","05-04","05-18"], minPeople: 1, maxPeople: 6, capacity: 6, rating: 0, reviewCount: 0,
     highlights: ["16 yolcu kapasitesi","VIP deri koltuk","Havalimanı karşılama","Saatlik veya günlük kiralama"],

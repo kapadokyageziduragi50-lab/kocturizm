@@ -41,7 +41,7 @@ export async function generateMetadata({ params }: PageProps<"/turlar/[slug]">):
   const cover = getTourPhotos(tour.slug, tour.category, tour.photos, tour.title)[0];
   const url = `/turlar/${tour.slug}`;
   return {
-    title, description,
+    title: tour.seoTitle ? { absolute: tour.seoTitle } : title, description,
     ...(tour.seoKeywords?.length ? { keywords: tour.seoKeywords } : {}),
     alternates: { canonical: url },
     openGraph: { type: "website", locale: "tr_TR", url, title, description, ...(cover ? { images: [{ url: cover.src, alt: cover.alt }] } : {}) },
