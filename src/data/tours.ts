@@ -102,6 +102,8 @@ export interface Tour {
   hideContract?: boolean;
   /** Tur sayfasında "Sık Sorulan Sorular" bölümünü gizler. */
   hideFaq?: boolean;
+  /** Fiyat "başlayan fiyatlarla" (en düşük kişi başı fiyat) olarak gösterilir. */
+  priceFrom?: boolean;
   /** Turun ayrıca listelendiği ek kategoriler (örn. yurt dışı turun Karadeniz/yurt içi listesinde de görünmesi) */
   extraCategories?: CategoryId[];
   /** Tur programının sonunda mavi kutuda gösterilen kısa not (örn. dönüş saati) */

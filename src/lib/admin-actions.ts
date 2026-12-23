@@ -124,6 +124,7 @@ export async function saveTour(formData: FormData) {
     ...(prev?.raw.programNote ? { programNote: prev.raw.programNote } : {}),
     ...(prev?.raw.extraCategories?.length ? { extraCategories: prev.raw.extraCategories } : {}),
     ...(prev?.raw.extraInfo ? { extraInfo: prev.raw.extraInfo } : {}),
+    ...(prev?.raw.priceFrom ? { priceFrom: true } : {}),
     ...(prev?.raw.hideFaq ? { hideFaq: true } : {}),
     ...(prev?.raw.hideContract ? { hideContract: true } : {}),
     ...(prev?.raw.hideBoardingIntro ? { hideBoardingIntro: true } : {}),

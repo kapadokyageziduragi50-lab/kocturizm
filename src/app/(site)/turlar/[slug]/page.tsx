@@ -56,7 +56,7 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
   const tour = getTourBySlug((await params).slug);
   if (!tour) notFound();
   const rental = isRental(tour);
-  const ask = !rental && !hasPrice(tour); // fiyatı girilmemiş tur: rezervasyon yerine bilgi alma kutusu
+  const ask = !rental && (!hasPrice(tour) || tour.departures.length === 0); // fiyatı veya tarihi girilmemiş tur: rezervasyon yerine bilgi alma kutusu
   // "23.30 – Yer" biçiminde saatli biniş noktaları varsa ayrı bölüm gösterilir
   const timedPoints = (tour.boardingPoints ?? []).flatMap((b) => { const m = /^(\d{1,2}[.:]\d{2})\s*[–-]\s*(.+)$/.exec(b); return m ? [{ time: m[1], place: m[2] }] : []; });
   const cat = categories.find((c) => c.id === tour.category)!;
@@ -69,7 +69,7 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
     ...(getTourPhotos(tour.slug, tour.category, tour.photos)[0] ? { image: getTourPhotos(tour.slug, tour.category, tour.photos)[0].src } : {}),
     provider: { "@type": "TravelAgency", name: getCompany().agencyName },
     touristType: "Paket tur", itinerary: tour.itinerary.map((d) => ({ "@type": "TouristDestination", name: d.title })),
-    ...(ask ? {} : { offers: { "@type": "Offer", priceCurrency: "TRY", price: tour.price, availability: "https://schema.org/InStock" } }),
+    ...(!hasPrice(tour) ? {} : { offers: { "@type": "Offer", priceCurrency: "TRY", price: tour.price, availability: "https://schema.org/InStock" } }),
     ...(!rental && tour.reviewCount > 0 ? { aggregateRating: { "@type": "AggregateRating", ratingValue: tour.rating, reviewCount: tour.reviewCount } } : {}),
   };
   const pink = tour.importantNoticeTone === "pink";
@@ -277,7 +277,7 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
       {/* Mobil: rezervasyon formu + sabit alt çubuk */}
       <div className="mt-10 lg:hidden">{rental ? <RentalQuote tour={tour} telefon={getCompany().kiralamaTelefon} /> : ask ? <TourInquiry tour={tour} telefon={getCompany().telefon} whatsappUrl={waUrlOf(getCompany())} /> : <BookingPanel tour={tour} seats={seats} instagram={getCompany().instagram} facebook={getCompany().facebook} />}</div>
       <div className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-3 border-t bg-white px-4 py-3 shadow-[0_-4px_16px_rgba(0,0,0,.08)] lg:hidden">
-        <div>{!rental && !ask && <p className="text-[11px] text-slate-500">{tour.priceUnit ?? "kişi başı"}</p>}<p className="text-xl font-extrabold text-action">{tourPrice(tour)}</p></div>
+        <div>{!rental && hasPrice(tour) && <p className="text-[11px] text-slate-500">{tour.priceFrom ? "başlayan fiyatlarla, " : ""}{tour.priceUnit ?? "kişi başı"}</p>}<p className="text-xl font-extrabold text-action">{tourPrice(tour)}</p></div>
         <a href={rental ? "#teklif" : ask ? "#bilgi" : "#rezervasyon"} className={cn(actionButton, "px-8")}>{rental ? "Teklif Al" : ask ? "Bilgi Al" : "Rezervasyon Yap"}</a>
       </div>
     </div>

@@ -1500,7 +1500,7 @@
     "departureCity": "Çukurova",
     "nights": 7,
     "days": 8,
-    "price": 0,
+    "price": 41610,
     "departureDays": [],
     "minPeople": 18,
     "maxPeople": 46,
@@ -1617,6 +1617,8 @@
     "highlightsAfterProgram": true,
     "hideBoardingIntro": true,
     "hideContract": true,
-    "hideFaq": true
+    "hideFaq": true,
+    "priceEur": 750,
+    "priceFrom": true
   }
 ]

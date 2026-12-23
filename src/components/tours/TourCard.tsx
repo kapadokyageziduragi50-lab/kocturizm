@@ -30,6 +30,7 @@ export function TourCard({ tour, layout = "grid" }: { tour: Tour; layout?: "grid
           <div className="mt-auto flex items-end justify-between border-t pt-3">
             <div>
               {tour.oldPrice && <p className="text-xs text-slate-400 line-through">{formatPrice(tour.oldPrice)}</p>}
+              {tour.priceFrom && hasPrice(tour) && <p className="text-[11px] text-slate-500">başlayan fiyatlarla</p>}
               <p className="text-xl font-extrabold text-action">{tourPrice(tour)}</p>
               {!isRental(tour) && hasPrice(tour) && <p className="text-[11px] text-slate-500">{tour.priceUnit ?? "kişi başı"}, KDV dahil</p>}
             </div>
