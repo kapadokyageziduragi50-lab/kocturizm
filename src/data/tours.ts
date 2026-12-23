@@ -183,7 +183,7 @@ const extraTours: RawTour[] = [
     hotel: "Konaklama yok (araç kiralama hizmeti)", cancellationPolicy: standardCancel,
   },
   {
-    slug: "kiralama-16-kisilik-vip-minibus", title: "16 Kişilik VIP Minibüs Kiralama / Transfer",
+    slug: "kiralama-16-kisilik-vip-minibus", title: "16/18 Kişilik Minibüs Kiralama / Transfer",
     category: "kiralama", destination: "Türkiye geneli", region: "Türkiye geneli",
     summary: "Havalimanı transferi, küçük gruplar ve VIP karşılama için deri koltuklu minibüs.",
     transport: "otobus", departureCity: "Niğde", nights: 0, days: 1, price: 10000, priceUnit: "araç / gün",
