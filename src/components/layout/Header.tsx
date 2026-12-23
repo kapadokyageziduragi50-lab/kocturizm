@@ -34,8 +34,8 @@ function FacebookIcon({ className }: { className?: string }) {
 }
 
 const links: { href: string; label: string; sub?: { href: string; label: string }[] }[] = [
-  { href: "/turlar?grup=yurtici", label: "Yurt İçi" },
-  { href: "/turlar?grup=yurtdisi", label: "Yurt Dışı" },
+  { href: "/turlar?grup=yurtici", label: "Yurt İçi Turlar" },
+  { href: "/turlar?grup=yurtdisi", label: "Yurt Dışı Turlar" },
   { href: "", label: "Çıkışlı Turlar", sub: [{ href: "/turlar?sehir=Nev%C5%9Fehir", label: "Nevşehir Çıkışlı Turlar" }, { href: "/turlar?sehir=Kayseri", label: "Kayseri Çıkışlı Turlar" }] },
   { href: "/turlar?grup=kiralama", label: "Otobüs Kiralama" },
   { href: "/otellerimiz", label: "Otellerimiz" },

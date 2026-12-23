@@ -3,21 +3,24 @@
 import { revalidatePath } from "next/cache";
 import { MAX_PHOTOS_PER_TOUR, removeUploadedPhoto, saveUploadedPhoto } from "./uploads";
 import { after } from "next/server";
+import { headers } from "next/headers";
+import { clientIpFrom } from "./client-ip";
 import { redirect } from "next/navigation";
 import { clearFailures, endAdminSession, envAdminName, getAdmin, hashPassword, isBlocked, recordFailure, requirePerm, safeEqual, startAdminSession } from "./auth";
 import { audit } from "./audit";
 import { one, run } from "./db";
 import { syncReservation } from "./sheets";
-import { getTotpSecret } from "./admin-2fa";
-import { totpVerify } from "./totp";
+import { consumeTotp, getTotpSecret } from "./admin-2fa";
 import { categories, standardCancellation, type CategoryId, type RawTour, type Transport } from "@/data/tours";
 import { deleteRawTour, getRawTour, saveRawTour, setTourActive } from "./tour-store";
 
 export async function adminLogin(formData: FormData) {
   const user = String(formData.get("username") ?? "").trim().toLowerCase().slice(0, 60);
   const pw = String(formData.get("password") ?? "").slice(0, 200);
-  const KEY = "admin-login";
-  if (isBlocked(KEY, 6, 15 * 60_000)) redirect("/yonetim?hata=1");
+  // Kilit herkese ortak değildir: IP başına 6 deneme / 15 dk; ayrıca hesap başına 50 / saat (dağıtık denemelere karşı)
+  const KEY = `admin-ip:${clientIpFrom((await headers()).get("x-forwarded-for"))}`, USERKEY = `admin-user:${user}`;
+  if (isBlocked(KEY, 6, 15 * 60_000) || isBlocked(USERKEY, 50, 60 * 60_000)) redirect("/yonetim?hata=1");
+  const failed = () => { recordFailure(KEY); recordFailure(USERKEY); };
   let ok = false;
   const envPw = process.env.ADMIN_PASSWORD;
   if (user === envAdminName() && envPw) ok = safeEqual(pw, envPw);
@@ -25,10 +28,11 @@ export async function adminLogin(formData: FormData) {
     const u = one<{ pass_hash: string; salt: string; active: number }>("SELECT pass_hash, salt, active FROM admin_users WHERE username = ?", user);
     ok = u ? !!u.active && safeEqual(hashPassword(pw, u.salt), u.pass_hash) : (hashPassword(pw, "x"), false);
   }
-  if (!ok) { recordFailure(KEY); audit(user || "?", "giris.hatali"); redirect("/yonetim?hata=1"); }
+  if (!ok) { failed(); audit(user || "?", "giris.hatali"); redirect("/yonetim?hata=1"); }
   const secret = getTotpSecret(user);
-  if (secret && !totpVerify(secret, String(formData.get("code") ?? ""))) { recordFailure(KEY); audit(user, "giris.2fa-hatali"); redirect("/yonetim?hata=2"); }
+  if (secret && !consumeTotp(user, secret, String(formData.get("code") ?? ""))) { failed(); audit(user, "giris.2fa-hatali"); redirect("/yonetim?hata=1"); }
   clearFailures(KEY);
+  clearFailures(USERKEY);
   await startAdminSession(user);
   audit(user, "giris");
   redirect("/yonetim");

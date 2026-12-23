@@ -11,6 +11,12 @@ export function totpAt(secret: string, timeMs: number) {
   const code = ((h[o] & 0x7f) << 24 | h[o + 1] << 16 | h[o + 2] << 8 | h[o + 3]) % 1_000_000;
   return String(code).padStart(6, "0");
 }
+/** Kodun ait olduğu zaman adımı; geçersizse null. Aynı kodun ikinci kez kullanılmasını engellemek için. */
+export function totpStep(secret: string, code: string, now = Date.now()): number | null {
+  const c = code.replace(/\s/g, "");
+  const d = [-1, 0, 1].find((x) => totpVerify(secret, c, now) && totpAt(secret, now + x * 30000) === c);
+  return d === undefined ? null : Math.floor(now / 30000) + d;
+}
 /** ±1 adım (30 sn) saat sapması tolere edilir. */
 export function totpVerify(secret: string, code: string, now = Date.now()) {
   const c = code.replace(/\s/g, "");

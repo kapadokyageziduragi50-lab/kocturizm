@@ -5,7 +5,7 @@ import { requirePerm } from "@/lib/auth";
 import { one } from "@/lib/db";
 import { iyzicoConfigured } from "@/lib/iyzico";
 import { backupNow } from "@/lib/admin-system";
-import { listBackups } from "@/lib/backup";
+import { copyStatus, listBackups } from "@/lib/backup";
 import { getRateInfo } from "@/lib/fx";
 import { formatRecordDate } from "@/lib/passenger-export";
 
@@ -21,6 +21,7 @@ export default async function SystemPage({ searchParams }: PageProps<"/yonetim/s
   const items: [string, string][] = [
     ["Rezervasyon", String(n("reservations"))], ["Üye", String(n("users"))], ["Mesaj", String(n("messages"))], ["Gider kaydı", String(n("expenses"))], ["İşlem kaydı", String(n("audit_log"))],
     ["Kartla ödeme (iyzico)", iyzicoConfigured() ? "Açık" : "Kapalı (anahtar yok)"], ["Google Sheets", process.env.GOOGLE_SHEETS_WEBHOOK_URL ? "Bağlı" : "Bağlı değil"], ["E-posta (SMTP)", process.env.SMTP_HOST ? "Açık" : "Kapalı"],
+    ["Yedeğin ikinci kopyası", copyStatus().text],
     ["Kurlar", fx.source === "env" ? "Ortamdan (sabit)" : fx.source === "tcmb" ? `TCMB canlı: €${fx.rates.EUR} · ${fx.rates.USD}` : "ÖRNEK kur kullanılıyor (TCMB'ye ulaşılamadı)"],
   ];
   return (
@@ -33,7 +34,7 @@ export default async function SystemPage({ searchParams }: PageProps<"/yonetim/s
             <p>Tüm rezervasyon, müşteri, gider, tur ve kullanıcı verilerini içeren SQLite dosyasının güvenli bir kopyasını indirir. <b>Kimlik/pasaport numaraları şifrelidir</b>; dosyayı açabilmek için sunucudaki <code>DATA_ENCRYPTION_KEY</code> (veya <code>AUTH_SECRET</code>) değeri de saklanmalıdır.</p>
             {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
             <a href="/yonetim/sistem/yedek" className="inline-flex h-11 items-center gap-2 rounded-xl bg-navy px-5 font-bold text-white hover:bg-navy-light"><Download className="size-4" aria-hidden /> Yedeği indir (.db)</a>
-            <p className="text-xs text-slate-500">İndirme işlemi kayda alınır. Sunucu her gün otomatik yedek alır (son 14 yedek saklanır); tur fotoğrafları <code>.data/uploads</code> klasöründedir, ayrıca yedeklenmelidir.</p>
+            <p className="text-xs text-slate-500">İndirme işlemi kayda alınır. Sunucu her gün otomatik yedek alır (son 14 yedek saklanır); ikinci kopya açıksa yedek şifrelenip tur fotoğraflarıyla birlikte ayrı klasöre de yazılır.</p>
           </div>
         </Card>
         <Card title="Sunucudaki yedekler">

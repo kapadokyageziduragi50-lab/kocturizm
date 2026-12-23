@@ -11,10 +11,12 @@ import { syncReservation } from "./sheets";
 import { isValidPassport, isValidTc, normalizePhoneTR } from "./validate";
 import { db, run } from "./db";
 import { rateLimit } from "./auth";
-import { seatsLeft } from "./seats";
+import { activeUnpaid, HAVALE_HOLD_HOURS, seatsLeft } from "./seats";
 
 export type Fail = { ok: false; error: string };
 export const fail = (error: string): Fail => ({ ok: false, error });
+/** Bir telefonla aynı anda en çok bu kadar ödenmemiş rezervasyon tutulabilir. */
+const MAX_UNPAID = 5;
 const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export const clean = (s: unknown, max: number) => String(s ?? "").trim().slice(0, max);
 
@@ -35,7 +37,7 @@ export interface ReservationInput {
   phone: string; email: string; boarding: string; /** Otel oda tipi (konaklamalı turlarda zorunlu) */ room?: string; /** Otel seçeneği indeksi (otel seçenekli turlarda) */ hotel?: number; acceptedContract: boolean; acceptedKvkk: boolean;
 }
 
-export interface CoreOptions { /** Yönetici adına açılıyorsa kullanıcı adı: onay kutuları ve hız sınırı aranmaz. */ admin?: string; userId?: number | null }
+export interface CoreOptions { /** Yönetici adına açılıyorsa kullanıcı adı: onay kutuları ve hız sınırı aranmaz. */ admin?: string; userId?: number | null; ip?: string }
 export type CoreResult = { ok: true; code: string; mode: "online" | "havale" } | Fail;
 
 export async function createReservationCore(input: ReservationInput, opts: CoreOptions = {}): Promise<CoreResult> {
@@ -78,7 +80,8 @@ export async function createReservationCore(input: ReservationInput, opts: CoreO
   if (!opts.admin && (!input.acceptedContract || !input.acceptedKvkk)) return fail("Paket Tur Sözleşmesi ve KVKK Aydınlatma Metni onayı gereklidir.");
   if (!tour.departures.includes(input.date)) return fail("Seçilen hareket tarihi geçerli değil.");
   const mode = opts.admin || input.mode === "havale" ? "havale" : "online";
-  if (!opts.admin && !rateLimit(`res:${email}`, 5, 15 * 60_000)) return fail("Çok fazla deneme yaptınız, lütfen biraz sonra tekrar deneyin.");
+  if (!opts.admin && (!rateLimit(`res:${email}`, 5, 15 * 60_000) || !rateLimit(`res-ip:${opts.ip ?? "yerel"}`, 10, 60 * 60_000))) return fail("Çok fazla deneme yaptınız, lütfen biraz sonra tekrar deneyin.");
+  if (!opts.admin && activeUnpaid(phone) >= MAX_UNPAID) return fail("Ödeme bekleyen rezervasyonlarınız var. Yeni rezervasyon için önce ödemenizi tamamlayın veya bizi arayın.");
 
   let room: RoomType | null = null;
   if (hasRooms(tour)) {
@@ -100,8 +103,8 @@ export async function createReservationCore(input: ReservationInput, opts: CoreO
   try {
     const left = seatsLeft(tour, input.date);
     if (people > left) { d.exec("ROLLBACK"); return fail(left === 0 ? "Bu tarihte kontenjan dolmuştur." : `Bu tarihte yalnızca ${left} kişilik yer kaldı.`); }
-    run(`INSERT INTO reservations (code, tour_slug, tour_title, departure, people, unit_price, total, name, phone, email, user_id, id_type, id_no_enc, boarding, passengers, currency, children, online, fx_rate, birth_date, room_type, hotel, lead_tc_enc)
-         VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`, code, tour.slug, tour.title, input.date, people, q.adultUnit, q.total, lead.name, phone, email, opts.userId ?? null, lead.idType, encryptField(lead.idNo), boarding, extra.length ? JSON.stringify(extra) : null, currency, children, mode === "online" ? 1 : 0, rates[currency], lead.dob, room, hotelName, lead.tc ? encryptField(lead.tc) : null);
+    run(`INSERT INTO reservations (code, tour_slug, tour_title, departure, people, unit_price, total, name, phone, email, user_id, id_type, id_no_enc, boarding, passengers, currency, children, online, fx_rate, birth_date, room_type, hotel, lead_tc_enc, hold_hours)
+         VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`, code, tour.slug, tour.title, input.date, people, q.adultUnit, q.total, lead.name, phone, email, opts.userId ?? null, lead.idType, encryptField(lead.idNo), boarding, extra.length ? JSON.stringify(extra) : null, currency, children, mode === "online" ? 1 : 0, rates[currency], lead.dob, room, hotelName, lead.tc ? encryptField(lead.tc) : null, opts.admin ? 0 : mode === "havale" ? HAVALE_HOLD_HOURS : null);
     d.exec("COMMIT");
   } catch (e) {
     d.exec("ROLLBACK");

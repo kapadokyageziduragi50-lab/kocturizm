@@ -38,7 +38,7 @@ export async function generateMetadata({ searchParams }: PageProps<"/turlar">): 
 
 export default async function ToursPage({ searchParams }: PageProps<"/turlar">) {
   const sp = await searchParams;
-  const initial: Record<string, string | undefined> = Object.fromEntries(["grup", "ulke", "bolge", "q", "tarih", "kategori", "ay", "kisi", "sehir", "sure", "indirim", "ulasim", "fiyat", "fmin", "sirala"].map((k) => [k, pick(sp, k)]));
+  const initial: Record<string, string | undefined> = Object.fromEntries(["grup", "ulke", "bolge", "q", "tarih", "kategori", "ay", "kisi", "sehir", "sure", "ulasim", "fiyat", "fmin", "sirala"].map((k) => [k, pick(sp, k)]));
   const cat = categories.find((c) => c.id === initial.kategori);
   if (cat && !initial.grup) initial.grup = cat.group; // kategori bağlantısı da grup görünümünü açar
   const grp = groups.find((g) => g.id === initial.grup);

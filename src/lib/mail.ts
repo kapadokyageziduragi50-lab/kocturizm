@@ -5,7 +5,7 @@ import { formatMoney } from "./pricing";
 import { formatTourDate } from "./passenger-export";
 
 const clean = (s: string) => s.replace(/[\r\n]+/g, " ").slice(0, 150);
-const base = () => (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
+const base = () => (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "");
 
 function transport() {
   const host = process.env.SMTP_HOST;

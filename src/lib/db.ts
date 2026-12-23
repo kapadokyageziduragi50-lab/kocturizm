@@ -18,6 +18,7 @@ export interface ReservationRow {
   /** Yurt dışı turlarda iletişim kişisinin T.C. Kimlik No'su (şifreli; pasaporta ek) */ lead_tc_enc: string | null;
   /** Ek yolcular (2..N): JSON [{name,idType,idNoEnc,dob?,phone?}] — kimlik no şifreli */
   passengers: string | null;
+  /** Ödenmeden koltuk tutma süresi (saat): havale 48, yönetim 0 (süresiz), boş = çevrimiçi 30 dk / eski kayıt süresiz */ hold_hours?: number | null;
   cancel_requested_at: string | null; cancel_reason: string | null; anonymized: number;
   currency: "TRY" | "EUR" | "USD"; children: number; online: number;
   payment_token: string | null; payment_id: string | null; paid_at: string | null; installment: number | null;
@@ -75,6 +76,10 @@ CREATE TABLE IF NOT EXISTS cancel_log (
   id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT NOT NULL, requested_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, reason TEXT,
   status TEXT NOT NULL DEFAULT 'bekliyor', decided_at TEXT, decided_by TEXT, refund REAL, response TEXT);
 CREATE INDEX IF NOT EXISTS cancel_log_code ON cancel_log (code, status);
+CREATE TABLE IF NOT EXISTS payment_attempts (
+  token TEXT PRIMARY KEY, code TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'baslatildi', created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE INDEX IF NOT EXISTS payment_attempts_code ON payment_attempts (code);
+CREATE TABLE IF NOT EXISTS revoked_tokens (hash TEXT PRIMARY KEY, expires INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS message_optout (phone TEXT PRIMARY KEY, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, note TEXT);
 `;
 
@@ -86,18 +91,19 @@ export function db(): DatabaseSync {
     d.exec(schema);
     // Eski veritabanlarını yeni sütunlarla geçir
     const have = new Set((d.prepare("PRAGMA table_info(reservations)").all() as unknown as { name: string }[]).map((c) => c.name));
-    const add: [string, string][] = [["id_type", "TEXT"], ["id_no_enc", "TEXT"], ["boarding", "TEXT"], ["payment_status", "TEXT NOT NULL DEFAULT 'bekliyor'"], ["synced_at", "TEXT"], ["sync_error", "TEXT"], ["passengers", "TEXT"], ["currency", "TEXT NOT NULL DEFAULT 'TRY'"], ["children", "INTEGER NOT NULL DEFAULT 0"], ["online", "INTEGER NOT NULL DEFAULT 0"], ["payment_token", "TEXT"], ["payment_id", "TEXT"], ["paid_at", "TEXT"], ["installment", "INTEGER"], ["fx_rate", "REAL NOT NULL DEFAULT 1"], ["refund_amount", "REAL NOT NULL DEFAULT 0"], ["note", "TEXT"], ["cancel_requested_at", "TEXT"], ["cancel_reason", "TEXT"], ["anonymized", "INTEGER NOT NULL DEFAULT 0"], ["birth_date", "TEXT"], ["room_type", "TEXT"], ["hotel", "TEXT"], ["lead_tc_enc", "TEXT"]];
+    const add: [string, string][] = [["id_type", "TEXT"], ["id_no_enc", "TEXT"], ["boarding", "TEXT"], ["payment_status", "TEXT NOT NULL DEFAULT 'bekliyor'"], ["synced_at", "TEXT"], ["sync_error", "TEXT"], ["passengers", "TEXT"], ["currency", "TEXT NOT NULL DEFAULT 'TRY'"], ["children", "INTEGER NOT NULL DEFAULT 0"], ["online", "INTEGER NOT NULL DEFAULT 0"], ["payment_token", "TEXT"], ["payment_id", "TEXT"], ["paid_at", "TEXT"], ["installment", "INTEGER"], ["fx_rate", "REAL NOT NULL DEFAULT 1"], ["refund_amount", "REAL NOT NULL DEFAULT 0"], ["note", "TEXT"], ["cancel_requested_at", "TEXT"], ["cancel_reason", "TEXT"], ["anonymized", "INTEGER NOT NULL DEFAULT 0"], ["birth_date", "TEXT"], ["room_type", "TEXT"], ["hotel", "TEXT"], ["lead_tc_enc", "TEXT"], ["hold_hours", "INTEGER"]];
     for (const [name, type] of add) if (!have.has(name)) d.exec(`ALTER TABLE reservations ADD COLUMN ${name} ${type}`);
     const mh = new Set((d.prepare("PRAGMA table_info(messages)").all() as unknown as { name: string }[]).map((c) => c.name));
     if (!mh.has("status")) d.exec("ALTER TABLE messages ADD COLUMN status TEXT NOT NULL DEFAULT 'yeni'");
     const sh = new Set((d.prepare("PRAGMA table_info(subscribers)").all() as unknown as { name: string }[]).map((c) => c.name));
     const ah = new Set((d.prepare("PRAGMA table_info(admin_users)").all() as unknown as { name: string }[]).map((c) => c.name));
     if (!ah.has("totp_secret")) d.exec("ALTER TABLE admin_users ADD COLUMN totp_secret TEXT");
+    if (!ah.has("session_version")) d.exec("ALTER TABLE admin_users ADD COLUMN session_version INTEGER NOT NULL DEFAULT 0");
     const oh = new Set((d.prepare("PRAGMA table_info(message_optout)").all() as unknown as { name: string }[]).map((c) => c.name));
     if (!oh.has("source")) d.exec("ALTER TABLE message_optout ADD COLUMN source TEXT");
     if (!sh.has("token")) d.exec("ALTER TABLE subscribers ADD COLUMN token TEXT");
     const uh = new Set((d.prepare("PRAGMA table_info(users)").all() as unknown as { name: string }[]).map((c) => c.name));
-    for (const [name, type] of [["phone", "TEXT"], ["marketing_consent", "INTEGER NOT NULL DEFAULT 0"], ["marketing_consent_at", "TEXT"]]) if (!uh.has(name)) d.exec(`ALTER TABLE users ADD COLUMN ${name} ${type}`);
+    for (const [name, type] of [["session_version", "INTEGER NOT NULL DEFAULT 0"], ["phone", "TEXT"], ["marketing_consent", "INTEGER NOT NULL DEFAULT 0"], ["marketing_consent_at", "TEXT"]]) if (!uh.has(name)) d.exec(`ALTER TABLE users ADD COLUMN ${name} ${type}`);
     globalThis.__nigkocDb = d;
   }
   return globalThis.__nigkocDb;

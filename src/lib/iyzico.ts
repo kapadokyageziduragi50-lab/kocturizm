@@ -55,7 +55,7 @@ export function initCheckout(r: ReservationRow, o: { callbackUrl: string; ip: st
   });
 }
 
-export interface CheckoutResult { status?: string; paymentStatus?: string; paymentId?: string; paidPrice?: string | number; currency?: string; basketId?: string; installment?: number | string; errorMessage?: string; token?: string }
+export interface CheckoutResult { status?: string; paymentStatus?: string; paymentId?: string; paidPrice?: string | number; currency?: string; basketId?: string; installment?: number | string; errorMessage?: string; token?: string; /** 1 onaylı, 0 incelemede, -1 red */ fraudStatus?: number | string }
 
 export function retrieveCheckout(token: string, conversationId: string): Promise<CheckoutResult> {
   return new Promise((resolve, reject) => {

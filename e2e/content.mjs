@@ -167,12 +167,13 @@ await a.getByText("İki adımlı doğrulama açıldı").waitFor();
 ok("2FA açıldı", true);
 const b = await (await browser.newContext()).newPage();
 await login(b);
-await b.waitForURL(/hata=2/);
-ok("kodsuz giriş reddedilir", (await b.locator("form [role=alert]").innerText()).includes("Doğrulama kodu"));
+await b.waitForURL(/hata=1/);
+ok("kodsuz giriş reddedilir", (await b.locator("form [role=alert]").innerText()).includes("doğrulama kodu"));
 await login(b, totp(secret2));
 await b.getByRole("heading", { name: "Özet" }).waitFor();
 ok("kodla giriş başarılı", true);
 await a.goto(base + "/yonetim/hesap", { waitUntil: "networkidle" });
+await a.waitForTimeout(30_000 - (Date.now() % 30_000) + 500); // girişte kullanılan kod tekrar geçmez
 await a.fill("#c2", totp(secret2)); await a.getByRole("button", { name: "Kapat" }).click();
 await a.getByText("İki adımlı doğrulama kapatıldı").waitFor();
 ok("2FA kapatıldı", true);

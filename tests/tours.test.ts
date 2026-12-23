@@ -19,11 +19,12 @@ describe("tur verisi", () => {
   it("her turun kategorisi ve grubu tanımlı", () => {
     for (const t of tours) { expect(categories.some((c) => c.id === t.category)).toBe(true); expect(groups.some((g) => g.id === getGroupOfCategory(t.category))).toBe(true); }
   });
+  // Tarihi henüz açıklanmamış tur olabilir (departures boş); yazılan her tarih gelecekte olmalı
   it("tüm hareket tarihleri gelecekte", () => {
-    for (const t of tours) { expect(t.departures.length).toBeGreaterThan(0); for (const d of t.departures) expect(new Date(d).getTime()).toBeGreaterThan(Date.now()); }
+    for (const t of tours) { for (const d of t.departures) expect(new Date(d).getTime()).toBeGreaterThan(Date.now()); }
   });
   it("gün sayısı gece + 1 ve program gün sayısıyla uyumlu", () => {
-    for (const t of tours) { expect(t.days).toBe(t.nights + 1); expect(t.itinerary.length).toBe(t.days); }
+    for (const t of tours) { expect(t.days).toBe(t.nights + 1); expect([t.days, t.days + 1]).toContain(t.itinerary.length); } // +1: gece hareket günü ayrı yazılır
   });
   it("indirimli turlarda eski fiyat daha yüksek", () => {
     for (const t of tours) if (t.oldPrice) expect(t.oldPrice).toBeGreaterThan(t.price);

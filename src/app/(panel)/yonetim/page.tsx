@@ -45,7 +45,7 @@ export default async function AdminHome({ searchParams }: PageProps<"/yonetim">)
             <div><label htmlFor="un" className="mb-1 block text-sm font-bold text-navy">Kullanıcı adı</label><input id="un" name="username" required autoComplete="username" className="h-11 w-full rounded-lg border px-3" /></div>
             <div><label htmlFor="pw" className="mb-1 block text-sm font-bold text-navy">Parola</label><input id="pw" name="password" type="password" required autoComplete="current-password" className="h-11 w-full rounded-lg border px-3" /></div>
             <div><label htmlFor="code" className="mb-1 block text-sm font-bold text-navy">Doğrulama kodu <span className="font-normal text-slate-500">(iki adımlı doğrulama açıksa)</span></label><input id="code" name="code" inputMode="numeric" autoComplete="one-time-code" maxLength={6} className="h-11 w-full rounded-lg border px-3 tracking-widest" /></div>
-            {sp.hata && <p role="alert" className="rounded-lg bg-rose-50 p-3 text-sm text-rose-700">{sp.hata === "2" ? "Doğrulama kodu hatalı." : "Kullanıcı adı/parola hatalı veya çok fazla deneme yapıldı."}</p>}
+            {sp.hata && <p role="alert" className="rounded-lg bg-rose-50 p-3 text-sm text-rose-700">Kullanıcı adı, parola veya doğrulama kodu hatalı ya da çok fazla deneme yapıldı.</p>}
             <button type="submit" className="h-11 w-full rounded-xl bg-navy font-bold text-white hover:bg-navy-light">Giriş</button>
             <Link href="/" className="block text-center text-sm font-semibold text-slate-600 underline">← Siteye dön</Link>
           </form>

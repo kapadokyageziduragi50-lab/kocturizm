@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { after } from "next/server";
 import { redirect } from "next/navigation";
 import { audit } from "./audit";
-import { getAdmin, hashPassword, newSalt, requirePerm, safeEqual, envAdminName } from "./auth";
+import { getAdmin, hashPassword, newSalt, requirePerm, safeEqual, envAdminName, startAdminSession } from "./auth";
 import { db, one, run } from "./db";
 import { EXPENSE_CATEGORIES } from "./expense-categories";
 import { isCurrency, round2 } from "./pricing";
@@ -121,7 +121,7 @@ export async function updateAdminUser(formData: FormData) {
   if (pw) {
     if (pw.length < 10) redirect("/yonetim/kullanicilar?hata=" + encodeURIComponent("Yeni parola en az 10 karakter olmalıdır."));
     const salt = newSalt();
-    run("UPDATE admin_users SET pass_hash = ?, salt = ? WHERE username = ?", hashPassword(pw, salt), salt, username);
+    run("UPDATE admin_users SET pass_hash = ?, salt = ?, session_version = session_version + 1 WHERE username = ?", hashPassword(pw, salt), salt, username);
   }
   run("UPDATE admin_users SET role = ?, active = ? WHERE username = ?", role, active, username);
   audit(a.username, "kullanici.duzenle", username, `${role}${active ? "" : " pasif"}${pw ? " + parola" : ""}`);
@@ -138,7 +138,8 @@ export async function changeOwnPassword(formData: FormData) {
   if (!u || !safeEqual(hashPassword(cur, u.salt), u.pass_hash)) return back("hata=" + encodeURIComponent("Mevcut parola hatalı."));
   if (next.length < 10) return back("hata=" + encodeURIComponent("Yeni parola en az 10 karakter olmalıdır."));
   const salt = newSalt();
-  run("UPDATE admin_users SET pass_hash = ?, salt = ? WHERE username = ?", hashPassword(next, salt), salt, a.username);
+  run("UPDATE admin_users SET pass_hash = ?, salt = ?, session_version = session_version + 1 WHERE username = ?", hashPassword(next, salt), salt, a.username);
+  await startAdminSession(a.username); // bu cihaz açık kalır, diğerleri düşer
   audit(a.username, "parola.degistir");
   back("kaydedildi=1");
 }
