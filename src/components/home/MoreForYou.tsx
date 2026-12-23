@@ -1,13 +1,13 @@
 import { WhatsAppIcon } from "@/components/shared/WhatsAppIcon";
 import Link from "next/link";
-import { ChevronDown, GraduationCap, Phone, Users } from "lucide-react";
+import { ChevronDown, GraduationCap, Users } from "lucide-react";
 import { getCompany, waUrlOf } from "@/lib/site-settings";
 
 const pill = "inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-navy/25 bg-white px-5 text-sm font-semibold text-navy hover:bg-navy/5";
 
 /** Tam genişlikli lacivert bilgi bandı (SEO metni + hızlı bağlantılar). */
 export function MoreForYou() {
-  const company = getCompany(); const whatsappUrl = waUrlOf(getCompany());
+  const whatsappUrl = waUrlOf(getCompany());
   return (
     <section aria-labelledby="daha-fazla" className="border-y bg-slate-50 py-14 text-slate-800">
       <div className="mx-auto max-w-4xl px-4 text-center">
@@ -26,7 +26,6 @@ export function MoreForYou() {
       <ul className="mx-auto mt-8 flex max-w-4xl flex-wrap justify-center gap-3 px-4">
         <li><Link href="/grup-teklif" className={pill}><Users className="size-4" aria-hidden /> Grup Teklifi</Link></li>
         <li><Link href="/okul-turlari" className={pill}><GraduationCap className="size-4" aria-hidden /> Okul Turları</Link></li>
-        <li><a href={`tel:${company.telefon.replace(/[^\d+]/g, "")}`} className={pill}><Phone className="size-4" aria-hidden /> Sizi Arayalım</a></li>
         <li><a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className={pill}><WhatsAppIcon className="size-4" aria-hidden /> WhatsApp</a></li>
       </ul>
     </section>
