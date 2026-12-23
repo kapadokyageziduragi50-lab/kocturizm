@@ -1,6 +1,6 @@
 import type { CategoryId } from "./tours";
 
-export interface Photo { src: string; alt: string; /** Liste kartında kapak olarak gösterilecek (daha uzaktan çekilmiş) görsel yolu; yoksa src. */ card?: string; /** Kesilmeden, kenar boşluğuyla küçük gösterilir (kesik/beyaz zeminli araç görselleri). */ contain?: boolean; /** Kırpma konumu (object-position). */ position?: string; /** Sayfa üst alanında yalnızca sağ yarıyı kaplar (yüksek konu kesilmesin). */ half?: boolean; /** Sayfa üst alanında sol kenarı oval kesilir. */ oval?: boolean }
+export interface Photo { src: string; alt: string; /** Liste kartında kapak olarak gösterilecek (daha uzaktan çekilmiş) görsel yolu; yoksa src. */ card?: string; /** Kesilmeden, kenar boşluğuyla küçük gösterilir (kesik/beyaz zeminli araç görselleri). */ contain?: boolean; /** Kırpma konumu (object-position). */ position?: string; /** Sayfa üst alanında yalnızca sağ yarıyı kaplar (yüksek konu kesilmesin). */ half?: boolean }
 
 const p = (name: string, alt: string, contain = false, card?: string): Photo => ({ src: `/img/photos/${name}.webp`, alt, ...(contain ? { contain } : {}), ...(card ? { card: `/img/photos/${card}.webp` } : {}) });
 
@@ -187,7 +187,7 @@ export const groupPhotos: Partial<Record<string, Photo>> = {
 export const heroPhoto = photos.kapadokya;
 
 /** Otellerimiz sayfasının üst alanı. */
-export const hotelsHeroPhoto: Photo = { ...p("oteller-plaj", "Kumsalda yan yana iki şezlong, palmiyeler ve turkuaz deniz"), position: "center 78%", oval: true };
+export const hotelsHeroPhoto: Photo = { ...p("oteller-plaj", "Kumsalda yan yana iki şezlong, palmiyeler ve turkuaz deniz"), position: "center 74%", half: true };
 
 /** Otellerimiz sayfası bölge görselleri. */
 export const hotelPhotos: Record<string, Photo> = {
