@@ -1,9 +1,12 @@
 import { WhatsAppIcon } from "@/components/shared/WhatsAppIcon";
 import Link from "next/link";
-import { ChevronDown, GraduationCap, Users } from "lucide-react";
+import { ArrowRight, ChevronDown, GraduationCap, Users } from "lucide-react";
+import { cn } from "@/lib/utils";
 import { getCompany, waUrlOf } from "@/lib/site-settings";
 
-const pill = "inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-navy/25 bg-white px-5 text-sm font-semibold text-navy hover:bg-navy/5";
+const pill = "group inline-flex min-h-14 items-center gap-3 rounded-full border border-slate-200 bg-white py-2 pl-2 pr-5 text-sm font-bold text-navy shadow-sm outline-none transition hover:-translate-y-0.5 hover:border-navy hover:bg-navy hover:text-white hover:shadow-lg focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2 motion-reduce:transition-none motion-reduce:hover:translate-y-0";
+const chip = "flex size-10 shrink-0 items-center justify-center rounded-full bg-navy/5 text-navy transition-colors group-hover:bg-white/15 group-hover:text-white";
+const arrow = "size-4 text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-white motion-reduce:transition-none";
 
 /** Tam genişlikli lacivert bilgi bandı (SEO metni + hızlı bağlantılar). */
 export function MoreForYou() {
@@ -23,10 +26,10 @@ export function MoreForYou() {
           </div>
         </details>
       </div>
-      <ul className="mx-auto mt-8 flex max-w-4xl flex-wrap justify-center gap-3 px-4">
-        <li><Link href="/grup-teklif" className={pill}><Users className="size-4" aria-hidden /> Grup Teklifi</Link></li>
-        <li><Link href="/okul-turlari" className={pill}><GraduationCap className="size-4" aria-hidden /> Okul Turları</Link></li>
-        <li><a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className={pill}><WhatsAppIcon className="size-4" aria-hidden /> WhatsApp</a></li>
+      <ul className="mx-auto mt-8 flex max-w-4xl flex-wrap justify-center gap-3 px-4 sm:gap-4">
+        <li><Link href="/grup-teklif" className={pill}><span className={chip}><Users className="size-5" aria-hidden /></span>Grup Teklifi<ArrowRight className={arrow} aria-hidden /></Link></li>
+        <li><Link href="/okul-turlari" className={pill}><span className={chip}><GraduationCap className="size-5" aria-hidden /></span>Okul Turları<ArrowRight className={arrow} aria-hidden /></Link></li>
+        <li><a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className={cn(pill, "hover:border-emerald-600 hover:bg-emerald-600")}><span className={cn(chip, "bg-emerald-50 text-emerald-600")}><WhatsAppIcon variant="mono" className="size-5" /></span>WhatsApp<ArrowRight className={arrow} aria-hidden /></a></li>
       </ul>
     </section>
   );
