@@ -45,7 +45,7 @@ export function Footer() {
       </svg>
       <div className="relative mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr_1.1fr]">
         <div className="sm:col-span-2 lg:col-span-1">
-          <Image src="/img/logo-white-yeni.png" alt={`${company.agencyName} logosu`} width={1200} height={246} className="mb-4 h-12 w-auto" />
+          <Image src="/img/logo-white-kirpik.png" alt={`${company.agencyName} logosu`} width={1200} height={204} className="mb-4 h-12 w-auto max-w-full object-contain object-left" />
           <div className="space-y-2.5 text-sm text-white/85">
             <p className={row}><Phone className={ic} aria-hidden /><a href={`tel:${company.telefon.replace(/\s/g, "")}`} className="hover:underline">{company.telefon}</a></p>
             <p className={row}><WhatsAppIcon variant="mono" className={ic} /><a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="hover:underline">WhatsApp: {company.whatsapp}</a></p>
