@@ -4,8 +4,12 @@ import { categories, groups } from "@/data/tours";
 import { legalDocs } from "@/data/legal";
 import { heroSlides } from "@/data/tour-images";
 import { getCompany, waUrlOf } from "@/lib/site-settings";
+import { Mail, MapPin, Phone } from "lucide-react";
+import { WhatsAppIcon } from "@/components/shared/WhatsAppIcon";
 import { TursabBadge } from "@/components/shared/TursabBadge";
 
+const row = "flex items-start gap-2.5";
+const ic = "mt-0.5 size-4 shrink-0 text-white";
 const link = "hover:text-white hover:underline";
 /** Uçak Bileti şimdilik tıklanabilir değil: yazı görünür, hiçbir sayfaya gitmez. */
 const isTicket = (href: string) => href.includes("grup=bilet") || href.includes("kategori=bilet");
@@ -30,7 +34,10 @@ export function Footer() {
           <ul className="space-y-2 text-sm text-white/80">{suggestions.map((l) => <li key={l.href}>{isTicket(l.href) ? <span>{l.label}</span> : <Link href={l.href} className={link}>{l.label}</Link>}</li>)}</ul></nav>
         <div className="space-y-2 text-sm text-white/80">
           <p className="mb-3 text-lg font-bold text-white">İletişim</p>
-          <p>{company.telefon}</p><p>WhatsApp: {company.whatsapp}</p><p>{company.eposta}</p><p>{company.adres}</p>
+          <p className={row}><Phone className={ic} aria-hidden />{company.telefon}</p>
+          <p className={row}><WhatsAppIcon variant="mono" className={ic} />WhatsApp: {company.whatsapp}</p>
+          <p className={row}><Mail className={ic} aria-hidden />{company.eposta}</p>
+          <p className={row}><MapPin className={ic} aria-hidden />{company.adres}</p>
           <div className="flex gap-2 pt-2">
             {[{ short: "IG", label: "Instagram", href: company.instagram }, { short: "FB", label: "Facebook", href: company.facebook }, { short: "YT", label: "YouTube", href: company.youtube }].filter((x) => x.href).map(({ short, label, href }) => <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className="inline-flex size-11 items-center justify-center rounded-full border border-white/40 text-xs font-bold hover:bg-white/15">{short}</a>)}
           </div>
