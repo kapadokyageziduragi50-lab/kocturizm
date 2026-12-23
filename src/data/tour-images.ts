@@ -139,10 +139,9 @@ const bySlug: Record<string, Photo[]> = {
   ],
   "kiralama-16-kisilik-vip-minibus": [
     p("k16-kapak", "Niğkoç Turizm logolu siyah Mercedes-Benz Sprinter 16 kişilik VIP minibüs, tam önden görünüm"),
-    p("k16-yan", "Mercedes-Benz Sprinter 16 kişilik VIP minibüs, yandan açık kapılı görünüm"),
-    p("k16-ic", "VIP minibüs içi: turuncu deri koltuklar, ahşap masa ve LED aydınlatma"),
-    p("k16-kapi", "VIP minibüs: krem deri koltuklar, ahşap masa ve ekran"),
-    p("k16-kokpit", "Mercedes-Benz Sprinter şoför kabini: direksiyon ve gösterge paneli"),
+    p("k16-v2-2", "Niğkoç Turizm logolu siyah Mercedes-Benz Sprinter VIP minibüs, önden ve sağdan görünüm"),
+    p("k16-v2-3", "Niğkoç Turizm logolu siyah Mercedes-Benz Sprinter VIP minibüs, yandan görünüm"),
+    p("k16-v2-4", "VIP minibüs içi: turuncu deri koltuklar, ahşap masa ve LED aydınlatma"),
   ],
   "kiralama-29-kisilik-midibus": [
     p("k29-kapak", "Niğkoç Turizm logolu Isuzu Novolux 29 kişilik midibüs, tam önden görünüm"),
