@@ -2,13 +2,13 @@ import Image from "next/image";
 import { brands } from "@/data/brands";
 import { getCompany } from "@/lib/site-settings";
 
-/** Ana sayfadaki marka şeridi: 15. yıl logosu ve "Markalarımız" (eşit kutularda yan yana gri logolar). TÜRSAB doğrulama rozeti alt bilgidedir. */
+/** Ana sayfadaki marka şeridi: 16. yıl logosu ve "Markalarımız" (eşit kutularda yan yana gri logolar). TÜRSAB doğrulama rozeti alt bilgidedir. */
 export function BrandStrip() {
   const company = getCompany();
   return (
     <section aria-label="Markalarımız" className="flex flex-col items-center gap-5 rounded-3xl border border-slate-200 bg-white px-4 py-5 shadow-sm sm:px-6">
       <div className="flex flex-col items-center gap-5 xl:flex-row">
-        <Image src="/img/logo-15-yil.webp" alt={`${company.agencyName} logosu, 15. yıl`} width={1200} height={206} className="h-12 w-auto shrink-0 sm:h-14" />
+        <Image src="/img/logo-nigkoc-16-yil.png" alt={`${company.agencyName} logosu, 16. yıl`} width={1500} height={255} className="h-12 w-auto shrink-0 sm:h-14" />
         <div className="flex flex-col items-center gap-3 sm:flex-row sm:gap-6 xl:border-l xl:border-slate-200 xl:pl-6">
           <p className="shrink-0 text-sm font-medium text-slate-400">Markalarımız</p>
           <ul className="grid grid-cols-4 items-center">
