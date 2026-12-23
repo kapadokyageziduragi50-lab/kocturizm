@@ -1,11 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronRight, Mail, MapPin, Phone, Search } from "lucide-react";
+import { ChevronRight, Mail, MapPin, Phone, Search, ShieldCheck } from "lucide-react";
 import { categories, groups } from "@/data/tours";
 import { legalDocs } from "@/data/legal";
 import { getCompany, waUrlOf } from "@/lib/site-settings";
 import { WhatsAppIcon } from "@/components/shared/WhatsAppIcon";
-import { TursabBadge } from "@/components/shared/TursabBadge";
 
 const row = "flex items-start gap-2.5";
 const ic = "mt-0.5 size-4 shrink-0 text-white";
@@ -88,7 +87,10 @@ export function Footer() {
               ))}
             </div>
           )}
-          <TursabBadge dark />
+          <figure className="flex w-[178px] flex-col items-center gap-1.5">
+            <a href="https://www.tursab.org.tr/tr/ddsv" target="_blank" rel="noopener noreferrer" title="TÜRSAB Dijital Doğrulama Sistemi: acentemizi sorgulayın" className="rounded-md transition hover:opacity-90 hover:shadow-md"><Image src="/img/markalar/tursab-dds-9956.webp" alt={`TÜRSAB Dijital Doğrulama Sistemi, belge no ${company.tursabBelgeNo}: TÜRSAB sitesinde sorgula (yeni sekmede açılır)`} width={233} height={105} className="h-20 w-auto rounded-md" sizes="178px" /></a>
+            <figcaption className="text-center leading-tight"><span className="inline-flex items-center gap-1 whitespace-nowrap text-[11px] font-semibold text-white"><ShieldCheck className="size-3.5 shrink-0" aria-hidden />TÜRSAB Güvencesi · {company.tursabGrup} Grubu</span><span className="block whitespace-nowrap text-[10px] text-white/70">Belge No: {company.tursabBelgeNo}</span></figcaption>
+          </figure>
           <Image src="/img/mascot-nigkoc.webp" alt="Niğkoç maskotu: mavi şapkalı, güneş gözlüklü, el sallayan turuncu karakter" width={560} height={578} className="mx-auto mt-6 h-auto w-52 drop-shadow-xl lg:ml-0 lg:w-60" />
         </div>
       </div>
