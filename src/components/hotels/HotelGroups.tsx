@@ -3,7 +3,7 @@ import type { Hotel } from "@/data/hotels";
 
 export interface HotelGroup { id: string; label: string; hotels: Hotel[] }
 
-const own = (h: Hotel) => (h.photo ? (h.photo.place ? 1 : 2) : 0);
+const own = (h: Hotel) => (h.photo ? (h.photo.stock || h.photo.place ? 1 : 2) : 0);
 
 /** Başlıklı otel bölümleri (yıldıza veya bölgeye göre); otelin kendi fotoğrafı olanlar önce gelir. */
 export function HotelGroups({ groups, whatsappUrl }: { groups: HotelGroup[]; whatsappUrl: string }) {

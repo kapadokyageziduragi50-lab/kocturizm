@@ -14,7 +14,7 @@ export function HotelCard({ hotel: h, contactUrl }: { hotel: Hotel; contactUrl: 
             {h.photo
               ? <Image src={h.photo.src} alt={h.photo.alt} fill sizes="(min-width:768px) 272px, 100vw" className="object-cover" />
               : <span className="absolute inset-0 grid place-items-center text-white/80"><HotelIcon className="size-12" aria-hidden /></span>}
-            {h.photo?.place && <span className="absolute bottom-3 left-3 right-3 w-fit rounded-md bg-white/90 px-2 py-1 text-xs font-semibold text-navy">Bölgeden: {h.photo.place}</span>}
+            {(h.photo?.stock || h.photo?.place) && <span className="absolute bottom-3 left-3 right-3 w-fit rounded-md bg-white/90 px-2 py-1 text-xs font-semibold text-navy">{h.photo.stock ? "Temsili görsel" : `Bölgeden: ${h.photo.place}`}</span>}
           </div>
         </div>
         <div className="min-w-0 px-4 pb-4 md:p-5">
@@ -35,8 +35,9 @@ export function HotelCard({ hotel: h, contactUrl }: { hotel: Hotel; contactUrl: 
             {h.features.map((f) => <li key={f} className="inline-flex items-center gap-1.5 text-sm text-slate-700"><Check className="size-4 shrink-0 text-emerald-600" aria-hidden /> {f}</li>)}
           </ul>
           {h.note && <p className="mt-3 text-xs text-slate-500">{h.note}</p>}
-          {h.photo && (h.photo.place || h.photo.credit) && (
+          {h.photo && (h.photo.stock || h.photo.place || h.photo.credit) && (
             <p className="mt-3 text-[11px] text-slate-500">
+              {h.photo.stock && "Görsel temsilidir, tesisin kendi fotoğrafı değildir. "}
               {h.photo.place && "Görsel tesise ait değildir, bölgeyi gösterir. "}
               {h.photo.credit && <>Fotoğraf: <a href={h.photo.credit.url} target="_blank" rel="noopener noreferrer" className="underline">{h.photo.credit.author}, {h.photo.credit.license}</a></>}
             </p>
