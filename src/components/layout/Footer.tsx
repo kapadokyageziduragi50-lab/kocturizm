@@ -97,7 +97,7 @@ export function Footer() {
       <div className="relative bg-black/25">
         <div className="mx-auto max-w-7xl px-4 py-5 text-center sm:text-left">
           <p className="text-xs text-white/70">© {Math.max(2027, new Date().getFullYear())} Niğkoç Turizm Seyahat Acentası Ltd. Şti. Tüm hakları saklıdır.</p>
-          <p className="mt-1 text-xs text-white/50">TÜRSAB Belge No: {company.tursabBelgeNo} · Fiyatlar, görseller ve içerikler örnektir.</p>
+          <p className="mt-1 text-xs text-white/50">TÜRSAB Belge No: {company.tursabBelgeNo}</p>
         </div>
       </div>
     </footer>
