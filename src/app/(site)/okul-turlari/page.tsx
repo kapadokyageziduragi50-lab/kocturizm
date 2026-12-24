@@ -50,7 +50,14 @@ export default function SchoolToursPage() {
       <section className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-10 lg:grid-cols-2 lg:py-16">
         <div>
           <p className="inline-flex items-center gap-1.5 rounded-full border border-navy/15 bg-navy/5 px-3 py-1 text-xs font-extrabold uppercase tracking-wide text-navy"><BookOpen className="size-3.5" aria-hidden /> Okul Turları</p>
-          <h1 className="mt-4 text-4xl font-extrabold leading-tight text-navy sm:text-5xl">Okulunuzla Keşfetmenin <span className="text-sky-600">Tam Zamanı!</span></h1>
+          <h1 className="mt-4 text-4xl font-extrabold leading-tight text-navy sm:text-5xl">
+            <span className="title-word" style={{ "--i": 0 } as React.CSSProperties}>Okulunuzla</span>{" "}
+            <span className="title-word" style={{ "--i": 1 } as React.CSSProperties}>Keşfetmenin</span>{" "}
+            <span className="inline-block">
+              <span className="title-word title-shine" style={{ "--i": 2 } as React.CSSProperties}>Tam Zamanı!</span>
+              <span className="title-underline" aria-hidden />
+            </span>
+          </h1>
           <p className="mt-4 max-w-md text-slate-600">Eğitici, eğlenceli ve güvenli gezilerle öğrencilerinize unutulmaz bir deneyim sunuyoruz.</p>
           <ul className="mt-5 flex flex-wrap gap-2">
             {chips.map(({ Icon, label }) => <li key={label} className={chip}><Icon className="size-4 text-navy" aria-hidden />{label}</li>)}
