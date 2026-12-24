@@ -325,8 +325,8 @@ export const dayTripTiers = [
 export const hydrate = ({ departureDays, ...t }: RawTour): Tour => ({
   ...t,
   cancellationPolicy: isDayTrip(t) ? dayTripCancellation : t.cancellationPolicy,
-  // Günübirlik ve tüm yurt içi turlarda çocuk fiyatı yetişkinle aynıdır
-  ...(isDayTrip(t) || categories.find((c) => c.id === t.category)?.group === "yurtici" ? { childPercent: 100 } : {}),
+  // Günübirlik turlarda çocuk fiyatı yetişkinle aynıdır
+  ...(isDayTrip(t) ? { childPercent: 100 } : {}),
   departures: [...new Set([...upcomingDepartures(departureDays), ...(t.weeklyDay != null ? weeklyDepartures(t.weeklyDay) : [])])].sort(),
 });
 

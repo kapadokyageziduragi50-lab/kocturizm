@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState, type ReactNode } from "react";
 import { ArrowRight, BedDouble, Bus, CalendarDays, Check, Clock, FileText, GitCompareArrows, MapPin, Plane, Plus, Route, Search, Sparkles, Star, Trash2, Users, Wallet, X } from "lucide-react";
-import { isRegularTour, isRental, transportLabels, type Tour } from "@/data/tours";
+import { isDayTrip, isRegularTour, isRental, transportLabels, type Tour } from "@/data/tours";
 import { compare } from "@/lib/local-list";
 import { durationLabel, formatDate, hasPrice, tourPrice } from "@/lib/format";
 import { cn } from "@/lib/utils";
@@ -71,7 +71,7 @@ export function CompareTable({ tours }: { tours: Tour[] }) {
             {multi && t.price === minPrice && <Best>En uygun fiyat</Best>}
           </div>
         ) },
-        { label: "Çocuk fiyatı", Icon: Users, key: (t) => t.childPercent === 100 ? "100" : `${t.childPercent ?? 75}|${t.childAges ?? ""}`, cell: (t) => isRental(t) ? <span className="text-slate-400">—</span> : t.childPercent === 100 ? "Yetişkinle aynı" : `Yetişkin fiyatının %${t.childPercent ?? 75}'i (${t.childAges ?? "2-12"} yaş)` },
+        { label: "Çocuk fiyatı", Icon: Users, key: (t) => isDayTrip(t) ? "100" : `${t.childPercent ?? 75}|${t.childAges ?? ""}`, cell: (t) => isRental(t) ? <span className="text-slate-400">—</span> : isDayTrip(t) ? "Yetişkinle aynı" : `Yetişkin fiyatının %${t.childPercent ?? 75}'i (${t.childAges ?? "2-12"} yaş)` },
       ],
     },
     {
