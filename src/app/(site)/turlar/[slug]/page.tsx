@@ -182,7 +182,7 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
             <ol className="space-y-4 border-l-2 border-navy/15 pl-6">
               {tour.itinerary.map((d) => (
                 <li key={d.day} className="relative rounded-xl border bg-white p-4 shadow-sm">
-                  <span className="absolute -left-[39px] top-4 inline-flex size-7 items-center justify-center rounded-full bg-navy text-xs font-bold text-white">{d.day}</span>
+                  <span className="day-dot absolute -left-[39px] top-4 inline-flex size-7 items-center justify-center rounded-full bg-gradient-to-br from-orange-400 to-action-dark text-xs font-bold text-white" style={{ "--i": d.day } as React.CSSProperties}>{d.day}</span>
                   <h3 className="font-bold text-navy">{d.day}. Gün: {d.title}</h3>
                   <p className="mt-1 whitespace-pre-line text-sm text-slate-600">{d.description.split(/(^Ekstra Tur\b.*$|^.*DAHİL!$|^\((?:Atv|Buggy|Dalış)\s.*\)$)/im).map((part, i) => {
                     if (i % 2 === 0) return part;

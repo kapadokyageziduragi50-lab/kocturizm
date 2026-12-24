@@ -256,3 +256,13 @@
   .tour-title .title-word { opacity: 1; animation: none; background-image: none; color: var(--navy); }
   .tour-title-line { animation: none; transform: scaleX(1); }
 }
+
+/* Tur programı gün numaraları: sırayla hafifçe büyür, turuncu halka yayılır */
+@keyframes day-pulse {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 color-mix(in srgb, var(--action) 70%, transparent); }
+  20% { transform: scale(1.18); }
+  40% { transform: scale(1); }
+  70%, 100% { box-shadow: 0 0 0 11px transparent; }
+}
+.day-dot { animation: day-pulse 2.2s ease-out calc(var(--i, 0) * 250ms) infinite; }
+@media (prefers-reduced-motion: reduce) { .day-dot { animation: none; } }
