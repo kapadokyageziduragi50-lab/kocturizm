@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { CreditCard, Landmark, Minus, Plus, ShieldCheck } from "lucide-react";
+import { Baby, CalendarDays, CreditCard, Landmark, Minus, Phone, Plus, ShieldCheck, UserRound, Users, type LucideIcon } from "lucide-react";
 import { getBoardingPoints, getGroupOfCategory, hasRooms, hotelPrice, type Tour } from "@/data/tours";
 import { createReservation } from "@/lib/actions";
 import { CURRENCIES, CURRENCY_NAMES, SINGLE_SUPPLEMENT_TRY, formatMoney, installmentTable, quote, roomLabel, roomOptions, roomSupplementTry, type Currency, type RoomType, type Rates } from "@/lib/pricing";
@@ -15,7 +15,8 @@ import { TransportBadge } from "@/components/shared/TransportBadge";
 import { HotelPicker } from "@/components/tours/HotelPicker";
 import { cn } from "@/lib/utils";
 
-const input = "h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm outline-none focus:border-action focus:ring-4 focus:ring-action/15";
+const input = "h-12 w-full rounded-xl border border-slate-200 bg-slate-50/70 px-4 text-sm font-medium text-slate-900 outline-none transition placeholder:font-normal hover:border-slate-300 focus:border-action focus:bg-white focus:ring-4 focus:ring-action/15";
+const card = "rounded-3xl border border-slate-200/70 bg-white p-4 shadow-sm sm:p-6";
 const lab = "mb-1 block text-xs font-bold uppercase tracking-wide text-slate-500";
 type P = { ad: string; idType: "tc" | "pasaport"; idNo: string; dob: string; /** Yurt dışı turda "T.C. vatandaşıyım" */ tr: boolean; tc: string };
 
@@ -25,14 +26,30 @@ const maskDob = (v: string) => {
   return d.length > 4 ? `${d.slice(0, 2)}-${d.slice(2, 4)}-${d.slice(4)}` : d.length > 2 ? `${d.slice(0, 2)}-${d.slice(2)}` : d;
 };
 
+/** Bölüm başlığı: numara rozeti, başlık ve kısa açıklama. */
+function Head({ n, title, hint, Icon }: { n: number; title: string; hint: string; Icon: LucideIcon }) {
+  return (
+    <div className="flex items-center gap-3 border-b border-slate-100 pb-4">
+      <span className="relative inline-flex size-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-navy-light to-navy text-white shadow-md">
+        <Icon className="size-5" aria-hidden />
+        <span className="absolute -right-1.5 -top-1.5 inline-flex size-5 items-center justify-center rounded-full bg-action text-[11px] font-bold text-white ring-2 ring-white" aria-hidden>{n}</span>
+      </span>
+      <div>
+        <h2 className="text-lg font-extrabold leading-tight text-navy">{title}</h2>
+        <p className="text-xs text-slate-500">{hint}</p>
+      </div>
+    </div>
+  );
+}
+
 function Stepper({ label, value, min, max, onChange }: { label: string; value: number; min: number; max: number; onChange: (n: number) => void }) {
   return (
     <div>
       <span className={lab}>{label}</span>
-      <div className="flex h-11 items-center justify-between rounded-lg border bg-white px-2">
-        <button type="button" aria-label={`${label} azalt`} disabled={value <= min} onClick={() => onChange(value - 1)} className="inline-flex size-9 items-center justify-center rounded-full bg-slate-100 disabled:opacity-40"><Minus className="size-4" /></button>
-        <span className="font-semibold" aria-live="polite">{value}</span>
-        <button type="button" aria-label={`${label} artır`} disabled={value >= max} onClick={() => onChange(value + 1)} className="inline-flex size-9 items-center justify-center rounded-full bg-slate-100 disabled:opacity-40"><Plus className="size-4" /></button>
+      <div className="flex h-12 items-center justify-between rounded-xl border border-slate-200 bg-slate-50/70 px-1">
+        <button type="button" aria-label={`${label} azalt`} disabled={value <= min} onClick={() => onChange(value - 1)} className="inline-flex size-10 items-center justify-center rounded-lg bg-white text-navy shadow-sm ring-1 ring-slate-200 transition hover:bg-navy hover:text-white disabled:pointer-events-none disabled:opacity-35"><Minus className="size-4" /></button>
+        <span className="text-lg font-extrabold text-navy" aria-live="polite">{value}</span>
+        <button type="button" aria-label={`${label} artır`} disabled={value >= max} onClick={() => onChange(value + 1)} className="inline-flex size-10 items-center justify-center rounded-lg bg-white text-navy shadow-sm ring-1 ring-slate-200 transition hover:bg-navy hover:text-white disabled:pointer-events-none disabled:opacity-35"><Plus className="size-4" /></button>
       </div>
     </div>
   );
@@ -104,8 +121,8 @@ export function BookingForm({ tour, seats, rates, online, initial }: { tour: Tou
     <form onSubmit={submit} className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_380px]">
       <div className="space-y-6">
         <fieldset disabled={locked} className="space-y-6 disabled:opacity-80">
-          <section className="space-y-4 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-black/5">
-            <h2 className="text-lg font-extrabold text-navy">1. Tarih ve kişi sayısı</h2>
+          <section className={cn(card, "space-y-5")}>
+            <Head n={1} title="Tarih ve kişi sayısı" hint="Hareket tarihini, kişi sayısını ve oda tipini seçin" Icon={CalendarDays} />
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="sm:col-span-2">
                 <label htmlFor="tarih" className={lab}>Hareket tarihi</label>
@@ -139,21 +156,25 @@ export function BookingForm({ tour, seats, rates, online, initial }: { tour: Tou
             </div>
           </section>
 
-          <section className="space-y-5 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-black/5">
-            <h2 className="text-lg font-extrabold text-navy">2. Yolcu bilgileri</h2>
+          <section className={cn(card, "space-y-5")}>
+            <Head n={2} title="Yolcu bilgileri" hint="Bilgileri kimliğinizde yazdığı gibi girin" Icon={Users} />
             {foreign && <p className="rounded-lg bg-sky-50 p-3 text-sm text-sky-900">Yurt dışı turlarda <strong>pasaport</strong> bilgisi zorunludur. {tour.documents}</p>}
             {Array.from({ length: people }, (_, i) => {
               const p = getP(i);
               const kind = i < adults ? `${i + 1}. yetişkin` : `${i - adults + 1}. çocuk`;
               return (
-                <div key={i} className="space-y-3 rounded-xl border p-4">
-                  <p className="font-bold text-navy">{kind}{i === 0 && " (iletişim kişisi)"}</p>
-                  <div className="grid gap-3 sm:grid-cols-2">
+                <div key={i} className="overflow-hidden rounded-2xl border border-slate-200">
+                  <p className="flex flex-wrap items-center gap-3 border-b border-slate-100 bg-gradient-to-r from-navy/10 to-transparent px-4 py-3 font-bold text-navy">
+                    <span className={cn("inline-flex size-9 shrink-0 items-center justify-center rounded-full text-white", i < adults ? "bg-navy" : "bg-action")}>{i < adults ? <UserRound className="size-4" aria-hidden /> : <Baby className="size-4" aria-hidden />}</span>
+                    <span className="first-letter:uppercase">{kind}</span>
+                    {i === 0 && <span className="rounded-full bg-action/10 px-2.5 py-0.5 text-xs font-bold text-action-dark ring-1 ring-action/25">İletişim kişisi</span>}
+                  </p>
+                  <div className="grid gap-3 p-4 sm:grid-cols-2">
                     <input aria-label={`${kind} adı soyadı`} placeholder="Ad Soyad" required minLength={3} autoComplete={i === 0 ? "name" : "off"} className={cn(input, "sm:col-span-2")} value={p.ad} onChange={(e) => setP(i, { ad: e.target.value })} />
                     {!foreign && (
-                      <div className="flex gap-4 text-sm sm:col-span-2" role="radiogroup" aria-label={`${kind} kimlik türü`}>
+                      <div className="flex flex-wrap gap-2 text-sm font-semibold sm:col-span-2" role="radiogroup" aria-label={`${kind} kimlik türü`}>
                         {([["tc", "T.C. Kimlik No"], ["pasaport", "Pasaport No"]] as const).map(([v, l]) => (
-                          <label key={v} className="flex min-h-11 cursor-pointer items-center gap-2"><input type="radio" name={`idt-${i}`} checked={p.idType === v} onChange={() => setP(i, { idType: v, idNo: "" })} className="size-4 accent-[#0b2a5b]" />{l}</label>
+                          <label key={v} className="flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-slate-200 px-4 transition hover:border-navy/40 has-checked:border-navy has-checked:bg-navy/5 has-checked:text-navy"><input type="radio" name={`idt-${i}`} checked={p.idType === v} onChange={() => setP(i, { idType: v, idNo: "" })} className="size-4 accent-[#0b2a5b]" />{l}</label>
                         ))}
                       </div>
                     )}
@@ -179,31 +200,32 @@ export function BookingForm({ tour, seats, rates, online, initial }: { tour: Tou
                 </div>
               );
             })}
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div className="grid gap-3 rounded-2xl bg-slate-50 p-4 sm:grid-cols-2">
+              <p className="flex items-center gap-2 text-sm font-bold text-navy sm:col-span-2"><Phone className="size-4" aria-hidden /> İletişim bilgileri</p>
               <div><label htmlFor="tel" className={lab}>Telefon</label><input id="tel" required type="tel" inputMode="tel" autoComplete="tel" placeholder="05xx xxx xx xx" pattern="[+0-9 ()\-]{10,20}" className={input} value={contact.tel} onChange={(e) => setContact({ ...contact, tel: e.target.value })} /></div>
               <div><label htmlFor="eposta" className={lab}>E-posta</label><input id="eposta" required type="email" autoComplete="email" className={input} value={contact.eposta} onChange={(e) => setContact({ ...contact, eposta: e.target.value })} /></div>
             </div>
           </section>
 
-          <section className="space-y-3 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-black/5">
-            <h2 className="text-lg font-extrabold text-navy">3. Ödeme yöntemi</h2>
+          <section className={cn(card, "space-y-4")}>
+            <Head n={3} title="Ödeme yöntemi" hint="Size uygun olanı seçin" Icon={CreditCard} />
             <div className="grid gap-3 sm:grid-cols-2" role="radiogroup" aria-label="Ödeme yöntemi">
-              <label className={cn("flex cursor-pointer items-start gap-3 rounded-xl border-2 p-4", mode === "online" ? "border-navy bg-navy/5" : "border-slate-200", !online && "opacity-60")}>
+              <label className={cn("flex cursor-pointer items-start gap-3 rounded-2xl border-2 p-4 transition", mode === "online" ? "border-navy bg-navy/5 shadow-md" : "border-slate-200 hover:border-navy/40", !online && "opacity-60")}>
                 <input type="radio" name="mode" checked={mode === "online"} disabled={!online} onChange={() => setMode("online")} className="mt-1 size-4 accent-[#0b2a5b]" />
                 <span><span className="flex items-center gap-2 font-bold text-navy"><CreditCard className="size-4" aria-hidden /> Kredi / banka kartı</span><span className="text-xs text-slate-600">{online ? "iyzico güvenli ödeme · taksit seçenekleri · anında onay" : "Şu an kullanılamıyor"}</span></span>
               </label>
-              <label className={cn("flex cursor-pointer items-start gap-3 rounded-xl border-2 p-4", mode === "havale" ? "border-navy bg-navy/5" : "border-slate-200")}>
+              <label className={cn("flex cursor-pointer items-start gap-3 rounded-2xl border-2 p-4 transition", mode === "havale" ? "border-navy bg-navy/5 shadow-md" : "border-slate-200 hover:border-navy/40")}>
                 <input type="radio" name="mode" checked={mode === "havale"} onChange={() => setMode("havale")} className="mt-1 size-4 accent-[#0b2a5b]" />
                 <span><span className="flex items-center gap-2 font-bold text-navy"><Landmark className="size-4" aria-hidden /> Havale / EFT</span><span className="text-xs text-slate-600">Rezervasyon sonrası banka bilgileri gösterilir</span></span>
               </label>
             </div>
           </section>
 
-          <section className="space-y-3 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-black/5">
-            <h2 className="text-lg font-extrabold text-navy">4. Onaylar</h2>
-            <label className="flex items-start gap-2 text-sm text-slate-700"><input type="checkbox" required checked={okContract} onChange={(e) => setOkContract(e.target.checked)} className="mt-0.5 size-5 accent-[#0b2a5b]" />
+          <section className={cn(card, "space-y-3")}>
+            <Head n={4} title="Onaylar" hint="Devam etmek için iki kutuyu da işaretleyin" Icon={ShieldCheck} />
+            <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-slate-200 p-4 text-sm text-slate-700 transition has-checked:border-emerald-300 has-checked:bg-emerald-50"><input type="checkbox" required checked={okContract} onChange={(e) => setOkContract(e.target.checked)} className="mt-0.5 size-5 accent-[#0b2a5b]" />
               <span><Link href="/bilgilendirme/paket-tur-sozlesmesi" target="_blank" className="font-bold underline">Paket Tur Sözleşmesi</Link> ve <Link href="/bilgilendirme/on-bilgilendirme-formu" target="_blank" className="font-bold underline">Ön Bilgilendirme Formu</Link>&apos;nu okudum, kabul ediyorum.</span></label>
-            <label className="flex items-start gap-2 text-sm text-slate-700"><input type="checkbox" required checked={okKvkk} onChange={(e) => setOkKvkk(e.target.checked)} className="mt-0.5 size-5 accent-[#0b2a5b]" />
+            <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-slate-200 p-4 text-sm text-slate-700 transition has-checked:border-emerald-300 has-checked:bg-emerald-50"><input type="checkbox" required checked={okKvkk} onChange={(e) => setOkKvkk(e.target.checked)} className="mt-0.5 size-5 accent-[#0b2a5b]" />
               <span><Link href="/bilgilendirme/kvkk-aydinlatma-metni" target="_blank" className="font-bold underline">KVKK Aydınlatma Metni</Link>&apos;ni okudum, kişisel verilerimin işlenmesini anladım.</span></label>
           </section>
         </fieldset>
@@ -220,24 +242,30 @@ export function BookingForm({ tour, seats, rates, online, initial }: { tour: Tou
         {created && !payHtml && error && <p className="text-sm text-slate-600">Rezervasyonunuz oluşturuldu: <Link href={`/rezervasyon/${created}`} className="font-bold underline">{created}</Link>. Ödemeyi buradan tamamlayabilirsiniz.</p>}
       </div>
 
-      <aside className="lg:sticky lg:top-24 lg:self-start">
-        <div className="space-y-4 rounded-2xl bg-white p-5 shadow-lg ring-1 ring-black/5">
-          <div><p className="font-extrabold text-navy">{tour.title}</p><div className="mt-1 flex items-center gap-2 text-xs text-slate-600"><TransportBadge transport={tour.transport} /> {durationLabel(tour.nights, tour.days)}</div><p className="mt-1 text-sm text-slate-600">{formatDeparture(date, tour)}{tour.departureLabel && <span className="font-semibold text-navy"> ({tour.departureLabel})</span>} · {tour.departureCity} çıkışlı</p>{hotel !== null && hotels[hotel] && <p className="mt-1 text-xs text-slate-600"><span className="font-semibold">Otel:</span> {hotels[hotel].name}{unit.priceEur ? ` · ${tourPrice(unit)} / kişi` : ""}</p>}</div>
-          <dl className="space-y-1 border-t pt-3 text-sm">
+      <aside className="lg:sticky lg:top-32 lg:self-start">
+        <div className="overflow-hidden rounded-3xl border border-slate-200/70 bg-white shadow-lg">
+          <div className="bg-gradient-to-br from-navy-light to-navy px-5 py-4 text-white">
+            <p className="text-[11px] font-bold uppercase tracking-widest text-white/70">Rezervasyon özeti</p>
+            <p className="mt-1 text-lg font-extrabold leading-snug">{tour.title}</p>
+          </div>
+          <div className="space-y-4 p-5">
+          <div><div className="flex items-center gap-2 text-xs text-slate-600"><TransportBadge transport={tour.transport} /> {durationLabel(tour.nights, tour.days)}</div><p className="mt-2 flex flex-wrap items-center gap-x-1.5 text-sm font-semibold text-slate-700"><CalendarDays className="size-4 text-navy" aria-hidden />{formatDeparture(date, tour)}{tour.departureLabel && <span className="font-semibold text-navy"> ({tour.departureLabel})</span>} · {tour.departureCity} çıkışlı</p>{hotel !== null && hotels[hotel] && <p className="mt-1 text-xs text-slate-600"><span className="font-semibold">Otel:</span> {hotels[hotel].name}{unit.priceEur ? ` · ${tourPrice(unit)} / kişi` : ""}</p>}</div>
+          <dl className="space-y-1.5 border-t border-dashed pt-3 text-sm">
             <div className="flex justify-between text-slate-600"><dt>{adults} yetişkin × {formatMoney(q.adultUnit, currency)}</dt><dd className="font-semibold text-action">{formatMoney(q.adultUnit * adults, currency)}</dd></div>
             {children > 0 && <div className="flex justify-between text-slate-600"><dt>{children} çocuk × {formatMoney(q.childUnit, currency)}</dt><dd className="font-semibold text-action">{formatMoney(q.childUnit * children, currency)}</dd></div>}
             {q.supplement > 0 && <div className="flex justify-between text-slate-600"><dt>Single oda farkı ({people} kişi)</dt><dd className="font-semibold text-action">{formatMoney(q.supplement, currency)}</dd></div>}
-            <div className="flex items-end justify-between border-t pt-2"><dt className="text-slate-700">Toplam (KDV dahil)</dt><dd data-testid="toplam" className="text-2xl font-extrabold text-action">{formatMoney(q.total, currency)}</dd></div>
+            <div className="!mt-3 flex items-center justify-between gap-2 rounded-2xl bg-action/10 px-4 py-3 ring-1 ring-action/20"><dt className="font-semibold text-slate-700">Toplam (KDV dahil)</dt><dd data-testid="toplam" className="text-2xl font-extrabold text-action">{formatMoney(q.total, currency)}</dd></div>
           </dl>
           {currency !== "TRY" && <p className="text-xs text-slate-500">Tutar, güncel kurla (1 {currency} ≈ {formatMoney(rates[currency], "TRY")}) hesaplanır. Kur örnektir; kesin tutar ödeme anında gösterilir.</p>}
           <div>
-            <p className="mb-1 text-xs font-bold uppercase tracking-wide text-slate-500">Taksit tablosu</p>
-            <table className="w-full text-sm"><tbody className="divide-y">{table.map((t) => (
-              <tr key={t.count}><td className="py-1.5 text-slate-600">{t.count === 1 ? "Tek çekim" : `${t.count} taksit`}</td><td className="py-1.5 text-right font-semibold text-action">{t.count === 1 ? formatMoney(t.total, currency) : `${t.count} × ${formatMoney(t.monthly, currency)}`}</td></tr>))}</tbody></table>
+            <p className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-slate-500"><CreditCard className="size-4" aria-hidden />Taksit tablosu</p>
+            <table className="w-full text-sm"><tbody>{table.map((t) => (
+              <tr key={t.count} className="odd:bg-slate-50"><td className="rounded-l-lg px-3 py-1.5 text-slate-600">{t.count === 1 ? "Tek çekim" : `${t.count} taksit`}</td><td className="rounded-r-lg px-3 py-1.5 text-right font-semibold text-action">{t.count === 1 ? formatMoney(t.total, currency) : `${t.count} × ${formatMoney(t.monthly, currency)}`}</td></tr>))}</tbody></table>
             <p className="mt-1 text-[11px] text-slate-500">{currency === "TRY" ? "Taksit seçenekleri kartınızın bankasına göre ödeme formunda netleşir; vade farkı bankaya göre değişebilir." : "Yabancı para ile ödemelerde tek çekim yapılır."}</p>
           </div>
           <button type="submit" disabled={pending || locked || left === 0} className={cn(actionButton, "w-full")}>{pending ? "İşleniyor…" : mode === "online" ? "Ödemeye Geç" : "Rezervasyonu Tamamla"}</button>
           <p className="flex items-center justify-center gap-1 text-center text-[11px] text-slate-500"><ShieldCheck className="size-3.5" aria-hidden /> {!tour.hideCapacity && `Asgari ${tour.minPeople} kişi · `}Kart bilgisi sitemizde tutulmaz</p>
+          </div>
         </div>
       </aside>
     </form>
