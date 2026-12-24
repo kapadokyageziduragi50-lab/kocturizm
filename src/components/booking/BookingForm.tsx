@@ -11,6 +11,7 @@ import { durationLabel, formatDeparture, tourPrice } from "@/lib/format";
 import { ageFromDob, childAgeError } from "@/lib/child-age";
 import { isValidTc } from "@/lib/validate";
 import { actionButton } from "@/components/shared/styles";
+import { IdleReminder } from "@/components/booking/IdleReminder";
 import { CheckoutForm } from "@/components/payment/CheckoutForm";
 import { startPayment } from "@/components/payment/startPayment";
 import { TransportBadge } from "@/components/shared/TransportBadge";
@@ -289,6 +290,7 @@ export function BookingForm({ tour, seats, rates, online, initial }: { tour: Tou
           </div>
         </div>
       </aside>
+      {!locked && left > 0 && <IdleReminder />}
     </form>
   );
 }
