@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Fragment } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AlertTriangle, Bus, Heart, Route, CarFront, Fish, Motorbike, ExternalLink, Check, Clock, Hotel, MapPin, Sailboat, ShieldCheck, Star, Users, Waves, X } from "lucide-react";
@@ -162,7 +163,10 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
               <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700"><MapPin className="size-3.5" aria-hidden /> {tour.departureCity} çıkışlı</span>
               {!rental && tour.reviewCount > 0 && <span className="inline-flex items-center gap-1 text-sm"><Star className="size-4 fill-amber-400 text-amber-400" aria-hidden /> <strong>{tour.rating}</strong> <span className="text-slate-500">({tour.reviewCount} değerlendirme)</span></span>}
             </div>}
-            <h1 className="mt-3 text-2xl font-extrabold leading-tight text-navy sm:text-4xl">{tour.title}</h1>
+            <h1 className="tour-title mt-3 text-3xl font-extrabold leading-tight tracking-tight text-navy sm:text-5xl">
+              {tour.title.split(" ").map((word, i) => <Fragment key={i}>{i > 0 && " "}<span className="title-word" style={{ "--i": i } as React.CSSProperties}>{word}</span></Fragment>)}
+            </h1>
+            <span className="tour-title-line" aria-hidden />
             {tour.tourCode && <p className="mt-1 text-sm font-semibold text-slate-500">Tur Kodu: <span className="font-mono text-navy">{tour.tourCode}</span></p>}
             <p className="mt-3 text-slate-600">{tour.summary}</p>
             <div className="mt-4"><ShareButtons title={tour.title} whatsappUrl={rental ? waLink(getCompany().kiralamaTelefon) : waUrlOf(getCompany())} telefon={rental ? getCompany().kiralamaTelefon : getCompany().telefon} /></div>
