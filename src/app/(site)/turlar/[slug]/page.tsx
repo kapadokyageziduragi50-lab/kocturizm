@@ -76,7 +76,7 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
   const pink = tour.importantNoticeTone === "pink";
   const noticeBox = tour.importantNotice && tour.importantNotice.length > 0 ? (pink ? (
             <section id="onemli-bilgilendirme" aria-labelledby="onemli-b" className="scroll-mt-44">
-              <div className="overflow-hidden rounded-2xl border-2 border-pink-300 bg-gradient-to-br from-pink-50 via-rose-50 to-white shadow-md">
+              <div className="notice-glow notice-pink overflow-hidden rounded-2xl border-2 border-pink-300 bg-gradient-to-br from-pink-50 via-rose-50 to-white shadow-md">
                 <div className="flex items-center gap-3 bg-gradient-to-r from-pink-500 to-rose-500 px-5 py-3 text-white">
                   <Heart className="size-6 shrink-0 animate-pulse fill-white" aria-hidden />
                   <h2 id="onemli-b" className="text-lg font-extrabold tracking-wide">{tour.importantNoticeTitle ?? "Tur Hakkında"}</h2>
@@ -90,9 +90,9 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
             </section>
   ) : (
             <section id="onemli-bilgilendirme" aria-labelledby="onemli-b" className="scroll-mt-44">
-              <div className={cn("overflow-hidden rounded-2xl border-2 shadow-md", tour.importantNoticeTone === "orange" ? "border-action bg-action/10" : "border-amber-400 bg-amber-50")}>
+              <div className={cn("notice-glow overflow-hidden rounded-2xl border-2 shadow-md", tour.importantNoticeTone === "orange" ? "border-action bg-action/10" : "border-amber-400 bg-amber-50")}>
                 <div className={cn("flex items-center gap-3 px-5 py-3", tour.importantNoticeTone === "orange" ? "bg-action text-white" : "bg-amber-400 text-amber-950")}>
-                  <AlertTriangle className={cn("size-6 shrink-0", tour.importantNoticeTone === "orange" && "animate-pulse")} aria-hidden />
+                  <AlertTriangle className="notice-icon size-6 shrink-0" aria-hidden />
                   <h2 id="onemli-b" className="text-lg font-extrabold uppercase tracking-wide">{tour.importantNoticeTitle ?? "Tur Hakkında Önemli Bilgilendirme"}</h2>
                 </div>
                 {tour.importantNoticeIcons && tour.importantNoticeIcons.length > 0 && (
