@@ -13,6 +13,7 @@ import { actionButton } from "@/components/shared/styles";
 import { cn } from "@/lib/utils";
 
 const input = "h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-medium outline-none focus:border-action focus:ring-4 focus:ring-action/15";
+const social = "group flex h-12 flex-1 items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-gradient-to-b from-white to-slate-50 text-sm font-bold text-navy shadow-sm transition hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md focus-visible:ring-2 focus-visible:ring-navy";
 
 /** Tur sayfasındaki kısa rezervasyon kutusu: tarih ve kişi seçilir, tam form /rezervasyon/[slug] sayfasındadır. */
 export function BookingPanel({ tour, seats, anchorId = "rezervasyon", instagram = "", facebook = "" }: { tour: Tour; seats: Record<string, number>; anchorId?: string; instagram?: string; facebook?: string }) {
@@ -73,10 +74,12 @@ export function BookingPanel({ tour, seats, anchorId = "rezervasyon", instagram 
           <button type="button" onClick={() => { if (needHotel) { askHotel(); return; } addToCart({ slug: tour.slug, date, people }); setAdded(true); }} className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl border-2 border-navy text-sm font-bold text-navy hover:bg-navy/5"><ShoppingCart className="size-4" aria-hidden /> Sepete Ekle</button>
           {added && <p role="status" className="flex items-center justify-center gap-1 text-xs font-semibold text-emerald-700"><Check className="size-3.5" aria-hidden /> Sepete eklendi · <Link href="/sepetim" className="underline">Sepetim</Link></p>}</div>}
       {(instagram || facebook) && (
-        <div className="flex items-center justify-center gap-2">
-          <span className="text-xs text-slate-500">Bizi takip edin:</span>
-          {instagram && <a href={instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="inline-flex size-11 items-center justify-center rounded-full bg-slate-50 ring-1 ring-slate-200 transition-transform hover:scale-110"><InstagramIcon className="size-7" /></a>}
-          {facebook && <a href={facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="inline-flex size-11 items-center justify-center rounded-full bg-slate-50 ring-1 ring-slate-200 transition-transform hover:scale-110"><FacebookIcon className="size-7" /></a>}
+        <div>
+          <p className="flex items-center gap-3 text-[11px] font-bold uppercase tracking-widest text-slate-500"><span className="h-px flex-1 bg-gradient-to-r from-transparent to-slate-300" aria-hidden />Bizi takip edin<span className="h-px flex-1 bg-gradient-to-l from-transparent to-slate-300" aria-hidden /></p>
+          <div className="mt-3 flex gap-2">
+            {instagram && <a href={instagram} target="_blank" rel="noopener noreferrer" className={social}><InstagramIcon className="size-7 transition-transform group-hover:rotate-6 group-hover:scale-110" />Instagram</a>}
+            {facebook && <a href={facebook} target="_blank" rel="noopener noreferrer" className={social}><FacebookIcon className="size-7 transition-transform group-hover:-rotate-6 group-hover:scale-110" />Facebook</a>}
+          </div>
         </div>
       )}
       <GoogleRating light className="w-full justify-center" />
