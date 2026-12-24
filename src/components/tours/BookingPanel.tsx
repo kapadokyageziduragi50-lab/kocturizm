@@ -80,7 +80,6 @@ export function BookingPanel({ tour, seats, anchorId = "rezervasyon", instagram 
           <span className="font-semibold" aria-live="polite">{kids}</span>
           <button type="button" aria-label="Çocuk artır" disabled={people + kids >= max} onClick={() => setWantedKids(kids + 1)} className="inline-flex size-11 touch-manipulation items-center justify-center rounded-full bg-slate-100 active:bg-slate-200 disabled:opacity-40 sm:size-9"><Plus className="size-4" /></button>
         </div>
-        {tour.price > 0 && <p className="mt-1 text-xs text-slate-600">Çocuk kişi başı: {tourPrice(unit, childRate)}</p>}
       </div>
       <div className="border-t pt-3 text-sm">
         <div className="flex items-center justify-between" aria-live="polite"><span className="text-slate-600">{domestic ? "Toplam" : tour.priceEur ? "Tahmini toplam" : "Tahmini toplam (KDV dahil)"}</span><strong className="text-lg text-action">{tourPrice(unit, people + kids * childRate)}</strong></div>
