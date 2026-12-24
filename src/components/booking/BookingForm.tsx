@@ -158,7 +158,7 @@ export function BookingForm({ tour, seats, rates, online, initial }: { tour: Tou
                   <select id="oda" value={room} onChange={(e) => setRoom(e.target.value as RoomType)} className={input}>
                     {roomChoices.map((r) => <option key={r} value={r}>{roomLabel(r)}{r === "single" && !hotelSingle ? ` · +${formatMoney(SINGLE_SUPPLEMENT_TRY)} / kişi` : ""}</option>)}
                   </select>
-                  {people < 2 && <p role="alert" className="mt-2 flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-sm font-semibold text-rose-700"><TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden /><span>{hotelSingle ? "Single odada otel seçimindeki tek kişi fiyatı uygulanır." : <>Single odada kişi başı {formatMoney(SINGLE_SUPPLEMENT_TRY)} fark alınır; diğer oda tiplerinde fark yoktur.</>}</span></p>}
+                  {people < 2 && <p role="alert" className="mt-2 flex items-start gap-2 text-sm font-semibold text-rose-600"><TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden /><span>{hotelSingle ? "Single odada otel seçimindeki tek kişi fiyatı uygulanır." : <>Single odada kişi başı {formatMoney(SINGLE_SUPPLEMENT_TRY)} fark alınır; diğer oda tiplerinde fark yoktur.</>}</span></p>}
                 </div>
               )}
               {foreign && (
