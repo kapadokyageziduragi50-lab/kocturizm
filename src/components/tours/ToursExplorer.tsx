@@ -164,14 +164,14 @@ export function ToursExplorer({ tours, initial, eurRate, heading, headingIcon, w
     </div>
   );
   const header = (
-    <div className="relative overflow-hidden rounded-t-3xl bg-gradient-to-br from-navy to-navy-light px-4 py-4 text-white">
+    <div className="relative overflow-hidden rounded-t-3xl bg-gradient-to-br from-orange-400 via-action to-action-dark px-4 py-4 text-white">
       <div aria-hidden className="pointer-events-none absolute -right-8 -top-10 size-28 rounded-full border border-white/10" />
       <div aria-hidden className="pointer-events-none absolute -right-2 -top-4 size-16 rounded-full bg-white/10" />
       <div className="relative flex items-center gap-3">
         <span className="inline-flex size-10 items-center justify-center rounded-2xl bg-white/15 ring-1 ring-white/25"><SlidersHorizontal className="size-5" aria-hidden /></span>
-        <span><span className="block text-base font-extrabold leading-tight">Turları Filtrele</span><span className="block text-xs text-white/75">{list.length} tur bulundu</span></span>
+        <span><span className="block text-base font-extrabold leading-tight">Turları Filtrele</span><span className="block text-xs text-white/90">{list.length} tur bulundu</span></span>
       </div>
-      <span aria-hidden className="mt-3 block h-1 w-12 rounded-full bg-gold" />
+      <span aria-hidden className="mt-3 block h-1 w-12 rounded-full bg-white/80" />
     </div>
   );
   const start = Math.max(1, Math.min(cur - 2, pages - 4));
