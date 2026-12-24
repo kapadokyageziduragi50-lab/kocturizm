@@ -13,7 +13,7 @@ export interface ReservationRow {
   id_type: "tc" | "pasaport" | null; id_no_enc: string | null; boarding: string | null;
   payment_status: "bekliyor" | "odendi" | "iade"; synced_at: string | null; sync_error: string | null;
   /** Ana yolcunun doğum tarihi (ISO yyyy-mm-dd) */ birth_date: string | null;
-  /** Otel oda tipi: single | double | twin | triple (konaklamasız turlarda null) */ room_type: string | null;
+  /** Otel oda tipi: single | double | twin | tripledbl | triple (konaklamasız turlarda null) */ room_type: string | null;
   /** Seçilen otel (otel seçenekli turlarda) */ hotel: string | null;
   /** Yurt dışı turlarda iletişim kişisinin T.C. Kimlik No'su (şifreli; pasaporta ek) */ lead_tc_enc: string | null;
   /** Ek yolcular (2..N): JSON [{name,idType,idNoEnc,dob?,phone?}] — kimlik no şifreli */
