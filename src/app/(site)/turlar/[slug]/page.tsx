@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Fragment } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AlertTriangle, Bus, Heart, Route, CarFront, Fish, Motorbike, ExternalLink, Check, Clock, Hotel, MapPin, Sailboat, ShieldCheck, Star, Users, Waves, X } from "lucide-react";
+import { AlertTriangle, Bus, Heart, Route, CarFront, Fish, Motorbike, ExternalLink, Check, Clock, Hotel, MapPin, Sailboat, ShieldCheck, Star, Users, Waves, X, Download, FileText } from "lucide-react";
 import { categories, cancellationTiers, dayTripTiers, isDayTrip } from "@/data/tours";
 import { getRelatedTours, getTourBySlug, allSlugs } from "@/lib/tour-store";
 import { seatsMap } from "@/lib/seats";
@@ -178,6 +178,11 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
 
           <section id="program" aria-labelledby="program-b" className="scroll-mt-44">
             <h2 id="program-b" className={h2}>{tour.programTitle ?? "Gün Gün Tur Programı"}</h2>
+            <a href={`/api/tur-programi/${tour.slug}`} download className="group mb-4 flex min-h-12 items-center gap-3 rounded-2xl border-2 border-navy/15 bg-gradient-to-r from-white to-navy/5 p-3 shadow-sm transition hover:border-navy/40 hover:shadow-md focus-visible:ring-2 focus-visible:ring-navy">
+              <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-navy-light to-navy text-white"><FileText className="size-5" aria-hidden /></span>
+              <span className="flex-1"><span className="block text-sm font-extrabold text-navy sm:text-base">Tur Programını İndir</span><span className="block text-xs font-medium text-slate-600">Word belgesi (.docx)</span></span>
+              <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-action text-white transition group-hover:translate-y-0.5 group-hover:bg-action-dark"><Download className="size-5" aria-hidden /></span>
+            </a>
             <ol className="space-y-4 border-l-2 border-navy/15 pl-6">
               {tour.itinerary.map((d) => (
                 <li key={d.day} className="relative rounded-xl border bg-white p-4 shadow-sm">
