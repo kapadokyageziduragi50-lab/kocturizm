@@ -29,7 +29,6 @@ import { cn } from "@/lib/utils";
 import { RevealGroup } from "@/components/shared/RevealGroup";
 import { getTourPhotos } from "@/data/tour-images";
 import { ExtraPackage } from "@/components/tours/ExtraPackage";
-import { SendProgram } from "@/components/tours/SendProgram";
 
 export const dynamic = "force-dynamic"; // kalan kontenjan veritabanından okunur
 export function generateStaticParams() {
@@ -215,7 +214,6 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
           {highlightsBox}
           {tour.boardingAfterProgram && boardingBox}
           {tour.extraPackage && <ExtraPackage pkg={tour.extraPackage} />}
-          {!rental && <SendProgram slug={tour.slug} />}
 
           <section id="dahil" aria-labelledby="dahil-b" className="scroll-mt-44">
           <RevealGroup threshold={0} className="grid gap-4 md:grid-cols-2">
