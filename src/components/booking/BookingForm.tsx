@@ -162,7 +162,7 @@ export function BookingForm({ tour, seats, rates, online, initial }: { tour: Tou
           <section className={cn(card, "space-y-5")}>
             <Head n={2} title="Yolcu bilgileri" hint="Bilgileri kimliğinizde yazdığı gibi girin" Icon={Users} />
             {foreign && <p className="rounded-lg bg-sky-50 p-3 text-sm text-sky-900">Yurt dışı turlarda <strong>pasaport</strong> bilgisi zorunludur. {tour.documents}</p>}
-            {Array.from({ length: people }, (_, i) => {
+            {Array.from({ length: people }, (_, n) => (n < children ? adults + n : n - children)).map((i) => {
               const p = getP(i);
               const kind = i < adults ? `${i + 1}. yetişkin` : `${i - adults + 1}. çocuk`;
               const age = i >= adults ? ageFromDob(p.dob) : null;
