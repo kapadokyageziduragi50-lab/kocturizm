@@ -7,6 +7,7 @@ import { addToCart } from "@/lib/cart";
 import { hotelPrice, type Tour } from "@/data/tours";
 import { HotelPicker } from "@/components/tours/HotelPicker";
 import { formatDeparture, formatPrice, tourPrice } from "@/lib/format";
+import { FacebookIcon, InstagramIcon } from "@/components/shared/SocialIcons";
 import { GoogleRating } from "@/components/shared/GoogleRating";
 import { actionButton } from "@/components/shared/styles";
 import { cn } from "@/lib/utils";
@@ -74,8 +75,8 @@ export function BookingPanel({ tour, seats, anchorId = "rezervasyon", instagram 
       {(instagram || facebook) && (
         <div className="flex items-center justify-center gap-2">
           <span className="text-xs text-slate-500">Bizi takip edin:</span>
-          {instagram && <a href={instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="inline-flex size-11 items-center justify-center rounded-full bg-slate-100 text-navy hover:bg-navy hover:text-white"><svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg></a>}
-          {facebook && <a href={facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="inline-flex size-11 items-center justify-center rounded-full bg-slate-100 text-navy hover:bg-navy hover:text-white"><svg viewBox="0 0 24 24" className="size-5" fill="currentColor" aria-hidden><path d="M13.5 21v-8h2.7l.4-3.2h-3.1V7.8c0-.9.3-1.5 1.6-1.5h1.7V3.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2v2.3H7.6V13h2.7v8z" /></svg></a>}
+          {instagram && <a href={instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="inline-flex size-11 items-center justify-center rounded-full bg-slate-50 ring-1 ring-slate-200 transition-transform hover:scale-110"><InstagramIcon className="size-7" /></a>}
+          {facebook && <a href={facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="inline-flex size-11 items-center justify-center rounded-full bg-slate-50 ring-1 ring-slate-200 transition-transform hover:scale-110"><FacebookIcon className="size-7" /></a>}
         </div>
       )}
       <GoogleRating light className="w-full justify-center" />
