@@ -69,6 +69,11 @@ export function ToursExplorer({ tours, initial, eurRate, heading, headingIcon, w
   const [pg, setPg] = useState({ sig: "", n: 1 });
   const setPage = (n: number) => setPg({ sig, n });
 
+  // Üst arama kutusundan gelindiyse sonuçlar ekranda görünsün
+  useEffect(() => {
+    if (initial.q || initial.tarih) document.getElementById("sonuclar")?.scrollIntoView();
+  }, [initial.q, initial.tarih]);
+
   // Filtreleri URL'ye yaz (paylaşılabilir bağlantı)
   useEffect(() => {
     const p = new URLSearchParams();
@@ -86,14 +91,14 @@ export function ToursExplorer({ tours, initial, eurRate, heading, headingIcon, w
     if (hi < MAX_PRICE) p.set("fiyat", String(hi));
     if (sort !== "onerilen") p.set("sirala", sort);
     const qs = p.toString();
-    window.history.replaceState(null, "", qs ? `?${qs}` : window.location.pathname);
+    window.history.replaceState(null, "", (qs ? `?${qs}` : window.location.pathname) + window.location.hash);
   }, [group, regions, countries, q, tarih, month, people, city, durs, transports, lo, hi, sort, MAX_PRICE]);
 
   const regionOf = (t: Tour) => (foreign ? continentOf(countryOf(t)) : geoRegionOf(t));
   const inGroup = useMemo(() => tours.filter((t) => { const cats = [t.category, ...(t.extraCategories ?? [])]; return (group ? true : isRegularTour(t)) && (!group || cats.some((c) => getGroupOfCategory(c) === group)) && (!initial.kategori || cats.some((c) => initial.kategori!.split(",").includes(c))); }), [tours, group, initial.kategori]);
   const list = useMemo(() => {
     const r = inGroup.filter((t) =>
-      (!q || norm(`${t.title} ${t.destination} ${t.region} ${t.departureCity}`).includes(norm(q))) &&
+      (!q || norm([t.title, t.destination, t.region, t.departureCity, t.summary, ...t.highlights, ...t.itinerary.map((d) => `${d.title} ${d.description}`)].join(" ")).includes(norm(q))) &&
       (!tarih || t.departures.some((x) => x >= tarih)) &&
       (!regions.length || regions.includes(foreign ? continentOf(countryOf(t)) : geoRegionOf(t))) && (!countries.length || countries.includes(countryOf(t))) &&
       (!transports.length || transports.includes(t.transport)) &&

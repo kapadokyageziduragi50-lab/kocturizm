@@ -62,7 +62,7 @@ export default async function ToursPage({ searchParams }: PageProps<"/turlar">) 
           title={heading ? heading.name : city ? `${city} Çıkışlı Turlar` : "Tüm Turlar"}
           text={heading ? heading.tagline : city ? `${city} çıkışlı turları fiyat, tarih ve ulaşım tipine göre karşılaştırın.` : "Uçaklı ve otobüslü turları, otobüs kiralama ve uçak biletlerini fiyat, tarih ve ulaşım tipine göre filtreleyin."} />
       )}
-      <div className="mx-auto max-w-[1520px] px-4 pb-6 pt-4">
+      <div id="sonuclar" className="mx-auto max-w-[1520px] scroll-mt-36 px-4 pb-6 pt-4">
         <div className={baked === "yurtici" ? "hidden" : "mb-6 flex flex-wrap items-center justify-between gap-3"}>
           {baked !== "yurtici" && <nav aria-label="Konum" className="flex flex-wrap items-center gap-1.5 rounded-full bg-slate-50 px-4 py-2 text-sm text-slate-600 ring-1 ring-black/5">
             <Link href="/" className="inline-flex items-center gap-1.5 hover:underline"><Home className="size-4" aria-hidden /> Ana Sayfa</Link>
