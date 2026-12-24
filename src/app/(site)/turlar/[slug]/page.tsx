@@ -222,7 +222,7 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
             {[
               { title: "Fiyata Dahil Olanlar", items: tour.included, Icon: Check, head: "from-navy-light to-navy", chip: "bg-navy/10 text-navy", card: "border-navy/15", id: "dahil-b" },
               { title: "Fiyata Dahil Olmayanlar", items: tour.excluded, Icon: X, head: "from-orange-400 to-action-dark", chip: "bg-orange-100 text-action-dark", card: "border-orange-200/80", id: "haric-b" },
-            ].map(({ title, items, Icon, head, chip, card, id }, ci) => (
+            ].map(({ title, items, Icon, head, chip, card, id }) => (
               <div key={id} className={cn("overflow-hidden rounded-3xl border bg-white shadow-sm", "rv-quick", card)}>
                 <div className={cn("flex items-center gap-3 bg-gradient-to-r px-5 py-4 text-white", head)}>
                   <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-2xl bg-white/20 ring-1 ring-white/30"><Icon className="size-5 stroke-[3]" aria-hidden /></span>
