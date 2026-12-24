@@ -16,10 +16,23 @@ const known: Record<string, { Icon: LucideIcon; cls: string }> = {
   "Özel Rota": { Icon: Route, cls: "bg-navy" },
 };
 
+const typeChip: Record<string, string> = {
+  "Günübirlik": "bg-gradient-to-br from-orange-400 to-action-dark",
+  "Konaklamalı": "bg-gradient-to-br from-navy-light to-navy",
+};
+
 /** Kart köşesindeki tema rozeti (tur kaydındaki "Etiket" alanı). */
 export function TourBadge({ label, className }: { label: string; className?: string }) {
   const { Icon, cls } = known[label] ?? { Icon: Tag, cls: "bg-navy" };
-  return <span className={cn("inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-extrabold tracking-wide text-white shadow-md [text-shadow:0_1px_2px_rgb(0_0_0/0.3)]", cls, className)}><Icon className="size-3.5" aria-hidden /> {label}</span>;
+  const chip = typeChip[label];
+  // Günübirlik / Konaklamalı: beyaz cam görünümlü etiket, renkli yuvarlak simge çipi
+  if (chip) return (
+    <span className={cn("inline-flex items-center gap-2 rounded-full bg-white/95 py-1 pl-1 pr-3.5 text-xs font-extrabold tracking-wide text-navy shadow-lg ring-1 ring-black/5 backdrop-blur", className)}>
+      <span className={cn("inline-flex size-6 items-center justify-center rounded-full text-white shadow-inner", chip)}><Icon className="size-3.5" aria-hidden /></span>
+      {label}
+    </span>
+  );
+  return <span className={cn("inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-extrabold tracking-wide text-white shadow-md [text-shadow:0_1px_2px_rgb(0_0_0/0.3)]", cls, className)}><Icon className="size-3.5" aria-hidden />{label}</span>;
 }
 
 /** Kartta gösterilecek rozet: konaklamasız turlar "Günübirlik", gecelemeli turlar "Konaklamalı" (eski "Günübirlik Tur"/"Butik Tur" etiketleri bunun yerine geçer); özel etiket (Bayram vb.) önceliklidir. */
