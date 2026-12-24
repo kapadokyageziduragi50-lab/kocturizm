@@ -81,13 +81,13 @@ export default function SchoolToursPage() {
       </section>
 
       <section id="surec" aria-labelledby="surec-b" className="mx-auto max-w-7xl scroll-mt-36 px-4 py-8">
-        <div className="rounded-3xl border bg-slate-50 px-4 py-10 sm:px-10">
-          <p className="text-center text-xs font-extrabold uppercase tracking-wider text-sky-700">Adım adım okul gezisi</p>
-          <h2 id="surec-b" className="mt-1 text-center text-2xl font-extrabold text-navy sm:text-3xl">Süreç Nasıl İşliyor?</h2>
-          <p className="mt-1 text-center text-sm text-slate-500">Talebinizden gezi gününe kadar birlikte ilerliyoruz.</p>
+        <RevealGroup className="rounded-3xl border bg-slate-50 px-4 py-10 sm:px-10">
+          <p className="rv-up text-center text-xs font-extrabold uppercase tracking-wider text-sky-700" style={{ "--d": "0ms" } as React.CSSProperties}>Adım adım okul gezisi</p>
+          <h2 id="surec-b" className="rv-up mt-1 text-center text-2xl font-extrabold text-navy sm:text-3xl" style={{ "--d": "120ms" } as React.CSSProperties}>Süreç Nasıl İşliyor?</h2>
+          <p className="rv-up mt-1 text-center text-sm text-slate-500" style={{ "--d": "260ms" } as React.CSSProperties}>Talebinizden gezi gününe kadar birlikte ilerliyoruz.</p>
           <ol className="mt-8 grid grid-cols-2 gap-y-8 sm:grid-cols-3 lg:grid-cols-5">
             {steps.map(({ Icon, title }, i) => (
-              <li key={title} className="group flex flex-col items-center gap-3 text-center">
+              <li key={title} className="rv-up group flex flex-col items-center gap-3 text-center" style={{ "--d": `${450 + i * 170}ms` } as React.CSSProperties}>
                 <span className="relative inline-flex size-20 items-center justify-center rounded-full border-2 border-dashed border-slate-300 bg-white text-navy transition duration-300 group-hover:border-navy group-hover:shadow-lg motion-safe:group-hover:-translate-y-2">
                   <Icon className="size-7 transition duration-300 motion-safe:group-hover:scale-125 motion-safe:group-hover:-rotate-12" aria-hidden />
                   <span className="absolute -bottom-1 -right-1 inline-flex size-7 items-center justify-center rounded-full bg-navy text-xs font-extrabold text-white ring-2 ring-white transition duration-300 group-hover:bg-action motion-safe:group-hover:scale-110" aria-hidden>{i + 1}</span>
@@ -97,7 +97,7 @@ export default function SchoolToursPage() {
             ))}
           </ol>
           <TrustBanner className="mx-auto mt-10 max-w-2xl" eyebrow="Güvenli ve yönetmeliğe uygun" text="MEB yönetmeliğine uygun araç filosu ve evraklar" />
-        </div>
+        </RevealGroup>
       </section>
 
       <section aria-labelledby="birlikte-b" className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 lg:grid-cols-2 lg:py-16">
