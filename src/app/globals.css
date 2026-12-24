@@ -276,3 +276,8 @@
 }
 .step-box { animation: step-bounce 3.2s ease-in-out calc(var(--i, 0) * 300ms) infinite; }
 @media (prefers-reduced-motion: reduce) { .step-box { animation: none; } }
+
+/* Batum & Doğu Karadeniz turları: başlıktaki ışık ve alt çizgi turuncu yerine yeşil */
+.tour-title-green.tour-title .title-word { background-image: linear-gradient(100deg, var(--navy) 40%, var(--color-emerald-500) 50%, var(--navy) 60%); }
+.tour-title-green + .tour-title-line { background: linear-gradient(90deg, var(--color-emerald-400), var(--color-emerald-500), var(--color-emerald-700)); }
+@media (prefers-reduced-motion: reduce) { .tour-title-green.tour-title .title-word { background-image: none; } }
