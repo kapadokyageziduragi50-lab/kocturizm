@@ -9,7 +9,7 @@ import { HotelPicker } from "@/components/tours/HotelPicker";
 import { formatDeparture, formatPrice, tourPrice } from "@/lib/format";
 import { FacebookIcon, InstagramIcon } from "@/components/shared/SocialIcons";
 import { GoogleRating } from "@/components/shared/GoogleRating";
-import { DEFAULT_CHILD_PERCENT } from "@/lib/pricing";
+import { childPercentFor } from "@/lib/pricing";
 import { actionButton } from "@/components/shared/styles";
 import { cn } from "@/lib/utils";
 
@@ -30,7 +30,7 @@ export function BookingPanel({ tour, seats, anchorId = "rezervasyon", instagram 
   const max = Math.min(10, left);
   const people = Math.max(1, Math.min(wanted, max || 1)); // yetişkin
   const kids = Math.max(0, Math.min(wantedKids, max - people));
-  const childRate = (tour.childPercent ?? DEFAULT_CHILD_PERCENT) / 100;
+  const childRate = childPercentFor(people, tour.childPercent) / 100;
   const single = people + kids === 1;
   const unit = hotelPrice(tour, hotels.length ? hotel : null, single);
   const domestic = categories.find((c) => c.id === tour.category)?.group === "yurtici";

@@ -31,9 +31,13 @@ export function ratesFromEnv(env: Record<string, string | undefined> = process.e
 
 export interface Quote { currency: Currency; adults: number; children: number; adultUnit: number; childUnit: number; supplement: number; total: number }
 
-/** Kişi sayısına ve para birimine göre toplam. Çocuk fiyatı yetişkin fiyatının childPercent'i kadardır. */
+/** Çocuğun ödediği yüzde: tek yetişkinle katılan çocuk tam (yetişkin) ücret öder; aksi halde turun childPercent'i (yoksa %75). */
+export const childPercentFor = (adults: number, childPercent?: number) =>
+  adults === 1 ? 100 : childPercent && childPercent > 0 && childPercent <= 100 ? childPercent : DEFAULT_CHILD_PERCENT;
+
+/** Kişi sayısına ve para birimine göre toplam (çocuk fiyatı: childPercentFor). */
 export function quote(o: { unitTry: number; adults: number; children: number; childPercent?: number; supplementTry?: number; currency: Currency; rates: Rates }): Quote {
-  const pct = o.childPercent && o.childPercent > 0 && o.childPercent <= 100 ? o.childPercent : DEFAULT_CHILD_PERCENT;
+  const pct = childPercentFor(o.adults, o.childPercent);
   const adultUnit = round2(o.unitTry / o.rates[o.currency]);
   const childUnit = round2((o.unitTry * pct) / 100 / o.rates[o.currency]);
   const sup = o.supplementTry ?? 0;

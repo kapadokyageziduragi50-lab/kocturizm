@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Minus, Plus, ShoppingCart, Trash2 } from "lucide-react";
 import type { Tour } from "@/data/tours";
 import { clearCart, removeFromCart, setCartPeople, useCart, type CartItem } from "@/lib/cart";
-import { DEFAULT_CHILD_PERCENT } from "@/lib/pricing";
+import { childPercentFor } from "@/lib/pricing";
 import { formatDate, formatPrice, tourPrice } from "@/lib/format";
 import { actionButton } from "@/components/shared/styles";
 import { TourImage } from "@/components/shared/TourImage";
@@ -21,7 +21,7 @@ export function CartList({ tours }: { tours: Tour[] }) {
         <Link href="/turlar" className={`${actionButton} mt-5 inline-flex`}>Turlara Göz At</Link>
       </div>
     );
-  const weight = (i: CartItem, t: Tour) => i.people + ((i.children ?? 0) * (t.childPercent ?? DEFAULT_CHILD_PERCENT)) / 100;
+  const weight = (i: CartItem, t: Tour) => i.people + ((i.children ?? 0) * childPercentFor(i.people, t.childPercent)) / 100;
   const total = rows.reduce((s, { i, t }) => s + t.price * weight(i, t), 0);
   return (
     <div className="grid gap-6 lg:grid-cols-[1fr_340px]">

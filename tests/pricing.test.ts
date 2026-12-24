@@ -22,7 +22,9 @@ describe("fiyat ve para birimi", () => {
     expect(roomFits("triple", 3)).toBe(true);
   });
   it("tura özel çocuk yüzdesi", () => {
-    expect(quote({ unitTry: 10000, adults: 1, children: 2, childPercent: 50, currency: "TRY", rates: DEFAULT_RATES }).total).toBe(20000);
+    expect(quote({ unitTry: 10000, adults: 2, children: 2, childPercent: 50, currency: "TRY", rates: DEFAULT_RATES }).total).toBe(30000);
+    // tek yetişkinle katılan çocuk tam ücret öder
+    expect(quote({ unitTry: 10000, adults: 1, children: 1, childPercent: 50, currency: "TRY", rates: DEFAULT_RATES }).total).toBe(20000);
   });
   it("EUR / USD kurla çevrilir ve 2 ondalığa yuvarlanır", () => {
     const rates = { TRY: 1, EUR: 45, USD: 40 };
