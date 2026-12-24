@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Check, Minus, Plus, ShoppingCart } from "lucide-react";
 import { addToCart } from "@/lib/cart";
-import { hotelPrice, type Tour } from "@/data/tours";
+import { categories, hotelPrice, type Tour } from "@/data/tours";
 import { HotelPicker } from "@/components/tours/HotelPicker";
 import { formatDeparture, formatPrice, tourPrice } from "@/lib/format";
 import { FacebookIcon, InstagramIcon } from "@/components/shared/SocialIcons";
@@ -28,6 +28,7 @@ export function BookingPanel({ tour, seats, anchorId = "rezervasyon", instagram 
   const max = Math.min(10, left);
   const people = Math.max(1, Math.min(wanted, max || 1));
   const unit = hotelPrice(tour, hotels.length ? hotel : null, people === 1);
+  const domestic = categories.find((c) => c.id === tour.category)?.group === "yurtici";
   const needHotel = hotels.length > 0 && hotel === null;
   const askHotel = () => setTries((n) => n + 1);
 
@@ -67,7 +68,7 @@ export function BookingPanel({ tour, seats, anchorId = "rezervasyon", instagram 
           <button type="button" aria-label="Artır" disabled={people >= max} onClick={() => setWanted(people + 1)} className="inline-flex size-11 touch-manipulation items-center justify-center rounded-full bg-slate-100 active:bg-slate-200 disabled:opacity-40 sm:size-9"><Plus className="size-4" /></button>
         </div>
       </div>
-      <div className="flex justify-between border-t pt-3 text-sm"><span className="text-slate-600">{tour.priceEur ? "Tahmini toplam" : "Tahmini toplam (KDV dahil)"}</span><strong className="text-lg text-action">{tourPrice(unit, people)}</strong></div>
+      <div className="flex justify-between border-t pt-3 text-sm"><span className="text-slate-600">{domestic ? "Kişi Başı" : tour.priceEur ? "Tahmini toplam" : "Tahmini toplam (KDV dahil)"}</span><strong className="text-lg text-action">{tourPrice(unit, domestic ? 1 : people)}</strong></div>
       {left === 0 ? <span className={cn(actionButton, "w-full cursor-not-allowed opacity-50")} aria-disabled>Kontenjan dolu</span>
         : <div className="space-y-2">{needHotel ? <button type="button" onClick={askHotel} className={cn(actionButton, "w-full")}>Rezervasyona Devam Et</button>
             : <Link href={`/rezervasyon/${tour.slug}?tarih=${date}&kisi=${people}${hotel !== null ? `&otel=${hotel}` : ""}`} className={cn(actionButton, "w-full")}>Rezervasyona Devam Et</Link>}
