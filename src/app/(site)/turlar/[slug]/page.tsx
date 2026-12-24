@@ -218,7 +218,7 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
           {!rental && <SendProgram slug={tour.slug} />}
 
           <section id="dahil" aria-labelledby="dahil-b" className="scroll-mt-44">
-          <RevealGroup threshold={0} className="grid items-start gap-4 md:grid-cols-2">
+          <RevealGroup threshold={0} className="grid gap-4 md:grid-cols-2">
             {[
               { title: "Fiyata Dahil Olanlar", items: tour.included, Icon: Check, head: "from-navy-light to-navy", chip: "bg-navy/10 text-navy", card: "border-navy/15", id: "dahil-b" },
               { title: "Fiyata Dahil Olmayanlar", items: tour.excluded, Icon: X, head: "from-orange-400 to-action-dark", chip: "bg-orange-100 text-action-dark", card: "border-orange-200/80", id: "haric-b" },
