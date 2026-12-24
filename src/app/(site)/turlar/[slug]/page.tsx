@@ -220,8 +220,8 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
           <section id="dahil" aria-labelledby="dahil-b" className="scroll-mt-44">
           <RevealGroup threshold={0} className="grid gap-4 md:grid-cols-2">
             {[
-              { title: "Fiyata Dahil Olanlar", items: tour.included, Icon: Check, head: "from-navy-light to-navy", chip: "bg-navy/10 text-navy", card: "border-navy/15", id: "dahil-b" },
-              { title: "Fiyata Dahil Olmayanlar", items: tour.excluded, Icon: X, head: "from-orange-400 to-action-dark", chip: "bg-orange-100 text-action-dark", card: "border-orange-200/80", id: "haric-b" },
+              { title: "Fiyata Dahil Olanlar", items: tour.included, Icon: Check, head: "from-orange-400 to-action-dark", chip: "bg-orange-100 text-action-dark", card: "border-orange-200/80", id: "dahil-b" },
+              { title: "Fiyata Dahil Olmayanlar", items: tour.excluded, Icon: X, head: "from-navy-light to-navy", chip: "bg-navy/10 text-navy", card: "border-navy/15", id: "haric-b" },
             ].map(({ title, items, Icon, head, chip, card, id }) => (
               <div key={id} className={cn("overflow-hidden rounded-3xl border bg-white shadow-sm", "rv-quick", card)}>
                 <div className={cn("flex items-center gap-3 bg-gradient-to-r px-5 py-4 text-white", head)}>
