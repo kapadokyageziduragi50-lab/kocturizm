@@ -170,7 +170,7 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
             <span className="tour-title-line" aria-hidden />
             {tour.tourCode && <p className="mt-1 text-sm font-semibold text-slate-500">Tur Kodu: <span className="font-mono text-navy">{tour.tourCode}</span></p>}
             <p className="mt-3 text-slate-600">{tour.summary}</p>
-            <div className="mt-4"><ShareButtons title={tour.title} whatsappUrl={rental ? waLink(getCompany().kiralamaTelefon) : waUrlOf(getCompany())} telefon={rental ? getCompany().kiralamaTelefon : getCompany().telefon} /></div>
+            <div className="mt-4"><ShareButtons title={tour.title} whatsappUrl={rental ? waLink(getCompany().kiralamaTelefon) : waUrlOf(getCompany())} telefon={rental ? getCompany().kiralamaTelefon : getCompany().whatsapp} /></div>
           </div>
           <SectionNav highlightsLate={tour.highlightsAfterProgram} hide={[...(rental ? ["tarihler", "yorumlar", "sozlesme", "sss"] : [...(tour.hideContract ? ["sozlesme"] : []), ...(tour.hideFaq ? ["sss"] : [])]), ...(tour.highlights.length ? [] : ["one-cikanlar"])]} extra={tour.extraInfo && !tour.extraInfo.priceBox ? { id: "ozel-kurallar", label: tour.extraInfo.navLabel ?? "Önemli Kurallar" } : undefined} />
 
