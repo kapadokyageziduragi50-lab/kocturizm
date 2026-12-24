@@ -8,6 +8,7 @@ import { getBoardingPoints, getGroupOfCategory, hasRooms, hotelPrice, type Tour 
 import { createReservation } from "@/lib/actions";
 import { CURRENCIES, CURRENCY_NAMES, SINGLE_SUPPLEMENT_TRY, formatMoney, installmentTable, quote, roomLabel, roomOptions, roomSupplementTry, type Currency, type RoomType, type Rates } from "@/lib/pricing";
 import { durationLabel, formatDeparture, tourPrice } from "@/lib/format";
+import { ageFromDob, childAgeError } from "@/lib/child-age";
 import { actionButton } from "@/components/shared/styles";
 import { CheckoutForm } from "@/components/payment/CheckoutForm";
 import { startPayment } from "@/components/payment/startPayment";
@@ -102,6 +103,8 @@ export function BookingForm({ tour, seats, rates, online, initial }: { tour: Tou
     e.preventDefault();
     if (locked || left === 0) return;
     if (hotels.length && hotel === null) { setHotelTries((n) => n + 1); setError("Lütfen otel seçin."); document.getElementById("tarih")?.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+    const wrongAge = Array.from({ length: children }, (_, i) => childAgeError(getP(adults + i).dob, tour.childAges)).findIndex(Boolean);
+    if (wrongAge >= 0) { setError(`${wrongAge + 1}. çocuk · ${childAgeError(getP(adults + wrongAge).dob, tour.childAges)}`); document.getElementById(`dob-${adults + wrongAge}`)?.focus(); return; }
     setError("");
     start(async () => {
       const r = await createReservation({
@@ -162,6 +165,8 @@ export function BookingForm({ tour, seats, rates, online, initial }: { tour: Tou
             {Array.from({ length: people }, (_, i) => {
               const p = getP(i);
               const kind = i < adults ? `${i + 1}. yetişkin` : `${i - adults + 1}. çocuk`;
+              const age = i >= adults ? ageFromDob(p.dob) : null;
+              const ageError = i >= adults ? childAgeError(p.dob, tour.childAges) : null;
               return (
                 <div key={i} className="overflow-hidden rounded-2xl border border-slate-200">
                   <p className="flex flex-wrap items-center gap-3 border-b border-slate-100 bg-gradient-to-r from-navy/10 to-transparent px-4 py-3 font-bold text-navy">
@@ -180,7 +185,8 @@ export function BookingForm({ tour, seats, rates, online, initial }: { tour: Tou
                     )}
                     <div className="sm:col-span-2">
                       <label htmlFor={`dob-${i}`} className={lab}>Doğum tarihi (GG-AA-YYYY)</label>
-                      <input id={`dob-${i}`} required inputMode="numeric" autoComplete={i === 0 ? "bday" : "off"} placeholder="GG-AA-YYYY" maxLength={10} pattern="\d{2}-\d{2}-\d{4}" title="GG-AA-YYYY biçiminde, örn. 15-04-1985" className={input} value={p.dob} onChange={(e) => setP(i, { dob: maskDob(e.target.value) })} />
+                      <input id={`dob-${i}`} required inputMode="numeric" autoComplete={i === 0 ? "bday" : "off"} placeholder="GG-AA-YYYY" maxLength={10} pattern="\d{2}-\d{2}-\d{4}" title="GG-AA-YYYY biçiminde, örn. 15-04-1985" className={input} value={p.dob} aria-invalid={!!ageError} aria-describedby={age !== null ? `yas-${i}` : undefined} onChange={(e) => setP(i, { dob: maskDob(e.target.value) })} />
+                      {age !== null && <p id={`yas-${i}`} role={ageError ? "alert" : "status"} className={cn("mt-1.5 text-sm font-semibold", ageError ? "text-rose-600" : "text-emerald-700")}>{ageError ?? `Yaş: ${age} ✓`}</p>}
                     </div>
                     {foreign && i < adults && (
                       <div className="space-y-2 sm:col-span-2">

@@ -5,6 +5,7 @@ import { after } from "next/server";
 import { getBoardingPoints, getGroupOfCategory, hasRooms, hotelPrice, pickHotel } from "@/data/tours";
 import { isCurrency, isRoomType, quote, roomFits, roomOptions, roomSupplementTry, type RoomType } from "./pricing";
 import { getRates } from "./fx";
+import { childAgeError } from "./child-age";
 import { getTourBySlug } from "./tour-store";
 import { encryptField } from "./crypto";
 import { notifyReservation } from "./mail";
@@ -69,6 +70,8 @@ export async function createReservationCore(input: ReservationInput, opts: CoreO
     const dobRaw = clean(p?.dob, 12);
     const dob = parseBirthDate(dobRaw);
     if (dobRaw ? !dob : !opts.admin) return fail(`${label} doğum tarihini GG-AA-YYYY biçiminde girin (örn. 15-04-1985).`);
+    const ageError = i >= adults ? childAgeError(dobRaw, tour.childAges) : null;
+    if (ageError) return fail(`${i - adults + 1}. çocuk · ${ageError}`);
     // Yurt dışı turda "T.C. vatandaşıyım" işaretli yetişkinden pasaporta ek T.C. Kimlik No istenir
     const tcRaw = foreign && i < adults ? clean(p?.tc, 20).replace(/\s+/g, "") : "";
     if (foreign && i < adults && (tcRaw || (p?.citizen && !opts.admin)) && !isValidTc(tcRaw)) return fail(`${label} T.C. Kimlik No'sunu (11 hane) girin.`);
