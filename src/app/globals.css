@@ -282,13 +282,7 @@
 .tour-title-green + .tour-title-line { background: linear-gradient(90deg, var(--color-emerald-400), var(--color-emerald-500), var(--color-emerald-700)); }
 @media (prefers-reduced-motion: reduce) { .tour-title-green.tour-title .title-word { background-image: none; } }
 
-/* "Tur Hakkında Önemli Bilgilendirme": kutu etrafında halka yayılır, başlıktan ışık süzülür, uyarı simgesi sallanır */
-@keyframes notice-glow { 0% { box-shadow: 0 0 0 0 var(--glow); } 70%, 100% { box-shadow: 0 0 0 12px transparent; } }
+/* "Tur Hakkında Önemli Bilgilendirme": yalnızca uyarı simgesi sallanır (parlama/halka yok) */
 @keyframes notice-shake { 0%, 40%, 100% { transform: none; } 8% { transform: rotate(-16deg) scale(1.15); } 16% { transform: rotate(13deg) scale(1.15); } 24% { transform: rotate(-8deg); } 32% { transform: rotate(4deg); } }
-@keyframes notice-sheen { 0% { background-position: 200% 0; } 60%, 100% { background-position: -100% 0; } }
-.notice-glow { --glow: color-mix(in srgb, var(--action) 45%, transparent); animation: notice-glow 2.2s ease-out infinite; }
-.notice-glow.notice-pink { --glow: rgb(236 72 153 / .4); }
-.notice-glow > div:first-child { position: relative; }
-.notice-glow > div:first-child::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 40%, rgb(255 255 255 / .45) 50%, transparent 60%); background-size: 250% 100%; animation: notice-sheen 3.2s ease-in-out infinite; }
 .notice-icon { animation: notice-shake 2.4s ease-in-out infinite; }
-@media (prefers-reduced-motion: reduce) { .notice-glow, .notice-icon { animation: none; } .notice-glow > div:first-child::after { display: none; } }
+@media (prefers-reduced-motion: reduce) { .notice-icon { animation: none; } }

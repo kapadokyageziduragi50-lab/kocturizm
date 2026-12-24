@@ -76,7 +76,7 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
   const pink = tour.importantNoticeTone === "pink";
   const noticeBox = tour.importantNotice && tour.importantNotice.length > 0 ? (pink ? (
             <section id="onemli-bilgilendirme" aria-labelledby="onemli-b" className="scroll-mt-44">
-              <div className="notice-glow notice-pink overflow-hidden rounded-2xl border-2 border-pink-300 bg-gradient-to-br from-pink-50 via-rose-50 to-white shadow-md">
+              <div className="overflow-hidden rounded-2xl border-2 border-pink-300 bg-gradient-to-br from-pink-50 via-rose-50 to-white shadow-md">
                 <div className="flex items-center gap-3 bg-gradient-to-r from-pink-500 to-rose-500 px-5 py-3 text-white">
                   <Heart className="size-6 shrink-0 animate-pulse fill-white" aria-hidden />
                   <h2 id="onemli-b" className="text-lg font-extrabold tracking-wide">{tour.importantNoticeTitle ?? "Tur Hakkında"}</h2>
@@ -90,7 +90,7 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
             </section>
   ) : (
             <section id="onemli-bilgilendirme" aria-labelledby="onemli-b" className="scroll-mt-44">
-              <div className={cn("notice-glow overflow-hidden rounded-2xl border-2 shadow-md", tour.importantNoticeTone === "orange" ? "border-action bg-action/10" : "border-amber-400 bg-amber-50")}>
+              <div className={cn("overflow-hidden rounded-2xl border-2 shadow-md", tour.importantNoticeTone === "orange" ? "border-action bg-action/10" : "border-amber-400 bg-amber-50")}>
                 <div className={cn("flex items-center gap-3 px-5 py-3", tour.importantNoticeTone === "orange" ? "bg-action text-white" : "bg-amber-400 text-amber-950")}>
                   <AlertTriangle className="notice-icon size-6 shrink-0" aria-hidden />
                   <h2 id="onemli-b" className="text-lg font-extrabold uppercase tracking-wide">{tour.importantNoticeTitle ?? "Tur Hakkında Önemli Bilgilendirme"}</h2>
@@ -119,21 +119,19 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
   const boardingBox = timedPoints.length > 0 && (
             <section id="hareket-noktalari" aria-labelledby="hareket-b" className="scroll-mt-44">
               <h2 id="hareket-b" className={h2}>{tour.boardingTitle ?? "Tur Hareket Noktaları"}</h2>
-              <div className="overflow-hidden rounded-2xl border border-navy/15 bg-gradient-to-br from-navy to-navy/90 p-5 text-white shadow-md sm:p-6">
-                {!tour.hideBoardingIntro && <p className="mb-4 flex items-center gap-2 text-sm text-white/80"><Bus className="size-4" aria-hidden /> Aracımız aşağıdaki nokta ve saatlerde sizleri bekleyecektir.</p>}
-                <ol className="grid gap-3 sm:grid-cols-2">
+              <div className="overflow-hidden rounded-2xl border border-navy/15 bg-gradient-to-br from-navy to-navy/90 p-3 text-white shadow-md sm:p-4">
+                {!tour.hideBoardingIntro && <p className="mb-3 flex items-center gap-2 text-xs text-white/80"><Bus className="size-4 shrink-0" aria-hidden /> Aracımız aşağıdaki nokta ve saatlerde sizleri bekleyecektir.</p>}
+                <ol className="grid grid-cols-3 gap-2">
                   {timedPoints.map((p, i) => (
-                    <li key={p.place} className="flex items-center gap-4 rounded-xl bg-white/10 p-4 ring-1 ring-white/15">
-                      <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white text-sm font-extrabold text-navy">{i + 1}</span>
-                      <div className="min-w-0">
-                        <p className="flex items-center gap-1.5 text-2xl font-extrabold leading-none tabular-nums"><Clock className="size-5 text-white/70" aria-hidden />{p.time}</p>
-                        <p className="mt-1.5 flex items-center gap-1.5 text-sm font-semibold text-white/90"><MapPin className="size-4 shrink-0" aria-hidden />{p.place}</p>
-                        {tour.boardingLinks?.[p.place] && <a href={tour.boardingLinks[p.place]} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-white px-3 text-xs font-bold text-navy hover:bg-white/90">Konumu aç <ExternalLink className="size-3.5" aria-hidden /><span className="sr-only"> (yeni sekmede haritada açılır)</span></a>}
-                      </div>
+                    <li key={p.place} className="flex min-w-0 flex-col items-center rounded-xl bg-white/10 px-1.5 py-3 text-center ring-1 ring-white/15">
+                      <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-white text-xs font-extrabold text-navy">{i + 1}</span>
+                      <p className="mt-2 flex items-center gap-1 text-base font-extrabold leading-none tabular-nums sm:text-lg"><Clock className="hidden size-4 text-white/70 sm:block" aria-hidden />{p.time}</p>
+                      <p className="mt-1.5 max-w-full break-words text-[11px] font-semibold leading-snug text-white/90 sm:text-xs"><MapPin className="mr-0.5 inline size-3 align-[-1px]" aria-hidden />{p.place}</p>
+                      {tour.boardingLinks?.[p.place] && <a href={tour.boardingLinks[p.place]} target="_blank" rel="noopener noreferrer" className="mt-auto inline-flex min-h-11 items-center gap-1 pt-1 text-[11px] font-bold underline underline-offset-2">Konumu aç <ExternalLink className="hidden size-3 sm:block" aria-hidden /><span className="sr-only"> (yeni sekmede haritada açılır)</span></a>}
                     </li>
                   ))}
                 </ol>
-                {tour.boardingNote && <p className="mt-4 flex items-start gap-2 rounded-xl bg-amber-400 px-4 py-3 text-sm font-bold text-amber-950"><AlertTriangle className="mt-0.5 size-4 shrink-0" aria-hidden />{tour.boardingNote}</p>}
+                {tour.boardingNote && <p className="mt-3 flex items-start gap-2 rounded-xl bg-amber-400 px-3 py-2 text-xs font-bold text-amber-950"><AlertTriangle className="mt-0.5 size-4 shrink-0" aria-hidden />{tour.boardingNote}</p>}
               </div>
             </section>
           );
