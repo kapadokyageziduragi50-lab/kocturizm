@@ -137,6 +137,13 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
               </div>
             </section>
           );
+  const programDownload = !rental && (
+    <a href={`/api/tur-programi/${tour.slug}`} download className="group mt-3 flex min-h-12 items-center gap-3 rounded-2xl border-2 border-navy/15 bg-gradient-to-r from-white to-navy/5 p-3 shadow-sm transition hover:border-navy/40 hover:shadow-md focus-visible:ring-2 focus-visible:ring-navy">
+      <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-navy-light to-navy text-white"><FileText className="size-5" aria-hidden /></span>
+      <span className="flex-1"><span className="block text-sm font-extrabold text-navy sm:text-base">Tur Programını İndir</span><span className="block text-xs font-medium text-slate-600">Word belgesi (.docx)</span></span>
+      <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-action text-white transition group-hover:translate-y-0.5 group-hover:bg-action-dark"><Download className="size-5" aria-hidden /></span>
+    </a>
+  );
   const highlightsBox = (tour.highlights.length > 0 && <section id="one-cikanlar" aria-labelledby="one-cikanlar-b" className="scroll-mt-44">
             <h2 id="one-cikanlar-b" className={h2}>{tour.highlightsTitle ?? "Tur Öne Çıkanlar"}</h2>
             <ul className="grid gap-2 sm:grid-cols-2">
@@ -178,11 +185,6 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
 
           <section id="program" aria-labelledby="program-b" className="scroll-mt-44">
             <h2 id="program-b" className={h2}>{tour.programTitle ?? "Gün Gün Tur Programı"}</h2>
-            <a href={`/api/tur-programi/${tour.slug}`} download className="group mb-4 flex min-h-12 items-center gap-3 rounded-2xl border-2 border-navy/15 bg-gradient-to-r from-white to-navy/5 p-3 shadow-sm transition hover:border-navy/40 hover:shadow-md focus-visible:ring-2 focus-visible:ring-navy">
-              <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-navy-light to-navy text-white"><FileText className="size-5" aria-hidden /></span>
-              <span className="flex-1"><span className="block text-sm font-extrabold text-navy sm:text-base">Tur Programını İndir</span><span className="block text-xs font-medium text-slate-600">Word belgesi (.docx)</span></span>
-              <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-action text-white transition group-hover:translate-y-0.5 group-hover:bg-action-dark"><Download className="size-5" aria-hidden /></span>
-            </a>
             <ol className="space-y-4 border-l-2 border-navy/15 pl-6">
               {tour.itinerary.map((d) => (
                 <li key={d.day} className="relative rounded-xl border bg-white p-4 shadow-sm">
@@ -285,7 +287,7 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
           <TourInfoAndFaq tour={tour} hideInfo={rental} />
         </div>
 
-        <aside className="lg:sticky lg:top-32 lg:h-fit"><div className="hidden lg:block">{rental ? <RentalQuote tour={tour} telefon={getCompany().kiralamaTelefon} id="teklif-masaustu" /> : ask ? <TourInquiry tour={tour} telefon={getCompany().telefon} whatsappUrl={waUrlOf(getCompany())} id="bilgi-masaustu" /> : <BookingPanel tour={tour} seats={seats} instagram={getCompany().instagram} facebook={getCompany().facebook} anchorId="rezervasyon-masaustu" />}</div></aside>
+        <aside className="lg:sticky lg:top-32 lg:h-fit"><div className="hidden lg:block">{rental ? <RentalQuote tour={tour} telefon={getCompany().kiralamaTelefon} id="teklif-masaustu" /> : ask ? <TourInquiry tour={tour} telefon={getCompany().telefon} whatsappUrl={waUrlOf(getCompany())} id="bilgi-masaustu" /> : <BookingPanel tour={tour} seats={seats} instagram={getCompany().instagram} facebook={getCompany().facebook} anchorId="rezervasyon-masaustu" />}{programDownload}</div></aside>
       </div>
 
       {related.length > 0 && (
@@ -296,7 +298,7 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
       )}
 
       {/* Mobil: rezervasyon formu + sabit alt çubuk */}
-      <div className="mt-10 lg:hidden">{rental ? <RentalQuote tour={tour} telefon={getCompany().kiralamaTelefon} /> : ask ? <TourInquiry tour={tour} telefon={getCompany().telefon} whatsappUrl={waUrlOf(getCompany())} /> : <BookingPanel tour={tour} seats={seats} instagram={getCompany().instagram} facebook={getCompany().facebook} />}</div>
+      <div className="mt-10 lg:hidden">{rental ? <RentalQuote tour={tour} telefon={getCompany().kiralamaTelefon} /> : ask ? <TourInquiry tour={tour} telefon={getCompany().telefon} whatsappUrl={waUrlOf(getCompany())} /> : <BookingPanel tour={tour} seats={seats} instagram={getCompany().instagram} facebook={getCompany().facebook} />}{programDownload}</div>
       <div className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-3 border-t bg-white px-4 py-3 shadow-[0_-4px_16px_rgba(0,0,0,.08)] lg:hidden">
         <div>{!rental && hasPrice(tour) && <p className="text-[11px] text-slate-500">{tour.priceFrom ? "başlayan fiyatlarla, " : ""}{tour.priceUnit ?? "kişi başı"}</p>}<p className="text-xl font-extrabold text-action">{tourPrice(tour)}</p></div>
         <a href={rental ? "#teklif" : ask ? "#bilgi" : "#rezervasyon"} className={cn(actionButton, "px-8")}>{rental ? "Teklif Al" : ask ? "Bilgi Al" : "Rezervasyon Yap"}</a>
