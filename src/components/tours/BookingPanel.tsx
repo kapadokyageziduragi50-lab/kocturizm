@@ -7,6 +7,7 @@ import { addToCart } from "@/lib/cart";
 import { hotelPrice, type Tour } from "@/data/tours";
 import { HotelPicker } from "@/components/tours/HotelPicker";
 import { formatDateRange, formatPrice, tourPrice } from "@/lib/format";
+import { GoogleRating } from "@/components/shared/GoogleRating";
 import { actionButton } from "@/components/shared/styles";
 import { cn } from "@/lib/utils";
 
@@ -39,6 +40,7 @@ export function BookingPanel({ tour, seats, anchorId = "rezervasyon", instagram 
       <div>
         {tour.oldPrice && <p className="text-sm text-slate-400 line-through">{formatPrice(tour.oldPrice)}</p>}
         <p className="text-3xl font-extrabold text-action">{hotels.length > 0 && <span className="block text-xs font-semibold uppercase tracking-wide text-slate-500">başlayan fiyatlarla</span>}{tourPrice(tour)} <span className="text-sm font-medium text-slate-500">/ {tour.priceUnit ?? "kişi başı"}</span></p>
+        <GoogleRating light className="mt-2 w-full justify-center" />
       </div>
       {tour.extraInfo?.priceBox && (
         <div className="rounded-xl border-2 border-action/40 bg-action/10 p-3">
