@@ -241,28 +241,19 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
           </RevealGroup>
           </section>
 
-          {!rental && !tour.hideLodging && <section aria-labelledby="konaklama" className={cn("grid gap-4", !tour.hideCapacity && !tour.hotel.includes("\n") && "md:grid-cols-[1.4fr_1fr]")}>
-            <div className="rounded-3xl border border-navy/15 bg-gradient-to-br from-white to-navy/5 p-5 shadow-sm">
-              <h2 id="konaklama" className="flex items-center gap-3 text-lg font-extrabold text-navy"><span className="inline-flex size-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-navy-light to-navy text-white shadow-md"><Hotel className="size-5" aria-hidden /></span>{tour.lodgingTitle ?? "Konaklama"}</h2>
-              {!tour.hideHotelText && (tour.hotel.includes("\n") ? (
-                <div className="mt-4 text-sm text-slate-700">
-                  {tour.hotel.split("\n").filter(Boolean).map((l, i) => l.endsWith(":") ? <p key={i} className="mb-3 font-semibold">{l}</p> : (
-                    <p key={i} className="mb-2 flex items-center gap-3 rounded-xl border bg-white px-4 py-3 font-bold text-navy"><Hotel className="size-4 shrink-0 text-navy/60" aria-hidden />{l}</p>
-                  ))}
-                </div>
-              ) : <p className="mt-4 text-sm font-medium leading-relaxed text-slate-700">{tour.hotel}</p>)}
-            </div>
-            {!tour.hideCapacity && <div className="rounded-3xl border border-orange-200/80 bg-gradient-to-br from-white to-orange-50 p-5 shadow-sm">
-              <h3 className="flex items-center gap-3 text-lg font-extrabold text-navy"><span className="inline-flex size-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-orange-400 to-action-dark text-white shadow-md"><Users className="size-5" aria-hidden /></span>Kontenjan</h3>
-              <dl className="mt-4 grid grid-cols-2 gap-3 text-center">
-                {([["Asgari", tour.minPeople], ["Azami", tour.maxPeople]] as const).map(([label, n]) => (
-                  <div key={label} className="flex flex-col-reverse rounded-2xl bg-white px-3 py-2 ring-1 ring-orange-200/80">
-                    <dt className="text-xs font-semibold text-slate-600">{label} kişi</dt>
-                    <dd className="text-2xl font-extrabold text-action-dark">{n}</dd>
-                  </div>
+          {!rental && !tour.hideLodging && <section aria-labelledby="konaklama" className="rounded-2xl border bg-white p-5">
+            <h2 id="konaklama" className="mb-2 flex items-center gap-2 text-lg font-extrabold text-navy"><Hotel className="size-5" aria-hidden /> {tour.lodgingTitle ?? "Konaklama"}</h2>
+            {!tour.hideHotelText && (tour.hotel.includes("\n") ? (
+              <div className="text-sm text-slate-700">
+                {tour.hotel.split("\n").filter(Boolean).map((l, i) => l.endsWith(":") ? <p key={i} className="mb-3 font-semibold">{l}</p> : (
+                  <p key={i} className="mb-2 flex items-center gap-3 rounded-xl bg-slate-50 px-4 py-3 font-bold text-navy"><Hotel className="size-4 shrink-0 text-navy/60" aria-hidden />{l}</p>
                 ))}
-              </dl>
-            </div>}
+              </div>
+            ) : <p className="text-sm text-slate-700">{tour.hotel}</p>)}
+            {!tour.hideCapacity && <>
+            <h3 className="mb-2 mt-5 flex items-center gap-2 font-bold text-navy"><Users className="size-4" aria-hidden /> Kontenjan</h3>
+            <p className="text-sm text-slate-700">Asgari {tour.minPeople}, azami {tour.maxPeople} kişi.</p>
+            </>}
           </section>}
 
           {!rental && <section id="tarihler" aria-labelledby="tarihler-b" className="scroll-mt-44">
