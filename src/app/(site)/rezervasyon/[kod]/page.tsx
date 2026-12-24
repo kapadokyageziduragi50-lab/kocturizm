@@ -101,7 +101,7 @@ async function ReservationView({ code, sp }: { code: string; sp: SP }) {
         {r.payment_status === "bekliyor" && r.status !== "iptal" && !review && iyzicoConfigured() && (
           <section className="mt-4 rounded-2xl border-2 border-navy/15 bg-white p-5 text-sm print:hidden">
             <h2 className="mb-1 text-lg font-extrabold text-navy">Kartla Öde</h2>
-            <p className="mb-3 text-slate-600">Kredi/banka kartıyla güvenle ödeyin; taksit seçenekleri ödeme formunda görünür. Ödeme alınınca rezervasyonunuz anında onaylanır.</p>
+            <p className="mb-3 text-slate-600">Kredi/banka kartıyla güvenle ödeyin. Ödeme alınınca rezervasyonunuz anında onaylanır.</p>
             <PayButton code={r.code} />
           </section>
         )}

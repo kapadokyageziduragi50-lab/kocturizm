@@ -1,6 +1,6 @@
 import Iyzipay from "iyzipay";
 import type { ReservationRow } from "./db";
-import { INSTALLMENT_COUNTS, type Currency } from "./pricing";
+import { type Currency } from "./pricing";
 import { getCompany } from "./site-settings";
 
 export const iyzicoConfigured = () => !!(process.env.IYZICO_API_KEY && process.env.IYZICO_SECRET_KEY);
@@ -35,8 +35,7 @@ export function initCheckout(r: ReservationRow, o: { callbackUrl: string; ip: st
     basketId: r.code,
     paymentGroup: Iyzipay.PAYMENT_GROUP.PRODUCT,
     callbackUrl: o.callbackUrl,
-    // Taksit yalnızca TL işlemlerde anlamlıdır
-    enabledInstallments: r.currency === "TRY" ? [...INSTALLMENT_COUNTS] : [1],
+    enabledInstallments: [1], // taksit sunulmuyor
     buyer: {
       id: `R${r.id}`, name: first, surname, gsmNumber: phone, email: r.email || getCompany().eposta, // iyzico e-posta ister
       identityNumber: o.idType === "tc" ? o.idNo : "11111111111",

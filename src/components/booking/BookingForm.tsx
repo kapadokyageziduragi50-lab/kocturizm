@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { Baby, CalendarDays, CreditCard, Landmark, Minus, Phone, Plus, ShieldCheck, UserRound, Users, type LucideIcon } from "lucide-react";
 import { getBoardingPoints, getGroupOfCategory, hasRooms, hotelPrice, type Tour } from "@/data/tours";
 import { createReservation } from "@/lib/actions";
-import { CURRENCIES, CURRENCY_NAMES, SINGLE_SUPPLEMENT_TRY, formatMoney, installmentTable, quote, roomLabel, roomOptions, roomSupplementTry, type Currency, type RoomType, type Rates } from "@/lib/pricing";
+import { CURRENCIES, CURRENCY_NAMES, SINGLE_SUPPLEMENT_TRY, formatMoney, quote, roomLabel, roomOptions, roomSupplementTry, type Currency, type RoomType, type Rates } from "@/lib/pricing";
 import { durationLabel, formatDeparture, tourPrice } from "@/lib/format";
 import { ageFromDob, childAgeError } from "@/lib/child-age";
 import { isValidTc } from "@/lib/validate";
@@ -105,7 +105,6 @@ export function BookingForm({ tour, seats, rates, online, initial }: { tour: Tou
   const setP = (i: number, patch: Partial<P>) => setPax((prev) => { const n = [...prev]; n[i] = { ...blank, ...n[i], ...patch }; return n; });
 
   const q = quote({ unitTry: unit.price, adults, children, childPercent: tour.childPercent, supplementTry: rooms && !unit.ownSingle ? roomSupplementTry(room, people) : 0, currency, rates });
-  const table = installmentTable(q.total, currency);
   const locked = !!created;
 
   function submit(e: React.FormEvent) {
@@ -231,7 +230,7 @@ export function BookingForm({ tour, seats, rates, online, initial }: { tour: Tou
             <div className="grid gap-3 sm:grid-cols-2" role="radiogroup" aria-label="Ödeme yöntemi">
               <label className={cn("flex cursor-pointer items-start gap-3 rounded-2xl border-2 p-4 transition", mode === "online" ? "border-navy bg-navy/5 shadow-md" : "border-slate-200 hover:border-navy/40", !online && "opacity-60")}>
                 <input type="radio" name="mode" checked={mode === "online"} disabled={!online} onChange={() => setMode("online")} className="mt-1 size-4 accent-[#0b2a5b]" />
-                <span><span className="flex items-center gap-2 font-bold text-navy"><CreditCard className="size-4" aria-hidden /> Kredi / banka kartı</span><span className="text-xs text-slate-600">{online ? "iyzico güvenli ödeme · taksit seçenekleri · anında onay" : "Şu an kullanılamıyor"}</span></span>
+                <span><span className="flex items-center gap-2 font-bold text-navy"><CreditCard className="size-4" aria-hidden /> Kredi / banka kartı</span><span className="text-xs text-slate-600">{online ? "iyzico güvenli ödeme · tek çekim · anında onay" : "Şu an kullanılamıyor"}</span></span>
               </label>
               <label className={cn("flex cursor-pointer items-start gap-3 rounded-2xl border-2 p-4 transition", mode === "havale" ? "border-navy bg-navy/5 shadow-md" : "border-slate-200 hover:border-navy/40")}>
                 <input type="radio" name="mode" checked={mode === "havale"} onChange={() => setMode("havale")} className="mt-1 size-4 accent-[#0b2a5b]" />
@@ -276,12 +275,7 @@ export function BookingForm({ tour, seats, rates, online, initial }: { tour: Tou
             <div className="!mt-3 flex items-center justify-between gap-2 rounded-2xl bg-action/10 px-4 py-3 ring-1 ring-action/20"><dt className="font-semibold text-slate-700">Toplam (KDV dahil)</dt><dd data-testid="toplam" className="text-2xl font-extrabold text-action">{formatMoney(q.total, currency)}</dd></div>
           </dl>
           {currency !== "TRY" && <p className="text-xs text-slate-500">Tutar, güncel kurla (1 {currency} ≈ {formatMoney(rates[currency], "TRY")}) hesaplanır. Kur örnektir; kesin tutar ödeme anında gösterilir.</p>}
-          <div>
-            <p className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-slate-500"><CreditCard className="size-4" aria-hidden />Taksit tablosu</p>
-            <table className="w-full text-sm"><tbody>{table.map((t) => (
-              <tr key={t.count} className="odd:bg-slate-50"><td className="rounded-l-lg px-3 py-1.5 text-slate-600">{t.count === 1 ? "Tek çekim" : `${t.count} taksit`}</td><td className="rounded-r-lg px-3 py-1.5 text-right font-semibold text-action">{t.count === 1 ? formatMoney(t.total, currency) : `${t.count} × ${formatMoney(t.monthly, currency)}`}</td></tr>))}</tbody></table>
-            <p className="mt-1 text-[11px] text-slate-500">{currency === "TRY" ? "Taksit seçenekleri kartınızın bankasına göre ödeme formunda netleşir; vade farkı bankaya göre değişebilir." : "Yabancı para ile ödemelerde tek çekim yapılır."}</p>
-          </div>
+          {currency !== "TRY" && <p className="text-[11px] text-slate-500">Yabancı para ile ödemelerde tek çekim yapılır.</p>}
           <button type="submit" disabled={pending || locked || left === 0} className={cn(actionButton, "w-full")}>{pending ? "İşleniyor…" : mode === "online" ? "Ödemeye Geç" : "Rezervasyonu Tamamla"}</button>
           <p className="flex items-center justify-center gap-1 text-center text-[11px] text-slate-500"><ShieldCheck className="size-3.5" aria-hidden /> {!tour.hideCapacity && `Asgari ${tour.minPeople} kişi · `}Kart bilgisi sitemizde tutulmaz</p>
           </div>
