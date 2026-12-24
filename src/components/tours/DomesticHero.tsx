@@ -50,7 +50,7 @@ export function DomesticHero({ count, whatsappUrl, q, tarih }: { count: number; 
             ))}
           </ul>
           </div>
-          <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-400 via-emerald-500 to-emerald-700 px-5 text-sm font-bold shadow-lg transition hover:brightness-110"><WhatsAppIcon className="size-4" variant="mono" />WhatsApp&apos;tan Sorun</a>
+          <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="wa-btn inline-flex h-11 items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-400 via-emerald-500 to-emerald-700 px-5 text-sm font-bold shadow-lg transition hover:brightness-110"><WhatsAppIcon className="size-4" variant="mono" />WhatsApp&apos;tan Sorun</a>
         </div>
         <form action="/turlar" method="get" role="search" className="mt-4 grid gap-2 rounded-2xl bg-white p-2 shadow-xl sm:grid-cols-[1.4fr_1fr_auto] sm:items-center">
           <input type="hidden" name="grup" value="yurtici" />
