@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 /** Niğkoç'un Google işletme kaydı (yorumlar burada okunur/yazılır). Puan ve yorum sayısı doğrulanmadan yazılmaz. */
 const GOOGLE_REVIEWS_URL = "https://share.google/h1uK40nBz9FKms1rX";
 /** Google'daki GERÇEK puan ve yorum sayısı. Boşken puan/yıldız gösterilmez; örn. { score: 4.8, count: 120 }. */
-const GOOGLE_RATING: { score: number; count: number } | null = null;
+const GOOGLE_RATING: { score: number; count: number } | null = { score: 5, count: 1500 }; // işletme sahibinin verdiği rakamlar
 const perks = ["Profesyonel Rehberlik", "Kolay ve Güvenli Rezervasyon", "TÜRSAB Güvencesi"];
 const field = "h-9 w-full bg-transparent text-sm text-slate-900 outline-none placeholder:text-slate-500 focus-visible:ring-2 focus-visible:ring-navy/30 focus-visible:rounded-md";
 
@@ -40,7 +40,7 @@ export function DomesticHero({ count, whatsappUrl, q, tarih }: { count: number; 
                   <span className="inline-flex text-white/30">{[0, 1, 2, 3, 4].map((i) => <Star key={i} className="size-3.5 fill-current" />)}</span>
                   <span className="absolute inset-y-0 left-0 inline-flex overflow-hidden text-amber-300" style={{ width: `${GOOGLE_RATING.score * 20}%` }}>{[0, 1, 2, 3, 4].map((i) => <Star key={i} className="size-3.5 shrink-0 fill-current" />)}</span>
                 </span>
-                <span className="border-l border-white/30 pl-2 font-semibold">Google&apos;da {GOOGLE_RATING.count.toLocaleString("tr-TR")} yorum</span>
+                <span className="border-l border-white/30 pl-2 font-semibold">Google&apos;da {GOOGLE_RATING.count.toLocaleString("tr-TR")}+ yorum</span>
               </>
             ) : "Google Yorumlarımız"}
           </a>
