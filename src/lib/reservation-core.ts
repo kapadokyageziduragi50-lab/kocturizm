@@ -3,7 +3,7 @@ import crypto from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { after } from "next/server";
 import { getBoardingPoints, getGroupOfCategory, hasRooms, hotelPrice, pickHotel } from "@/data/tours";
-import { isCurrency, isRoomType, quote, roomFits, roomSupplementTry, type RoomType } from "./pricing";
+import { isCurrency, isRoomType, quote, roomFits, roomOptions, roomSupplementTry, type RoomType } from "./pricing";
 import { getRates } from "./fx";
 import { getTourBySlug } from "./tour-store";
 import { encryptField } from "./crypto";
@@ -87,7 +87,7 @@ export async function createReservationCore(input: ReservationInput, opts: CoreO
 
   let room: RoomType | null = null;
   if (hasRooms(tour)) {
-    room = isRoomType(input.room) ? input.room : opts.admin ? (people === 1 ? "single" : "double") : null;
+    room = isRoomType(input.room) ? input.room : opts.admin ? roomOptions(people)[0] : null;
     if (!room) return fail("Lütfen oda tipini seçin.");
     if (!roomFits(room, people)) return fail("Seçtiğiniz oda tipi kişi sayısına uygun değil.");
   }

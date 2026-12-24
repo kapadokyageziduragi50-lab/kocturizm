@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { CreditCard, Landmark, Minus, Plus, ShieldCheck } from "lucide-react";
 import { getBoardingPoints, getGroupOfCategory, hasRooms, hotelPrice, type Tour } from "@/data/tours";
 import { createReservation } from "@/lib/actions";
-import { CURRENCIES, CURRENCY_NAMES, ROOM_LABELS, ROOM_TYPES, SINGLE_SUPPLEMENT_TRY, formatMoney, installmentTable, quote, roomFits, roomSupplementTry, type Currency, type RoomType, type Rates } from "@/lib/pricing";
+import { CURRENCIES, CURRENCY_NAMES, SINGLE_SUPPLEMENT_TRY, formatMoney, installmentTable, quote, roomLabel, roomOptions, roomSupplementTry, type Currency, type RoomType, type Rates } from "@/lib/pricing";
 import { durationLabel, formatDeparture, tourPrice } from "@/lib/format";
 import { actionButton } from "@/components/shared/styles";
 import { CheckoutForm } from "@/components/payment/CheckoutForm";
@@ -56,8 +56,9 @@ export function BookingForm({ tour, seats, rates, online, initial }: { tour: Tou
   const hotels = tour.hotelOptions ?? [];
   const rooms = hasRooms(tour);
   const [roomW, setRoom] = useState<RoomType>("double");
-  // Tek kişi yalnızca single, iki kişi yalnızca double, üç kişi yalnızca iki triple düzeninden birini alır; kişi sayısı azalınca uygunsuz seçim double'a döner
-  const room: RoomType = people < 2 ? "single" : people === 2 ? "double" : people === 3 ? (roomW === "triple" ? "triple" : "tripledbl") : roomFits(roomW, people) ? roomW : "double";
+  // Odalar kişi sayısına göre ayrılır; sayı değişip seçim uymazsa ilk düzene döner
+  const roomChoices = roomOptions(people);
+  const room: RoomType = roomChoices.includes(roomW) ? roomW : roomChoices[0];
   const unit = hotelPrice(tour, hotels.length ? hotel : null, rooms && room === "single");
   const hotelSingle = hotel !== null && !!hotels[hotel]?.singlePrice;
   const [currency, setCurrency] = useState<Currency>("TRY");
@@ -124,9 +125,9 @@ export function BookingForm({ tour, seats, rates, online, initial }: { tour: Tou
                 <div>
                   <label htmlFor="oda" className={lab}>Oda tipi</label>
                   <select id="oda" value={room} onChange={(e) => setRoom(e.target.value as RoomType)} className={input}>
-                    {ROOM_TYPES.filter((r) => (people === 2 ? r === "double" : people === 3 ? r === "tripledbl" || r === "triple" : true)).map((r) => <option key={r} value={r} disabled={!roomFits(r, people)}>{ROOM_LABELS[r]}{r === "single" && !hotelSingle ? ` · +${formatMoney(SINGLE_SUPPLEMENT_TRY)} / kişi` : ""}</option>)}
+                    {roomChoices.map((r) => <option key={r} value={r}>{roomLabel(r)}{r === "single" && !hotelSingle ? ` · +${formatMoney(SINGLE_SUPPLEMENT_TRY)} / kişi` : ""}</option>)}
                   </select>
-                  {people !== 2 && people !== 3 && <p className="mt-1 text-xs text-slate-500">{hotelSingle ? "Single odada otel seçimindeki tek kişi fiyatı uygulanır." : <>Single odada kişi başı {formatMoney(SINGLE_SUPPLEMENT_TRY)} fark alınır; diğer oda tiplerinde fark yoktur.</>}</p>}
+                  {people < 2 && <p className="mt-1 text-xs text-slate-500">{hotelSingle ? "Single odada otel seçimindeki tek kişi fiyatı uygulanır." : <>Single odada kişi başı {formatMoney(SINGLE_SUPPLEMENT_TRY)} fark alınır; diğer oda tiplerinde fark yoktur.</>}</p>}
                 </div>
               )}
               {foreign && (

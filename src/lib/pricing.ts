@@ -9,15 +9,29 @@ export const DEFAULT_RATES: Rates = { TRY: 1, EUR: 45, USD: 40 };
 export const DEFAULT_CHILD_PERCENT = 75;
 export const INSTALLMENT_COUNTS = [1, 2, 3, 6, 9] as const;
 
-/** Otel odası tipleri. Single odada kişi başı sabit fark (TL) alınır; diğerlerinde fark yoktur. */
-export type RoomType = "single" | "double" | "twin" | "tripledbl" | "triple";
-export const ROOM_TYPES: RoomType[] = ["single", "double", "twin", "tripledbl", "triple"];
-export const ROOM_LABELS: Record<RoomType, string> = { single: "Single (tek kişilik)", double: "Double (çift kişilik yatak)", twin: "Twin (çift kişilik, 2 ayrı yatak)", tripledbl: "Triple (1 Double + 1 Tek yatak)", triple: "Triple (3 ayrı yatak)" };
+/** Otel odası düzeni. Herkes (çocuk dahil) normal yatakta yatar; odalar kişi sayısına göre ayrılır. Yalnızca tek kişilik katılımda single (farklı). */
+export type RoomType = "single" | "double" | "twin" | "tripledbl" | "triple" | `oda-${number}-${number}`; // oda-<double sayısı>-<triple sayısı> (4+ kişi)
+export const ROOM_LABELS: Record<"single" | "double" | "twin" | "tripledbl" | "triple", string> = { single: "Single (tek kişilik)", double: "Double (çift kişilik yatak)", twin: "Twin (çift kişilik, 2 ayrı yatak)", tripledbl: "Triple (1 Double + 1 Tek yatak)", triple: "Triple (3 ayrı yatak)" };
 export const SINGLE_SUPPLEMENT_TRY = 1000;
-export const isRoomType = (v: unknown): v is RoomType => ROOM_TYPES.includes(v as RoomType);
-export const roomLabel = (v: string | null | undefined) => (isRoomType(v) ? ROOM_LABELS[v] : "");
-/** Oda tipi, kişi sayısına uygun mu? (Double/Twin en az 2, Triple en az 3 kişi.) */
-export const roomFits = (room: RoomType, people: number) => room === "single" || (room === "triple" || room === "tripledbl" ? people >= 3 : people >= 2);
+/** Kişi sayısına göre seçilebilecek oda düzenleri; ilki varsayılandır. */
+export function roomOptions(people: number): RoomType[] {
+  if (people <= 1) return ["single"];
+  if (people === 2) return ["double"];
+  if (people === 3) return ["tripledbl", "triple"];
+  const combos: RoomType[] = [];
+  for (let triples = people % 2; triples * 3 <= people; triples += 2) combos.push(`oda-${(people - triples * 3) / 2}-${triples}`);
+  return combos;
+}
+const COMBO = /^oda-(\d{1,2})-(\d{1,2})$/;
+export const isRoomType = (v: unknown): v is RoomType => typeof v === "string" && (v in ROOM_LABELS || COMBO.test(v));
+export function roomLabel(v: string | null | undefined) {
+  if (!isRoomType(v)) return "";
+  const m = COMBO.exec(v);
+  if (!m) return ROOM_LABELS[v as keyof typeof ROOM_LABELS];
+  return [Number(m[1]) && `${m[1]} Double oda (çift kişilik yatak)`, Number(m[2]) && `${m[2]} Triple oda (3 kişilik)`].filter(Boolean).join(" + ");
+}
+/** Oda düzeni kişi sayısına uygun mu? */
+export const roomFits = (room: RoomType, people: number) => roomOptions(people).includes(room);
 /** Single oda farkı (TL): oda seçilen her kişi için. */
 export const roomSupplementTry = (room: RoomType | null | undefined, people: number) => (room === "single" ? SINGLE_SUPPLEMENT_TRY * people : 0);
 
