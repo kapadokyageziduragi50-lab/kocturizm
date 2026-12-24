@@ -7,12 +7,15 @@ import { getGroupPhoto } from "@/lib/site-settings";
 const icons: Record<string, LucideIcon> = { yurtici: MapPin, yurtdisi: Plane, kiralama: Bus, bilet: Ticket };
 /** Uçak Bileti kartı şimdilik tıklanabilir değil: görünür ama hiçbir sayfaya gitmez. */
 const NOT_CLICKABLE = new Set(["bilet"]);
+/** Ana sayfa kartında "Otobüs Kiralama" grubu "Okul Gezileri" olarak gösterilir ve Okul Turları sayfasına gider. */
+const SCHOOL_TILE = { name: "Okul Gezileri", tagline: "Okullar için güvenli, eğitici ve konforlu geziler", href: "/okul-turlari" };
 const cardClass = "group relative flex h-32 items-end overflow-hidden rounded-2xl bg-navy text-white shadow-md";
 
 export function CategoryCards() {
   return (
     <section aria-label="Tur kategorileri" className="mx-auto grid max-w-7xl grid-cols-1 gap-4 px-4 pb-2 sm:grid-cols-2 lg:grid-cols-4">
-      {groups.map((g) => {
+      {groups.map((group) => {
+        const g = group.id === "kiralama" ? { ...group, ...SCHOOL_TILE } : { ...group, href: `/turlar?grup=${group.id}` };
         const Icon = icons[g.id] ?? MapPin;
         const clickable = !NOT_CLICKABLE.has(g.id);
         const photo = getGroupPhoto(g.id);
@@ -32,7 +35,7 @@ export function CategoryCards() {
           </>
         );
         return clickable ? (
-          <Link key={g.id} href={`/turlar?grup=${g.id}`} aria-label={`${g.name}: ${g.tagline}`} className={cardClass}>{content}</Link>
+          <Link key={g.id} href={g.href} aria-label={`${g.name}: ${g.tagline}`} className={cardClass}>{content}</Link>
         ) : (
           <div key={g.id} className={cardClass}>{content}</div>
         );
