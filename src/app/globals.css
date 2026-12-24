@@ -186,3 +186,24 @@
   .title-shine { background-image: none; color: var(--color-sky-600); }
   .title-underline { animation: none; transform: scaleX(1); }
 }
+
+/* Güven bandı (Okul Turları): ekrana girince belirir; onay simgesi yaylanır, halka yayılır, ışık süzülür */
+@keyframes trust-in { from { opacity: 0; transform: translateY(22px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes trust-pop { 0% { transform: scale(0) rotate(-40deg); } 60% { transform: scale(1.2) rotate(8deg); } 100% { transform: scale(1) rotate(0); } }
+@keyframes trust-line { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: none; } }
+@keyframes trust-ring { 0% { transform: scale(1); opacity: .55; } 70%, 100% { transform: scale(1.9); opacity: 0; } }
+@keyframes trust-sheen { 0% { transform: translateX(-120%) skewX(-20deg); } 35%, 100% { transform: translateX(320%) skewX(-20deg); } }
+.trust-banner { opacity: 0; }
+.trust-banner[data-seen="true"] { animation: trust-in .8s cubic-bezier(.2, .7, .2, 1) forwards; }
+.trust-icon { transform: scale(0); }
+.trust-banner[data-seen="true"] .trust-icon { animation: trust-pop .7s cubic-bezier(.3, 1.4, .5, 1) .35s forwards; }
+.trust-ring { position: absolute; inset: 0; border-radius: 9999px; border: 2px solid rgb(255 255 255 / .8); opacity: 0; pointer-events: none; }
+.trust-banner[data-seen="true"] .trust-ring { animation: trust-ring 2.4s ease-out 1s infinite; }
+.trust-line { opacity: 0; }
+.trust-banner[data-seen="true"] .trust-line { animation: trust-line .6s cubic-bezier(.2, .7, .2, 1) var(--d, 0ms) forwards; }
+.trust-sheen { position: absolute; inset: 0 auto 0 0; width: 35%; background: linear-gradient(90deg, transparent, rgb(255 255 255 / .16), transparent); transform: translateX(-120%) skewX(-20deg); pointer-events: none; }
+.trust-banner[data-seen="true"] .trust-sheen { animation: trust-sheen 5s ease-in-out 1.4s infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .trust-banner, .trust-icon, .trust-line { opacity: 1; transform: none; animation: none !important; }
+  .trust-ring, .trust-sheen { display: none; }
+}
