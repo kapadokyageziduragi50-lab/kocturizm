@@ -209,7 +209,7 @@ export function BookingForm({ tour, seats, rates, online, initial }: { tour: Tou
             <div className="grid gap-3 rounded-2xl bg-slate-50 p-4 sm:grid-cols-2">
               <p className="flex items-center gap-2 text-sm font-bold text-navy sm:col-span-2"><Phone className="size-4" aria-hidden /> İletişim bilgileri</p>
               <div><label htmlFor="tel" className={lab}>Telefon</label><input id="tel" required type="tel" inputMode="tel" autoComplete="tel" placeholder="05xx xxx xx xx" pattern="[+0-9 ()\-]{10,20}" className={input} value={contact.tel} onChange={(e) => setContact({ ...contact, tel: e.target.value })} /></div>
-              <div><label htmlFor="eposta" className={lab}>E-posta</label><input id="eposta" required type="email" autoComplete="email" className={input} value={contact.eposta} onChange={(e) => setContact({ ...contact, eposta: e.target.value })} /></div>
+              <div><label htmlFor="eposta" className={lab}>E-posta <span className="font-medium normal-case">(isteğe bağlı)</span></label><input id="eposta" type="email" autoComplete="email" className={input} value={contact.eposta} onChange={(e) => setContact({ ...contact, eposta: e.target.value })} /></div>
             </div>
           </section>
 

@@ -53,7 +53,7 @@ export async function createReservationCore(input: ReservationInput, opts: CoreO
   const email = clean(input.email, 120).toLowerCase();
   const phone = normalizePhoneTR(clean(input.phone, 25));
   if (!phone) return fail("Geçerli bir cep telefonu girin (05xx xxx xx xx).");
-  if (!emailRe.test(email)) return fail("Geçerli bir e-posta girin.");
+  if (email && !emailRe.test(email)) return fail("Geçerli bir e-posta girin veya alanı boş bırakın.");
   const list = Array.isArray(input.passengers) ? input.passengers : [];
   if (list.length !== people) return fail("Lütfen tüm yolcuların bilgilerini girin.");
   const parsed: { name: string; idType: "tc" | "pasaport"; idNo: string; dob: string | null; tc: string | null }[] = [];
@@ -85,7 +85,7 @@ export async function createReservationCore(input: ReservationInput, opts: CoreO
   if (!hasPrice(tour)) return fail("Bu turun fiyatı henüz açıklanmadı. Bilgi almak için bizi arayın.");
   if (!tour.departures.includes(input.date)) return fail("Seçilen hareket tarihi geçerli değil.");
   const mode = opts.admin || input.mode === "havale" ? "havale" : "online";
-  if (!opts.admin && (!rateLimit(`res:${email}`, 5, 15 * 60_000) || !rateLimit(`res-ip:${opts.ip ?? "yerel"}`, 10, 60 * 60_000))) return fail("Çok fazla deneme yaptınız, lütfen biraz sonra tekrar deneyin.");
+  if (!opts.admin && (!rateLimit(`res:${email || phone}`, 5, 15 * 60_000) || !rateLimit(`res-ip:${opts.ip ?? "yerel"}`, 10, 60 * 60_000))) return fail("Çok fazla deneme yaptınız, lütfen biraz sonra tekrar deneyin.");
   if (!opts.admin && activeUnpaid(phone) >= MAX_UNPAID) return fail("Ödeme bekleyen rezervasyonlarınız var. Yeni rezervasyon için önce ödemenizi tamamlayın veya bizi arayın.");
 
   let room: RoomType | null = null;

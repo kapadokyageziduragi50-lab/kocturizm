@@ -56,7 +56,7 @@ export function AdminReservationForm({ tours }: { tours: FormTour[] }) {
         {tour.foreign && <label className={label}>Para birimi<select value={currency} onChange={(e) => setCurrency(e.target.value)} className={field}><option value="TRY">TL</option><option value="EUR">EUR</option><option value="USD">USD</option></select></label>}
         <label className={label}>Biniş noktası<select required value={boarding} onChange={(e) => setBoarding(e.target.value)} className={field}><option value="">Seçin</option>{tour.boarding.map((b) => <option key={b}>{b}</option>)}</select></label>
         <label className={label}>Cep telefonu<input required inputMode="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="05xx xxx xx xx" className={field} /></label>
-        <label className={label}>E-posta<input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} className={field} /></label>
+        <label className={label}>E-posta (isteğe bağlı)<input type="email" value={email} onChange={(e) => setEmail(e.target.value)} className={field} /></label>
       </div>
       <fieldset className="space-y-3"><legend className="font-bold text-navy">Yolcular</legend>
         {list.map((p, i) => (

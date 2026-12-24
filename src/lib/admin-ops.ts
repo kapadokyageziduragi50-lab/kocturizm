@@ -69,7 +69,7 @@ export async function updateReservation(formData: FormData) {
   if (!r || !/^NK[0-9A-F]{14}$/.test(code)) redirect("/yonetim/rezervasyonlar");
   const name = text(formData.get("name"), 80), email = text(formData.get("email"), 120).toLowerCase();
   const phone = normalizePhoneTR(text(formData.get("phone"), 25));
-  if (name.length < 3 || !emailRe.test(email) || !phone) return back("hata=" + encodeURIComponent("Ad, telefon (05xx…) veya e-posta geçersiz."));
+  if (name.length < 3 || (email !== "" && !emailRe.test(email)) || !phone) return back("hata=" + encodeURIComponent("Ad, telefon (05xx…) veya e-posta geçersiz."));
   const status = String(formData.get("status")), payment = String(formData.get("payment"));
   if (!["beklemede", "onaylandi", "iptal"].includes(status) || !["bekliyor", "odendi", "iade"].includes(payment)) return back("hata=" + encodeURIComponent("Durum geçersiz."));
   const refund = Number(String(formData.get("refund") ?? "0").replace(",", ".")) || 0;

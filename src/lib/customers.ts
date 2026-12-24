@@ -14,7 +14,7 @@ export function listCustomers(q = ""): Customer[] {
   for (const r of rows) {
     const c = map.get(r.phone) ?? { phone: r.phone, name: r.name, emails: [], reservations: 0, active: 0, passengers: 0, paidTry: 0, bookedTry: 0, first: r.created_at, last: r.created_at, member: false };
     c.name = r.name; c.last = r.created_at; c.reservations++;
-    if (!c.emails.includes(r.email)) c.emails.push(r.email);
+    if (r.email && !c.emails.includes(r.email)) c.emails.push(r.email);
     if (r.status !== "iptal") { c.active++; c.passengers += r.people; c.bookedTry += r.total * r.fx_rate; }
     c.paidTry += netIncomeTry(r);
     if (r.user_id) c.member = true;

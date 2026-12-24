@@ -27,7 +27,7 @@ export default async function CustomerPage({ params, searchParams }: PageProps<"
   const rows = all<ReservationRow>("SELECT * FROM reservations WHERE phone = ? ORDER BY id DESC", id);
   if (rows.length === 0) notFound();
   audit(adm.username, "musteri.goruntule", id);
-  const emails = [...new Set(rows.map((r) => r.email))];
+  const emails = [...new Set(rows.map((r) => r.email))].filter(Boolean);
   return (
     <>
       <PageTitle title={rows[0].name} sub={`${rows.length} rezervasyon`} actions={<Link href="/yonetim/musteriler" className="inline-flex h-11 items-center rounded-xl bg-white px-5 text-sm font-semibold text-navy ring-1 ring-black/10">← Müşteriler</Link>} />

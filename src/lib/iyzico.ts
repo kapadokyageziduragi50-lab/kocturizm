@@ -38,7 +38,7 @@ export function initCheckout(r: ReservationRow, o: { callbackUrl: string; ip: st
     // Taksit yalnızca TL işlemlerde anlamlıdır
     enabledInstallments: r.currency === "TRY" ? [...INSTALLMENT_COUNTS] : [1],
     buyer: {
-      id: `R${r.id}`, name: first, surname, gsmNumber: phone, email: r.email,
+      id: `R${r.id}`, name: first, surname, gsmNumber: phone, email: r.email || getCompany().eposta, // iyzico e-posta ister
       identityNumber: o.idType === "tc" ? o.idNo : "11111111111",
       registrationAddress: address.address, ip: o.ip, city: address.city, country: address.country,
     },
