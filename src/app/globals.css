@@ -242,9 +242,9 @@
 .title-shine.title-shine-gold { background-image: linear-gradient(100deg, var(--color-gold) 35%, #fff 50%, var(--color-gold) 65%); }
 @media (prefers-reduced-motion: reduce) { .title-shine.title-shine-gold { background-image: none; color: var(--color-gold); } }
 
-/* Tur sayfası başlığı: kelimeler sırayla yükselir, lacivert metnin üzerinden mavi ışık geçer, altına çizgi çizilir */
+/* Tur sayfası başlığı: kelimeler sırayla yükselir, lacivert metnin üzerinden turuncu ışık geçer, altına çizgi çizilir */
 .tour-title .title-word {
-  background-image: linear-gradient(100deg, var(--navy) 40%, var(--color-sky-500) 50%, var(--navy) 60%);
+  background-image: linear-gradient(100deg, var(--navy) 40%, var(--action) 50%, var(--navy) 60%);
   background-size: 250% 100%; background-position: 200% 0; -webkit-background-clip: text; background-clip: text; color: transparent;
   animation: title-rise .7s cubic-bezier(.2, .7, .2, 1) calc(var(--i, 0) * 120ms + 100ms) forwards, title-shine 5s linear 1.6s infinite;
   padding-bottom: .08em;
