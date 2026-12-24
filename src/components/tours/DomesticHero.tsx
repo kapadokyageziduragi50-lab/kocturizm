@@ -38,7 +38,7 @@ export function DomesticHero({ count, whatsappUrl, q, tarih }: { count: number; 
                 <span className="text-sm font-extrabold">{GOOGLE_RATING.score.toLocaleString("tr-TR", { minimumFractionDigits: 1 })}</span>
                 <span className="relative inline-flex" aria-hidden>
                   <span className="inline-flex text-white/30">{[0, 1, 2, 3, 4].map((i) => <Star key={i} className="size-3.5 fill-current" />)}</span>
-                  <span className="absolute inset-y-0 left-0 inline-flex overflow-hidden text-amber-300" style={{ width: `${GOOGLE_RATING.score * 20}%` }}>{[0, 1, 2, 3, 4].map((i) => <Star key={i} className="size-3.5 shrink-0 fill-current" />)}</span>
+                  <span className="absolute inset-y-0 left-0 inline-flex text-amber-300" style={{ clipPath: `inset(-50% ${100 - GOOGLE_RATING.score * 20}% -50% -50%)` }}>{[0, 1, 2, 3, 4].map((i) => <span key={i} className="g-star" style={{ "--i": i } as React.CSSProperties}><Star className="size-3.5 shrink-0 fill-current" /></span>)}</span>
                 </span>
                 <span className="border-l border-white/30 pl-2 font-semibold">Google&apos;da {GOOGLE_RATING.count.toLocaleString("tr-TR")}+ yorum</span>
               </>
