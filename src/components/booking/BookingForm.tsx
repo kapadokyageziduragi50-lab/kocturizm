@@ -38,7 +38,7 @@ function Stepper({ label, value, min, max, onChange }: { label: string; value: n
   );
 }
 
-export function BookingForm({ tour, seats, rates, online, initial }: { tour: Tour; seats: Record<string, number>; rates: Rates; online: boolean; initial: { date?: string; adults?: number; hotel?: number } }) {
+export function BookingForm({ tour, seats, rates, online, initial }: { tour: Tour; seats: Record<string, number>; rates: Rates; online: boolean; initial: { date?: string; adults?: number; children?: number; hotel?: number } }) {
   const router = useRouter();
   const [pending, start] = useTransition();
   const foreign = ["yurtdisi"].includes(getGroupOfCategory(tour.category));
@@ -47,7 +47,7 @@ export function BookingForm({ tour, seats, rates, online, initial }: { tour: Tou
   const left = seats[date] ?? 0;
   const maxTotal = Math.min(10, left);
   const [adultsW, setAdults] = useState(initial.adults ?? 2);
-  const [childrenW, setChildren] = useState(0);
+  const [childrenW, setChildren] = useState(initial.children ?? 0);
   const adults = Math.max(1, Math.min(adultsW, Math.max(1, maxTotal - 0)));
   const children = Math.max(0, Math.min(childrenW, Math.max(0, maxTotal - adults)));
   const people = adults + children;

@@ -39,11 +39,12 @@ export default async function ReservationRoute({ params, searchParams }: PagePro
   if (isRental(tour) || !hasPrice(tour) || tour.departures.length === 0) redirect(`/turlar/${tour.slug}`);
   const pick = (k: string) => (typeof sp[k] === "string" ? (sp[k] as string) : undefined);
   const adults = Math.floor(Number(pick("kisi")));
+  const children = Math.floor(Number(pick("cocuk")));
   return (
     <>
       <PageHero title="Rezervasyon" crumb="Rezervasyon" description={tour.title} />
       <div className="mx-auto max-w-7xl px-4 py-8">
-        <BookingForm tour={tour} seats={seatsMap(tour)} rates={await getRates()} online={iyzicoConfigured()} initial={{ date: pick("tarih"), adults: adults >= 1 && adults <= 10 ? adults : undefined, hotel: pick("otel") !== undefined ? (pickHotel(tour, pick("otel")) ?? undefined) : undefined }} />
+        <BookingForm tour={tour} seats={seatsMap(tour)} rates={await getRates()} online={iyzicoConfigured()} initial={{ date: pick("tarih"), adults: adults >= 1 && adults <= 10 ? adults : undefined, children: children >= 1 && children <= 9 ? children : undefined, hotel: pick("otel") !== undefined ? (pickHotel(tour, pick("otel")) ?? undefined) : undefined }} />
       </div>
     </>
   );
