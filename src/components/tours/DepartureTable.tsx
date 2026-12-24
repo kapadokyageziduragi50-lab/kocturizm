@@ -7,7 +7,7 @@ import { HotelPicker } from "@/components/tours/HotelPicker";
 import { actionButton } from "@/components/shared/styles";
 import { cn } from "@/lib/utils";
 import type { Tour } from "@/data/tours";
-import { formatDateRange, tourPrice } from "@/lib/format";
+import { formatDeparture, tourPrice } from "@/lib/format";
 
 const VISIBLE = 4;
 
@@ -42,7 +42,7 @@ export function DepartureTable({ tour, seats }: { tour: Tour; seats: Record<stri
             const left = seats[d] ?? 0;
             return (
               <tr key={d}>
-                <td className="p-3 font-semibold text-navy">{formatDateRange(d, tour.days)}{tour.departureLabel && <span className="ml-2 inline-block rounded-full bg-action/10 px-2 py-0.5 text-xs font-bold text-action-dark ring-1 ring-action/25">{tour.departureLabel}</span>}</td>
+                <td className="p-3 font-semibold text-navy">{formatDeparture(d, tour)}{tour.departureLabel && <span className="ml-2 inline-block rounded-full bg-action/10 px-2 py-0.5 text-xs font-bold text-action-dark ring-1 ring-action/25">{tour.departureLabel}</span>}</td>
                 <td className="p-3 font-bold text-action">{tourPrice(tour)}</td>
                 <td className="p-3">{left === 0 ? <span className="font-semibold text-slate-500">Kontenjan doldu</span> : left <= 5 ? <span className="font-semibold text-rose-600">Son {left} kişi!</span> : <span className="text-emerald-700">{left} kişilik yer var</span>}</td>
                 <td className="p-3 text-right"><button type="button" disabled={left === 0} onClick={() => choose(d)} className="min-h-10 rounded-lg bg-navy px-4 text-xs font-bold text-white hover:bg-navy-light disabled:opacity-40">Bu Tarihi Seç</button></td>
@@ -56,7 +56,7 @@ export function DepartureTable({ tour, seats }: { tour: Tour; seats: Record<stri
       <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 p-0 sm:items-center sm:p-4" onClick={() => setPicking(null)}>
         <div role="dialog" aria-modal="true" aria-labelledby="otel-pencere-baslik" className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-t-2xl bg-white p-5 shadow-xl sm:rounded-2xl" onClick={(e) => e.stopPropagation()}>
           <div className="mb-3 flex items-start justify-between gap-3">
-            <div><h3 id="otel-pencere-baslik" className="text-lg font-extrabold text-navy">Otelinizi seçin</h3><p className="text-sm text-slate-600">{formatDateRange(picking, tour.days)}{tour.departureLabel ? ` (${tour.departureLabel})` : ""}</p></div>
+            <div><h3 id="otel-pencere-baslik" className="text-lg font-extrabold text-navy">Otelinizi seçin</h3><p className="text-sm text-slate-600">{formatDeparture(picking, tour)}{tour.departureLabel ? ` (${tour.departureLabel})` : ""}</p></div>
             <button type="button" aria-label="Kapat" onClick={() => setPicking(null)} className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-slate-100 text-navy hover:bg-slate-200"><X className="size-5" aria-hidden /></button>
           </div>
           <HotelPicker options={hotels} value={hotel} onChange={setHotel} openKey="pencere" alwaysOpen />

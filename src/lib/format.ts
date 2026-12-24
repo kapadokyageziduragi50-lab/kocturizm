@@ -19,6 +19,12 @@ export const formatDateDay = (iso: string) =>
 export const formatDateRange = (iso: string, days: number) =>
   days > 1 ? `${formatDateDay(iso)} – ${formatDateDay(new Date(Date.parse(iso.slice(0, 10) + "T00:00:00Z") + (days - 1) * 86_400_000).toISOString().slice(0, 10))}` : formatDateDay(iso);
 
+/** Hareket tarihi etiketi: konaklamalı turda yalnızca çıkış tarihi ("6 Mart 2027"), günübirlikte tarih ve gün. */
+export const formatDeparture = (iso: string, tour: { nights: number; days: number }) =>
+  tour.nights > 0
+    ? new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(iso.slice(0, 10) + "T00:00:00Z"))
+    : formatDateRange(iso, tour.days);
+
 /** "23 Nisan Cuma": gün, ay ve haftanın günü (yılsız). */
 export const formatDayMonthWeekday = (iso: string) =>
   new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "long", weekday: "long", timeZone: "UTC" }).format(new Date(iso.slice(0, 10) + "T00:00:00Z"));

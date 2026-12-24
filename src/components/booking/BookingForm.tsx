@@ -7,7 +7,7 @@ import { CreditCard, Landmark, Minus, Plus, ShieldCheck } from "lucide-react";
 import { getBoardingPoints, getGroupOfCategory, hasRooms, hotelPrice, type Tour } from "@/data/tours";
 import { createReservation } from "@/lib/actions";
 import { CURRENCIES, CURRENCY_NAMES, ROOM_LABELS, ROOM_TYPES, SINGLE_SUPPLEMENT_TRY, formatMoney, installmentTable, quote, roomFits, roomSupplementTry, type Currency, type RoomType, type Rates } from "@/lib/pricing";
-import { durationLabel, formatDateRange, tourPrice } from "@/lib/format";
+import { durationLabel, formatDeparture, tourPrice } from "@/lib/format";
 import { actionButton } from "@/components/shared/styles";
 import { CheckoutForm } from "@/components/payment/CheckoutForm";
 import { startPayment } from "@/components/payment/startPayment";
@@ -109,7 +109,7 @@ export function BookingForm({ tour, seats, rates, online, initial }: { tour: Tou
               <div className="sm:col-span-2">
                 <label htmlFor="tarih" className={lab}>Hareket tarihi</label>
                 <select id="tarih" value={date} onChange={(e) => setDate(e.target.value)} className={input}>
-                  {tour.departures.map((d) => <option key={d} value={d} disabled={(seats[d] ?? 0) === 0}>{formatDateRange(d, tour.days)}{tour.departureLabel ? ` (${tour.departureLabel})` : ""}{(seats[d] ?? 0) === 0 ? " (dolu)" : ""}</option>)}
+                  {tour.departures.map((d) => <option key={d} value={d} disabled={(seats[d] ?? 0) === 0}>{formatDeparture(d, tour)}{tour.departureLabel ? ` (${tour.departureLabel})` : ""}{(seats[d] ?? 0) === 0 ? " (dolu)" : ""}</option>)}
                 </select>
                 {left > 0 && left <= 5 && <p className="mt-1 text-xs font-semibold text-rose-600">Bu tarihte son {left} kişilik yer kaldı!</p>}
                 {hotels.length > 0 && <HotelPicker options={hotels} value={hotel} onChange={(i) => { setHotel(i); setError(""); }} single={rooms && room === "single"} openKey={`${date}|${hotelTries}`} className="mt-3" />}
@@ -221,7 +221,7 @@ export function BookingForm({ tour, seats, rates, online, initial }: { tour: Tou
 
       <aside className="lg:sticky lg:top-24 lg:self-start">
         <div className="space-y-4 rounded-2xl bg-white p-5 shadow-lg ring-1 ring-black/5">
-          <div><p className="font-extrabold text-navy">{tour.title}</p><div className="mt-1 flex items-center gap-2 text-xs text-slate-600"><TransportBadge transport={tour.transport} /> {durationLabel(tour.nights, tour.days)}</div><p className="mt-1 text-sm text-slate-600">{formatDateRange(date, tour.days)}{tour.departureLabel && <span className="font-semibold text-navy"> ({tour.departureLabel})</span>} · {tour.departureCity} çıkışlı</p>{hotel !== null && hotels[hotel] && <p className="mt-1 text-xs text-slate-600"><span className="font-semibold">Otel:</span> {hotels[hotel].name}{unit.priceEur ? ` · ${tourPrice(unit)} / kişi` : ""}</p>}</div>
+          <div><p className="font-extrabold text-navy">{tour.title}</p><div className="mt-1 flex items-center gap-2 text-xs text-slate-600"><TransportBadge transport={tour.transport} /> {durationLabel(tour.nights, tour.days)}</div><p className="mt-1 text-sm text-slate-600">{formatDeparture(date, tour)}{tour.departureLabel && <span className="font-semibold text-navy"> ({tour.departureLabel})</span>} · {tour.departureCity} çıkışlı</p>{hotel !== null && hotels[hotel] && <p className="mt-1 text-xs text-slate-600"><span className="font-semibold">Otel:</span> {hotels[hotel].name}{unit.priceEur ? ` · ${tourPrice(unit)} / kişi` : ""}</p>}</div>
           <dl className="space-y-1 border-t pt-3 text-sm">
             <div className="flex justify-between text-slate-600"><dt>{adults} yetişkin × {formatMoney(q.adultUnit, currency)}</dt><dd className="font-semibold text-action">{formatMoney(q.adultUnit * adults, currency)}</dd></div>
             {children > 0 && <div className="flex justify-between text-slate-600"><dt>{children} çocuk × {formatMoney(q.childUnit, currency)}</dt><dd className="font-semibold text-action">{formatMoney(q.childUnit * children, currency)}</dd></div>}

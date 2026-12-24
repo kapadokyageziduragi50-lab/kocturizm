@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { getBoardingPoints, isRental, type Tour } from "@/data/tours";
-import { durationLabel, formatDateRange, formatPrice, hasPrice, tourPrice } from "./format";
+import { durationLabel, formatDeparture, formatPrice, hasPrice, tourPrice } from "./format";
 import { buildDocx, type Para } from "./docx";
 import { getCompany } from "./site-settings";
 
@@ -19,7 +19,7 @@ export function tourProgramDocx(tour: Tour): Buffer {
 
   if (!isRental(tour) && tour.departures.length) {
     P.push({ kind: "h1", text: "Hareket Tarihleri" });
-    for (const d of tour.departures.slice(0, 12)) P.push({ kind: "bullet", text: `${formatDateRange(d, tour.days)}${tour.departureLabel ? ` (${tour.departureLabel})` : ""}` });
+    for (const d of tour.departures.slice(0, 12)) P.push({ kind: "bullet", text: `${formatDeparture(d, tour)}${tour.departureLabel ? ` (${tour.departureLabel})` : ""}` });
   }
   const boarding = getBoardingPoints(tour);
   if (boarding.length) {
