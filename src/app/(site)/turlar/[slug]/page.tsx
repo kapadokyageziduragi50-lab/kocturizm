@@ -218,20 +218,20 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
           {!rental && <SendProgram slug={tour.slug} />}
 
           <section id="dahil" aria-labelledby="dahil-b" className="scroll-mt-44">
-          <RevealGroup className="grid items-start gap-4 md:grid-cols-2">
+          <RevealGroup threshold={0} className="grid items-start gap-4 md:grid-cols-2">
             {[
               { title: "Fiyata Dahil Olanlar", items: tour.included, Icon: Check, head: "from-navy-light to-navy", chip: "bg-navy/10 text-navy", card: "border-navy/15", id: "dahil-b" },
               { title: "Fiyata Dahil Olmayanlar", items: tour.excluded, Icon: X, head: "from-orange-400 to-action-dark", chip: "bg-orange-100 text-action-dark", card: "border-orange-200/80", id: "haric-b" },
             ].map(({ title, items, Icon, head, chip, card, id }, ci) => (
-              <div key={id} className={cn("overflow-hidden rounded-3xl border bg-white shadow-sm", ci === 0 ? "rv-left" : "rv-right", card)} style={{ "--d": `${ci * 150}ms` } as React.CSSProperties}>
+              <div key={id} className={cn("overflow-hidden rounded-3xl border bg-white shadow-sm", "rv-quick", card)}>
                 <div className={cn("flex items-center gap-3 bg-gradient-to-r px-5 py-4 text-white", head)}>
                   <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-2xl bg-white/20 ring-1 ring-white/30"><Icon className="size-5 stroke-[3]" aria-hidden /></span>
                   <h2 id={id} className="flex-1 text-base font-extrabold leading-tight sm:text-lg">{title}</h2>
                 </div>
                 <ul className="divide-y divide-slate-100 px-5 py-1 text-sm">
-                  {items.map((x, i) => (
-                    <li key={x} className="rv-up flex items-start gap-3 py-3" style={{ "--d": `${450 + ci * 150 + i * 130}ms` } as React.CSSProperties}>
-                      <span className={cn("rv-pop mt-px inline-flex size-6 shrink-0 items-center justify-center rounded-full", chip)} style={{ "--d": `${650 + ci * 150 + i * 130}ms` } as React.CSSProperties}><Icon className="size-3.5 stroke-[3]" aria-hidden /></span>
+                  {items.map((x) => (
+                    <li key={x} className="flex items-start gap-3 py-3">
+                      <span className={cn("mt-px inline-flex size-6 shrink-0 items-center justify-center rounded-full", chip)}><Icon className="size-3.5 stroke-[3]" aria-hidden /></span>
                       <span className="leading-relaxed text-slate-700">{x}</span>
                     </li>
                   ))}
