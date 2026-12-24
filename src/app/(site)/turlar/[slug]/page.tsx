@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AlertTriangle, ArrowRight, Bus, CalendarDays, Plane, Wallet, Heart, Route, CarFront, Fish, Motorbike, ExternalLink, Check, Clock, Hotel, MapPin, Sailboat, ShieldCheck, Star, Users, Waves, X } from "lucide-react";
-import { categories, cancellationTiers, dayTripTiers, isDayTrip, transportLabels } from "@/data/tours";
+import { AlertTriangle, Bus, Heart, Route, CarFront, Fish, Motorbike, ExternalLink, Check, Clock, Hotel, MapPin, Sailboat, ShieldCheck, Star, Users, Waves, X } from "lucide-react";
+import { categories, cancellationTiers, dayTripTiers, isDayTrip } from "@/data/tours";
 import { getRelatedTours, getTourBySlug, allSlugs } from "@/lib/tour-store";
 import { seatsMap } from "@/lib/seats";
 import { getCompany, waUrlOf } from "@/lib/site-settings";
@@ -14,7 +14,8 @@ import { DepartureTable } from "@/components/tours/DepartureTable";
 import { ShareButtons } from "@/components/tours/ShareButtons";
 import { RealReviews } from "@/components/tours/RealReviews";
 import { TourReviews, TourInfoAndFaq } from "@/components/tours/TourExtras";
-import { durationLabel, formatNumericDate, hasPrice, tourPrice } from "@/lib/format";
+import { durationLabel, hasPrice, tourPrice } from "@/lib/format";
+import { TransportBadge } from "@/components/shared/TransportBadge";
 import { TursabBadge } from "@/components/shared/TursabBadge";
 import { BookingPanel } from "@/components/tours/BookingPanel";
 import { RentalQuote } from "@/components/tours/RentalQuote";
@@ -22,11 +23,10 @@ import { TourInquiry } from "@/components/tours/TourInquiry";
 import { isRental } from "@/data/tours";
 import { waLink } from "@/lib/wa";
 import { TourCard } from "@/components/tours/TourCard";
-import { actionButton, actionGradient } from "@/components/shared/styles";
+import { actionButton } from "@/components/shared/styles";
 import { cn } from "@/lib/utils";
 import { getTourPhotos } from "@/data/tour-images";
 import { ExtraPackage } from "@/components/tours/ExtraPackage";
-import { HighlightList } from "@/components/tours/HighlightList";
 import { SendProgram } from "@/components/tours/SendProgram";
 
 export const dynamic = "force-dynamic"; // kalan kontenjan veritabanından okunur
@@ -60,8 +60,6 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
   // "23.30 – Yer" biçiminde saatli biniş noktaları varsa ayrı bölüm gösterilir
   const timedPoints = (tour.boardingPoints ?? []).flatMap((b) => { const m = /^(\d{1,2}[.:]\d{2})\s*[–-]\s*(.+)$/.exec(b); return m ? [{ time: m[1], place: m[2] }] : []; });
   const cat = categories.find((c) => c.id === tour.category)!;
-  const today = new Date().toISOString().slice(0, 10);
-  const nextDate = [...tour.departures].sort().find((d) => d.slice(0, 10) >= today);
   const related = getRelatedTours(tour);
   const seats = seatsMap(tour);
 
@@ -140,7 +138,9 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
           );
   const highlightsBox = (tour.highlights.length > 0 && <section id="one-cikanlar" aria-labelledby="one-cikanlar-b" className="scroll-mt-44">
             <h2 id="one-cikanlar-b" className={h2}>{tour.highlightsTitle ?? "Tur Öne Çıkanlar"}</h2>
-            <HighlightList items={tour.highlights} pin={tour.highlightIcon === "pin"} />
+            <ul className="grid gap-2 sm:grid-cols-2">
+              {tour.highlights.map((h) => <li key={h} className="flex items-center gap-2 rounded-xl bg-slate-50 px-4 py-3 text-sm">{tour.highlightIcon === "pin" ? <MapPin className="size-4 shrink-0 text-navy" aria-hidden /> : <Check className="size-4 shrink-0 text-emerald-600" aria-hidden />} {h}</li>)}
+            </ul>
           </section>);
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 pb-28 lg:pb-10">
@@ -156,28 +156,16 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
               <Gallery tour={tour} />
               <TourActions slug={tour.slug} title={tour.title} className="right-3 top-3" hideCompare={rental} />
             </div>
-            {!rental && tour.reviewCount > 0 && <p className="mt-4 inline-flex items-center gap-1 text-sm"><Star className="size-4 fill-amber-400 text-amber-400" aria-hidden /> <strong>{tour.rating}</strong> <span className="text-slate-500">({tour.reviewCount} değerlendirme)</span></p>}
+            {!rental && <div className="mt-5 flex flex-wrap items-center gap-2">
+              <TransportBadge transport={tour.transport} />
+              <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700"><Clock className="size-3.5" aria-hidden /> {durationLabel(tour.nights, tour.days, tour.durationText)}</span>
+              <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700"><MapPin className="size-3.5" aria-hidden /> {tour.departureCity} çıkışlı</span>
+              {!rental && tour.reviewCount > 0 && <span className="inline-flex items-center gap-1 text-sm"><Star className="size-4 fill-amber-400 text-amber-400" aria-hidden /> <strong>{tour.rating}</strong> <span className="text-slate-500">({tour.reviewCount} değerlendirme)</span></span>}
+            </div>}
             <h1 className="mt-3 text-2xl font-extrabold leading-tight text-navy sm:text-4xl">{tour.title}</h1>
             {tour.tourCode && <p className="mt-1 text-sm font-semibold text-slate-500">Tur Kodu: <span className="font-mono text-navy">{tour.tourCode}</span></p>}
             <p className="mt-3 text-slate-600">{tour.summary}</p>
-            {!rental && <dl className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
-              {([
-                [Clock, "Süre", durationLabel(tour.nights, tour.days, tour.durationText)],
-                [tour.transport === "ucak" ? Plane : tour.transport === "karma" ? Route : Bus, "Ulaşım", transportLabels[tour.transport]],
-                [CalendarDays, "En Yakın Tarih", nextDate ? formatNumericDate(nextDate) : "Bize sorun"],
-                [Wallet, tour.priceFrom ? "Başlayan fiyat" : "Kişi başı", tourPrice(tour)],
-              ] as const).map(([Icon, label, value]) => (
-                <div key={label} className="flex items-center gap-2.5 rounded-2xl border border-slate-200/80 bg-white p-3 shadow-sm">
-                  <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl bg-navy/5 text-navy"><Icon className="size-[18px]" aria-hidden /></span>
-                  <div className="min-w-0"><dt className="text-[11px] font-medium text-slate-500">{label}</dt><dd className="text-sm font-extrabold leading-tight text-navy">{value}</dd></div>
-                </div>
-              ))}
-            </dl>}
-            {!rental && <p className="mt-2 flex items-center gap-1.5 text-sm text-slate-600"><MapPin className="size-4 text-sky-600" aria-hidden />{tour.departureCity} çıkışlı</p>}
-            <div className="mt-4 flex flex-wrap items-center gap-2">
-              {!rental && !ask && <Link href={`/rezervasyon/${tour.slug}`} className={cn(actionButton, actionGradient, "h-12 gap-2 px-7")}>Rezervasyon Yap <ArrowRight className="size-4" aria-hidden /></Link>}
-              <ShareButtons title={tour.title} whatsappUrl={rental ? waLink(getCompany().kiralamaTelefon) : waUrlOf(getCompany())} telefon={rental ? getCompany().kiralamaTelefon : getCompany().telefon} />
-            </div>
+            <div className="mt-4"><ShareButtons title={tour.title} whatsappUrl={rental ? waLink(getCompany().kiralamaTelefon) : waUrlOf(getCompany())} telefon={rental ? getCompany().kiralamaTelefon : getCompany().telefon} /></div>
           </div>
           <SectionNav highlightsLate={tour.highlightsAfterProgram} hide={[...(rental ? ["tarihler", "yorumlar", "sozlesme", "sss"] : [...(tour.hideContract ? ["sozlesme"] : []), ...(tour.hideFaq ? ["sss"] : [])]), ...(tour.highlights.length ? [] : ["one-cikanlar"])]} extra={tour.extraInfo && !tour.extraInfo.priceBox ? { id: "ozel-kurallar", label: tour.extraInfo.navLabel ?? "Önemli Kurallar" } : undefined} />
 
