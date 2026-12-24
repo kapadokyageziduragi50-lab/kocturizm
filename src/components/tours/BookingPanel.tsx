@@ -61,7 +61,7 @@ export function BookingPanel({ tour, seats, anchorId = "rezervasyon", instagram 
         {needHotel && tries > 0 && <p role="alert" className="mt-1 text-xs font-semibold text-rose-600">Devam etmek için lütfen otel seçin.</p>}
       </div>
       <div>
-        <span className="mb-1 block text-xs font-bold uppercase text-slate-500">Yetişkin sayısı</span>
+        <span className="mb-1 block text-xs font-bold uppercase text-slate-500">Kişi sayısı</span>
         <div className="flex h-11 items-center justify-between rounded-lg border px-2">
           <button type="button" aria-label="Azalt" disabled={people <= 1} onClick={() => setWanted(people - 1)} className="inline-flex size-11 touch-manipulation items-center justify-center rounded-full bg-slate-100 active:bg-slate-200 disabled:opacity-40 sm:size-9"><Minus className="size-4" /></button>
           <span className="font-semibold" aria-live="polite">{people}</span>
