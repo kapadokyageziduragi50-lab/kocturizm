@@ -1,12 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Check, Search } from "lucide-react";
+import { Check, Search, Star } from "lucide-react";
 import { actionButton, actionGradient } from "@/components/shared/styles";
 import { WhatsAppIcon } from "@/components/shared/WhatsAppIcon";
 import { cn } from "@/lib/utils";
 
 /** Niğkoç'un Google işletme kaydı (yorumlar burada okunur/yazılır). Puan ve yorum sayısı doğrulanmadan yazılmaz. */
 const GOOGLE_REVIEWS_URL = "https://share.google/h1uK40nBz9FKms1rX";
+/** Google'daki GERÇEK puan ve yorum sayısı. Boşken puan/yıldız gösterilmez; örn. { score: 4.8, count: 120 }. */
+const GOOGLE_RATING: { score: number; count: number } | null = null;
 const perks = ["Profesyonel Rehberlik", "Kolay ve Güvenli Rezervasyon", "TÜRSAB Güvencesi"];
 const field = "h-9 w-full bg-transparent text-sm text-slate-900 outline-none placeholder:text-slate-500 focus-visible:ring-2 focus-visible:ring-navy/30 focus-visible:rounded-md";
 
@@ -31,7 +33,16 @@ export function DomesticHero({ count, whatsappUrl, q, tarih }: { count: number; 
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
           <a href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white/15 py-1.5 pl-1.5 pr-4 text-xs font-bold ring-1 ring-white/30 backdrop-blur hover:bg-white/25 sm:text-sm">
             <span className="inline-flex size-8 items-center justify-center rounded-full bg-white"><GoogleIcon className="size-5" /></span>
-            Google Yorumlarımız
+            {GOOGLE_RATING ? (
+              <>
+                <span className="text-sm font-extrabold">{GOOGLE_RATING.score.toLocaleString("tr-TR", { minimumFractionDigits: 1 })}</span>
+                <span className="relative inline-flex" aria-hidden>
+                  <span className="inline-flex text-white/30">{[0, 1, 2, 3, 4].map((i) => <Star key={i} className="size-3.5 fill-current" />)}</span>
+                  <span className="absolute inset-y-0 left-0 inline-flex overflow-hidden text-amber-300" style={{ width: `${GOOGLE_RATING.score * 20}%` }}>{[0, 1, 2, 3, 4].map((i) => <Star key={i} className="size-3.5 shrink-0 fill-current" />)}</span>
+                </span>
+                <span className="border-l border-white/30 pl-2 font-semibold">Google&apos;da {GOOGLE_RATING.count.toLocaleString("tr-TR")} yorum</span>
+              </>
+            ) : "Google Yorumlarımız"}
           </a>
           <ul className="flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold sm:text-sm">
             {perks.map((p) => (
