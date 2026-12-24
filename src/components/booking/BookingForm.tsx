@@ -277,7 +277,7 @@ export function BookingForm({ tour, seats, rates, online, initial }: { tour: Tou
           {currency !== "TRY" && <p className="text-xs text-slate-500">Tutar, güncel kurla (1 {currency} ≈ {formatMoney(rates[currency], "TRY")}) hesaplanır. Kur örnektir; kesin tutar ödeme anında gösterilir.</p>}
           {currency !== "TRY" && <p className="text-[11px] text-slate-500">Yabancı para ile ödemelerde tek çekim yapılır.</p>}
           <button type="submit" disabled={pending || locked || left === 0} className={cn(actionButton, "w-full")}>{pending ? "İşleniyor…" : mode === "online" ? "Ödemeye Geç" : "Rezervasyonu Tamamla"}</button>
-          <p className="flex items-center justify-center gap-1 text-center text-[11px] text-slate-500"><ShieldCheck className="size-3.5" aria-hidden /> {!tour.hideCapacity && `Asgari ${tour.minPeople} kişi · `}Kart bilgisi sitemizde tutulmaz</p>
+          <p className="flex items-center justify-center gap-1 text-center text-[11px] text-slate-500"><ShieldCheck className="size-3.5" aria-hidden /> Kart bilgisi sitemizde tutulmaz</p>
           </div>
         </div>
       </aside>
