@@ -4,7 +4,7 @@ import { useState, useTransition } from "react";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { sendSchoolQuickRequest } from "@/lib/actions";
 import { SCHOOL_SIZES } from "@/lib/school-sizes";
-import { actionButton } from "@/components/shared/styles";
+import { actionButton, actionGradient } from "@/components/shared/styles";
 import { Honeypot, useAntiSpam } from "@/components/shared/Honeypot";
 import { cn } from "@/lib/utils";
 
@@ -37,7 +37,7 @@ export function SchoolQuickForm() {
         <div><label htmlFor="o-tel" className="sr-only">Telefon numaranız</label><input id="o-tel" name="phone" type="tel" required autoComplete="tel" placeholder="Telefon Numaranız" className={field} /></div>
         <div><label htmlFor="o-say" className="sr-only">Öğrenci sayısı</label>
           <select id="o-say" name="size" defaultValue="" className={field}><option value="">Öğrenci Sayısı</option>{SCHOOL_SIZES.map((s) => <option key={s}>{s}</option>)}</select></div>
-        <button type="submit" disabled={pending} className={cn(actionButton, "gap-2 px-7")}>{pending ? "Gönderiliyor…" : <>Teklif Alın <ArrowRight className="size-4" aria-hidden /></>}</button>
+        <button type="submit" disabled={pending} className={cn(actionButton, actionGradient, "gap-2 px-7")}>{pending ? "Gönderiliyor…" : <>Teklif Alın <ArrowRight className="size-4" aria-hidden /></>}</button>
       </div>
       {error && <p role="alert" className="mt-3 rounded-lg bg-rose-50 p-3 text-sm font-medium text-rose-700">{error}</p>}
     </form>

@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { ArrowRight, BookOpen, Check, Bus, FileCheck, Map, MessageSquare, Phone, ShieldCheck, Smile, Users } from "lucide-react";
-import { actionButton } from "@/components/shared/styles";
+import { actionButton, actionGradient } from "@/components/shared/styles";
 import { FleetShowcase, type FleetVehicle } from "@/components/shared/FleetShowcase";
 import { TrustBanner } from "@/components/shared/TrustBanner";
+import { RevealGroup } from "@/components/shared/RevealGroup";
 import { SchoolQuickForm } from "@/components/shared/SchoolQuickForm";
 import { getCompany, waUrlOf } from "@/lib/site-settings";
 import { cn } from "@/lib/utils";
@@ -64,7 +65,7 @@ export default function SchoolToursPage() {
             {chips.map(({ Icon, label }) => <li key={label} className={chip}><Icon className="size-4 text-navy" aria-hidden />{label}</li>)}
           </ul>
           <div className="mt-6 flex flex-wrap gap-3">
-            <a href="#teklif" className={cn(actionButton, "gap-2 px-7")}>Teklif Alın <ArrowRight className="size-4" aria-hidden /></a>
+            <a href="#teklif" className={cn(actionButton, actionGradient, "gap-2 px-7")}>Teklif Alın <ArrowRight className="size-4" aria-hidden /></a>
             <a href="#surec" className="inline-flex h-12 items-center justify-center rounded-xl border-2 border-navy/20 bg-white px-6 text-sm font-bold text-navy hover:bg-navy/5">Süreç Nasıl İşliyor?</a>
           </div>
         </div>
@@ -117,20 +118,20 @@ export default function SchoolToursPage() {
       </section>
 
       <section id="teklif" aria-labelledby="ozel-b" className="mx-auto max-w-7xl scroll-mt-28 px-4 pb-14">
-        <div className="grid rounded-3xl border bg-slate-50 lg:grid-cols-[1fr_1fr]">
+        <RevealGroup className="grid rounded-3xl border bg-slate-50 lg:grid-cols-[1fr_1fr]">
           <div className="p-6 sm:p-10">
-            <p className="text-xs font-extrabold uppercase tracking-wider text-sky-700">Okulunuza özel</p>
-            <h2 id="ozel-b" className="mt-2 text-2xl font-extrabold text-navy sm:text-3xl">Okulunuz için özel bir gezi planlayalım!</h2>
-            <p className="mt-2 text-sm text-slate-600">Bize ulaşın, size en uygun turu birlikte oluşturalım.</p>
-            <div className="mt-6"><SchoolQuickForm /></div>
+            <p className="rv-left text-xs font-extrabold uppercase tracking-wider text-sky-700" style={{ "--d": "0ms" } as React.CSSProperties}>Okulunuza özel</p>
+            <h2 id="ozel-b" className="rv-left mt-2 text-2xl font-extrabold text-navy sm:text-3xl" style={{ "--d": "120ms" } as React.CSSProperties}>Okulunuz için özel bir gezi planlayalım!</h2>
+            <p className="rv-up mt-2 text-sm text-slate-600" style={{ "--d": "280ms" } as React.CSSProperties}>Bize ulaşın, size en uygun turu birlikte oluşturalım.</p>
+            <div className="rv-up mt-6" style={{ "--d": "420ms" } as React.CSSProperties}><SchoolQuickForm /></div>
             <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-xs font-bold text-slate-700">
-              {["Ücretsiz Teklif", "Esnek Planlama", "Güvenli Seyahat"].map((t) => <li key={t} className="flex items-center gap-1.5"><Check className="size-4 text-emerald-600" aria-hidden />{t}</li>)}
+              {["Ücretsiz Teklif", "Esnek Planlama", "Güvenli Seyahat"].map((t, i) => <li key={t} className="rv-pop flex items-center gap-1.5" style={{ "--d": `${650 + i * 160}ms` } as React.CSSProperties}><Check className="size-4 text-emerald-600" aria-hidden />{t}</li>)}
             </ul>
           </div>
-          <div className="min-w-0 rounded-b-3xl border-t bg-white lg:hidden"><FleetShowcase fleet={fleet} /></div>
-          <div className="relative hidden items-end justify-center gap-5 rounded-r-3xl border-l bg-white p-6 lg:flex">
-            {fleet.map((v) => (
-              <figure key={v.src} tabIndex={0} className={cn("group/peek flex min-w-0 cursor-zoom-in flex-col items-center gap-2 rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-navy", v.big ? "flex-[1.7]" : "flex-1")}>
+          <div className="rv-up min-w-0 rounded-b-3xl border-t bg-white lg:hidden" style={{ "--d": "300ms" } as React.CSSProperties}><FleetShowcase fleet={fleet} /></div>
+          <div className="rv-right relative hidden items-end justify-center gap-5 rounded-r-3xl border-l bg-white p-6 lg:flex" style={{ "--d": "250ms" } as React.CSSProperties}>
+            {fleet.map((v, i) => (
+              <figure key={v.src} tabIndex={0} style={{ "--d": `${600 + i * 180}ms` } as React.CSSProperties} className={cn("rv-up group/peek flex min-w-0 cursor-zoom-in flex-col items-center gap-2 rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-navy", v.big ? "flex-[1.7]" : "flex-1")}>
                 <div className={cn("relative w-full", v.big ? "h-52" : "h-32")}><Image src={v.src} alt={v.alt} fill sizes="(min-width:1024px) 14vw, 30vw" className="object-contain object-bottom" /></div>
                 <figcaption className={cn("text-center font-bold text-navy", v.big ? "text-sm" : "text-xs")}>{v.label}</figcaption>
                 <div className="pointer-events-none absolute inset-x-3 bottom-3 z-20 grid gap-3 rounded-2xl border bg-white p-3 opacity-0 shadow-2xl transition-opacity duration-200 group-hover/peek:opacity-100 group-focus-within/peek:opacity-100 grid-cols-2">
@@ -144,7 +145,7 @@ export default function SchoolToursPage() {
               </figure>
             ))}
           </div>
-        </div>
+        </RevealGroup>
       </section>
     </>
   );

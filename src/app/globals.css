@@ -207,3 +207,18 @@
   .trust-banner, .trust-icon, .trust-line { opacity: 1; transform: none; animation: none !important; }
   .trust-ring, .trust-sheen { display: none; }
 }
+
+/* Ekrana girince sırayla beliren öğeler (RevealGroup içinde): gecikme --d ile verilir */
+@keyframes rv-up { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes rv-left { from { opacity: 0; transform: translateX(-32px); } to { opacity: 1; transform: none; } }
+@keyframes rv-right { from { opacity: 0; transform: translateX(32px); } to { opacity: 1; transform: none; } }
+@keyframes rv-pop { 0% { opacity: 0; transform: scale(.5); } 70% { opacity: 1; transform: scale(1.12); } 100% { opacity: 1; transform: scale(1); } }
+/* Animasyon bittikten sonra öğe normal haline döner ("backwards": yalnızca gecikme süresince başlangıç hali); böylece içindeki mutlak konumlu katmanlar bozulmaz */
+.rv-group:not([data-seen="true"]) :is(.rv-up, .rv-left, .rv-right, .rv-pop) { opacity: 0; }
+.rv-group[data-seen="true"] .rv-up { animation: rv-up .7s cubic-bezier(.2, .7, .2, 1) var(--d, 0ms) backwards; }
+.rv-group[data-seen="true"] .rv-left { animation: rv-left .7s cubic-bezier(.2, .7, .2, 1) var(--d, 0ms) backwards; }
+.rv-group[data-seen="true"] .rv-right { animation: rv-right .8s cubic-bezier(.2, .7, .2, 1) var(--d, 0ms) backwards; }
+.rv-group[data-seen="true"] .rv-pop { animation: rv-pop .55s cubic-bezier(.3, 1.3, .5, 1) var(--d, 0ms) backwards; }
+@media (prefers-reduced-motion: reduce) {
+  .rv-group :is(.rv-up, .rv-left, .rv-right, .rv-pop) { opacity: 1 !important; animation: none !important; }
+}
