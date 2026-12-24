@@ -9,6 +9,7 @@ import { createReservation } from "@/lib/actions";
 import { CURRENCIES, CURRENCY_NAMES, SINGLE_SUPPLEMENT_TRY, formatMoney, installmentTable, quote, roomLabel, roomOptions, roomSupplementTry, type Currency, type RoomType, type Rates } from "@/lib/pricing";
 import { durationLabel, formatDeparture, tourPrice } from "@/lib/format";
 import { ageFromDob, childAgeError } from "@/lib/child-age";
+import { isValidTc } from "@/lib/validate";
 import { actionButton } from "@/components/shared/styles";
 import { CheckoutForm } from "@/components/payment/CheckoutForm";
 import { startPayment } from "@/components/payment/startPayment";
@@ -41,6 +42,14 @@ function Head({ n, title, hint, Icon }: { n: number; title: string; hint: string
       </div>
     </div>
   );
+}
+
+/** T.C. Kimlik No yazılırken uyarı: eksikse kaç hane yazıldığı, 11 hanede doğrulama tutmuyorsa hata. */
+function TcHint({ id, value }: { id: string; value: string }) {
+  if (!value) return null;
+  const full = value.length >= 11;
+  const ok = full && isValidTc(value);
+  return <p id={id} role={full && !ok ? "alert" : "status"} className={cn("text-sm font-semibold sm:col-span-2", ok ? "text-emerald-700" : full ? "text-rose-600" : "text-slate-500")}>{ok ? "T.C. Kimlik No geçerli ✓" : full ? "Hatalı T.C. Kimlik No. Lütfen kontrol edin." : `T.C. Kimlik No 11 haneli olmalı (${value.length}/11)`}</p>;
 }
 
 function Stepper({ label, value, min, max, onChange }: { label: string; value: number; min: number; max: number; onChange: (n: number) => void }) {
@@ -105,6 +114,8 @@ export function BookingForm({ tour, seats, rates, online, initial }: { tour: Tou
     if (hotels.length && hotel === null) { setHotelTries((n) => n + 1); setError("Lütfen otel seçin."); document.getElementById("tarih")?.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
     const wrongAge = Array.from({ length: children }, (_, i) => childAgeError(getP(adults + i).dob, tour.childAges)).findIndex(Boolean);
     if (wrongAge >= 0) { setError(`${wrongAge + 1}. çocuk · ${childAgeError(getP(adults + wrongAge).dob, tour.childAges)}`); document.getElementById(`dob-${adults + wrongAge}`)?.focus(); return; }
+    const badTc = Array.from({ length: people }, (_, i) => getP(i)).findIndex((p, i) => (p.idType === "tc" && !isValidTc(p.idNo)) || (foreign && i < adults && p.tr && !isValidTc(p.tc)));
+    if (badTc >= 0) { setError(`${badTc < adults ? `${badTc + 1}. yetişkin` : `${badTc - adults + 1}. çocuk`} · Hatalı T.C. Kimlik No. Lütfen kontrol edin.`); return; }
     setError("");
     start(async () => {
       const r = await createReservation({
@@ -194,14 +205,16 @@ export function BookingForm({ tour, seats, rates, online, initial }: { tour: Tou
                         {p.tr && (
                           <div>
                             <label htmlFor={`tc-${i}`} className={lab}>T.C. Kimlik No</label>
-                            <input id={`tc-${i}`} required autoComplete="off" inputMode="numeric" maxLength={11} pattern="[1-9][0-9]{10}" title="11 haneli T.C. Kimlik No" placeholder="T.C. Kimlik No (11 hane)" className={input} value={p.tc} onChange={(e) => setP(i, { tc: e.target.value.replace(/\D/g, "") })} />
+                            <input id={`tc-${i}`} required autoComplete="off" inputMode="numeric" maxLength={11} pattern="[1-9][0-9]{10}" title="11 haneli T.C. Kimlik No" placeholder="T.C. Kimlik No (11 hane)" className={input} value={p.tc} onChange={(e) => setP(i, { tc: e.target.value.replace(/\D/g, "") })} aria-invalid={p.tc.length === 11 && !isValidTc(p.tc)} />
+                            <div className="mt-1.5"><TcHint id={`tc-uyari-${i}`} value={p.tc} /></div>
                           </div>
                         )}
                       </div>
                     )}
                     {foreign && <label htmlFor={`pp-${i}`} className={cn(lab, "-mb-2 sm:col-span-2")}>Pasaport No</label>}
                     <input id={foreign ? `pp-${i}` : undefined} aria-label={`${kind} ${p.idType === "tc" ? "T.C. Kimlik No" : "Pasaport No"}`} placeholder={p.idType === "tc" ? "T.C. Kimlik No (11 hane)" : "Pasaport No"} required autoComplete="off" inputMode={p.idType === "tc" ? "numeric" : "text"} maxLength={p.idType === "tc" ? 11 : 9}
-                      pattern={p.idType === "tc" ? "[1-9][0-9]{10}" : "[A-Za-z0-9]{6,9}"} className={cn(input, "sm:col-span-2")} value={p.idNo} onChange={(e) => setP(i, { idNo: e.target.value.replace(/\s/g, "") })} />
+                      pattern={p.idType === "tc" ? "[1-9][0-9]{10}" : "[A-Za-z0-9]{6,9}"} className={cn(input, "sm:col-span-2")} value={p.idNo} aria-invalid={p.idType === "tc" && p.idNo.length === 11 && !isValidTc(p.idNo)} onChange={(e) => setP(i, { idNo: e.target.value.replace(p.idType === "tc" ? /\D/g : /\s/g, "") })} />
+                    {p.idType === "tc" && <TcHint id={`kimlik-uyari-${i}`} value={p.idNo} />}
                   </div>
                 </div>
               );
