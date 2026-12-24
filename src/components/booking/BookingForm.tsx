@@ -32,9 +32,9 @@ const maskDob = (v: string) => {
 function Head({ n, title, hint, Icon }: { n: number; title: string; hint: string; Icon: LucideIcon }) {
   return (
     <div className="flex items-center gap-3 border-b border-slate-100 pb-4">
-      <span className="relative inline-flex size-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-navy-light to-navy text-white shadow-md">
+      <span className="step-box relative inline-flex size-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-navy-light to-navy text-white shadow-md" style={{ "--i": n } as React.CSSProperties}>
         <Icon className="size-5" aria-hidden />
-        <span className="absolute -right-1.5 -top-1.5 inline-flex size-5 items-center justify-center rounded-full bg-action text-[11px] font-bold text-white ring-2 ring-white" aria-hidden>{n}</span>
+        <span className="day-dot absolute -right-1.5 -top-1.5 inline-flex size-5 items-center justify-center rounded-full bg-action text-[11px] font-bold text-white" aria-hidden>{n}</span>
       </span>
       <div>
         <h2 className="text-lg font-extrabold leading-tight text-navy">{title}</h2>

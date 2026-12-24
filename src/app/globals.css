@@ -266,3 +266,13 @@
 }
 .day-dot { animation: day-pulse 2.2s ease-out calc(var(--i, 0) * 250ms) infinite; }
 @media (prefers-reduced-motion: reduce) { .day-dot { animation: none; } }
+
+/* Rezervasyon adım kutuları: sırayla hafifçe yükselip sallanır (numara rozeti .day-dot ile halka yayar) */
+@keyframes step-bounce {
+  0%, 30%, 100% { transform: none; }
+  8% { transform: translateY(-6px) rotate(-7deg); }
+  16% { transform: translateY(0) rotate(6deg); }
+  23% { transform: translateY(-2px) rotate(-2deg); }
+}
+.step-box { animation: step-bounce 3.2s ease-in-out calc(var(--i, 0) * 300ms) infinite; }
+@media (prefers-reduced-motion: reduce) { .step-box { animation: none; } }
