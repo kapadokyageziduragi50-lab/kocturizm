@@ -38,7 +38,7 @@ export function DomesticHero({ count, whatsappUrl, q, tarih }: { count: number; 
                 <span className="text-sm font-extrabold">{GOOGLE_RATING.score.toLocaleString("tr-TR", { minimumFractionDigits: 1 })}</span>
                 <span className="relative inline-flex" aria-hidden>
                   <span className="inline-flex text-white/30">{[0, 1, 2, 3, 4].map((i) => <Star key={i} className="size-3.5 fill-current" />)}</span>
-                  <span className="absolute inset-y-0 left-0 inline-flex text-amber-300" style={{ clipPath: `inset(-50% ${100 - GOOGLE_RATING.score * 20}% -50% -50%)` }}>{[0, 1, 2, 3, 4].map((i) => <span key={i} className="g-star" style={{ "--i": i } as React.CSSProperties}><Star className="size-3.5 shrink-0 fill-current" /></span>)}</span>
+                  <span className="absolute inset-y-0 left-0 inline-flex text-gold" style={{ clipPath: `inset(-50% ${100 - GOOGLE_RATING.score * 20}% -50% -50%)` }}>{[0, 1, 2, 3, 4].map((i) => <span key={i} className="g-star" style={{ "--i": i } as React.CSSProperties}><Star className="size-3.5 shrink-0 fill-current" /></span>)}</span>
                 </span>
                 <span className="border-l border-white/30 pl-2 font-semibold">Google&apos;da {GOOGLE_RATING.count.toLocaleString("tr-TR")}+ yorum</span>
               </>
@@ -46,7 +46,7 @@ export function DomesticHero({ count, whatsappUrl, q, tarih }: { count: number; 
           </a>
           <ul className="flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold sm:text-sm">
             {perks.map((p) => (
-              <li key={p} className="flex items-center gap-1.5"><span className="inline-flex size-4 items-center justify-center rounded-full bg-amber-300 text-navy"><Check className="size-3 stroke-[3]" aria-hidden /></span>{p}</li>
+              <li key={p} className="flex items-center gap-1.5"><span className="inline-flex size-4 items-center justify-center rounded-full bg-gold text-navy"><Check className="size-3 stroke-[3]" aria-hidden /></span>{p}</li>
             ))}
           </ul>
           </div>

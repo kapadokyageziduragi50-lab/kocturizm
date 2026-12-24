@@ -25,6 +25,7 @@
   --color-chart-1: var(--chart-1);
   --color-ring: var(--ring);
   --color-navy: var(--navy);
+  --color-gold: var(--gold);
   --color-navy-light: var(--navy-light);
   --color-action: var(--action);
   --color-action-dark: var(--action-dark);
@@ -62,6 +63,7 @@
   --primary: #0b2a5b;
   --primary-foreground: #ffffff;
   --navy: #0b2a5b;
+  --gold: #fe9500;
   --navy-light: #163f82;
   --action: #f26a1b;
   --action-dark: #d85a10;
@@ -232,10 +234,10 @@
 @media (prefers-reduced-motion: reduce) { .wa-btn, .wa-btn svg { animation: none; } .wa-btn::after { display: none; } }
 
 /* Google rozetindeki yıldızlar: sırayla büyüyüp parlar */
-@keyframes star-wave { 0%, 60%, 100% { transform: scale(1); filter: none; } 20% { transform: scale(1.45) rotate(14deg); filter: drop-shadow(0 0 4px rgb(252 211 77 / .9)); } }
+@keyframes star-wave { 0%, 60%, 100% { transform: scale(1); filter: none; } 20% { transform: scale(1.45) rotate(14deg); filter: drop-shadow(0 0 4px rgb(254 149 0 / .9)); } }
 .g-star { display: inline-flex; animation: star-wave 2.6s ease-in-out infinite; animation-delay: calc(var(--i, 0) * 160ms); }
 @media (prefers-reduced-motion: reduce) { .g-star { animation: none; } }
 
 /* .title-shine'ın altın tonu (yurt içi üst alanı başlığı) */
-.title-shine.title-shine-gold { background-image: linear-gradient(100deg, var(--color-amber-300) 35%, #fff 50%, var(--color-amber-300) 65%); }
-@media (prefers-reduced-motion: reduce) { .title-shine.title-shine-gold { background-image: none; color: var(--color-amber-300); } }
+.title-shine.title-shine-gold { background-image: linear-gradient(100deg, var(--color-gold) 35%, #fff 50%, var(--color-gold) 65%); }
+@media (prefers-reduced-motion: reduce) { .title-shine.title-shine-gold { background-image: none; color: var(--color-gold); } }
