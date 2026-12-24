@@ -227,7 +227,6 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
                 <div className={cn("flex items-center gap-3 bg-gradient-to-r px-5 py-4 text-white", head)}>
                   <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-2xl bg-white/20 ring-1 ring-white/30"><Icon className="size-5 stroke-[3]" aria-hidden /></span>
                   <h2 id={id} className="flex-1 text-base font-extrabold leading-tight sm:text-lg">{title}</h2>
-                  <span className="rounded-full bg-white/20 px-2.5 py-0.5 text-xs font-bold">{items.length}</span>
                 </div>
                 <ul className="divide-y divide-slate-100 px-5 py-1 text-sm">
                   {items.map((x) => (
