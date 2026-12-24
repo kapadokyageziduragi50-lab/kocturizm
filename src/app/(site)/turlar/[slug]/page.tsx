@@ -218,15 +218,27 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
           {tour.extraPackage && <ExtraPackage pkg={tour.extraPackage} />}
           {!rental && <SendProgram slug={tour.slug} />}
 
-          <section id="dahil" aria-labelledby="dahil-b" className="grid scroll-mt-44 gap-4 md:grid-cols-2">
-            <div className="rounded-2xl border bg-white p-5">
-              <h2 id="dahil-b" className="mb-3 text-lg font-extrabold text-navy">Fiyata Dahil Olanlar</h2>
-              <ul className="space-y-2 text-sm">{tour.included.map((x) => <li key={x} className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-emerald-600" aria-hidden />{x}</li>)}</ul>
-            </div>
-            <div className="rounded-2xl border bg-white p-5">
-              <h2 className="mb-3 text-lg font-extrabold text-navy">Fiyata Dahil Olmayanlar</h2>
-              <ul className="space-y-2 text-sm">{tour.excluded.map((x) => <li key={x} className="flex gap-2"><X className="mt-0.5 size-4 shrink-0 text-rose-500" aria-hidden />{x}</li>)}</ul>
-            </div>
+          <section id="dahil" aria-labelledby="dahil-b" className="grid scroll-mt-44 items-start gap-4 md:grid-cols-2">
+            {[
+              { title: "Fiyata Dahil Olanlar", items: tour.included, Icon: Check, head: "from-emerald-500 to-emerald-700", chip: "bg-emerald-100 text-emerald-700", card: "border-emerald-200/70", id: "dahil-b" },
+              { title: "Fiyata Dahil Olmayanlar", items: tour.excluded, Icon: X, head: "from-rose-500 to-rose-700", chip: "bg-rose-100 text-rose-600", card: "border-rose-200/70", id: "haric-b" },
+            ].map(({ title, items, Icon, head, chip, card, id }) => (
+              <div key={id} className={cn("overflow-hidden rounded-3xl border bg-white shadow-sm", card)}>
+                <div className={cn("flex items-center gap-3 bg-gradient-to-r px-5 py-4 text-white", head)}>
+                  <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-2xl bg-white/20 ring-1 ring-white/30"><Icon className="size-5 stroke-[3]" aria-hidden /></span>
+                  <h2 id={id} className="flex-1 text-base font-extrabold leading-tight sm:text-lg">{title}</h2>
+                  <span className="rounded-full bg-white/20 px-2.5 py-0.5 text-xs font-bold">{items.length}</span>
+                </div>
+                <ul className="divide-y divide-slate-100 px-5 py-1 text-sm">
+                  {items.map((x) => (
+                    <li key={x} className="flex items-start gap-3 py-3">
+                      <span className={cn("mt-px inline-flex size-6 shrink-0 items-center justify-center rounded-full", chip)}><Icon className="size-3.5 stroke-[3]" aria-hidden /></span>
+                      <span className="leading-relaxed text-slate-700">{x}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </section>
 
           {!rental && !tour.hideLodging && <section aria-labelledby="konaklama" className="rounded-2xl border bg-white p-5">
