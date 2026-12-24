@@ -262,7 +262,15 @@ export function BookingForm({ tour, seats, rates, online, initial }: { tour: Tou
 
       <aside className="lg:sticky lg:top-32 lg:self-start">
         <div className="overflow-hidden rounded-3xl border border-slate-200/70 bg-white shadow-lg">
-          <div className="bg-gradient-to-br from-navy-light to-navy px-5 py-4 text-white">
+          <div className="relative isolate overflow-hidden bg-gradient-to-br from-navy-light to-navy px-5 pb-9 pt-5 text-white">
+            <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+              <span className="absolute -right-8 -top-10 size-32 rounded-full bg-white/10" />
+              <span className="absolute -right-2 top-8 size-16 rounded-full border-[10px] border-white/10" />
+              <span className="absolute -bottom-6 left-10 size-20 rounded-full bg-action/25" />
+              <span className="absolute right-24 top-3 size-3 rotate-45 rounded-sm bg-action" />
+              <svg viewBox="0 0 380 60" preserveAspectRatio="none" className="absolute inset-x-0 bottom-3 h-10 w-full text-white/30" fill="none"><path d="M-10 45 C 70 5, 130 60, 210 30 S 330 0, 390 28" stroke="currentColor" strokeWidth="2" strokeDasharray="6 7" /></svg>
+              <svg viewBox="0 0 380 24" preserveAspectRatio="none" className="absolute inset-x-0 -bottom-px h-5 w-full text-white" fill="currentColor"><path d="M0 14 C 60 0, 120 0, 190 12 S 320 26, 380 8 V24 H0 Z" /></svg>
+            </div>
             <p className="text-[11px] font-bold uppercase tracking-widest text-white/70">Rezervasyon özeti</p>
             <p className="mt-1 text-lg font-extrabold leading-snug">{tour.title}</p>
           </div>
