@@ -25,7 +25,7 @@ export function DomesticHero({ count, whatsappUrl, q, tarih }: { count: number; 
           <span>Yurt İçi Turları</span>
         </nav>
         <div className="mt-1 flex flex-wrap items-center gap-3">
-          <h1 className="text-2xl font-extrabold leading-tight drop-shadow-lg sm:text-4xl">Niğde Çıkışlı <span className="text-amber-300">Yurt İçi Turları</span></h1>
+          <h1 className="text-2xl font-extrabold leading-tight drop-shadow-lg sm:text-4xl"><span className="title-word" style={{ "--i": 0 } as React.CSSProperties}>Niğde</span>{" "}<span className="title-word" style={{ "--i": 1 } as React.CSSProperties}>Çıkışlı</span>{" "}<span className="title-word title-shine title-shine-gold" style={{ "--i": 2 } as React.CSSProperties}>Yurt İçi Turları</span></h1>
           <span className="rounded-full bg-white/15 px-3 py-1 text-xs font-bold ring-1 ring-white/30 backdrop-blur">{count} tur</span>
         </div>
         <p className="mt-2 text-sm text-white/90 sm:text-base">Kültür, doğa ve tarih dolu günübirlik ve konaklamalı tur programları</p>
