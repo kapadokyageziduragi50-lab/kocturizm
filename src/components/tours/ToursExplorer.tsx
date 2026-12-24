@@ -2,7 +2,7 @@
 
 import { WhatsAppIcon } from "@/components/shared/WhatsAppIcon";
 import { useEffect, useMemo, useState } from "react";
-import { Bus, ChevronDown, ChevronLeft, ChevronRight, LayoutGrid, List, Plane, Route, SlidersHorizontal, type LucideIcon } from "lucide-react";
+import { Bus, CalendarDays, ChevronDown, ChevronLeft, ChevronRight, Clock, Globe2, LayoutGrid, List, MapPin, Plane, RotateCcw, Route, SlidersHorizontal, Wallet, type LucideIcon } from "lucide-react";
 import { getGroupOfCategory, isRegularTour, groups, transportLabels, type GroupId, type Tour, type Transport } from "@/data/tours";
 import { continentOf, geoRegionOf } from "@/lib/geo";
 import { hasPrice } from "@/lib/format";
@@ -130,46 +130,56 @@ export function ToursExplorer({ tours, initial, eurRate, heading, headingIcon, w
   const shownCountries = allCountries ? countryList : countryList.slice(0, 5);
 
   const filters = (
-    <div>
-      <FilterSection title={foreign ? "Kıta / Bölge" : "Bölge"}>
-        {regionList.map((r) => <FilterCheck key={r} name="bolge" checked={regions.includes(r)} onChange={() => setRegions((x) => toggle(x, r))} label={r} count={inGroup.filter((t) => regionOf(t) === r).length} />)}
+    <div className="space-y-3">
+      <FilterSection icon={MapPin} title={foreign ? "Kıta / Bölge" : "Bölge"}>
+        {regionList.map((r) => <FilterCheck pill key={r} name="bolge" checked={regions.includes(r)} onChange={() => setRegions((x) => toggle(x, r))} label={r} count={inGroup.filter((t) => regionOf(t) === r).length} />)}
       </FilterSection>
       {foreign && (
-        <FilterSection title="Ülke">
-          {shownCountries.map((c) => <FilterCheck key={c} name="ulke" checked={countries.includes(c)} onChange={() => setCountries((x) => toggle(x, c))} label={c} count={inGroup.filter((t) => countryOf(t) === c).length} />)}
+        <FilterSection icon={Globe2} title="Ülke">
+          {shownCountries.map((c) => <FilterCheck pill key={c} name="ulke" checked={countries.includes(c)} onChange={() => setCountries((x) => toggle(x, c))} label={c} count={inGroup.filter((t) => countryOf(t) === c).length} />)}
           {countryList.length > 5 && <button type="button" onClick={() => setAllCountries((v) => !v)} className="flex min-h-9 items-center gap-1 text-sm font-semibold text-navy">{allCountries ? "Daha Az Göster" : "Tümünü Göster"} <ChevronDown className={cn("size-4", allCountries && "rotate-180")} aria-hidden /></button>}
         </FilterSection>
       )}
-      <FilterSection title="Süre">
-        {durations.map((d) => <FilterCheck key={d.id} name="sure" checked={durs.includes(d.id)} onChange={() => setDurs((x) => toggle(x, d.id))} label={d.label} count={inGroup.filter((t) => d.test(t)).length} />)}
+      <FilterSection icon={Clock} title="Süre">
+        {durations.map((d) => <FilterCheck pill key={d.id} name="sure" checked={durs.includes(d.id)} onChange={() => setDurs((x) => toggle(x, d.id))} label={d.label} count={inGroup.filter((t) => d.test(t)).length} />)}
       </FilterSection>
       {!foreign && (
-        <FilterSection title="Ulaşım">
-          {(Object.keys(transportLabels) as Transport[]).map((t) => { const { Icon, label } = transportIcons[t]; return <FilterCheck key={t} name="ulasim" checked={transports.includes(t)} onChange={() => setTransports((x) => toggle(x, t))} label={<><Icon className="size-4 text-navy" aria-hidden />{label}</>} count={inGroup.filter((x) => x.transport === t).length} />; })}
+        <FilterSection icon={Bus} title="Ulaşım">
+          {(Object.keys(transportLabels) as Transport[]).map((t) => { const { Icon, label } = transportIcons[t]; return <FilterCheck pill key={t} name="ulasim" checked={transports.includes(t)} onChange={() => setTransports((x) => toggle(x, t))} label={<><Icon className="size-4 text-navy" aria-hidden />{label}</>} count={inGroup.filter((x) => x.transport === t).length} />; })}
         </FilterSection>
       )}
-      <FilterSection title="Fiyat Aralığı">
+      <FilterSection icon={Wallet} title="Fiyat Aralığı">
         <DualRange min={0} max={MAX_PRICE} step={STEP} low={lo} high={hi} onChange={(a, b) => { setLo(a); setHi(b); }} labelLow="En düşük fiyat" labelHigh="En yüksek fiyat" />
-        <div className="flex justify-between text-xs font-bold text-action"><span>{money(lo)}</span><span>{money(hi)}{hi >= MAX_PRICE ? "+" : ""}</span></div>
+        <div className="flex justify-between gap-2 text-xs font-extrabold text-navy"><span className="rounded-lg bg-slate-100 px-2.5 py-1.5">{money(lo)}</span><span className="rounded-lg bg-slate-100 px-2.5 py-1.5">{money(hi)}{hi >= MAX_PRICE ? "+" : ""}</span></div>
       </FilterSection>
-      <FilterSection title="Diğer">
+      <FilterSection icon={CalendarDays} title="Çıkış ve Tarih">
         <label htmlFor="sehir" className="block pt-1 text-xs font-bold text-slate-500">Çıkış şehri</label>
-        <select id="sehir" value={city} onChange={(e) => setCity(e.target.value)} className="h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm">
+        <select id="sehir" value={city} onChange={(e) => setCity(e.target.value)} className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm font-medium text-navy">
           <option value="">Tüm şehirler</option>{cities.map((c) => <option key={c} value={c}>{c}</option>)}
         </select>
         <label htmlFor="ay" className="block pt-2 text-xs font-bold text-slate-500">Hareket ayı</label>
-        <input id="ay" type="month" value={month} min={new Date().toISOString().slice(0, 7)} onChange={(e) => setMonth(e.target.value)} className="h-11 w-full rounded-lg border border-slate-300 px-3 text-sm" />
+        <input id="ay" type="month" value={month} min={new Date().toISOString().slice(0, 7)} onChange={(e) => setMonth(e.target.value)} className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm font-medium text-navy" />
       </FilterSection>
-      {chips.length > 0 && <button type="button" onClick={reset} className="mt-3 text-sm font-semibold text-navy underline">Filtreleri temizle</button>}
+      {chips.length > 0 && <button type="button" onClick={reset} className="flex h-11 w-full items-center justify-center gap-2 rounded-xl border-2 border-navy/15 bg-white text-sm font-bold text-navy hover:bg-navy/5"><RotateCcw className="size-4" aria-hidden />Filtreleri temizle</button>}
     </div>
   );
-  const header = <div className="flex items-center gap-2 rounded-t-2xl bg-navy px-5 py-3 font-bold text-white"><SlidersHorizontal className="size-5" aria-hidden /> Turları Filtrele</div>;
+  const header = (
+    <div className="relative overflow-hidden rounded-t-3xl bg-gradient-to-br from-navy to-navy-light px-4 py-4 text-white">
+      <div aria-hidden className="pointer-events-none absolute -right-8 -top-10 size-28 rounded-full border border-white/10" />
+      <div aria-hidden className="pointer-events-none absolute -right-2 -top-4 size-16 rounded-full bg-white/10" />
+      <div className="relative flex items-center gap-3">
+        <span className="inline-flex size-10 items-center justify-center rounded-2xl bg-white/15 ring-1 ring-white/25"><SlidersHorizontal className="size-5" aria-hidden /></span>
+        <span><span className="block text-base font-extrabold leading-tight">Turları Filtrele</span><span className="block text-xs text-white/75">{list.length} tur bulundu</span></span>
+      </div>
+      <span aria-hidden className="mt-3 block h-1 w-12 rounded-full bg-gold" />
+    </div>
+  );
   const start = Math.max(1, Math.min(cur - 2, pages - 4));
   const nums = Array.from({ length: Math.min(5, pages) }, (_, i) => start + i);
 
   return (
     <div className="grid gap-8 lg:grid-cols-[268px_1fr]">
-      <aside className="hidden h-fit rounded-2xl bg-white shadow-md ring-1 ring-black/5 lg:sticky lg:top-32 lg:block">{header}<div className="px-5 pb-4">{filters}</div></aside>
+      <aside className="hidden h-fit rounded-3xl bg-slate-50 shadow-md ring-1 ring-black/5 lg:sticky lg:top-32 lg:block">{header}<div className="p-3">{filters}</div></aside>
       <div>
         <div className={cn("mb-4 flex flex-wrap items-center justify-between gap-3", heading && "rounded-2xl bg-white p-2 pl-3 shadow-sm ring-1 ring-black/5")}>
           {heading ? <h2 className="flex items-center gap-3 text-xl font-extrabold text-navy"><span className="inline-flex size-10 items-center justify-center rounded-full bg-sky-50">{headingIcon}</span>{heading}</h2> : <span />}
