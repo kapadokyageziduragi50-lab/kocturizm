@@ -172,9 +172,7 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
             <p className="mt-3 text-slate-600">{tour.summary}</p>
             <div className="mt-4"><ShareButtons title={tour.title} whatsappUrl={rental ? waLink(getCompany().kiralamaTelefon) : waUrlOf(getCompany())} telefon={rental ? getCompany().kiralamaTelefon : getCompany().whatsapp} /></div>
           </div>
-          <SectionNav highlightsLate={tour.highlightsAfterProgram} hide={[...(rental ? ["tarihler", "yorumlar", "sozlesme", "sss"] : [...(tour.hideContract ? ["sozlesme"] : []), ...(tour.hideFaq ? ["sss"] : [])]), ...(tour.highlights.length ? [] : ["one-cikanlar"])]} extra={tour.extraInfo && !tour.extraInfo.priceBox ? { id: "ozel-kurallar", label: tour.extraInfo.navLabel ?? "Önemli Kurallar" } : undefined} />
-
-          {!tour.highlightsAfterProgram && highlightsBox}
+          <SectionNav hide={[...(rental ? ["tarihler", "yorumlar", "sozlesme", "sss"] : [...(tour.hideContract ? ["sozlesme"] : []), ...(tour.hideFaq ? ["sss"] : [])]), ...(tour.highlights.length ? [] : ["one-cikanlar"])]} extra={tour.extraInfo && !tour.extraInfo.priceBox ? { id: "ozel-kurallar", label: tour.extraInfo.navLabel ?? "Önemli Kurallar" } : undefined} />
 
           {!tour.importantNoticeAfterDates && noticeBox}
           {!tour.boardingAfterProgram && boardingBox}
@@ -214,7 +212,7 @@ export default async function TourDetail({ params }: PageProps<"/turlar/[slug]">
             )}
           </section>
 
-          {tour.highlightsAfterProgram && highlightsBox}
+          {highlightsBox}
           {tour.boardingAfterProgram && boardingBox}
           {tour.extraPackage && <ExtraPackage pkg={tour.extraPackage} />}
           {!rental && <SendProgram slug={tour.slug} />}
