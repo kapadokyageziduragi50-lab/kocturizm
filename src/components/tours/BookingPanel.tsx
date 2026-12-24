@@ -68,9 +68,8 @@ export function BookingPanel({ tour, seats, anchorId = "rezervasyon", instagram 
           <button type="button" aria-label="Artır" disabled={people >= max} onClick={() => setWanted(people + 1)} className="inline-flex size-11 touch-manipulation items-center justify-center rounded-full bg-slate-100 active:bg-slate-200 disabled:opacity-40 sm:size-9"><Plus className="size-4" /></button>
         </div>
       </div>
-      <div className="space-y-1 border-t pt-3 text-sm">
-        {domestic && <div className="flex items-center justify-between"><span className="text-slate-600">Kişi Başı</span><span className="font-semibold text-navy">{tourPrice(unit)}</span></div>}
-        <div className="flex items-center justify-between" aria-live="polite"><span className="text-slate-600">{domestic ? `Toplam (${people} kişi)` : tour.priceEur ? "Tahmini toplam" : "Tahmini toplam (KDV dahil)"}</span><strong className="text-lg text-action">{tourPrice(unit, people)}</strong></div>
+      <div className="border-t pt-3 text-sm">
+        <div className="flex items-center justify-between" aria-live="polite"><span className="text-slate-600">{domestic ? "Toplam" : tour.priceEur ? "Tahmini toplam" : "Tahmini toplam (KDV dahil)"}</span><strong className="text-lg text-action">{tourPrice(unit, people)}</strong></div>
       </div>
       {left === 0 ? <span className={cn(actionButton, "w-full cursor-not-allowed opacity-50")} aria-disabled>Kontenjan dolu</span>
         : <div className="space-y-2">{needHotel ? <button type="button" onClick={askHotel} className={cn(actionButton, "w-full")}>Rezervasyona Devam Et</button>
