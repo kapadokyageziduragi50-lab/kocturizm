@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BedDouble, ChevronRight, Flag, Globe2, Home, MapPin, Plane, ShieldCheck, Bus, Ticket, type LucideIcon } from "lucide-react";
 import { ToursExplorer } from "@/components/tours/ToursExplorer";
+import { DomesticHero } from "@/components/tours/DomesticHero";
 import { ListingBanner } from "@/components/tours/ListingBanner";
 import { CategoryHero } from "@/components/tours/CategoryHero";
 import { TursabBadge } from "@/components/shared/TursabBadge";
-import { categories, groups } from "@/data/tours";
+import { categories, getGroupOfCategory, groups } from "@/data/tours";
 import { categoryPhoto, cityPhotos, heroPhoto } from "@/data/tour-images";
 import { getRates } from "@/lib/fx";
 import { getTours } from "@/lib/tour-store";
@@ -49,9 +50,12 @@ export default async function ToursPage({ searchParams }: PageProps<"/turlar">) 
   const city = !heading && initial.sehir && cityPhotos[initial.sehir] ? initial.sehir : undefined; // çıkış şehri sayfası
   const photo = (city && cityPhotos[city]) || (cat && categoryPhoto(cat.id)) || (grp && getGroupPhoto(grp.id)) || (grp ? { src: `/img/${grp.id}.svg` } : heroPhoto);
   const catCount = cat ? getTours().filter((t) => t.category === cat.id || t.extraCategories?.includes(cat.id)).length : undefined;
+  const domesticCount = baked === "yurtici" ? getTours().filter((t) => !t.cityOnly && [t.category, ...(t.extraCategories ?? [])].some((c) => getGroupOfCategory(c) === "yurtici")).length : 0;
   return (
     <>
-      {baked ? (
+      {baked === "yurtici" ? (
+        <DomesticHero count={domesticCount} whatsappUrl={waUrlOf(getCompany())} q={initial.q} tarih={initial.tarih} />
+      ) : baked ? (
         <ListingBanner variant={baked} icon={<Icon className="size-8 sm:size-9" aria-hidden />} title={baked === "yurtdisi" ? "Niğde Çıkışlı Yurt Dışı Turları" : grp!.name} text={bannerText[baked].text} tag={bannerText[baked].tag} />
       ) : (
         <CategoryHero photo={photo} tall={Boolean(city)} icon={<Icon aria-hidden />} eyebrow={cat ? grp?.name : undefined} count={catCount}
@@ -59,13 +63,13 @@ export default async function ToursPage({ searchParams }: PageProps<"/turlar">) 
           text={heading ? heading.tagline : city ? `${city} çıkışlı turları fiyat, tarih ve ulaşım tipine göre karşılaştırın.` : "Uçaklı ve otobüslü turları, otobüs kiralama ve uçak biletlerini fiyat, tarih ve ulaşım tipine göre filtreleyin."} />
       )}
       <div className="mx-auto max-w-[1520px] px-4 pb-6 pt-4">
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-          <nav aria-label="Konum" className="flex flex-wrap items-center gap-1.5 rounded-full bg-slate-50 px-4 py-2 text-sm text-slate-600 ring-1 ring-black/5">
+        <div className={baked === "yurtici" ? "hidden" : "mb-6 flex flex-wrap items-center justify-between gap-3"}>
+          {baked !== "yurtici" && <nav aria-label="Konum" className="flex flex-wrap items-center gap-1.5 rounded-full bg-slate-50 px-4 py-2 text-sm text-slate-600 ring-1 ring-black/5">
             <Link href="/" className="inline-flex items-center gap-1.5 hover:underline"><Home className="size-4" aria-hidden /> Ana Sayfa</Link>
             <ChevronRight className="size-3.5" aria-hidden />
             <Link href="/turlar" className="hover:underline">Turlar</Link>
             {heading && <><ChevronRight className="size-3.5" aria-hidden /><span className="font-bold text-navy">{heading.name}</span></>}
-          </nav>
+          </nav>}
           {grp?.id === "yurtdisi" && (
             <ul aria-label="Yurt dışı avantajları" className="grid grid-cols-2 gap-x-6 gap-y-2 rounded-2xl bg-slate-50 px-5 py-2 ring-1 ring-black/5 sm:flex">
               {foreignPerks.map(([PerkIcon, t, d]) => <li key={t} className="flex items-center gap-2"><PerkIcon className="size-6 shrink-0 text-sky-600" aria-hidden /><span className="leading-tight"><b className="block text-xs text-navy">{t}</b><span className="text-[11px] text-slate-500">{d}</span></span></li>)}
