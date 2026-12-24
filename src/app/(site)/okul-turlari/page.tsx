@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { ArrowRight, BadgeCheck, BookOpen, Check, Bus, FileCheck, Map, MessageSquare, Phone, ShieldCheck, Smile, Users } from "lucide-react";
 import { actionButton } from "@/components/shared/styles";
 import { FleetShowcase, type FleetVehicle } from "@/components/shared/FleetShowcase";
@@ -46,7 +45,6 @@ const chip = "inline-flex items-center gap-1.5 rounded-lg border bg-white px-3 p
 
 export default function SchoolToursPage() {
   const company = getCompany();
-  const quote = "/grup-teklif?tur=okul#talep";
   return (
     <>
       <section className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-10 lg:grid-cols-2 lg:py-16">
@@ -58,7 +56,7 @@ export default function SchoolToursPage() {
             {chips.map(({ Icon, label }) => <li key={label} className={chip}><Icon className="size-4 text-navy" aria-hidden />{label}</li>)}
           </ul>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link href={quote} className={cn(actionButton, "gap-2 px-7")}>Teklif Alın <ArrowRight className="size-4" aria-hidden /></Link>
+            <a href="#teklif" className={cn(actionButton, "gap-2 px-7")}>Teklif Alın <ArrowRight className="size-4" aria-hidden /></a>
             <a href="#surec" className="inline-flex h-12 items-center justify-center rounded-xl border-2 border-navy/20 bg-white px-6 text-sm font-bold text-navy hover:bg-navy/5">Süreç Nasıl İşliyor?</a>
           </div>
         </div>
@@ -113,7 +111,7 @@ export default function SchoolToursPage() {
         </div>
       </section>
 
-      <section aria-labelledby="ozel-b" className="mx-auto max-w-7xl px-4 pb-14">
+      <section id="teklif" aria-labelledby="ozel-b" className="mx-auto max-w-7xl scroll-mt-28 px-4 pb-14">
         <div className="grid rounded-3xl border bg-slate-50 lg:grid-cols-[1fr_1fr]">
           <div className="p-6 sm:p-10">
             <p className="text-xs font-extrabold uppercase tracking-wider text-sky-700">Okulunuza özel</p>
